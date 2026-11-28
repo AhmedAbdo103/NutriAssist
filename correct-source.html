@@ -1762,7 +1762,13 @@
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
                 document.getElementById('activation-screen').classList.add('hidden');
                 showOnboardingScreen();
-                showToast('تم تفعيل NutriAssist بنجاح');
+                if (payload.licenseType === 'lifetime') {
+                    showToast('تم تفعيل NutriAssist بنجاح — الترخيص مدى الحياة');
+                } else {
+                    const startText = new Date(period.startedAt).toLocaleDateString('ar');
+                    const endText = new Date(period.expiresAt).toLocaleDateString('ar');
+                    showToast('تم التفعيل من ' + startText + ' وينتهي في ' + endText);
+                }
             } catch (err) {
                 errorEl.textContent = err.message || 'تعذر التحقق من الترخيص';
                 errorEl.classList.remove('hidden');
