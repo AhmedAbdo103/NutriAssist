@@ -1695,22 +1695,33 @@
             if (!plugin || typeof plugin.getIdentity !== 'function') throw new Error('تعذر الوصول إلى حماية الجهاز. تأكد من تثبيت نسخة Android المحدثة.');
             return await plugin.getIdentity();
         }
-        async function verifyNutriAssistLicense(token, identity) {
+        async function getVerifiedNutriAssistLicensePayload(token, identity) {
             try {
                 const parts = String(token || '').trim().split('.');
-                if (parts.length !== 3 || parts[0] !== 'NA1') return false;
+                if (parts.length !== 3 || parts[0] !== 'NA1') return null;
                 const payloadText = new TextDecoder().decode(base64UrlToBytes(parts[1]));
                 const payload = JSON.parse(payloadText);
-                if (payload.product !== 'NutriAssist' || payload.version !== 1 || payload.deviceId !== identity.deviceId || payload.devicePublicKey !== identity.publicKey || payload.licenseType !== 'lifetime') return false;
+                const isLifetime = payload.licenseType === 'lifetime';
+                const isSubscription = payload.licenseType === 'subscription' && Number.isInteger(payload.durationDays) && payload.durationDays >= 1 && payload.durationDays <= 36500;
+                if (payload.product !== 'NutriAssist' || payload.version !== 1 || payload.deviceId !== identity.deviceId || payload.devicePublicKey !== identity.publicKey || (!isLifetime && !isSubscription)) return null;
                 const vendorKey = await crypto.subtle.importKey('spki', bytesFromB64(LICENSE_VENDOR_PUBLIC_KEY), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
                 const signed = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, vendorKey, base64UrlToBytes(parts[2]), new TextEncoder().encode(payloadText));
-                if (!signed) return false;
+                if (!signed) return null;
                 const deviceKey = await crypto.subtle.importKey('spki', bytesFromB64(payload.devicePublicKey), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
                 const challenge = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
                 const proof = await DEVICE_IDENTITY_PLUGIN().signChallenge({challenge});
                 const proofValid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, deviceKey, derEcdsaToRaw(bytesFromB64(proof.signature)), new TextEncoder().encode(challenge));
-                return proofValid;
-            } catch (err) { console.warn('License verification failed', err); return false; }
+                return proofValid ? payload : null;
+            } catch (err) { console.warn('License verification failed', err); return null; }
+        }
+        async function getNutriAssistLicensePeriod(payload) {
+            if (payload.licenseType === 'lifetime') return {active:true, lifetime:true};
+            const plugin = DEVICE_IDENTITY_PLUGIN();
+            if (!plugin || typeof plugin.getLicensePeriod !== 'function') throw new Error('نسخة Android لا تدعم إدارة مدة الاشتراك. ثبّت التحديث الجديد.');
+            return await plugin.getLicensePeriod({licenseId:String(payload.licenseId || ''), durationDays:payload.durationDays});
+        }
+        async function verifyNutriAssistLicense(token, identity) {
+            return !!(await getVerifiedNutriAssistLicensePayload(token, identity));
         }
         async function copyActivationValue(id) {
             const value = document.getElementById(id)?.value || '';
@@ -1743,7 +1754,10 @@
             try {
                 const identity = await getNativeDeviceIdentity();
                 const token = document.getElementById('activation-code').value.trim();
-                if (!await verifyNutriAssistLicense(token, identity)) throw new Error('كود التفعيل غير صحيح أو غير مخصص لهذا الجهاز.');
+                const payload = await getVerifiedNutriAssistLicensePayload(token, identity);
+                if (!payload) throw new Error('كود التفعيل غير صحيح أو غير مخصص لهذا الجهاز.');
+                const period = await getNutriAssistLicensePeriod(payload);
+                if (!period.active) throw new Error(period.clockRollback ? 'تم رصد تغيير في ساعة الجهاز. أعد ضبط التاريخ والوقت تلقائياً.' : 'انتهت مدة هذا الاشتراك. اطلب تجديد الترخيص.');
                 localStorage.setItem(LICENSE_CODE_KEY, token);
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
                 document.getElementById('activation-screen').classList.add('hidden');
@@ -1791,7 +1805,11 @@
             if (licenseState === 'activated') {
                 try {
                     const identity = await getNativeDeviceIdentity();
-                    licenseAllowed = await verifyNutriAssistLicense(localStorage.getItem(LICENSE_CODE_KEY), identity);
+                    const payload = await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY), identity);
+                    if (payload) {
+                        const period = await getNutriAssistLicensePeriod(payload);
+                        licenseAllowed = !!period.active;
+                    }
                 } catch (_) { licenseAllowed = false; }
             }
             if (!licenseAllowed) {
