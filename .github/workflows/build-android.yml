@@ -79,6 +79,7 @@ jobs:
 
           import android.security.keystore.KeyGenParameterSpec;
           import android.security.keystore.KeyProperties;
+          import android.content.SharedPreferences;
           import android.util.Base64;
           import com.getcapacitor.*;
           import com.getcapacitor.annotation.*;
@@ -117,6 +118,39 @@ jobs:
                       out.put("publicKey", Base64.encodeToString(encoded, Base64.NO_WRAP));
                       call.resolve(out);
                   } catch (Exception e) { call.reject("تعذر إنشاء هوية الجهاز", e); }
+              }
+              @PluginMethod public void getLicensePeriod(PluginCall call) {
+                  try {
+                      String licenseId = call.getString("licenseId");
+                      Integer durationDaysValue = call.getInt("durationDays");
+                      if (licenseId == null || !licenseId.matches("[A-Za-z0-9_-]{3,80}") || durationDaysValue == null || durationDaysValue < 1 || durationDaysValue > 36500) {
+                          call.reject("بيانات مدة الترخيص غير صالحة"); return;
+                      }
+                      int durationDays = durationDaysValue;
+                      SharedPreferences prefs = getContext().getSharedPreferences("nutriassist_license_periods", android.content.Context.MODE_PRIVATE);
+                      String prefix = "license_" + licenseId + "_";
+                      long now = System.currentTimeMillis();
+                      long startedAt = prefs.getLong(prefix + "startedAt", 0L);
+                      int storedDays = prefs.getInt(prefix + "durationDays", -1);
+                      if (startedAt == 0L) {
+                          startedAt = now;
+                          boolean saved = prefs.edit().putLong(prefix + "startedAt", startedAt)
+                              .putLong(prefix + "lastSeenAt", now).putInt(prefix + "durationDays", durationDays).commit();
+                          if (!saved) { call.reject("تعذر حفظ تاريخ بداية الاشتراك على الجهاز"); return; }
+                      } else if (storedDays != durationDays) {
+                          call.reject("بيانات مدة الترخيص لا تطابق سجل التفعيل المحفوظ"); return;
+                      }
+                      long lastSeenAt = prefs.getLong(prefix + "lastSeenAt", startedAt);
+                      boolean clockRollback = now + 300000L < lastSeenAt;
+                      if (!clockRollback && now > lastSeenAt) prefs.edit().putLong(prefix + "lastSeenAt", now).commit();
+                      long expiresAt = startedAt + durationDays * 86400000L;
+                      JSObject out = new JSObject();
+                      out.put("startedAt", startedAt);
+                      out.put("expiresAt", expiresAt);
+                      out.put("clockRollback", clockRollback);
+                      out.put("active", !clockRollback && now < expiresAt);
+                      call.resolve(out);
+                  } catch (Exception e) { call.reject("تعذر قراءة مدة الاشتراك", e); }
               }
               @PluginMethod public void signChallenge(PluginCall call) {
                   try {
