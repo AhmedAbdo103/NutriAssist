@@ -3161,7 +3161,7 @@
                 showToast('ملف المريض غير موجود');
                 return;
             }
-            if (!confirm(\`هل أنت متأكد من حذف ملف المريض "\${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.\`)) return;
+            if (!confirm(`هل أنت متأكد من حذف ملف المريض "${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.`)) return;
 
             clinicDB.patients = clinicDB.patients.filter(item => item.id !== id);
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
