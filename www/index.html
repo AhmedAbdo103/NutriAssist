@@ -1153,7 +1153,10 @@
                             <h2 id="p-view-name" class="text-lg font-black text-slate-900 dark:text-white">الاسم</h2>
                             <p id="p-view-meta" class="text-xs text-slate-500 font-medium">البيانات</p>
                         </div>
-                        <button type="button" id="p-followup-btn" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <button type="button" id="p-followup-btn" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
+                            <button type="button" onclick="deletePatient(consult.patientId)" class="bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold px-4 py-2.5 rounded-xl">حذف ملف المريض</button>
+                        </div>
                     </div>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
                 </div>
@@ -1691,7 +1694,7 @@
         let userProfile = null;
         let pendingUserProfile = null;
 
-        let obGender = 'female';
+        let obGender = '';
         let modalGender = 'female';
         let currentAccent = 'emerald';
         let clinicDB = { patients: [] };
@@ -1822,11 +1825,17 @@
         function showOnboardingScreen() {
             document.getElementById('onboarding-screen').classList.remove('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
-            selectOnboardingGender(userProfile?.gender || 'female');
+            selectOnboardingGender(userProfile?.gender || '');
             document.getElementById('ob-name').value = userProfile?.name || '';
             document.getElementById('ob-password').value = '';
             hideAuthError('ob-auth-error');
             setDobValues('ob', userProfile?.dob || '');
+            if (!userProfile) {
+                obGender = '';
+                document.getElementById('ob-name').value = '';
+                document.getElementById('ob-password').value = '';
+                setDobValues('ob', '');
+            }
             if (window.lucide) lucide.createIcons();
         }
 
@@ -1836,6 +1845,7 @@
             } catch (_) {}
             userProfile = null;
             pendingUserProfile = null;
+            obGender = '';
             document.getElementById('force-password-modal').classList.add('hidden');
             document.getElementById('change-password-modal').classList.add('hidden');
             closeProfileSettingsModal();
@@ -1876,6 +1886,17 @@
                 showToast('يرجى إدخال الاسم');
                 return;
             }
+            if (!obGender) {
+                showAuthError('ob-auth-error', 'يرجى اختيار الجنس');
+                showToast('يرجى اختيار ذكر أو أنثى');
+                return;
+            }
+            const dob = getDobFromPrefix('ob');
+            if (!dob) {
+                showAuthError('ob-auth-error', 'يرجى إدخال تاريخ الميلاد كاملاً');
+                showToast('يرجى إدخال تاريخ الميلاد');
+                return;
+            }
             if (!trimmedPwd) {
                 showAuthError('ob-auth-error', 'يرجى إدخال كلمة المرور');
                 showToast('يرجى إدخال كلمة المرور');
@@ -1887,7 +1908,6 @@
             const defaultHash = (await sha256Hex(DEFAULT_PASSWORD_PLAIN)).toLowerCase();
             EXPECTED_DEFAULT_HASH = defaultHash;
 
-            const dob = getDobFromPrefix('ob');
             const candidateProfile = {
                 name: name,
                 gender: obGender,
@@ -3121,7 +3141,10 @@
                             <h4 class="text-sm font-black">${p.name}</h4>
                             <span class="text-[11px] text-slate-400">${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الوزن: ${last?.weight || '-'} كجم</span>
                         </div>
-                        <button type="button" onclick="viewPatientProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold">فتح الملف</button>
+                        <div class="flex items-center gap-2 shrink-0">
+                            <button type="button" onclick="viewPatientProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold">فتح الملف</button>
+                            <button type="button" onclick="deletePatient('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold">حذف</button>
+                        </div>
                     </div>
                 `;
             }).join('');
@@ -3130,6 +3153,23 @@
         function viewPatientProfile(id) {
             consult.patientId = id;
             switchScreen('profile');
+        }
+
+        function deletePatient(id) {
+            const patient = clinicDB.patients.find(item => item.id === id);
+            if (!patient) {
+                showToast('ملف المريض غير موجود');
+                return;
+            }
+            if (!confirm(\`هل أنت متأكد من حذف ملف المريض "\${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.\`)) return;
+
+            clinicDB.patients = clinicDB.patients.filter(item => item.id !== id);
+            localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
+            if (consult.patientId === id) consult.patientId = null;
+            updateKPIs();
+            renderPatients();
+            showToast('تم حذف ملف المريض');
+            switchScreen('home');
         }
 
         function openFollowUpFor(id) {
