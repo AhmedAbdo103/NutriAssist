@@ -34,12 +34,8 @@ jobs:
           python3 -m pip install --quiet pillow
           python3 - <<'PY'
           from PIL import Image
-          import os, base64
-          with open("assets/nutriassist-icon.base64", "rb") as f:
-              raw = base64.b64decode(f.read())
-          with open("/tmp/nutriassist-icon.jpg", "wb") as f:
-              f.write(raw)
-          src = Image.open("/tmp/nutriassist-icon.jpg").convert("RGB")
+          import os
+          src = Image.open("assets/nutriassist-icon.jpg").convert("RGB")
           sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
           for density, size in sizes.items():
               folder = f"android/app/src/main/res/mipmap-{density}"
