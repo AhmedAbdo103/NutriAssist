@@ -259,6 +259,33 @@
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
+
+    <div id="activation-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-brand-50/60 to-slate-200 dark:from-darkbg-950 dark:via-brand-950/35 dark:to-darkbg-900">
+        <div class="w-full max-w-md bg-white/95 dark:bg-darkbg-900/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-5 relative z-10">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
+                <div><h1 class="text-xl font-black font-en text-slate-900 dark:text-white">NutriAssist</h1><p class="text-xs font-bold text-slate-500 dark:text-slate-400">تفعيل النسخة الأصلية</p></div>
+            </div>
+            <div class="rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
+                هذا الجهاز يحتاج إلى تفعيل مرة واحدة. أرسل معرّف جهازك ومفتاحه العام إلى جهة البيع لاستلام كود التفعيل.
+            </div>
+            <div class="space-y-2">
+                <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">معرّف الجهاز</label>
+                <div class="flex gap-2"><input id="activation-device-id" readonly class="min-w-0 flex-1 rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 px-3 py-3 text-center font-en font-black tracking-wider"><button type="button" onclick="copyActivationValue('activation-device-id')" class="px-4 rounded-xl bg-slate-200 dark:bg-darkbg-700 font-bold text-sm">نسخ</button></div>
+                <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300 pt-2">مفتاح الجهاز العام (أرسله للبائع)</label>
+                <textarea id="activation-device-key" readonly rows="3" class="w-full rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 px-3 py-3 text-[10px] font-mono break-all" dir="ltr"></textarea>
+                <button type="button" onclick="copyActivationValue('activation-device-key')" class="w-full py-2 rounded-xl bg-slate-200 dark:bg-darkbg-700 font-bold text-xs">نسخ المفتاح العام</button>
+            </div>
+            <form onsubmit="activateNutriAssist(event)" class="space-y-2">
+                <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">كود التفعيل</label>
+                <textarea id="activation-code" required rows="3" placeholder="الصق كود التفعيل الذي استلمته هنا" class="w-full rounded-xl bg-white dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 px-3 py-3 text-xs font-mono" dir="ltr"></textarea>
+                <p id="activation-error" class="hidden text-xs font-bold text-rose-600"></p>
+                <button id="activation-submit" type="submit" class="w-full py-3.5 rounded-xl bg-gradient-to-r from-brand-600 to-brand-500 text-white font-black shadow-lg shadow-brand-500/20">تحقق من كود التفعيل</button>
+            </form>
+            <p class="text-[10px] text-center text-slate-400">يتم التحقق من الترخيص على هذا الجهاز دون الحاجة إلى اتصال بالإنترنت.</p>
+        </div>
+    </div>
+
     <!-- ===================================================================== -->
     <!-- 1. شاشة تسجيل الدخول والتهيئة (Login & Onboarding Screen)          -->
     <!-- ===================================================================== -->
@@ -1437,6 +1464,9 @@
         const FOODS_KEY = 'nutriassist_pro_foods_v1';
         const THEME_KEY = 'nutriassist_theme_v1';
         const ACCENT_KEY = 'nutriassist_accent_v1';
+        const LICENSE_STATE_KEY = 'nutriassist_license_state_v1';
+        const LICENSE_CODE_KEY = 'nutriassist_license_code_v1';
+        const LICENSE_VENDOR_PUBLIC_KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE19/UB+l08/hyihQ8jbSPGEUyRKilt58OV485zDU511A7SHts9bOGEEI9ZHmTTdU5KvrYQpXwTINkJLZ4fPPORw==';
 
         const DEFAULT_PASSWORD_PLAIN = 'Nutri@2026!#!Pro';
 
@@ -1795,6 +1825,99 @@
             numberAnimationFrames.set(el, requestAnimationFrame(tick));
         }
 
+
+        // Offline signed-license verification. The vendor private key is never shipped in this app.
+        const DEVICE_IDENTITY_PLUGIN = () => window.Capacitor?.Plugins?.DeviceIdentity;
+        function bytesFromB64(value) {
+            const binary = atob(value);
+            return Uint8Array.from(binary, ch => ch.charCodeAt(0));
+        }
+        function base64UrlToBytes(value) {
+            const normalized = value.replace(/-/g, '+').replace(/_/g, '/');
+            return bytesFromB64(normalized + '='.repeat((4 - normalized.length % 4) % 4));
+        }
+        function bytesToBase64Url(bytes) {
+            let binary = '';
+            bytes.forEach(b => binary += String.fromCharCode(b));
+            return btoa(binary).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/g, '');
+        }
+        function derEcdsaToRaw(der) {
+            let p = 0;
+            if (der[p++] !== 0x30) throw new Error('صيغة توقيع الجهاز غير صالحة');
+            let seqLen = der[p++]; if (seqLen & 0x80) { const n = seqLen & 0x7f; seqLen = 0; for (let i=0;i<n;i++) seqLen = (seqLen << 8) | der[p++]; }
+            if (der[p++] !== 0x02) throw new Error('توقيع الجهاز غير صالح');
+            let rLen = der[p++], r = der.slice(p,p+rLen); p += rLen;
+            if (der[p++] !== 0x02) throw new Error('توقيع الجهاز غير صالح');
+            let sLen = der[p++], ss = der.slice(p,p+sLen);
+            while (r.length > 32 && r[0] === 0) r = r.slice(1);
+            while (ss.length > 32 && ss[0] === 0) ss = ss.slice(1);
+            const out = new Uint8Array(64); out.set(r,32-r.length); out.set(ss,64-ss.length); return out;
+        }
+        async function getNativeDeviceIdentity() {
+            const plugin = DEVICE_IDENTITY_PLUGIN();
+            if (!plugin || typeof plugin.getIdentity !== 'function') throw new Error('تعذر الوصول إلى حماية الجهاز. تأكد من تثبيت نسخة Android المحدثة.');
+            return await plugin.getIdentity();
+        }
+        async function verifyNutriAssistLicense(token, identity) {
+            try {
+                const parts = String(token || '').trim().split('.');
+                if (parts.length !== 3 || parts[0] !== 'NA1') return false;
+                const payloadText = new TextDecoder().decode(base64UrlToBytes(parts[1]));
+                const payload = JSON.parse(payloadText);
+                if (payload.product !== 'NutriAssist' || payload.version !== 1 || payload.deviceId !== identity.deviceId || payload.devicePublicKey !== identity.publicKey || payload.licenseType !== 'lifetime') return false;
+                const vendorKey = await crypto.subtle.importKey('spki', bytesFromB64(LICENSE_VENDOR_PUBLIC_KEY), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
+                const signed = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, vendorKey, base64UrlToBytes(parts[2]), new TextEncoder().encode(payloadText));
+                if (!signed) return false;
+                const deviceKey = await crypto.subtle.importKey('spki', bytesFromB64(payload.devicePublicKey), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
+                const challenge = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+                const proof = await DEVICE_IDENTITY_PLUGIN().signChallenge({challenge});
+                const proofValid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, deviceKey, derEcdsaToRaw(bytesFromB64(proof.signature)), new TextEncoder().encode(challenge));
+                return proofValid;
+            } catch (err) { console.warn('License verification failed', err); return false; }
+        }
+        async function copyActivationValue(id) {
+            const value = document.getElementById(id)?.value || '';
+            try { await navigator.clipboard.writeText(value); showToast('تم النسخ'); }
+            catch (_) { const el=document.getElementById(id); el.select(); document.execCommand('copy'); showToast('تم النسخ'); }
+        }
+        async function showActivationScreen() {
+            document.getElementById('activation-screen').classList.remove('hidden');
+            document.getElementById('onboarding-screen').classList.add('hidden');
+            document.getElementById('main-app-shell').classList.add('hidden');
+            const idEl = document.getElementById('activation-device-id');
+            const keyEl = document.getElementById('activation-device-key');
+            try {
+                const identity = await getNativeDeviceIdentity();
+                idEl.value = identity.deviceId || '';
+                keyEl.value = identity.publicKey || '';
+            } catch (err) {
+                idEl.value = 'غير متاح';
+                keyEl.value = '';
+                document.getElementById('activation-error').textContent = err.message || 'تعذر إنشاء هوية الجهاز';
+                document.getElementById('activation-error').classList.remove('hidden');
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+        async function activateNutriAssist(event) {
+            event.preventDefault();
+            const errorEl = document.getElementById('activation-error');
+            const btn = document.getElementById('activation-submit');
+            errorEl.classList.add('hidden'); btn.disabled = true; btn.textContent = 'جارٍ التحقق...';
+            try {
+                const identity = await getNativeDeviceIdentity();
+                const token = document.getElementById('activation-code').value.trim();
+                if (!await verifyNutriAssistLicense(token, identity)) throw new Error('كود التفعيل غير صحيح أو غير مخصص لهذا الجهاز.');
+                localStorage.setItem(LICENSE_CODE_KEY, token);
+                localStorage.setItem(LICENSE_STATE_KEY, 'activated');
+                document.getElementById('activation-screen').classList.add('hidden');
+                showOnboardingScreen();
+                showToast('تم تفعيل NutriAssist بنجاح');
+            } catch (err) {
+                errorEl.textContent = err.message || 'تعذر التحقق من الترخيص';
+                errorEl.classList.remove('hidden');
+            } finally { btn.disabled = false; btn.textContent = 'تحقق من كود التفعيل'; }
+        }
+
         async function initApp() {
             EXPECTED_DEFAULT_HASH = (await sha256Hex(DEFAULT_PASSWORD_PLAIN.trim())).toLowerCase();
 
@@ -1823,7 +1946,21 @@
                 if (sUser) userProfile = JSON.parse(sUser);
             } catch (_) { userProfile = null; }
 
-            if (userProfile && userProfile.name && localStorage.getItem(SESSION_KEY) === '1') {
+            // Grandfather the already-installed owner's existing profile once, without touching patient/account data.
+            if (userProfile && userProfile.name && !localStorage.getItem(LICENSE_STATE_KEY)) {
+                localStorage.setItem(LICENSE_STATE_KEY, 'grandfathered');
+            }
+            const licenseState = localStorage.getItem(LICENSE_STATE_KEY);
+            let licenseAllowed = licenseState === 'grandfathered';
+            if (licenseState === 'activated') {
+                try {
+                    const identity = await getNativeDeviceIdentity();
+                    licenseAllowed = await verifyNutriAssistLicense(localStorage.getItem(LICENSE_CODE_KEY), identity);
+                } catch (_) { licenseAllowed = false; }
+            }
+            if (!licenseAllowed) {
+                await showActivationScreen();
+            } else if (userProfile && userProfile.name && localStorage.getItem(SESSION_KEY) === '1') {
                 enterMainApp();
             } else {
                 showOnboardingScreen();
