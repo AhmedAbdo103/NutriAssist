@@ -843,6 +843,7 @@
                             <span class="text-[11px] font-bold text-slate-400">الوزن المثالي والمعدل</span>
                             <div class="text-base font-black text-slate-900 dark:text-white mt-0.5">IBW: <span id="out-ibw" class="text-brand-600 dark:text-brand-400">0</span> كجم</div>
                             <div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">ABW: <span id="out-abw">0</span> كجم</div>
+                            <span id="out-abw-note" class="text-[10px] text-slate-400"></span>
                             <span id="out-weight-change-tag" class="text-[10px] text-slate-400">-</span>
                         </div>
 
@@ -2511,10 +2512,15 @@
                 document.getElementById('out-ibw').textContent = 'غير متاح للأطفال';
                 document.getElementById('out-abw').textContent = '—';
             } else {
-                const ibw = (consult.gender === 'male' ? 50 : 45.5) + 2.3 * Math.max(0, (height / 2.54) - 60);
+                const ibw = (consult.gender === 'male' ? 50 : 45.5) + 2.3 * ((height / 2.54) - 60);
                 consult.ibw = parseFloat(ibw.toFixed(1));
-                const abw = weight > ibw * 1.2 ? ibw + 0.25 * (weight - ibw) : weight;
+                const needsAdjustedWeight = weight > ibw * 1.2;
+                const abw = needsAdjustedWeight ? ibw + 0.25 * (weight - ibw) : weight;
                 consult.abw = parseFloat(abw.toFixed(1));
+                const abwNote = document.getElementById('out-abw-note');
+                if (abwNote) abwNote.textContent = needsAdjustedWeight
+                    ? 'وزن معدل (معادلة 25%)'
+                    : 'لا يلزم التعديل؛ المعروض هو الوزن الفعلي';
                 animateNumberValue(document.getElementById('out-ibw'), consult.ibw, 1, 600);
                 animateNumberValue(document.getElementById('out-abw'), consult.abw, 1, 600);
             }
