@@ -335,25 +335,6 @@
                     </div>
                 </div>
 
-                <!-- 3. كلمة المرور -->
-                <div class="stagger-4">
-                    <div class="flex items-center justify-between mb-1.5">
-                        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300">كلمة المرور</label>
-                        <button type="button" onclick="resetCustomPasswordLock()" class="text-[10px] font-bold text-slate-400 hover:text-rose-500 transition flex items-center gap-1" title="إعادة ضبط كلمة المرور المخصصة">
-                            <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
-                            <span>إعادة ضبط القفل</span>
-                        </button>
-                    </div>
-                    <div class="relative">
-                        <input type="password" id="ob-password" required placeholder="أدخل كلمة المرور..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 transition" dir="ltr">
-                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
-                        <button type="button" onclick="toggleInputVisibility('ob-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                            <i data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                    <p id="ob-auth-error" class="hidden text-[11px] font-extrabold text-rose-600 dark:text-rose-400 mt-1"></p>
-                </div>
-
                 <!-- 4. تاريخ الميلاد -->
                 <div class="stagger-5 space-y-1.5">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300">تاريخ الميلاد</label>
@@ -1312,10 +1293,7 @@
                 </div>
 
                 <div>
-                    <button type="button" onclick="openChangePasswordModal()" class="w-full p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold transition flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700">
-                        <i data-lucide="key-round" class="w-4 h-4 text-brand-600"></i>
-                        <span>تغيير كلمة المرور</span>
-                    </button>
+
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 pt-1">
@@ -1328,120 +1306,6 @@
                     </button>
                 </div>
             </div>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- نافذة تغيير كلمة المرور الإلزامي عند أول دخول (#force-password-modal) -->
-    <!-- ===================================================================== -->
-    <div id="force-password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="modal-animate bg-white dark:bg-darkbg-900 w-full max-w-md rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center">
-                        <i data-lucide="shield-check" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-black text-slate-900 dark:text-white">تعيين كلمة مرور جديدة</h3>
-                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تم التحقق من كلمة المرور الأولية — يرجى تعيين كلمة مرور جديدة (3 أحرف على الأقل)</p>
-                    </div>
-                </div>
-            </div>
-
-            <form id="force-password-form" onsubmit="handleForcePasswordSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">كلمة المرور الجديدة (3 أحرف على الأقل)</label>
-                    <div class="relative">
-                        <input type="password" id="fp-new-password" required minlength="3" placeholder="أدخل كلمة المرور الجديدة..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
-                        <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
-                        <button type="button" onclick="toggleInputVisibility('fp-new-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                            <i data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">تأكيد كلمة المرور الجديدة</label>
-                    <div class="relative">
-                        <input type="password" id="fp-confirm-password" required minlength="3" placeholder="أعد إدخال كلمة المرور..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
-                        <i data-lucide="check-circle" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
-                        <button type="button" onclick="toggleInputVisibility('fp-confirm-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                            <i data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <p id="fp-error-msg" class="hidden text-[11px] font-extrabold text-rose-600 dark:text-rose-400"></p>
-
-                <button type="submit" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
-                    <span>حفظ كلمة المرور والدخول</span>
-                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                </button>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- نافذة تحديث كلمة المرور من الإعدادات (#change-password-modal)        -->
-    <!-- ===================================================================== -->
-    <div id="change-password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
-        <div class="modal-animate bg-white dark:bg-darkbg-900 w-full max-w-md rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
-            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
-                <div class="flex items-center gap-2.5">
-                    <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center">
-                        <i data-lucide="key-round" class="w-5 h-5"></i>
-                    </div>
-                    <div>
-                        <h3 class="text-base font-black text-slate-900 dark:text-white">تغيير كلمة المرور</h3>
-                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">أدخل كلمة المرور الحالية ثم عيّن كلمة جديدة (3 أحرف على الأقل)</p>
-                    </div>
-                </div>
-                <button type="button" onclick="closeChangePasswordModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-darkbg-800 flex items-center justify-center hover:bg-rose-500 hover:text-white transition">
-                    <i data-lucide="x" class="w-4 h-4"></i>
-                </button>
-            </div>
-
-            <form id="change-password-form" onsubmit="handleChangePasswordSubmit(event)" class="space-y-3.5">
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">كلمة المرور الحالية</label>
-                    <div class="relative">
-                        <input type="password" id="cp-current-password" required placeholder="أدخل كلمة المرور الحالية..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
-                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
-                        <button type="button" onclick="toggleInputVisibility('cp-current-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                            <i data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">كلمة المرور الجديدة (3 أحرف على الأقل)</label>
-                    <div class="relative">
-                        <input type="password" id="cp-new-password" required minlength="3" placeholder="أدخل كلمة المرور الجديدة..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
-                        <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
-                        <button type="button" onclick="toggleInputVisibility('cp-new-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                            <i data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">تأكيد كلمة المرور الجديدة</label>
-                    <div class="relative">
-                        <input type="password" id="cp-confirm-password" required minlength="3" placeholder="أعد إدخال كلمة المرور الجديدة..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
-                        <i data-lucide="check-circle" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
-                        <button type="button" onclick="toggleInputVisibility('cp-confirm-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
-                            <i data-lucide="eye" class="w-4 h-4"></i>
-                        </button>
-                    </div>
-                </div>
-
-                <p id="cp-error-msg" class="hidden text-[11px] font-extrabold text-rose-600 dark:text-rose-400"></p>
-
-                <button type="submit" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
-                    <span>تحديث كلمة المرور</span>
-                    <i data-lucide="check" class="w-4 h-4"></i>
-                </button>
-            </form>
         </div>
     </div>
 
@@ -1467,8 +1331,6 @@
         const LICENSE_STATE_KEY = 'nutriassist_license_state_v1';
         const LICENSE_CODE_KEY = 'nutriassist_license_code_v1';
         const LICENSE_VENDOR_PUBLIC_KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE19/UB+l08/hyihQ8jbSPGEUyRKilt58OV485zDU511A7SHts9bOGEEI9ZHmTTdU5KvrYQpXwTINkJLZ4fPPORw==';
-
-        const DEFAULT_PASSWORD_PLAIN = 'Nutri@2026!#!Pro';
 
         /**
          * Pure JavaScript FIPS 180-4 SHA-256 implementation returning lowercase hex.
@@ -1564,31 +1426,6 @@
                 // Fallback to pure JS SHA-256
             }
             return pureSha256Hex(trimmed);
-        }
-
-        let EXPECTED_DEFAULT_HASH = pureSha256Hex(DEFAULT_PASSWORD_PLAIN.trim()).toLowerCase();
-
-        function getCustomPasswordHash() {
-            try {
-                const val = localStorage.getItem(CUSTOM_PWD_HASH_KEY);
-                return val ? val.trim().toLowerCase() : '';
-            } catch (_) {
-                return '';
-            }
-        }
-
-        function setCustomPasswordHash(hexHash) {
-            try {
-                localStorage.setItem(CUSTOM_PWD_HASH_KEY, String(hexHash || '').trim().toLowerCase());
-            } catch (_) {}
-        }
-
-        function resetCustomPasswordLock() {
-            try {
-                localStorage.removeItem(CUSTOM_PWD_HASH_KEY);
-            } catch (_) {}
-            hideAuthError('ob-auth-error');
-            showToast('تمت إعادة ضبط القفل إلى كلمة المرور الافتراضية');
         }
 
         function showAuthError(elId, msg) {
@@ -1919,7 +1756,6 @@
         }
 
         async function initApp() {
-            EXPECTED_DEFAULT_HASH = (await sha256Hex(DEFAULT_PASSWORD_PLAIN.trim())).toLowerCase();
 
             const savedTheme = localStorage.getItem(THEME_KEY);
             if (savedTheme === 'dark') document.documentElement.classList.add('dark');
@@ -1974,13 +1810,13 @@
             document.getElementById('main-app-shell').classList.add('hidden');
             selectOnboardingGender(userProfile?.gender || '');
             document.getElementById('ob-name').value = userProfile?.name || '';
-            document.getElementById('ob-password').value = '';
+
             hideAuthError('ob-auth-error');
             setDobValues('ob', userProfile?.dob || '');
             if (!userProfile) {
                 obGender = '';
                 document.getElementById('ob-name').value = '';
-                document.getElementById('ob-password').value = '';
+
                 setDobValues('ob', '');
             }
             if (window.lucide) lucide.createIcons();
@@ -1988,11 +1824,11 @@
 
         function logoutUser() {
             try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
-            // Preserve profile, password hash and patient records; end only the active session.
+            // Preserve profile and patient records; end only the active session.
             pendingUserProfile = null;
             obGender = userProfile?.gender || '';
-            document.getElementById('force-password-modal').classList.add('hidden');
-            document.getElementById('change-password-modal').classList.add('hidden');
+
+
             closeProfileSettingsModal();
             closeFoodPicker();
             showOnboardingScreen();
@@ -2019,150 +1855,24 @@
             });
         }
 
-        async function handleOnboardingSubmit(e) {
+        function handleOnboardingSubmit(e) {
             e.preventDefault();
-            hideAuthError('ob-auth-error');
-            const trimmedPwd = document.getElementById('ob-password').value.trim();
-            if (!trimmedPwd) {
-                showAuthError('ob-auth-error', 'يرجى إدخال كلمة المرور');
-                showToast('يرجى إدخال كلمة المرور');
-                return;
-            }
-            const enteredHash = (await sha256Hex(trimmedPwd)).toLowerCase();
-            const customHash = getCustomPasswordHash();
-            const defaultHash = (await sha256Hex(DEFAULT_PASSWORD_PLAIN)).toLowerCase();
-            EXPECTED_DEFAULT_HASH = defaultHash;
-            // Existing account: verify only the current password and keep profile data unchanged.
-            if (userProfile && userProfile.name) {
-                const activeHash = customHash || defaultHash;
-                if (enteredHash === activeHash) enterMainApp();
-                else {
-                    showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة');
-                    showToast('كلمة المرور غير صحيحة');
-                }
-                return;
-            }
-            // First-time setup: collect the account profile once.
             const name = document.getElementById('ob-name').value.trim();
-            if (!name) { showAuthError('ob-auth-error', 'يرجى إدخال الاسم'); showToast('يرجى إدخال الاسم'); return; }
-            if (!obGender) { showAuthError('ob-auth-error', 'يرجى اختيار الجنس'); showToast('يرجى اختيار ذكر أو أنثى'); return; }
+            if (!name) { showToast('أدخل الاسم'); return; }
+            if (!obGender) { showToast('اختر الجنس'); return; }
             const dob = getDobFromPrefix('ob');
-            if (!dob || calculateAgeFromDob(dob) === null) {
-                showAuthError('ob-auth-error', 'يرجى إدخال تاريخ ميلاد صحيح وكامل');
-                showToast('يرجى إدخال تاريخ ميلاد صحيح');
-                return;
-            }
-            const candidateProfile = { name: name, gender: obGender, dob: dob, accent: currentAccent };
-            if (customHash) {
-                if (enteredHash === customHash) {
-                    userProfile = candidateProfile;
-                    localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
-                    enterMainApp();
-                } else { showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة'); showToast('كلمة المرور غير صحيحة'); }
-                return;
-            }
-            if (enteredHash === defaultHash) { pendingUserProfile = candidateProfile; openForcePasswordModal(); }
-            else { showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة'); showToast('كلمة المرور غير صحيحة'); }
-        }
-        function openForcePasswordModal() {
-            hideAuthError('fp-error-msg');
-            document.getElementById('fp-new-password').value = '';
-            document.getElementById('fp-confirm-password').value = '';
-            document.getElementById('force-password-modal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-            setTimeout(() => document.getElementById('fp-new-password')?.focus(), 50);
-        }
-
-        async function handleForcePasswordSubmit(e) {
-            e.preventDefault();
-            hideAuthError('fp-error-msg');
-
-            const newPwd = document.getElementById('fp-new-password').value.trim();
-            const confirmPwd = document.getElementById('fp-confirm-password').value.trim();
-
-            if (newPwd.length < 3) {
-                showAuthError('fp-error-msg', 'يجب أن تتكون كلمة المرور من 3 أحرف على الأقل');
-                return;
-            }
-            if (newPwd !== confirmPwd) {
-                showAuthError('fp-error-msg', 'كلمتا المرور غير متطابقتين');
-                return;
-            }
-
-            const newHash = (await sha256Hex(newPwd)).toLowerCase();
-            setCustomPasswordHash(newHash);
-
-            if (pendingUserProfile) {
-                userProfile = pendingUserProfile;
-                pendingUserProfile = null;
-                localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
-                document.getElementById('force-password-modal').classList.add('hidden');
-                showToast('تم حفظ كلمة المرور الجديدة بنجاح');
-                enterMainApp();
-            }
-        }
-
-        function openChangePasswordModal() {
-            hideAuthError('cp-error-msg');
-            document.getElementById('cp-current-password').value = '';
-            document.getElementById('cp-new-password').value = '';
-            document.getElementById('cp-confirm-password').value = '';
-            document.getElementById('change-password-modal').classList.remove('hidden');
-            if (window.lucide) lucide.createIcons();
-            setTimeout(() => document.getElementById('cp-current-password')?.focus(), 50);
-        }
-
-        function closeChangePasswordModal() {
-            hideAuthError('cp-error-msg');
-            document.getElementById('change-password-modal').classList.add('hidden');
-        }
-
-        async function handleChangePasswordSubmit(e) {
-            e.preventDefault();
-            hideAuthError('cp-error-msg');
-
-            const currentPwd = document.getElementById('cp-current-password').value.trim();
-            const newPwd = document.getElementById('cp-new-password').value.trim();
-            const confirmPwd = document.getElementById('cp-confirm-password').value.trim();
-
-            if (!currentPwd) {
-                showAuthError('cp-error-msg', 'يرجى إدخال كلمة المرور الحالية');
-                return;
-            }
-
-            const currentHash = (await sha256Hex(currentPwd)).toLowerCase();
-            const customHash = getCustomPasswordHash();
-            const defaultHash = (await sha256Hex(DEFAULT_PASSWORD_PLAIN)).toLowerCase();
-            EXPECTED_DEFAULT_HASH = defaultHash;
-
-            const activeExpectedHash = customHash || defaultHash;
-            if (currentHash !== activeExpectedHash) {
-                showAuthError('cp-error-msg', 'كلمة المرور الحالية غير صحيحة');
-                showToast('كلمة المرور الحالية غير صحيحة');
-                return;
-            }
-
-            if (newPwd.length < 3) {
-                showAuthError('cp-error-msg', 'يجب أن تتكون كلمة المرور الجديدة من 3 أحرف على الأقل');
-                return;
-            }
-
-            if (newPwd !== confirmPwd) {
-                showAuthError('cp-error-msg', 'كلمتا المرور الجديدة غير متطابقتين');
-                return;
-            }
-
-            const newHash = (await sha256Hex(newPwd)).toLowerCase();
-            setCustomPasswordHash(newHash);
-            closeChangePasswordModal();
-            showToast('تم تحديث كلمة المرور بنجاح');
+            if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
+            if (userProfile && userProfile.name) { enterMainApp(); return; }
+            userProfile = { name, gender: obGender, dob, accent: currentAccent };
+            localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
+            enterMainApp();
         }
 
         function enterMainApp() {
             try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
             document.getElementById('onboarding-screen').classList.add('hidden');
-            document.getElementById('force-password-modal').classList.add('hidden');
-            document.getElementById('change-password-modal').classList.add('hidden');
+
+
             document.getElementById('main-app-shell').classList.remove('hidden');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
