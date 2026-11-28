@@ -70,6 +70,82 @@ jobs:
           </adaptive-icon>''')
           PY
 
+
+      - name: Add offline device identity plugin
+        run: |
+          mkdir -p android/app/src/main/java/com/nutriassist/app
+          cat > android/app/src/main/java/com/nutriassist/app/DeviceIdentityPlugin.java <<'JAVA'
+          package com.nutriassist.app;
+
+          import android.security.keystore.KeyGenParameterSpec;
+          import android.security.keystore.KeyProperties;
+          import android.util.Base64;
+          import com.getcapacitor.*;
+          import com.getcapacitor.annotation.*;
+          import java.nio.charset.StandardCharsets;
+          import java.security.*;
+          import java.security.spec.ECGenParameterSpec;
+
+          @CapacitorPlugin(name = "DeviceIdentity")
+          public class DeviceIdentityPlugin extends Plugin {
+              private static final String ALIAS = "NutriAssist.DeviceIdentity.P256";
+              private KeyStore keyStore() throws Exception {
+                  KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
+                  ks.load(null);
+                  if (!ks.containsAlias(ALIAS)) {
+                      KeyPairGenerator gen = KeyPairGenerator.getInstance(KeyProperties.KEY_ALGORITHM_EC, "AndroidKeyStore");
+                      gen.initialize(new KeyGenParameterSpec.Builder(ALIAS, KeyProperties.PURPOSE_SIGN)
+                          .setAlgorithmParameterSpec(new ECGenParameterSpec("secp256r1"))
+                          .setDigests(KeyProperties.DIGEST_SHA256)
+                          .setUserAuthenticationRequired(false)
+                          .build());
+                      gen.generateKeyPair();
+                      ks.load(null);
+                  }
+                  return ks;
+              }
+              @PluginMethod public void getIdentity(PluginCall call) {
+                  try {
+                      KeyStore ks = keyStore();
+                      PublicKey pub = ks.getCertificate(ALIAS).getPublicKey();
+                      byte[] encoded = pub.getEncoded();
+                      byte[] digest = MessageDigest.getInstance("SHA-256").digest(encoded);
+                      StringBuilder shortId = new StringBuilder("DEV-");
+                      for (int i=0;i<3;i++) shortId.append(String.format("%02X", digest[i]));
+                      JSObject out = new JSObject();
+                      out.put("deviceId", shortId.toString());
+                      out.put("publicKey", Base64.encodeToString(encoded, Base64.NO_WRAP));
+                      call.resolve(out);
+                  } catch (Exception e) { call.reject("تعذر إنشاء هوية الجهاز", e); }
+              }
+              @PluginMethod public void signChallenge(PluginCall call) {
+                  try {
+                      String challenge = call.getString("challenge");
+                      if (challenge == null || challenge.length() < 16) { call.reject("تحدي التحقق غير صالح"); return; }
+                      KeyStore ks = keyStore();
+                      PrivateKey privateKey = (PrivateKey) ks.getKey(ALIAS, null);
+                      Signature signer = Signature.getInstance("SHA256withECDSA");
+                      signer.initSign(privateKey);
+                      signer.update(challenge.getBytes(StandardCharsets.UTF_8));
+                      JSObject out = new JSObject();
+                      out.put("signature", Base64.encodeToString(signer.sign(), Base64.NO_WRAP));
+                      call.resolve(out);
+                  } catch (Exception e) { call.reject("تعذر إثبات هوية الجهاز", e); }
+              }
+          }
+          JAVA
+          cat > android/app/src/main/java/com/nutriassist/app/MainActivity.java <<'JAVA'
+          package com.nutriassist.app;
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+          public class MainActivity extends BridgeActivity {
+              @Override public void onCreate(Bundle savedInstanceState) {
+                  registerPlugin(DeviceIdentityPlugin.class);
+                  super.onCreate(savedInstanceState);
+              }
+          }
+          JAVA
+
       - name: Sync web app
         run: npx cap sync android
 
