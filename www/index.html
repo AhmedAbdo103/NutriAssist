@@ -3,16 +3,16 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriAssist | منصة التغذية العلاجية والسريرية للطلاب والأخصائيين والأطباء</title>
-    
+    <title>NutriAssist | منصة التغذية العلاجية والسريرية</title>
+
     <!-- الخطوط العربية والإنجليزية الطبية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
-    
+
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
+
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
 
@@ -78,7 +78,7 @@
             --brand-900: 49 46 129; --brand-950: 30 27 75;
         }
 
-        /* الموشن جرافيك والأنميشن */
+        /* الحركات والتأثيرات البصرية */
         @keyframes gradientMesh {
             0% { background-position: 0% 50%; }
             50% { background-position: 100% 50%; }
@@ -128,6 +128,47 @@
             100% { transform: translateX(-100%); }
         }
 
+        @keyframes lanternSwing {
+            0%, 100% { transform: rotate(-7deg) translateY(0px); }
+            50% { transform: rotate(7deg) translateY(4px); }
+        }
+
+        @keyframes sparklePop {
+            0% { transform: translate(-50%, -50%) scale(0.25); opacity: 1; }
+            70% { opacity: 1; }
+            100% { transform: translate(calc(-50% + var(--tx, 40px)), calc(-50% + var(--ty, -50px))) scale(1.25) rotate(180deg); opacity: 0; }
+        }
+
+        @keyframes rayPulse {
+            0%, 100% { opacity: 0.25; transform: scale(1) rotate(0deg); }
+            50% { opacity: 0.65; transform: scale(1.12) rotate(8deg); }
+        }
+
+        @keyframes crescentOrbit {
+            0% { transform: translateY(0px) rotate(-12deg) scale(1); }
+            50% { transform: translateY(-8px) rotate(12deg) scale(1.1); }
+            100% { transform: translateY(0px) rotate(-12deg) scale(1); }
+        }
+
+        @keyframes ribbonFloat {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-9px) rotate(12deg); }
+        }
+
+        @keyframes camelCaravanWalk {
+            0% { transform: translateX(120px) translateY(0px); opacity: 0; }
+            12% { opacity: 1; }
+            50% { transform: translateX(-140px) translateY(-4px); opacity: 1; }
+            88% { opacity: 1; }
+            100% { transform: translateX(-420px) translateY(0px); opacity: 0; }
+        }
+
+        @keyframes sheepHop {
+            0%, 100% { transform: translateY(0px) rotate(-2deg) scale(1); }
+            45% { transform: translateY(-8px) rotate(2deg) scale(1.03); }
+            70% { transform: translateY(-2px) rotate(-1deg) scale(1); }
+        }
+
         .hero-animated-bg {
             background-size: 220% 220%;
             animation: gradientMesh 9s ease infinite;
@@ -135,6 +176,19 @@
 
         .orb-motion { animation: orbFloat 8s ease-in-out infinite; }
         .aura-pulse { animation: pulseAura 3s infinite; }
+        .lantern-swing { transform-origin: top center; animation: lanternSwing 3.4s ease-in-out infinite; }
+        .ray-pulse { animation: rayPulse 4.5s ease-in-out infinite; }
+        .crescent-orbit { animation: crescentOrbit 5s ease-in-out infinite; }
+        .ribbon-float { animation: ribbonFloat 3.6s ease-in-out infinite; }
+        .camel-caravan { animation: camelCaravanWalk 11s linear infinite; }
+        .sheep-hop { transform-origin: bottom center; animation: sheepHop 2.6s ease-in-out infinite; }
+
+        .burst-particle {
+            position: fixed;
+            pointer-events: none;
+            z-index: 60;
+            animation: sparklePop 0.85s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
 
         .ecg-wave {
             stroke-dasharray: 360;
@@ -185,9 +239,6 @@
             pointer-events: none;
         }
 
-        input[type="date"]::-webkit-calendar-picker-indicator { cursor: pointer; opacity: 0.7; filter: invert(0.4); }
-        .dark input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(0.85); }
-
         ::-webkit-scrollbar { width: 5px; height: 5px; }
         ::-webkit-scrollbar-track { background: transparent; }
         ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
@@ -208,46 +259,8 @@
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
-
-    <!-- بوابة الدخول -->
-    <div id="security-login-screen" class="min-h-screen flex flex-col justify-center items-center p-4 relative overflow-hidden bg-gradient-to-br from-slate-100 via-brand-50/60 to-slate-200 dark:from-darkbg-950 dark:via-brand-950/35 dark:to-darkbg-900">
-        <div class="w-full max-w-md bg-white/95 dark:bg-darkbg-900/95 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 relative z-10">
-            <div class="text-center space-y-2">
-                <div class="mx-auto w-14 h-14 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg">
-                    <i data-lucide="shield-check" class="w-7 h-7"></i>
-                </div>
-                <h1 class="text-2xl font-black text-slate-900 dark:text-white">NutriAssist</h1>
-                <p class="text-xs text-slate-500 dark:text-slate-400">منصة التغذية العلاجية والسريرية</p>
-                <p class="text-sm font-bold text-slate-700 dark:text-slate-200">أدخل كلمة المرور للمتابعة</p>
-            </div>
-            <form onsubmit="handleSecurityLogin(event)" class="space-y-3">
-                <input id="security-login-password" type="password" autocomplete="current-password" required placeholder="كلمة المرور" class="w-full p-3 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
-                <p id="security-login-error" class="hidden text-xs text-rose-600 font-bold">كلمة المرور غير صحيحة.</p>
-                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 rounded-xl transition">دخول آمن</button>
-            </form>
-            <p class="text-[10px] text-center text-slate-400">للاستخدام المصرح به فقط</p>
-        </div>
-    </div>
-
-    <!-- تغيير كلمة المرور الإلزامي -->
-    <div id="security-change-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 relative overflow-hidden bg-gradient-to-br from-slate-100 via-brand-50/60 to-slate-200 dark:from-darkbg-950 dark:via-brand-950/35 dark:to-darkbg-900">
-        <div class="w-full max-w-md bg-white/95 dark:bg-darkbg-900/95 rounded-3xl p-6 sm:p-7 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4 relative z-10">
-            <div class="text-center space-y-2">
-                <div class="mx-auto w-14 h-14 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center"><i data-lucide="key-round" class="w-7 h-7"></i></div>
-                <h2 class="text-xl font-black text-slate-900 dark:text-white">أنشئ كلمة مرور جديدة</h2>
-                <p class="text-xs text-slate-500 dark:text-slate-400">هذه خطوة إلزامية قبل استخدام التطبيق. اختر كلمة مرور لا يعرفها غيرك.</p>
-            </div>
-            <form onsubmit="handleMandatoryPasswordChange(event)" class="space-y-3">
-                <input id="security-new-password" type="password" autocomplete="new-password" minlength="3" required placeholder="كلمة المرور الجديدة (3 أحرف أو أرقام على الأقل)" class="w-full p-3 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
-                <input id="security-confirm-password" type="password" autocomplete="new-password" minlength="3" required placeholder="تأكيد كلمة المرور الجديدة" class="w-full p-3 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
-                <p id="security-change-error" class="hidden text-xs text-rose-600 font-bold"></p>
-                <button type="submit" class="w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 rounded-xl transition">حفظ كلمة المرور والمتابعة</button>
-            </form>
-        </div>
-    </div>
-
     <!-- ===================================================================== -->
-    <!-- 1. شاشة الدخول (Onboarding Screen)                                     -->
+    <!-- 1. شاشة تسجيل الدخول والتهيئة (Login & Onboarding Screen)          -->
     <!-- ===================================================================== -->
     <div id="onboarding-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-brand-50/60 to-slate-200 dark:from-darkbg-950 dark:via-brand-950/35 dark:to-darkbg-900">
         <div class="absolute top-8 right-8 w-80 h-80 rounded-full bg-brand-500/15 blur-3xl orb-motion pointer-events-none"></div>
@@ -260,8 +273,8 @@
                         <i data-lucide="activity" class="w-6 h-6 stroke-[2.4]"></i>
                     </div>
                     <div>
-                        <h1 class="text-xl font-black text-slate-900 dark:text-white tracking-tight">NutriAssist</h1>
-                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">منصة موحدة للطلاب والأخصائيين والأطباء</p>
+                        <h1 class="text-xl font-black font-en text-slate-900 dark:text-white tracking-tight">NutriAssist</h1>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تسجيل الدخول — منصة التغذية العلاجية والسريرية</p>
                     </div>
                 </div>
 
@@ -271,56 +284,56 @@
             </div>
 
             <form id="onboarding-form" onsubmit="handleOnboardingSubmit(event)" class="space-y-3.5">
-                <!-- 1. الجنس -->
+                <!-- 1. الجنس (يحدد اللقب تلقائياً: دكتورة/ أو دكتور/) -->
                 <div class="stagger-2">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">الجنس</label>
                     <div class="grid grid-cols-2 gap-2">
                         <button type="button" onclick="selectOnboardingGender('female')" data-ob-gender="female" class="ob-gender-btn p-2.5 rounded-xl border-2 text-xs font-extrabold transition flex items-center justify-center gap-2">
                             <i data-lucide="user" class="w-4 h-4"></i>
-                            <span>أنثى</span>
+                            <span>أنثى (دكتورة/)</span>
                         </button>
                         <button type="button" onclick="selectOnboardingGender('male')" data-ob-gender="male" class="ob-gender-btn p-2.5 rounded-xl border-2 text-xs font-extrabold transition flex items-center justify-center gap-2">
                             <i data-lucide="user" class="w-4 h-4"></i>
-                            <span>ذكر</span>
+                            <span>ذكر (دكتور/)</span>
                         </button>
                     </div>
                 </div>
 
-                <!-- 2. التخصص / الصفة -->
+                <!-- 2. الاسم -->
                 <div class="stagger-3">
-                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">التخصص</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="selectOnboardingProfession('doctor')" data-ob-prof="doctor" class="ob-prof-btn p-2.5 rounded-xl border-2 text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 text-center">
-                            <i data-lucide="stethoscope" class="w-4 h-4"></i>
-                            <span id="ob-prof-label-doctor">طبيبة / دكتورة</span>
-                        </button>
-                        <button type="button" onclick="selectOnboardingProfession('specialist')" data-ob-prof="specialist" class="ob-prof-btn p-2.5 rounded-xl border-2 text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 text-center">
-                            <i data-lucide="award" class="w-4 h-4"></i>
-                            <span id="ob-prof-label-specialist">أخصائية تغذية</span>
-                        </button>
-                        <button type="button" onclick="selectOnboardingProfession('student')" data-ob-prof="student" class="ob-prof-btn p-2.5 rounded-xl border-2 text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 text-center">
-                            <i data-lucide="graduation-cap" class="w-4 h-4"></i>
-                            <span id="ob-prof-label-student">طالبة تغذية</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- 3. الاسم -->
-                <div class="stagger-4">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">الاسم</label>
                     <div class="relative">
-                        <input type="text" id="ob-name" value="" required placeholder="أدخل الاسم..." class="w-full pr-9 pl-3 py-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 transition">
+                        <input type="text" id="ob-name" required placeholder="أدخل الاسم..." class="w-full pr-9 pl-3 py-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 transition">
                         <i data-lucide="id-card" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
                     </div>
+                </div>
+
+                <!-- 3. كلمة المرور -->
+                <div class="stagger-4">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300">كلمة المرور</label>
+                        <button type="button" onclick="resetCustomPasswordLock()" class="text-[10px] font-bold text-slate-400 hover:text-rose-500 transition flex items-center gap-1" title="إعادة ضبط كلمة المرور المخصصة">
+                            <i data-lucide="rotate-ccw" class="w-3 h-3"></i>
+                            <span>إعادة ضبط القفل</span>
+                        </button>
+                    </div>
+                    <div class="relative">
+                        <input type="password" id="ob-password" required placeholder="أدخل كلمة المرور..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500 transition" dir="ltr">
+                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+                        <button type="button" onclick="toggleInputVisibility('ob-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                    <p id="ob-auth-error" class="hidden text-[11px] font-extrabold text-rose-600 dark:text-rose-400 mt-1"></p>
                 </div>
 
                 <!-- 4. تاريخ الميلاد -->
                 <div class="stagger-5 space-y-1.5">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300">تاريخ الميلاد</label>
                     <div class="grid grid-cols-3 gap-1.5">
-                        <select id="ob-dob-day" onchange="syncDobFromSelects('ob')" aria-label="اليوم" class="p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500"></select>
-                        <select id="ob-dob-month" onchange="syncDobFromSelects('ob')" aria-label="الشهر" class="p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500"></select>
-                        <select id="ob-dob-year" onchange="syncDobFromSelects('ob')" aria-label="السنة" class="p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500"></select>
+                        <select id="ob-dob-day" aria-label="اليوم" class="p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500"></select>
+                        <select id="ob-dob-month" aria-label="الشهر" class="p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500"></select>
+                        <select id="ob-dob-year" aria-label="السنة" class="p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500"></select>
                     </div>
                 </div>
 
@@ -365,21 +378,21 @@
     <div id="main-app-shell" class="hidden max-w-6xl mx-auto min-h-screen flex flex-col pb-24 md:pb-10">
 
         <!-- الشريط العلوي -->
-        <header class="sticky top-0 z-30 bg-white/85 dark:bg-darkbg-900/85 glass-header border-b border-slate-200/80 dark:border-slate-800 px-4 sm:px-6 py-3 transition-colors">
-            <div class="flex items-center justify-between gap-2">
-                <button type="button" onclick="switchScreen('home')" class="flex items-center gap-3 text-right group focus:outline-none">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform">
+        <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkbg-900/95 glass-header border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2.5 transition-colors">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
+                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
                         <i data-lucide="activity" class="w-5 h-5 stroke-[2.4]"></i>
                     </div>
                     <div>
-                        <span class="text-lg font-black tracking-tight text-slate-900 dark:text-white block leading-tight">NutriAssist</span>
-                        <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">منصة موحدة للطلاب والأخصائيين والأطباء</span>
+                        <span class="text-base sm:text-lg font-black font-en tracking-tight text-slate-900 dark:text-white block leading-tight">NutriAssist</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">منصة التغذية العلاجية والسريرية</span>
                     </div>
                 </button>
 
                 <!-- أدوات الشريط العلوي -->
-                <div class="flex items-center gap-1.5 sm:gap-2">
-                    <div class="hidden md:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
+                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
                         <button type="button" onclick="selectAccentColor('emerald')" title="الزمردي" class="w-4 h-4 rounded-full bg-[#10b981] hover:scale-125 transition"></button>
                         <button type="button" onclick="selectAccentColor('blue')" title="الأزرق" class="w-4 h-4 rounded-full bg-[#3b82f6] hover:scale-125 transition"></button>
                         <button type="button" onclick="selectAccentColor('teal')" title="التركوازي" class="w-4 h-4 rounded-full bg-[#14b8a6] hover:scale-125 transition"></button>
@@ -387,32 +400,32 @@
                     </div>
 
                     <!-- الملف الشخصي -->
-                    <button type="button" onclick="openProfileSettingsModal()" title="تعديل الملف الشخصي" class="flex items-center gap-1.5 px-2.5 sm:px-3 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition border border-slate-200/70 dark:border-slate-700">
-                        <i data-lucide="user-cog" class="w-4 h-4 text-brand-600 dark:text-brand-400"></i>
-                        <span id="header-user-badge" class="max-w-[120px] truncate">-</span>
+                    <button type="button" onclick="openProfileSettingsModal()" title="تعديل الملف الشخصي" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition border border-slate-200/70 dark:border-slate-700">
+                        <i data-lucide="user-cog" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0"></i>
+                        <span id="header-user-badge" class="max-w-[110px] sm:max-w-[140px] truncate">-</span>
                     </button>
 
                     <!-- تبديل الثيم -->
-                    <button type="button" onclick="toggleTheme()" title="الوضع الليلي/النهاري" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition border border-slate-200/70 dark:border-slate-700">
+                    <button type="button" onclick="toggleTheme()" title="الوضع الليلي/النهاري" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition border border-slate-200/70 dark:border-slate-700 shrink-0">
                         <i data-lucide="moon" class="theme-icon-el w-4 h-4"></i>
                     </button>
 
                     <!-- حالة جديدة -->
-                    <button type="button" onclick="startNewConsultation()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-3 sm:px-3.5 py-2 rounded-xl shadow-md shadow-brand-600/20 transition active:scale-95 flex items-center gap-1.5">
+                    <button type="button" onclick="startNewConsultation()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-md shadow-brand-600/20 transition active:scale-95 flex items-center gap-1.5 shrink-0">
                         <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
-                        <span class="hidden sm:inline">حالة جديدة</span>
+                        <span>حالة جديدة</span>
                     </button>
 
                     <!-- تسجيل خروج -->
-                    <button type="button" onclick="logoutUser()" title="تسجيل خروج" class="px-2.5 py-2 rounded-xl bg-rose-50 hover:bg-rose-500 text-rose-600 hover:text-white dark:bg-rose-950/40 dark:hover:bg-rose-600 dark:text-rose-400 dark:hover:text-white text-xs font-extrabold transition border border-rose-200/70 dark:border-rose-800/50 flex items-center gap-1">
-                        <i data-lucide="log-out" class="w-4 h-4"></i>
-                        <span class="hidden lg:inline">خروج</span>
+                    <button type="button" id="header-logout-btn" onclick="logoutUser()" aria-label="تسجيل خروج" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-extrabold text-xs px-3 py-2 rounded-xl shadow-md shadow-rose-600/25 transition flex items-center gap-1.5 border border-rose-700 dark:border-rose-500 shrink-0">
+                        <i data-lucide="log-out" class="w-4 h-4 stroke-[2.4]"></i>
+                        <span>تسجيل خروج</span>
                     </button>
                 </div>
             </div>
         </header>
 
-        <!-- شريط التنقل -->
+        <!-- شريط التنقل لسطح المكتب -->
         <nav class="hidden md:flex items-center justify-between px-6 pt-4">
             <div class="inline-flex bg-white dark:bg-darkbg-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs gap-1 overflow-x-auto">
                 <button type="button" onclick="switchScreen('home')" data-nav="home" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
@@ -441,48 +454,52 @@
                 </button>
                 <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="book-marked" class="w-4 h-4"></i>
-                    <span>المراجع وعن التطبيق</span>
+                    <span>المراجع</span>
                 </button>
             </div>
         </nav>
 
-        <!-- ================================================================= -->
-        <!-- محتوى الشاشات                                                     -->
-        <!-- ================================================================= -->
-        <main class="flex-1 p-4 sm:p-6 space-y-5">
+        <!-- المحتوى الرئيسي للشاشات السبع -->
+        <main class="flex-1 px-3 sm:px-6 pt-4 space-y-4">
 
             <!-- الشاشة 1: الرئيسية -->
-            <section id="screen-home" class="app-screen screen-enter space-y-5">
-
-                <!-- بطاقة الترحيب -->
-                <div id="hero-greeting-card" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30">
+            <section id="screen-home" class="app-screen screen-enter space-y-4">
+                <!-- بطاقة الترحيب التفاعلية التلقائية -->
+                <div id="hero-greeting-card" onclick="triggerHeroBurst(event)" title="انقر لإطلاق ومضات تفاعلية!" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30 cursor-pointer select-none transition-all duration-500">
                     <div id="birthday-confetti-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+                    <div id="occasion-decor-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
                     <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-brand-400/20 blur-2xl orb-motion pointer-events-none"></div>
-                    
+
                     <svg class="absolute bottom-3 left-6 w-44 h-11 opacity-30 pointer-events-none hidden sm:block" viewBox="0 0 200 50" fill="none">
                         <path class="ecg-wave" d="M0 25 H40 L50 10 L62 42 L75 5 L88 45 L98 25 H140 L150 15 L160 35 L170 25 H200" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
 
-                    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                        <div class="space-y-1.5">
-                            <h1 id="greeting-title" class="text-xl sm:text-2xl font-black tracking-tight leading-snug">
-                                أهلاً بك
-                            </h1>
-                            <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">
-                                جاهزون لتقييم الحالات، حساب المعادلات المرجعية، وفحص النورملات المخبرية.
-                            </p>
-                            <div class="pt-1 flex flex-wrap items-center gap-2">
-                                <button type="button" onclick="openProfileSettingsModal()" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">
-                                    <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-300"></i>
-                                    <span id="hero-dob-display">تاريخ الميلاد: غير محدد</span>
-                                    <i data-lucide="pencil" class="w-3 h-3 opacity-80"></i>
-                                </button>
+                    <div class="relative z-10 flex flex-col gap-3.5">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                            <div class="space-y-1.5">
+                                <div class="flex flex-wrap items-center gap-2">
+                                    <span id="occasion-badge-pill" class="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-0.5 rounded-full bg-white/15 border border-white/20 text-white shadow-xs">
+                                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
+                                        <span id="occasion-badge-text">شاشة تفاعلية ذكية</span>
+                                    </span>
+                                    <button type="button" onclick="event.stopPropagation(); openProfileSettingsModal()" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">
+                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-300"></i>
+                                        <span id="hero-dob-display">تاريخ الميلاد: غير محدد</span>
+                                        <i data-lucide="pencil" class="w-3 h-3 opacity-80"></i>
+                                    </button>
+                                </div>
+                                <h1 id="greeting-title" class="text-xl sm:text-2xl font-black tracking-tight leading-snug">
+                                    أهلاً بك
+                                </h1>
+                                <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">
+                                    جاهزون لتقييم الحالات، حساب المعادلات المرجعية، وفحص النورملات المخبرية.
+                                </p>
                             </div>
-                        </div>
 
-                        <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 text-slate-200">
-                            <span id="hijri-date-display" class="text-xs font-bold bg-white/10 px-3 py-1 rounded-xl border border-white/10"></span>
-                            <span id="gregorian-date-display" class="text-[11px] text-slate-300 font-medium"></span>
+                            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 text-slate-200">
+                                <span id="hijri-date-display" class="text-xs font-bold bg-white/10 px-3 py-1 rounded-xl border border-white/10"></span>
+                                <span id="gregorian-date-display" class="text-[11px] text-slate-300 font-medium"></span>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -645,11 +662,11 @@
 
                     <div id="pediatric-options-box" class="hidden bg-sky-50/70 dark:bg-sky-950/20 p-3.5 rounded-2xl border border-sky-200 dark:border-sky-800/50 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
-                            <label class="block text-xs font-extrabold text-sky-900 dark:text-sky-200 mb-1">محيط منتصف العضد MUAC (ملم)</label>
+                            <label class="block text-xs font-extrabold text-sky-900 dark:text-sky-200 mb-1">محيط منتصف العضد MUAC (ملم؛ لعمر 6–59 شهراً عند استخدام حدود WHO)</label>
                             <input type="number" id="f-muac" placeholder="مثال: 118" class="w-full p-2 text-xs font-bold bg-white dark:bg-darkbg-900 border border-sky-200 dark:border-sky-700 rounded-xl">
                         </div>
                         <div class="flex items-center text-[11px] text-sky-800 dark:text-sky-300">
-                            <span>أقل من 115 ملم سوء تغذية حاد شديد (SAM)، ومن 115-124 ملم متوسط (MAM).</span>
+                            <span>حدود WHO الخاصة بعمر 6–59 شهراً فقط؛ يلزم تفسيرها ضمن التقييم الكامل.</span>
                         </div>
                     </div>
 
@@ -701,8 +718,8 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">النشاط البدني</label>
                             <select id="f-activity" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="1.2">قليل (1.2)</option>
-                                <option value="1.375" selected>خفيف (1.375)</option>
+                                <option value="1.2" selected>قليل (1.2)</option>
+                                <option value="1.375">خفيف (1.375)</option>
                                 <option value="1.55">متوسط (1.55)</option>
                                 <option value="1.725">مرتفع (1.725)</option>
                                 <option value="1.9">فائق (1.9)</option>
@@ -710,12 +727,31 @@
                         </div>
                     </div>
 
+                    <div id="curreri-options-box" class="hidden bg-orange-50/70 dark:bg-orange-950/20 p-3.5 rounded-2xl border border-orange-200 dark:border-orange-800/50 space-y-2">
+                        <label class="block text-xs font-extrabold text-orange-900 dark:text-orange-200" for="f-tbsa">نسبة مساحة سطح الجسم المحروقة TBSA (%)</label>
+                        <input type="number" id="f-tbsa" min="0" max="100" step="0.1" placeholder="أدخل النسبة الفعلية، مثال 25" class="w-full p-2.5 text-sm font-bold bg-white dark:bg-darkbg-900 border border-orange-200 dark:border-orange-700 rounded-xl">
+                        <p class="text-[11px] text-orange-800 dark:text-orange-300">معادلة Curreri مخصصة للبالغين، وتتطلب نسبة الحروق الفعلية؛ لا تستخدم قيمة افتراضية.</p>
+                    </div>
+
+                    <div id="ireton-options-box" class="hidden bg-violet-50/70 dark:bg-violet-950/20 p-3.5 rounded-2xl border border-violet-200 dark:border-violet-800/50 space-y-2">
+                        <label class="block text-xs font-extrabold text-violet-900 dark:text-violet-200" for="f-ireton-mode">حالة التنفس</label>
+                        <select id="f-ireton-mode" class="w-full p-2.5 text-xs font-bold bg-white dark:bg-darkbg-900 border border-violet-200 dark:border-violet-700 rounded-xl">
+                            <option value="vent">معتمد على جهاز التنفس الصناعي</option>
+                            <option value="spont">يتنفس تلقائياً</option>
+                        </select>
+                        <div class="grid grid-cols-2 gap-2 text-xs font-bold text-violet-900 dark:text-violet-200">
+                            <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-trauma" class="accent-brand-600"> وجود إصابة/رضح</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-burn" class="accent-brand-600"> وجود حروق</label>
+                        </div>
+                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في نمط التنفس التلقائي يُحدد عامل السمنة تلقائياً عند BMI أكبر من 27. لا تضف معامل نشاط لهذه المعادلة.</p>
+                    </div>
+
                     <div class="bg-slate-50 dark:bg-darkbg-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
                         <div class="flex items-center justify-between">
                             <label class="text-xs font-black text-slate-800 dark:text-white">معادلة حساب الطاقة</label>
                             <span id="eq-ref-badge" class="text-[10px] font-en font-extrabold px-2 py-0.5 rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">Krause 16th Ed.</span>
                         </div>
-                        <select id="f-equation" onchange="updateEquationHint()" class="w-full p-2.5 text-xs font-bold bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <select id="f-equation" onchange="updateEquationHint(); toggleEquationInputs()" class="w-full p-2.5 text-xs font-bold bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl">
                             <option value="mifflin">Mifflin-St Jeor (1990) — البالغين والسمنة (Krause)</option>
                             <option value="harris_orig">Harris-Benedict Original (1919)</option>
                             <option value="harris_rev">Harris-Benedict Revised (1984)</option>
@@ -817,7 +853,7 @@
                                 <input type="number" id="out-calories-input" oninput="onCaloriesManualEdit()" class="w-24 text-lg font-black bg-white/15 border border-white/30 rounded-xl px-2 py-0.5 text-white focus:outline-none">
                                 <span class="text-xs font-bold">سعرة</span>
                             </div>
-                            <span class="text-[10px] text-brand-100 mt-1">BMR: <strong id="out-bmr">0</strong> سعرة</span>
+                            <span class="text-[10px] text-brand-100 mt-1">REE/تقدير أساسي: <strong id="out-bmr">0</strong> سعرة</span>
                         </div>
                     </div>
 
@@ -888,7 +924,7 @@
                                 <div id="exp-steps-math" class="text-slate-600 dark:text-slate-300 font-mono text-[11px] leading-relaxed"></div>
                             </div>
                             <div class="p-3 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70">
-                                <div class="font-extrabold text-slate-800 dark:text-white mb-1">مقارنة BMR بين المعادلات:</div>
+                                <div class="font-extrabold text-slate-800 dark:text-white mb-1">مقارنة تقديرات الطاقة الأساسية بين المعادلات:</div>
                                 <div id="equations-comparison-list" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
                             </div>
                         </div>
@@ -1117,7 +1153,7 @@
                             <h2 id="p-view-name" class="text-lg font-black text-slate-900 dark:text-white">الاسم</h2>
                             <p id="p-view-meta" class="text-xs text-slate-500 font-medium">البيانات</p>
                         </div>
-                        <button type="button" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
+                        <button type="button" id="p-followup-btn" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
                     </div>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
                 </div>
@@ -1146,13 +1182,13 @@
                             <h3 class="text-base font-black text-white">صمم بواسطة م/ أحمد عبده</h3>
                         </div>
                     </div>
-                    <span class="text-xs font-extrabold px-3.5 py-1.5 rounded-xl bg-white/10 text-slate-200">NutriAssist © 2026</span>
+                    <span class="text-xs font-en font-extrabold px-3.5 py-1.5 rounded-xl bg-white/10 text-slate-200">NutriAssist © 2026</span>
                 </div>
             </section>
         </main>
 
         <!-- شريط التنقل السفلي للجوال -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/90 dark:bg-darkbg-900/90 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-6 py-1.5 px-1">
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-6 py-1.5 px-1">
             <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span>
             </button>
@@ -1184,7 +1220,7 @@
             </div>
         </div>
 
-        <!-- نافذة تعديل الملف الشخصي وتاريخ الميلاد وتسجيل الخروج -->
+        <!-- نافذة تعديل الملف الشخصي وتاريخ الميلاد وكلمة المرور وتسجيل الخروج -->
         <div id="profile-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
             <div class="modal-animate bg-white dark:bg-darkbg-900 w-full max-w-md rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-3.5">
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
@@ -1195,17 +1231,8 @@
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">الجنس</label>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="selectModalGender('female')" data-mod-gender="female" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">أنثى</button>
-                        <button type="button" onclick="selectModalGender('male')" data-mod-gender="male" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">ذكر</button>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">التخصص</label>
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="selectModalProfession('doctor')" data-mod-prof="doctor" class="mod-prof-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">طبيب/دكتور</button>
-                        <button type="button" onclick="selectModalProfession('specialist')" data-mod-prof="specialist" class="mod-prof-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">أخصائي تغذية</button>
-                        <button type="button" onclick="selectModalProfession('student')" data-mod-prof="student" class="mod-prof-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">طالب تغذية</button>
+                        <button type="button" onclick="selectModalGender('female')" data-mod-gender="female" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">أنثى (دكتورة/)</button>
+                        <button type="button" onclick="selectModalGender('male')" data-mod-gender="male" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">ذكر (دكتور/)</button>
                     </div>
                 </div>
 
@@ -1217,9 +1244,9 @@
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">تاريخ الميلاد</label>
                     <div class="grid grid-cols-3 gap-1.5">
-                        <select id="set-dob-day" onchange="syncDobFromSelects('set')" aria-label="اليوم" class="p-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></select>
-                        <select id="set-dob-month" onchange="syncDobFromSelects('set')" aria-label="الشهر" class="p-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></select>
-                        <select id="set-dob-year" onchange="syncDobFromSelects('set')" aria-label="السنة" class="p-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></select>
+                        <select id="set-dob-day" aria-label="اليوم" class="p-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></select>
+                        <select id="set-dob-month" aria-label="الشهر" class="p-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></select>
+                        <select id="set-dob-year" aria-label="السنة" class="p-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></select>
                     </div>
                 </div>
 
@@ -1245,41 +1272,307 @@
                     </div>
                 </div>
 
+                <div>
+                    <button type="button" onclick="openChangePasswordModal()" class="w-full p-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-slate-200 text-xs font-extrabold transition flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700">
+                        <i data-lucide="key-round" class="w-4 h-4 text-brand-600"></i>
+                        <span>تغيير كلمة المرور</span>
+                    </button>
+                </div>
+
                 <div class="grid grid-cols-2 gap-2 pt-1">
                     <button type="button" onclick="saveProfileSettings()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 rounded-2xl shadow-md text-xs sm:text-sm transition">
                         حفظ التعديلات
                     </button>
-                    <button type="button" onclick="logoutUser()" class="bg-rose-50 hover:bg-rose-600 text-rose-600 hover:text-white dark:bg-rose-950/50 dark:text-rose-400 dark:hover:bg-rose-600 dark:hover:text-white font-extrabold py-3 rounded-2xl border border-rose-200 dark:border-rose-800/60 text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                    <button type="button" id="modal-logout-btn" onclick="logoutUser()" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 rounded-2xl border border-rose-700 dark:border-rose-500 shadow-md text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                         <span>تسجيل خروج</span>
                     </button>
                 </div>
             </div>
         </div>
+    </div>
 
-        <!-- إشعار Toast -->
-        <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
-            <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-2xl shadow-xl text-xs font-extrabold flex items-center gap-2">
-                <i data-lucide="check-circle" class="w-4 h-4 text-brand-400"></i>
-                <span id="toast-msg">تمت العملية</span>
+    <!-- ===================================================================== -->
+    <!-- نافذة تغيير كلمة المرور الإلزامي عند أول دخول (#force-password-modal) -->
+    <!-- ===================================================================== -->
+    <div id="force-password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="modal-animate bg-white dark:bg-darkbg-900 w-full max-w-md rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                        <i data-lucide="shield-check" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-slate-900 dark:text-white">تعيين كلمة مرور جديدة</h3>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تم التحقق من كلمة المرور الأولية — يرجى تعيين كلمة مرور جديدة (3 أحرف على الأقل)</p>
+                    </div>
+                </div>
             </div>
+
+            <form id="force-password-form" onsubmit="handleForcePasswordSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">كلمة المرور الجديدة (3 أحرف على الأقل)</label>
+                    <div class="relative">
+                        <input type="password" id="fp-new-password" required minlength="3" placeholder="أدخل كلمة المرور الجديدة..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
+                        <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+                        <button type="button" onclick="toggleInputVisibility('fp-new-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">تأكيد كلمة المرور الجديدة</label>
+                    <div class="relative">
+                        <input type="password" id="fp-confirm-password" required minlength="3" placeholder="أعد إدخال كلمة المرور..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+                        <button type="button" onclick="toggleInputVisibility('fp-confirm-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="fp-error-msg" class="hidden text-[11px] font-extrabold text-rose-600 dark:text-rose-400"></p>
+
+                <button type="submit" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
+                    <span>حفظ كلمة المرور والدخول</span>
+                    <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- نافذة تحديث كلمة المرور من الإعدادات (#change-password-modal)        -->
+    <!-- ===================================================================== -->
+    <div id="change-password-modal" class="hidden fixed inset-0 z-50 bg-slate-950/75 backdrop-blur-md flex items-center justify-center p-4 overflow-y-auto">
+        <div class="modal-animate bg-white dark:bg-darkbg-900 w-full max-w-md rounded-3xl p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-brand-500/15 text-brand-600 dark:text-brand-400 flex items-center justify-center">
+                        <i data-lucide="key-round" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-base font-black text-slate-900 dark:text-white">تغيير كلمة المرور</h3>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">أدخل كلمة المرور الحالية ثم عيّن كلمة جديدة (3 أحرف على الأقل)</p>
+                    </div>
+                </div>
+                <button type="button" onclick="closeChangePasswordModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-darkbg-800 flex items-center justify-center hover:bg-rose-500 hover:text-white transition">
+                    <i data-lucide="x" class="w-4 h-4"></i>
+                </button>
+            </div>
+
+            <form id="change-password-form" onsubmit="handleChangePasswordSubmit(event)" class="space-y-3.5">
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">كلمة المرور الحالية</label>
+                    <div class="relative">
+                        <input type="password" id="cp-current-password" required placeholder="أدخل كلمة المرور الحالية..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
+                        <i data-lucide="lock" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+                        <button type="button" onclick="toggleInputVisibility('cp-current-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">كلمة المرور الجديدة (3 أحرف على الأقل)</label>
+                    <div class="relative">
+                        <input type="password" id="cp-new-password" required minlength="3" placeholder="أدخل كلمة المرور الجديدة..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
+                        <i data-lucide="key-round" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+                        <button type="button" onclick="toggleInputVisibility('cp-new-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">تأكيد كلمة المرور الجديدة</label>
+                    <div class="relative">
+                        <input type="password" id="cp-confirm-password" required minlength="3" placeholder="أعد إدخال كلمة المرور الجديدة..." class="w-full pr-9 pl-10 py-2.5 text-sm font-en font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500" dir="ltr">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-slate-400 absolute right-3 top-3"></i>
+                        <button type="button" onclick="toggleInputVisibility('cp-confirm-password', this)" class="absolute left-3 top-2.5 text-slate-400 hover:text-slate-600 dark:hover:text-slate-200">
+                            <i data-lucide="eye" class="w-4 h-4"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <p id="cp-error-msg" class="hidden text-[11px] font-extrabold text-rose-600 dark:text-rose-400"></p>
+
+                <button type="submit" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
+                    <span>تحديث كلمة المرور</span>
+                    <i data-lucide="check" class="w-4 h-4"></i>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- إشعار Toast -->
+    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
+        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-2xl shadow-xl text-xs font-extrabold flex items-center gap-2">
+            <i data-lucide="check-circle" class="w-4 h-4 text-brand-400"></i>
+            <span id="toast-msg">تمت العملية</span>
         </div>
     </div>
 
     <script>
         // =====================================================================
-        // 1. قواعد البيانات
+        // 1. قواعد البيانات وإعدادات الحماية SHA-256 (Web Crypto + Pure JS)
         // =====================================================================
-        const DB_KEY = 'ahsebni_pro_patients_v2';
-        const USER_KEY = 'ahsebni_pro_user_v2';
-        const FOODS_KEY = 'ahsebni_pro_foods_v2';
-        const THEME_KEY = 'ahsebni_theme_v5';
-        const ACCENT_KEY = 'ahsebni_accent_v5';
-        // لا تُخزَّن كلمة المرور الأولية كنص صريح؛ الموجود هنا بصمة SHA-256 فقط.
-        const INITIAL_PASSWORD_HASH = 'e651d273ae7643b8fbd83f75a59832230c3e77da2fce8e1ffab1f3e85f650a8b';
-        const PASSWORD_HASH_KEY = 'nutriassist_password_hash_v2';
-        const PASSWORD_CHANGED_KEY = 'nutriassist_password_changed_v2';
-        const AUTH_SESSION_KEY = 'nutriassist_authenticated_session';
+        const DB_KEY = 'nutriassist_pro_patients_v1';
+        const USER_KEY = 'nutriassist_pro_user_v1';
+        const CUSTOM_PWD_HASH_KEY = 'nutriassist_custom_pwd_hash';
+        const FOODS_KEY = 'nutriassist_pro_foods_v1';
+        const THEME_KEY = 'nutriassist_theme_v1';
+        const ACCENT_KEY = 'nutriassist_accent_v1';
+
+        const DEFAULT_PASSWORD_PLAIN = 'Nutri@2026!#!Pro';
+
+        /**
+         * Pure JavaScript FIPS 180-4 SHA-256 implementation returning lowercase hex.
+         * Allocates fresh arrays per invocation so state never leaks across calls.
+         */
+        function pureSha256Hex(input) {
+            try {
+                const str = String(input ?? '');
+                const bytes = new TextEncoder().encode(str);
+                const bitLength = bytes.length * 8;
+
+                const K = [
+                    0x428a2f98, 0x71374491, 0xb5c0fbcf, 0xe9b5dba5, 0x3956c25b, 0x59f111f1, 0x923f82a4, 0xab1c5ed5,
+                    0xd807aa98, 0x12835b01, 0x243185be, 0x550c7dc3, 0x72be5d74, 0x80deb1fe, 0x9bdc06a7, 0xc19bf174,
+                    0xe49b69c1, 0xefbe4786, 0x0fc19dc6, 0x240ca1cc, 0x2de92c6f, 0x4a7484aa, 0x5cb0a9dc, 0x76f988da,
+                    0x983e5152, 0xa831c66d, 0xb00327c8, 0xbf597fc7, 0xc6e00bf3, 0xd5a79147, 0x06ca6351, 0x14292967,
+                    0x27b70a85, 0x2e1b2138, 0x4d2c6dfc, 0x53380d13, 0x650a7354, 0x766a0abb, 0x81c2c92e, 0x92722c85,
+                    0xa2bfe8a1, 0xa81a664b, 0xc24b8b70, 0xc76c51a3, 0xd192e819, 0xd6990624, 0xf40e3585, 0x106aa070,
+                    0x19a4c116, 0x1e376c08, 0x2748774c, 0x34b0bcb5, 0x391c0cb3, 0x4ed8aa4a, 0x5b9cca4f, 0x682e6ff3,
+                    0x748f82ee, 0x78a5636f, 0x84c87814, 0x8cc70208, 0x90befffa, 0xa4506ceb, 0xbef9a3f7, 0xc67178f2
+                ];
+
+                const H = [
+                    0x6a09e667, 0xbb67ae85, 0x3c6ef372, 0xa54ff53a,
+                    0x510e527f, 0x9b05688c, 0x1f83d9ab, 0x5be0cd19
+                ];
+
+                const paddedLength = (((bytes.length + 8) >> 6) + 1) << 6;
+                const padded = new Uint8Array(paddedLength);
+                padded.set(bytes);
+                padded[bytes.length] = 0x80;
+
+                const highBitLen = Math.floor(bitLength / 0x100000000);
+                const lowBitLen = bitLength >>> 0;
+                const view = new DataView(padded.buffer);
+                view.setUint32(paddedLength - 8, highBitLen, false);
+                view.setUint32(paddedLength - 4, lowBitLen, false);
+
+                const W = new Uint32Array(64);
+                const rotr = (x, n) => (x >>> n) | (x << (32 - n));
+
+                for (let offset = 0; offset < paddedLength; offset += 64) {
+                    for (let t = 0; t < 16; t++) {
+                        W[t] = view.getUint32(offset + t * 4, false);
+                    }
+                    for (let t = 16; t < 64; t++) {
+                        const s0 = rotr(W[t - 15], 7) ^ rotr(W[t - 15], 18) ^ (W[t - 15] >>> 3);
+                        const s1 = rotr(W[t - 2], 17) ^ rotr(W[t - 2], 19) ^ (W[t - 2] >>> 10);
+                        W[t] = (W[t - 16] + s0 + W[t - 7] + s1) >>> 0;
+                    }
+
+                    let a = H[0], b = H[1], c = H[2], d = H[3];
+                    let e = H[4], f = H[5], g = H[6], h = H[7];
+
+                    for (let t = 0; t < 64; t++) {
+                        const S1 = rotr(e, 6) ^ rotr(e, 11) ^ rotr(e, 25);
+                        const ch = (e & f) ^ ((~e) & g);
+                        const temp1 = (h + S1 + ch + K[t] + W[t]) >>> 0;
+                        const S0 = rotr(a, 2) ^ rotr(a, 13) ^ rotr(a, 22);
+                        const maj = (a & b) ^ (a & c) ^ (b & c);
+                        const temp2 = (S0 + maj) >>> 0;
+
+                        h = g; g = f; f = e; e = (d + temp1) >>> 0;
+                        d = c; c = b; b = a; a = (temp1 + temp2) >>> 0;
+                    }
+
+                    H[0] = (H[0] + a) >>> 0; H[1] = (H[1] + b) >>> 0;
+                    H[2] = (H[2] + c) >>> 0; H[3] = (H[3] + d) >>> 0;
+                    H[4] = (H[4] + e) >>> 0; H[5] = (H[5] + f) >>> 0;
+                    H[6] = (H[6] + g) >>> 0; H[7] = (H[7] + h) >>> 0;
+                }
+
+                return H.map(word => (word >>> 0).toString(16).padStart(8, '0')).join('').toLowerCase();
+            } catch (_) {
+                return '';
+            }
+        }
+
+        /**
+         * Computes SHA-256 hex digest using Web Crypto API when available on secure context,
+         * with automatic fallback to pureSha256Hex for non-HTTPS, iframes, or offline contexts.
+         */
+        async function sha256Hex(rawInput) {
+            const trimmed = String(rawInput ?? '').trim();
+            try {
+                if (window.isSecureContext && window.crypto && window.crypto.subtle && typeof window.crypto.subtle.digest === 'function') {
+                    const encoded = new TextEncoder().encode(trimmed);
+                    const digestBuffer = await window.crypto.subtle.digest('SHA-256', encoded);
+                    const bytes = new Uint8Array(digestBuffer);
+                    return Array.from(bytes).map(b => b.toString(16).padStart(2, '0')).join('').toLowerCase();
+                }
+            } catch (_) {
+                // Fallback to pure JS SHA-256
+            }
+            return pureSha256Hex(trimmed);
+        }
+
+        let EXPECTED_DEFAULT_HASH = pureSha256Hex(DEFAULT_PASSWORD_PLAIN.trim()).toLowerCase();
+
+        function getCustomPasswordHash() {
+            try {
+                const val = localStorage.getItem(CUSTOM_PWD_HASH_KEY);
+                return val ? val.trim().toLowerCase() : '';
+            } catch (_) {
+                return '';
+            }
+        }
+
+        function setCustomPasswordHash(hexHash) {
+            try {
+                localStorage.setItem(CUSTOM_PWD_HASH_KEY, String(hexHash || '').trim().toLowerCase());
+            } catch (_) {}
+        }
+
+        function resetCustomPasswordLock() {
+            try {
+                localStorage.removeItem(CUSTOM_PWD_HASH_KEY);
+            } catch (_) {}
+            hideAuthError('ob-auth-error');
+            showToast('تمت إعادة ضبط القفل إلى كلمة المرور الافتراضية');
+        }
+
+        function showAuthError(elId, msg) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        function hideAuthError(elId) {
+            const el = document.getElementById(elId);
+            if (!el) return;
+            el.textContent = '';
+            el.classList.add('hidden');
+        }
+
+        function toggleInputVisibility(inputId, btnEl) {
+            const inp = document.getElementById(inputId);
+            if (!inp) return;
+            const isPass = inp.type === 'password';
+            inp.type = isPass ? 'text' : 'password';
+            const icon = btnEl.querySelector('i');
+            if (icon) {
+                icon.setAttribute('data-lucide', isPass ? 'eye-off' : 'eye');
+                if (window.lucide) lucide.createIcons();
+            }
+        }
 
         const ARABIC_MONTHS = [
             'يناير', 'فبراير', 'مارس', 'أبريل',
@@ -1288,7 +1581,7 @@
         ];
 
         const EQUATIONS_META = {
-            mifflin: { name: 'Mifflin-St Jeor (1990)', ref: "Krause's 16th Ed.", hint: 'الأدق للبالغين وحالات السمنة.' },
+            mifflin: { name: 'Mifflin-St Jeor (1990)', ref: 'Am J Clin Nutr. 1990;51:241-247', hint: 'تقدير REE للبالغين؛ لا يُعد قياساً مباشراً، وتُفسر النتيجة ضمن الحالة السريرية.' },
             harris_orig: { name: 'Harris-Benedict Original', ref: 'Krause 16th Ed.', hint: 'المعادلة الكلاسيكية للبالغين.' },
             harris_rev: { name: 'Harris-Benedict Revised', ref: 'Roza & Shizgal (1984)', hint: 'النسخة المحدثة للبالغين.' },
             who_fao: { name: 'WHO / FAO / UNU', ref: 'WHO TRS 724', hint: 'معتمدة للأطفال والمراهقين والبالغين.' },
@@ -1297,19 +1590,19 @@
             kcal_25: { name: '25 kcal/kg', ref: 'ESPEN Guidelines', hint: 'إنقاص وزن تدريجي أو قلة حركة.' },
             kcal_30: { name: '30 kcal/kg', ref: 'ESPEN Guidelines', hint: 'تثبيت الوزن والأمراض المزمنة المستقرة.' },
             kcal_35: { name: '35 kcal/kg', ref: 'ASPEN Guidelines', hint: 'سوء التغذية وزيادة الوزن.' },
-            curreri: { name: 'Curreri Equation', ref: 'Krause Burns MNT', hint: 'مرضى الحروق الشديدة.' },
-            ireton: { name: 'Ireton-Jones', ref: 'ASPEN Critical Care', hint: 'مرضى العناية المركزة.' }
+            curreri: { name: 'Curreri Equation', ref: 'Curreri et al. — Burn energy estimate', hint: 'للبالغين المصابين بالحروق: 25 × الوزن (كجم) + 40 × نسبة TBSA المحروقة (%). يلزم إدخال النسبة الفعلية.' },
+            ireton: { name: 'Ireton-Jones (2002 revised)', ref: 'Ireton-Jones & Jones, Nutr Clin Pract. 2002', hint: 'اختر نمط التنفس وأدخل وجود الرضح/الحروق؛ معادلة تقديرية لمرضى مختارين في العناية الحرجة.' }
         };
 
         const DISEASE_RULES = {
-            obesity_loss: { label: 'سمنة (إنقاص وزن)', calMod: -500, pPct: 28, cPct: 42, fPct: 30, note: 'عجز حراري متدرج (-500 kcal) مع رفع البروتين للحفاظ على الكتلة العضلية.' },
-            diabetes: { label: 'السكري', calMod: -150, pPct: 25, cPct: 45, fPct: 30, note: 'توزيع الكربوهيدرات بالتساوي على الوجبات والتركيز على الألياف.' },
-            hypertension: { label: 'ارتفاع الضغط', calMod: -100, pPct: 20, cPct: 53, fPct: 27, note: 'حمية DASH وتقنين الصوديوم لأقل من 1500-2000 ملجم يومياً.' },
-            ckd: { label: 'قصور الكلى', calMod: 0, pPct: 12, cPct: 58, fPct: 30, note: 'تقنين البروتين (0.6-0.8 جم/كجم) ومراقبة الصوديوم والبوتاسيوم والفوسفور.' },
-            heart_failure: { label: 'قصور القلب / دهون', calMod: -150, pPct: 20, cPct: 52, fPct: 28, note: 'تقليل الدهون المشبعة وتقنين الصوديوم والسوائل عند الحاجة.' },
-            liver: { label: 'أمراض الكبد', calMod: 200, pPct: 22, cPct: 53, fPct: 25, note: 'تجنب الصيام الطويل وتوفير بروتين كافٍ (1.2-1.5 جم/كجم).' },
-            malnutrition: { label: 'نحافة / سوء تغذية', calMod: 450, pPct: 22, cPct: 50, fPct: 28, note: 'زيادة تدريجية للسعرات والبروتين مع مراقبة متلازمة إعادة التغذية.' },
-            anemia: { label: 'فقر الدم (أنيميا)', calMod: 100, pPct: 22, cPct: 50, fPct: 28, note: 'تعزيز مصادر الحديد وفيتامين C وفصل الشاي والقهوة عن الوجبات.' }
+            obesity_loss: { label: 'سمنة (إنقاص وزن)', note: 'تحديد العجز الحراري بصورة فردية بعد تقييم الوزن المستهدف، النشاط، الأمراض المصاحبة ومخاطر فقد الكتلة العضلية.' },
+            diabetes: { label: 'السكري', note: 'توزيع الكربوهيدرات ونوعيتها وتوقيت الوجبات بصورة فردية مع مراعاة العلاج ومستويات السكر.' },
+            hypertension: { label: 'ارتفاع الضغط', note: 'تقييم الصوديوم ونمط DASH وفق الحالة والأدوية ووظائف الكلى.' },
+            ckd: { label: 'قصور الكلى', note: 'تحديد البروتين والسوائل والصوديوم والبوتاسيوم والفوسفور حسب مرحلة المرض والتحاليل وهل المريض على غسيل.' },
+            heart_failure: { label: 'قصور القلب', note: 'تحديد الطاقة والصوديوم والسوائل حسب شدة الحالة والإدرار والوذمة وخطة الفريق المعالج.' },
+            liver: { label: 'أمراض الكبد', note: 'تقييم شدة المرض والاستسقاء والاعتلال الدماغي والحالة الغذائية قبل تحديد البروتين والطاقة.' },
+            malnutrition: { label: 'نحافة / سوء تغذية', note: 'تقييم شدة سوء التغذية وخطر إعادة التغذية وتصحيح المدخول تدريجياً مع متابعة الشوارد.' },
+            anemia: { label: 'فقر الدم (أنيميا)', note: 'تحديد سبب فقر الدم ونوع النقص قبل اختيار التدخل الغذائي أو المكملات.' }
         };
 
         const NORMALS_DB = [
@@ -1335,7 +1628,7 @@
             { id: 'f2', title: 'صدر دجاج مشوي بدون جلد', portion: '150 جم مطهو', cal: 248, p: 46, c: 0, f: 5.4, notes: 'مطبوخ — بروتين صافي قليل الدهون' },
             { id: 'f3', title: 'أرز مطهو', portion: '6 ملاعق طعام (100 جم)', cal: 130, p: 2.7, c: 28, f: 0.3, notes: 'مطبوخ — حصة نشويات' },
             { id: 'f4', title: 'خبز بر (قمح كامل)', portion: 'نصف رغيف متوسط (50 جم)', cal: 125, p: 4.5, c: 24, f: 1.2, notes: 'مخبوز — غني بالألياف' },
-            { id: 'f5', title: 'عصيدة بر بلدي', portion: 'طبق متوسط (200 جم)', cal: 210, p: 6.5, c: 42, f: 1.5, notes: 'طعام يمني تقليدي مطبوخ' },
+            { id: 'f5', title: 'عصيدة بر بلدي', portion: 'طبق متوسط (200 جم)', cal: 210, p: 6.5, c: 42, f: 1.5, notes: 'طعام تقليدي مطبوخ' },
             { id: 'f6', title: 'فول مدمس مطبوخ', portion: 'نصف كوب (100 جم)', cal: 110, p: 7.6, c: 19.6, f: 0.4, notes: 'مطبوخ — بروتين نباتي وألياف' },
             { id: 'f7', title: 'زبادي يوناني قليل الدسم', portion: 'عبوة (170 جم)', cal: 100, p: 17, c: 6, f: 0.7, notes: 'غني بالكالسيوم والبروبيوتيك' },
             { id: 'f8', title: 'فيليه سمك مشوي', portion: '150 جم مطهو', cal: 240, p: 34, c: 0, f: 11, notes: 'مطبوخ — غني بأوميغا-3' },
@@ -1393,15 +1686,14 @@
         ];
 
         // =====================================================================
-        // 2. حالة التطبيق وإدارة الحساب وتاريخ الميلاد وتسجيل الخروج
+        // 2. حالة التطبيق وإدارة الحساب وتاريخ الميلاد وكلمات المرور
         // =====================================================================
         let userProfile = null;
-        let obGender = 'female';
-        let obProfession = 'doctor';
-        let modalGender = 'female';
-        let modalProfession = 'doctor';
-        let currentAccent = 'emerald';
+        let pendingUserProfile = null;
 
+        let obGender = 'female';
+        let modalGender = 'female';
+        let currentAccent = 'emerald';
         let clinicDB = { patients: [] };
         let foodsDB = [];
         let activeMealSlot = 'breakfast';
@@ -1418,11 +1710,9 @@
             meals: { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [] }
         };
 
-        // توحيد اللقب: دكتور/ أو دكتورة/ لجميع التخصصات (طبيب، أخصائي، طالب)
         function getUserDisplayTitle(profile) {
             if (!profile || !profile.name) return '';
-            const isFemale = profile.gender === 'female';
-            return isFemale ? `دكتورة/ ${profile.name}` : `دكتور/ ${profile.name}`;
+            return profile.gender === 'female' ? `دكتورة/ ${profile.name}` : `دكتور/ ${profile.name}`;
         }
 
         function initDobDropdowns(prefix) {
@@ -1433,7 +1723,7 @@
 
             daySel.innerHTML = `<option value="">اليوم</option>` + Array.from({ length: 31 }, (_, i) => `<option value="${String(i + 1).padStart(2, '0')}">${i + 1}</option>`).join('');
             monthSel.innerHTML = `<option value="">الشهر</option>` + ARABIC_MONTHS.map((m, i) => `<option value="${String(i + 1).padStart(2, '0')}">${m}</option>`).join('');
-            
+
             const currentYear = new Date().getFullYear();
             let yearOpts = `<option value="">السنة</option>`;
             for (let y = currentYear - 15; y >= 1945; y--) {
@@ -1458,8 +1748,6 @@
             if (daySel) daySel.value = d || '';
         }
 
-        function syncDobFromSelects(prefix) {}
-
         function getDobFromPrefix(prefix) {
             const d = document.getElementById(`${prefix}-dob-day`).value;
             const m = document.getElementById(`${prefix}-dob-month`).value;
@@ -1467,110 +1755,36 @@
             return (d && m && y) ? `${y}-${m}-${d}` : '';
         }
 
+        // Keep only the newest animation for each result element.
+        // This prevents an older calculation from overwriting a newer patient's result.
+        const numberAnimationFrames = new WeakMap();
         function animateNumberValue(el, targetVal, decimals = 0, duration = 600) {
-            if (!el) return;
-            const startVal = parseFloat(el.textContent) || 0;
+            if (!el || !Number.isFinite(Number(targetVal))) return;
+            const previousFrame = numberAnimationFrames.get(el);
+            if (previousFrame) cancelAnimationFrame(previousFrame);
+
+            const startVal = parseFloat(String(el.textContent).replace(/[^0-9.\-]/g, '')) || 0;
             const startTime = performance.now();
+            const target = Number(targetVal);
             function tick(now) {
                 const progress = Math.min((now - startTime) / duration, 1);
                 const eased = 1 - Math.pow(1 - progress, 4);
-                const current = startVal + (targetVal - startVal) * eased;
+                const current = startVal + (target - startVal) * eased;
                 el.textContent = decimals > 0 ? current.toFixed(decimals) : Math.round(current);
-                if (progress < 1) requestAnimationFrame(tick);
+                if (progress < 1) {
+                    numberAnimationFrames.set(el, requestAnimationFrame(tick));
+                } else {
+                    numberAnimationFrames.delete(el);
+                    // Always commit the exact latest target after animation.
+                    el.textContent = decimals > 0 ? target.toFixed(decimals) : String(Math.round(target));
+                }
             }
-            requestAnimationFrame(tick);
+            numberAnimationFrames.set(el, requestAnimationFrame(tick));
         }
 
+        async function initApp() {
+            EXPECTED_DEFAULT_HASH = (await sha256Hex(DEFAULT_PASSWORD_PLAIN.trim())).toLowerCase();
 
-        async function sha256Hex(value) {
-            if (!window.crypto || !window.crypto.subtle || !window.TextEncoder) {
-                throw new Error('SECURE_CRYPTO_UNAVAILABLE');
-            }
-            const bytes = new TextEncoder().encode(value);
-            const digest = await window.crypto.subtle.digest('SHA-256', bytes);
-            return Array.from(new Uint8Array(digest)).map(b => b.toString(16).padStart(2, '0')).join('');
-        }
-
-        function showSecurityLogin() {
-            document.getElementById('security-login-screen').classList.remove('hidden');
-            document.getElementById('security-change-screen').classList.add('hidden');
-            document.getElementById('onboarding-screen').classList.add('hidden');
-            document.getElementById('main-app-shell').classList.add('hidden');
-            lucide.createIcons();
-        }
-
-        function showMandatoryPasswordChange() {
-            document.getElementById('security-login-screen').classList.add('hidden');
-            document.getElementById('security-change-screen').classList.remove('hidden');
-            document.getElementById('onboarding-screen').classList.add('hidden');
-            document.getElementById('main-app-shell').classList.add('hidden');
-            lucide.createIcons();
-        }
-
-        async function handleSecurityLogin(event) {
-            event.preventDefault();
-            const input = document.getElementById('security-login-password');
-            const error = document.getElementById('security-login-error');
-            let enteredHash;
-            try {
-                enteredHash = await sha256Hex(input.value);
-            } catch (e) {
-                error.textContent = 'تعذر تشغيل التحقق الآمن. افتح التطبيق عبر رابط HTTPS أو أعد تحميله.';
-                error.classList.remove('hidden');
-                return;
-            }
-            const savedHash = localStorage.getItem(PASSWORD_HASH_KEY) || INITIAL_PASSWORD_HASH;
-            if (enteredHash !== savedHash) {
-                error.classList.remove('hidden');
-                input.value = '';
-                input.focus();
-                return;
-            }
-            error.classList.add('hidden');
-            sessionStorage.setItem(AUTH_SESSION_KEY, '1');
-            input.value = '';
-            if (localStorage.getItem(PASSWORD_CHANGED_KEY) !== '1') {
-                showMandatoryPasswordChange();
-            } else if (!userProfile || !userProfile.name) {
-                showOnboardingScreen();
-            } else {
-                enterMainApp();
-            }
-        }
-
-        async function handleMandatoryPasswordChange(event) {
-            event.preventDefault();
-            const next = document.getElementById('security-new-password').value;
-            const confirm = document.getElementById('security-confirm-password').value;
-            const error = document.getElementById('security-change-error');
-            if (next.length < 3) {
-                error.textContent = 'كلمة المرور يجب أن تتكون من 3 أحرف أو أرقام على الأقل.';
-                error.classList.remove('hidden');
-                return;
-            }
-            if (next !== confirm) {
-                error.textContent = 'كلمتا المرور غير متطابقتين.';
-                error.classList.remove('hidden');
-                return;
-            }
-            let nextHash;
-            try {
-                nextHash = await sha256Hex(next);
-            } catch (e) {
-                error.textContent = 'تعذر حفظ كلمة المرور بأمان. افتح التطبيق عبر رابط HTTPS.';
-                error.classList.remove('hidden');
-                return;
-            }
-            localStorage.setItem(PASSWORD_HASH_KEY, nextHash);
-            localStorage.setItem(PASSWORD_CHANGED_KEY, '1');
-            document.getElementById('security-new-password').value = '';
-            document.getElementById('security-confirm-password').value = '';
-            error.classList.add('hidden');
-            if (!userProfile || !userProfile.name) showOnboardingScreen();
-            else enterMainApp();
-        }
-
-        function initApp() {
             const savedTheme = localStorage.getItem(THEME_KEY);
             if (savedTheme === 'dark') document.documentElement.classList.add('dark');
             updateThemeIcons();
@@ -1584,57 +1798,50 @@
             try {
                 const sDB = localStorage.getItem(DB_KEY);
                 if (sDB) clinicDB = JSON.parse(sDB);
-            } catch (e) { clinicDB = { patients: [] }; }
+            } catch (_) { clinicDB = { patients: [] }; }
 
             try {
                 const sFoods = localStorage.getItem(FOODS_KEY);
                 foodsDB = sFoods ? JSON.parse(sFoods) : [...DEFAULT_FOODS];
-            } catch (e) { foodsDB = [...DEFAULT_FOODS]; }
+            } catch (_) { foodsDB = [...DEFAULT_FOODS]; }
 
             try {
                 const sUser = localStorage.getItem(USER_KEY);
                 if (sUser) userProfile = JSON.parse(sUser);
-            } catch (e) { userProfile = null; }
+            } catch (_) { userProfile = null; }
 
-            if (!localStorage.getItem(PASSWORD_HASH_KEY)) {
-                localStorage.setItem(PASSWORD_HASH_KEY, INITIAL_PASSWORD_HASH);
-            }
-
-            if (sessionStorage.getItem(AUTH_SESSION_KEY) === '1') {
-                if (localStorage.getItem(PASSWORD_CHANGED_KEY) !== '1') {
-                    showMandatoryPasswordChange();
-                } else if (!userProfile || !userProfile.name) {
-                    showOnboardingScreen();
-                } else {
-                    enterMainApp();
-                }
+            if (!userProfile || !userProfile.name) {
+                showOnboardingScreen();
             } else {
-                showSecurityLogin();
+                enterMainApp();
             }
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function showOnboardingScreen() {
-            // إخفاء شاشات الدخول وتغيير كلمة المرور قبل إظهار إعداد الملف الشخصي
-            document.getElementById('security-login-screen').classList.add('hidden');
-            document.getElementById('security-change-screen').classList.add('hidden');
             document.getElementById('onboarding-screen').classList.remove('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
             selectOnboardingGender(userProfile?.gender || 'female');
-            selectOnboardingProfession(userProfile?.profession || 'doctor');
             document.getElementById('ob-name').value = userProfile?.name || '';
+            document.getElementById('ob-password').value = '';
+            hideAuthError('ob-auth-error');
             setDobValues('ob', userProfile?.dob || '');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function logoutUser() {
-            localStorage.removeItem(USER_KEY);
+            try {
+                localStorage.removeItem(USER_KEY);
+            } catch (_) {}
             userProfile = null;
-            sessionStorage.removeItem(AUTH_SESSION_KEY);
+            pendingUserProfile = null;
+            document.getElementById('force-password-modal').classList.add('hidden');
+            document.getElementById('change-password-modal').classList.add('hidden');
             closeProfileSettingsModal();
-            showSecurityLogin();
-            showToast('تم تسجيل الخروج');
+            closeFoodPicker();
+            showOnboardingScreen();
+            showToast('تم تسجيل الخروج بنجاح');
         }
 
         function selectAccentColor(accentKey) {
@@ -1655,47 +1862,165 @@
                     ? 'ob-gender-btn p-2.5 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-extrabold transition flex items-center justify-center gap-2'
                     : 'ob-gender-btn p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-bold transition flex items-center justify-center gap-2';
             });
-            const isFemale = g === 'female';
-            document.getElementById('ob-prof-label-doctor').textContent = isFemale ? 'طبيبة / دكتورة' : 'طبيب / دكتور';
-            document.getElementById('ob-prof-label-specialist').textContent = isFemale ? 'أخصائية تغذية' : 'أخصائي تغذية';
-            document.getElementById('ob-prof-label-student').textContent = isFemale ? 'طالبة تغذية' : 'طالب تغذية';
         }
 
-        function selectOnboardingProfession(prof) {
-            obProfession = prof;
-            document.querySelectorAll('.ob-prof-btn').forEach(btn => {
-                btn.className = btn.dataset.obProf === prof
-                    ? 'ob-prof-btn p-2.5 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-extrabold transition flex flex-col items-center justify-center gap-1 text-center'
-                    : 'ob-prof-btn p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 text-xs font-bold transition flex flex-col items-center justify-center gap-1 text-center';
-            });
-        }
-
-        function handleOnboardingSubmit(e) {
+        async function handleOnboardingSubmit(e) {
             e.preventDefault();
+            hideAuthError('ob-auth-error');
+
             const name = document.getElementById('ob-name').value.trim();
+            const trimmedPwd = document.getElementById('ob-password').value.trim();
+
             if (!name) {
+                showAuthError('ob-auth-error', 'يرجى إدخال الاسم');
                 showToast('يرجى إدخال الاسم');
                 return;
             }
+            if (!trimmedPwd) {
+                showAuthError('ob-auth-error', 'يرجى إدخال كلمة المرور');
+                showToast('يرجى إدخال كلمة المرور');
+                return;
+            }
+
+            const enteredHash = (await sha256Hex(trimmedPwd)).toLowerCase();
+            const customHash = getCustomPasswordHash();
+            const defaultHash = (await sha256Hex(DEFAULT_PASSWORD_PLAIN)).toLowerCase();
+            EXPECTED_DEFAULT_HASH = defaultHash;
+
             const dob = getDobFromPrefix('ob');
-            userProfile = { name, gender: obGender, profession: obProfession, dob, accent: currentAccent };
-            localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
-            enterMainApp();
+            const candidateProfile = {
+                name: name,
+                gender: obGender,
+                dob: dob,
+                accent: currentAccent
+            };
+
+            if (customHash) {
+                if (enteredHash === customHash) {
+                    userProfile = candidateProfile;
+                    localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
+                    enterMainApp();
+                } else {
+                    showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة');
+                    showToast('كلمة المرور غير صحيحة');
+                }
+                return;
+            }
+
+            if (enteredHash === defaultHash) {
+                pendingUserProfile = candidateProfile;
+                openForcePasswordModal();
+            } else {
+                showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة');
+                showToast('كلمة المرور غير صحيحة');
+            }
+        }
+
+        function openForcePasswordModal() {
+            hideAuthError('fp-error-msg');
+            document.getElementById('fp-new-password').value = '';
+            document.getElementById('fp-confirm-password').value = '';
+            document.getElementById('force-password-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            setTimeout(() => document.getElementById('fp-new-password')?.focus(), 50);
+        }
+
+        async function handleForcePasswordSubmit(e) {
+            e.preventDefault();
+            hideAuthError('fp-error-msg');
+
+            const newPwd = document.getElementById('fp-new-password').value.trim();
+            const confirmPwd = document.getElementById('fp-confirm-password').value.trim();
+
+            if (newPwd.length < 3) {
+                showAuthError('fp-error-msg', 'يجب أن تتكون كلمة المرور من 3 أحرف على الأقل');
+                return;
+            }
+            if (newPwd !== confirmPwd) {
+                showAuthError('fp-error-msg', 'كلمتا المرور غير متطابقتين');
+                return;
+            }
+
+            const newHash = (await sha256Hex(newPwd)).toLowerCase();
+            setCustomPasswordHash(newHash);
+
+            if (pendingUserProfile) {
+                userProfile = pendingUserProfile;
+                pendingUserProfile = null;
+                localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
+                document.getElementById('force-password-modal').classList.add('hidden');
+                showToast('تم حفظ كلمة المرور الجديدة بنجاح');
+                enterMainApp();
+            }
+        }
+
+        function openChangePasswordModal() {
+            hideAuthError('cp-error-msg');
+            document.getElementById('cp-current-password').value = '';
+            document.getElementById('cp-new-password').value = '';
+            document.getElementById('cp-confirm-password').value = '';
+            document.getElementById('change-password-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
+            setTimeout(() => document.getElementById('cp-current-password')?.focus(), 50);
+        }
+
+        function closeChangePasswordModal() {
+            hideAuthError('cp-error-msg');
+            document.getElementById('change-password-modal').classList.add('hidden');
+        }
+
+        async function handleChangePasswordSubmit(e) {
+            e.preventDefault();
+            hideAuthError('cp-error-msg');
+
+            const currentPwd = document.getElementById('cp-current-password').value.trim();
+            const newPwd = document.getElementById('cp-new-password').value.trim();
+            const confirmPwd = document.getElementById('cp-confirm-password').value.trim();
+
+            if (!currentPwd) {
+                showAuthError('cp-error-msg', 'يرجى إدخال كلمة المرور الحالية');
+                return;
+            }
+
+            const currentHash = (await sha256Hex(currentPwd)).toLowerCase();
+            const customHash = getCustomPasswordHash();
+            const defaultHash = (await sha256Hex(DEFAULT_PASSWORD_PLAIN)).toLowerCase();
+            EXPECTED_DEFAULT_HASH = defaultHash;
+
+            const activeExpectedHash = customHash || defaultHash;
+            if (currentHash !== activeExpectedHash) {
+                showAuthError('cp-error-msg', 'كلمة المرور الحالية غير صحيحة');
+                showToast('كلمة المرور الحالية غير صحيحة');
+                return;
+            }
+
+            if (newPwd.length < 3) {
+                showAuthError('cp-error-msg', 'يجب أن تتكون كلمة المرور الجديدة من 3 أحرف على الأقل');
+                return;
+            }
+
+            if (newPwd !== confirmPwd) {
+                showAuthError('cp-error-msg', 'كلمتا المرور الجديدة غير متطابقتين');
+                return;
+            }
+
+            const newHash = (await sha256Hex(newPwd)).toLowerCase();
+            setCustomPasswordHash(newHash);
+            closeChangePasswordModal();
+            showToast('تم تحديث كلمة المرور بنجاح');
         }
 
         function enterMainApp() {
-            // ضمان إغلاق كل شاشات المصادقة عند الدخول للتطبيق
-            document.getElementById('security-login-screen').classList.add('hidden');
-            document.getElementById('security-change-screen').classList.add('hidden');
             document.getElementById('onboarding-screen').classList.add('hidden');
+            document.getElementById('force-password-modal').classList.add('hidden');
+            document.getElementById('change-password-modal').classList.add('hidden');
             document.getElementById('main-app-shell').classList.remove('hidden');
-
+            selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
-            updateKPIs();
-            renderPatients();
             selectPopulationGroup('adult');
             selectConsultGender('female');
             updateEquationHint();
+            toggleEquationInputs();
             populateNormalsDropdown();
             evaluateLabNormal();
             renderNormalsTable();
@@ -1703,7 +2028,7 @@
             generatePESStatement();
             renderSimCase();
             switchScreen('home');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function toggleTheme() {
@@ -1717,13 +2042,118 @@
             document.querySelectorAll('.theme-icon-el').forEach(el => {
                 el.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
             });
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function spawnBurstParticles(originX, originY, glyphs = ['✦', '✧', '✺', '❀', '★', '❖'], palette = ['#fde047', '#34d399', '#38bdf8', '#fb7185', '#c084fc']) {
+            for (let i = 0; i < 16; i++) {
+                const angle = (Math.PI * 2 * i) / 16 + (Math.random() * 0.25);
+                const dist = 48 + Math.random() * 68;
+                const tx = `${Math.round(Math.cos(angle) * dist)}px`;
+                const ty = `${Math.round(Math.sin(angle) * dist)}px`;
+                const span = document.createElement('span');
+                span.className = 'burst-particle text-sm font-black';
+                span.textContent = glyphs[i % glyphs.length];
+                span.style.left = `${originX}px`;
+                span.style.top = `${originY}px`;
+                span.style.color = palette[i % palette.length];
+                span.style.setProperty('--tx', tx);
+                span.style.setProperty('--ty', ty);
+                document.body.appendChild(span);
+                setTimeout(() => span.remove(), 900);
+            }
+        }
+
+        function triggerHeroBurst(evt) {
+            const card = document.getElementById('hero-greeting-card');
+            if (!card) return;
+            const rect = card.getBoundingClientRect();
+            const originX = evt && evt.clientX ? evt.clientX : (rect.left + rect.width / 2);
+            const originY = evt && evt.clientY ? evt.clientY : (rect.top + rect.height / 2);
+            spawnBurstParticles(originX, originY);
+        }
+
+        function detectAutomaticOccasion(now) {
+            let hijriMonth = 0, hijriDay = 0;
+
+            const extractHijri = (locale) => {
+                try {
+                    const parts = new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric' }).formatToParts(now);
+                    const m = Number(parts.find(p => p.type === 'month')?.value || 0);
+                    const d = Number(parts.find(p => p.type === 'day')?.value || 0);
+                    if (m > 0 && d > 0) return { m, d };
+                } catch (_) {}
+                return null;
+            };
+
+            const hijri = extractHijri('ar-SA-u-ca-islamic') || extractHijri('en-u-ca-islamic');
+            if (hijri) {
+                hijriMonth = hijri.m;
+                hijriDay = hijri.d;
+            }
+
+            if (userProfile?.dob) {
+                const [, m, d] = userProfile.dob.split('-').map(Number);
+                if ((now.getMonth() + 1) === m && now.getDate() === d) return 'birthday';
+            }
+            if (hijriMonth === 1 && hijriDay >= 1 && hijriDay <= 10) return 'hijri_new_year';
+            if (hijriMonth === 9) return 'ramadan';
+            if (hijriMonth === 10 && hijriDay >= 1 && hijriDay <= 3) return 'eid_fitr';
+            if (hijriMonth === 12 && hijriDay >= 10 && hijriDay <= 13) return 'eid_adha';
+            if (now.getDay() === 5) return 'friday';
+
+            const hour = now.getHours();
+            if (hour < 12) return 'morning';
+            if (hour < 17) return 'afternoon';
+            return 'evening';
+        }
+
+        function getCamelsSvgHtml() {
+            return `
+                <div class="camel-caravan absolute bottom-2 left-10 text-amber-200/90 pointer-events-none">
+                    <svg width="160" height="54" viewBox="0 0 180 60" fill="none">
+                        <g transform="translate(8,8)">
+                            <path d="M8 34 L12 22 L17 15 L21 15 L20 21 L26 24 C30 16 38 16 42 24 L50 25 L54 34 L48 34 L46 44 L42 44 L41 34 L22 34 L21 44 L17 44 L16 34 Z" fill="currentColor"/>
+                            <circle cx="19" cy="17" r="1.3" fill="#0f172a"/>
+                        </g>
+                        <g transform="translate(72,10) scale(0.92)">
+                            <path d="M8 34 L12 22 L17 15 L21 15 L20 21 L26 24 C30 16 38 16 42 24 L50 25 L54 34 L48 34 L46 44 L42 44 L41 34 L22 34 L21 44 L17 44 L16 34 Z" fill="#fde047"/>
+                            <circle cx="19" cy="17" r="1.3" fill="#0f172a"/>
+                        </g>
+                        <g transform="translate(128,12) scale(0.84)">
+                            <path d="M8 34 L12 22 L17 15 L21 15 L20 21 L26 24 C30 16 38 16 42 24 L50 25 L54 34 L48 34 L46 44 L42 44 L41 34 L22 34 L21 44 L17 44 L16 34 Z" fill="currentColor"/>
+                            <circle cx="19" cy="17" r="1.3" fill="#0f172a"/>
+                        </g>
+                    </svg>
+                </div>
+            `;
+        }
+
+        function getSheepSvgHtml() {
+            return `
+                <div class="sheep-hop absolute bottom-2 left-10 pointer-events-none">
+                    <svg width="78" height="60" viewBox="0 0 90 68" fill="none">
+                        <ellipse cx="46" cy="36" rx="22" ry="15" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1.5"/>
+                        <circle cx="32" cy="26" r="8" fill="#ffffff"/>
+                        <circle cx="46" cy="23" r="9" fill="#ffffff"/>
+                        <circle cx="60" cy="27" r="8" fill="#ffffff"/>
+                        <circle cx="38" cy="44" r="8" fill="#ffffff"/>
+                        <circle cx="54" cy="44" r="8" fill="#ffffff"/>
+                        <ellipse cx="21" cy="31" rx="8.5" ry="6.5" fill="#1e293b"/>
+                        <path d="M24 25 C22 19 28 18 29 24" stroke="#f59e0b" stroke-width="2.4" stroke-linecap="round" fill="none"/>
+                        <circle cx="18.5" cy="30" r="1.4" fill="#ffffff"/>
+                        <rect x="33" y="48" width="3.5" height="11" rx="1.5" fill="#1e293b"/>
+                        <rect x="41" y="49" width="3.5" height="11" rx="1.5" fill="#1e293b"/>
+                        <rect x="52" y="49" width="3.5" height="11" rx="1.5" fill="#1e293b"/>
+                        <rect x="60" y="48" width="3.5" height="11" rx="1.5" fill="#1e293b"/>
+                        <circle cx="68" cy="32" r="4" fill="#ffffff"/>
+                    </svg>
+                </div>
+            `;
         }
 
         function renderSmartGreeting() {
             const now = new Date();
-            const hour = now.getHours();
-            const isFriday = now.getDay() === 5;
             const isFemale = userProfile?.gender === 'female';
             const title = getUserDisplayTitle(userProfile);
 
@@ -1732,66 +2162,136 @@
             try {
                 const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
                 document.getElementById('hijri-date-display').textContent = arHijri;
-            } catch (e) {}
+            } catch (_) {}
 
             document.getElementById('gregorian-date-display').textContent = now.toLocaleDateString('ar-SA', {
                 weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
             });
 
-            let isBirthday = false;
             const dobDisplayEl = document.getElementById('hero-dob-display');
             const confettiLayer = document.getElementById('birthday-confetti-layer');
+            const decorLayer = document.getElementById('occasion-decor-layer');
+            const heroCard = document.getElementById('hero-greeting-card');
             confettiLayer.innerHTML = '';
+            decorLayer.innerHTML = '';
 
             if (userProfile?.dob) {
-                const [y, m, d] = userProfile.dob.split('-').map(Number);
+                const [y] = userProfile.dob.split('-').map(Number);
                 const age = now.getFullYear() - y;
                 dobDisplayEl.textContent = `تاريخ الميلاد: ${userProfile.dob} (${age} سنة)`;
-
-                if ((now.getMonth() + 1) === m && now.getDate() === d) {
-                    isBirthday = true;
-                    const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7'];
-                    for (let i = 0; i < 22; i++) {
-                        const piece = document.createElement('span');
-                        piece.className = 'confetti-piece';
-                        piece.style.left = `${Math.random() * 100}%`;
-                        piece.style.backgroundColor = colors[i % colors.length];
-                        piece.style.animationDelay = `${Math.random() * 2}s`;
-                        confettiLayer.appendChild(piece);
-                    }
-                }
             } else {
                 dobDisplayEl.textContent = 'تاريخ الميلاد: غير محدد';
             }
 
+            const activeOcc = detectAutomaticOccasion(now);
+            const badgeTextEl = document.getElementById('occasion-badge-text');
+            const subtitleEl = document.getElementById('greeting-subtitle');
+
+            heroCard.className = 'relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg border cursor-pointer select-none transition-all duration-500 ';
+
             let greet = '';
-            if (isBirthday) {
-                greet = isFemale
-                    ? `كل عام وأنتِ بألف خير، ${title}`
-                    : `كل عام وأنت بألف خير، ${title}`;
-                document.getElementById('greeting-subtitle').textContent =
-                    'نتمنى لك عاماً مليئاً بالصحة والتوفيق والنجاح.';
-            } else {
-                greet = hour < 12 ? `صباح الخير، ${title}` : (hour < 17 ? (isFemale ? `طاب يومكِ، ${title}` : `طاب يومك، ${title}`) : `مساء الخير، ${title}`);
-                if (isFriday) greet += ' — جمعة مباركة';
-                document.getElementById('greeting-subtitle').textContent =
-                    'جاهزون لتقييم الحالات، حساب المعادلات المرجعية، وفحص النورملات المخبرية.';
+            const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7'];
+
+            const spawnConfetti = (count) => {
+                for (let i = 0; i < count; i++) {
+                    const piece = document.createElement('span');
+                    piece.className = 'confetti-piece';
+                    piece.style.left = `${Math.random() * 100}%`;
+                    piece.style.backgroundColor = colors[i % colors.length];
+                    piece.style.animationDelay = `${Math.random() * 2.4}s`;
+                    confettiLayer.appendChild(piece);
+                }
+            };
+
+            switch (activeOcc) {
+                case 'morning':
+                    heroCard.className += 'bg-gradient-to-bl from-amber-600 via-brand-700 to-sky-900 border-amber-300/40';
+                    badgeTextEl.textContent = 'صباح الخير';
+                    greet = `صباح الخير، ${title}`;
+                    subtitleEl.textContent = 'صباح النشاط والحيوية — جاهزون لتقييم الحالات وبناء الخطط الغذائية بدقة.';
+                    decorLayer.innerHTML = `<div class="w-40 h-40 rounded-full bg-amber-300/25 blur-2xl ray-pulse absolute -top-8 left-12"></div>`;
+                    break;
+                case 'afternoon':
+                    heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
+                    badgeTextEl.textContent = isFemale ? 'طاب يومكِ' : 'طاب يومك';
+                    greet = isFemale ? `طاب يومكِ، ${title}` : `طاب يومك، ${title}`;
+                    subtitleEl.textContent = 'متابعة موفقة للحالات السريرية والمعادلات والنورملات الغذائية.';
+                    decorLayer.innerHTML = `<div class="w-36 h-36 rounded-full bg-sky-300/20 blur-2xl ray-pulse absolute -top-6 left-12"></div>`;
+                    break;
+                case 'evening':
+                    heroCard.className += 'bg-gradient-to-bl from-slate-900 via-indigo-950 to-brand-950 border-indigo-400/30';
+                    badgeTextEl.textContent = 'مساء الخير';
+                    greet = `مساء الخير، ${title}`;
+                    subtitleEl.textContent = 'مساء الطمأنينة والتميّز السريري — متابعة دقيقة للنورملات والحالات.';
+                    decorLayer.innerHTML = `<div class="w-36 h-36 rounded-full bg-indigo-400/20 blur-2xl orb-motion absolute top-2 left-10"></div>`;
+                    break;
+                case 'friday':
+                    heroCard.className += 'bg-gradient-to-bl from-emerald-950 via-brand-900 to-amber-950 border-amber-400/40';
+                    badgeTextEl.textContent = 'جمعة مباركة';
+                    greet = `جمعة مباركة، ${title}`;
+                    subtitleEl.textContent = 'اللهم اجعلها جمعة نور وبركة وراحة بال لك ولمن تحب.';
+                    decorLayer.innerHTML = `<div class="lantern-swing absolute top-0 left-10 text-amber-300/80"><svg width="34" height="58" viewBox="0 0 36 60" fill="none"><line x1="18" y1="0" x2="18" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="10,12 26,12 31,26 5,26" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="26" width="20" height="22" rx="4" fill="#fde047" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/><polygon points="5,48 31,48 18,58" fill="currentColor" fill-opacity="0.45"/></svg></div>`;
+                    spawnConfetti(10);
+                    break;
+                case 'ramadan':
+                    heroCard.className += 'bg-gradient-to-bl from-slate-950 via-emerald-950 to-amber-950 border-amber-400/45';
+                    badgeTextEl.textContent = 'رمضان كريم';
+                    greet = `رمضان كريم، ${title}`;
+                    subtitleEl.textContent = 'شهر الرحمة والبركة — إرشادات غذائية متوازنة للصيام والسحور والإفطار.';
+                    decorLayer.innerHTML = `
+                        <div class="lantern-swing absolute top-0 left-8 text-amber-300"><svg width="38" height="66" viewBox="0 0 36 60" fill="none"><line x1="18" y1="0" x2="18" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="10,12 26,12 31,26 5,26" fill="currentColor" fill-opacity="0.4" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="26" width="20" height="22" rx="4" fill="#fde047" fill-opacity="0.5" stroke="currentColor" stroke-width="1.5"/><polygon points="5,48 31,48 18,58" fill="currentColor" fill-opacity="0.5"/></svg></div>
+                        <div class="lantern-swing absolute top-0 left-24 text-amber-200/80" style="animation-delay:-1.4s"><svg width="28" height="48" viewBox="0 0 36 60" fill="none"><line x1="18" y1="0" x2="18" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="10,12 26,12 31,26 5,26" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="26" width="20" height="22" rx="4" fill="#fde047" fill-opacity="0.4" stroke="currentColor" stroke-width="1.5"/><polygon points="5,48 31,48 18,58" fill="currentColor" fill-opacity="0.45"/></svg></div>
+                        <div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75 hidden sm:block"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
+                    `;
+                    break;
+                case 'eid_fitr':
+                    heroCard.className += 'bg-gradient-to-bl from-brand-800 via-emerald-900 to-rose-900 border-amber-300/50';
+                    badgeTextEl.textContent = 'عيد الفطر المبارك';
+                    greet = `عيد الفطر المبارك، ${title}`;
+                    subtitleEl.textContent = 'كل عام وأنتم بخير وعساكم من عواده — فرحة العيد وسعادة لا تزول.';
+                    decorLayer.innerHTML = `<div class="ribbon-float absolute top-3 left-12 text-3xl">🎉</div><div class="ribbon-float absolute bottom-3 left-28 text-2xl" style="animation-delay:-1.2s">✨</div>`;
+                    spawnConfetti(26);
+                    break;
+                case 'eid_adha':
+                    heroCard.className += 'bg-gradient-to-bl from-amber-800 via-brand-900 to-slate-950 border-amber-300/50';
+                    badgeTextEl.textContent = 'عيد الأضحى المبارك';
+                    greet = `عيد الأضحى المبارك، ${title}`;
+                    subtitleEl.textContent = 'أيام مباركة وأفراح عامرة — تقبل الله طاعاتكم وأدام مسراتكم.';
+                    decorLayer.innerHTML = `${getSheepSvgHtml()}<div class="crescent-orbit absolute top-3 left-32 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>`;
+                    spawnConfetti(22);
+                    break;
+                case 'hijri_new_year':
+                    heroCard.className += 'bg-gradient-to-bl from-slate-900 via-teal-950 to-amber-950 border-teal-300/40';
+                    badgeTextEl.textContent = 'سنة هجرية مباركة';
+                    greet = `سنة هجرية مباركة، ${title}`;
+                    subtitleEl.textContent = 'عام هجري جديد مليء بالخير والسلام والنجاح والتوفيق.';
+                    decorLayer.innerHTML = `${getCamelsSvgHtml()}<div class="crescent-orbit absolute top-3 left-16 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>`;
+                    spawnConfetti(14);
+                    break;
+                case 'birthday':
+                    heroCard.className += 'bg-gradient-to-bl from-fuchsia-900 via-brand-900 to-amber-900 border-amber-300/50';
+                    badgeTextEl.textContent = 'يوم ميلاد سعيد';
+                    greet = isFemale ? `كل عام وأنتِ بألف خير، ${title}` : `كل عام وأنت بألف خير، ${title}`;
+                    subtitleEl.textContent = 'نتمنى لك عاماً مليئاً بالصحة والتوفيق والنجاح.';
+                    decorLayer.innerHTML = `<div class="ribbon-float absolute top-3 left-12 text-3xl">🎂</div><div class="ribbon-float absolute bottom-3 left-28 text-2xl" style="animation-delay:-1s">🎈</div>`;
+                    spawnConfetti(28);
+                    break;
+                default:
+                    greet = `أهلاً بك، ${title}`;
             }
 
             document.getElementById('greeting-title').textContent = greet;
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function openProfileSettingsModal() {
             document.getElementById('set-input-name').value = userProfile?.name || '';
             modalGender = userProfile?.gender || 'female';
-            modalProfession = userProfile?.profession || 'doctor';
             selectModalGender(modalGender);
-            selectModalProfession(modalProfession);
             setDobValues('set', userProfile?.dob || '');
             selectAccentColor(userProfile?.accent || currentAccent);
             document.getElementById('profile-settings-modal').classList.remove('hidden');
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeProfileSettingsModal() {
@@ -1807,15 +2307,6 @@
             });
         }
 
-        function selectModalProfession(prof) {
-            modalProfession = prof;
-            document.querySelectorAll('.mod-prof-btn').forEach(btn => {
-                btn.className = btn.dataset.modProf === prof
-                    ? 'mod-prof-btn p-2 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-extrabold transition'
-                    : 'mod-prof-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 text-xs font-bold transition';
-            });
-        }
-
         function saveProfileSettings() {
             const val = document.getElementById('set-input-name').value.trim();
             if (!val) {
@@ -1824,7 +2315,7 @@
             }
             const dob = getDobFromPrefix('set');
             userProfile = {
-                name: val, gender: modalGender, profession: modalProfession,
+                name: val, gender: modalGender,
                 dob: dob, accent: currentAccent
             };
             localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
@@ -1852,6 +2343,7 @@
 
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
             if (screenId === 'profile') renderProfileView();
+            if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1887,6 +2379,7 @@
 
         function selectPopulationGroup(pop) {
             consult.popGroup = pop;
+            invalidateCalculationResults();
             document.querySelectorAll('.pop-btn').forEach(btn => {
                 btn.className = btn.dataset.pop === pop
                     ? 'pop-btn p-2.5 rounded-xl border-2 border-brand-500 bg-brand-50/70 dark:bg-brand-500/10 text-right transition flex items-center gap-2'
@@ -1905,6 +2398,7 @@
 
         function selectConsultGender(g) {
             consult.gender = g;
+            invalidateCalculationResults();
             document.getElementById('f-gender-female').className = g === 'female'
                 ? 'p-2.5 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-extrabold transition'
                 : 'p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 text-xs font-bold transition';
@@ -1920,6 +2414,24 @@
                 : 'disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition';
         }
 
+        // Prevent old results from being mistaken for calculations using edited inputs.
+        function invalidateCalculationResults() {
+            const ids = ['out-bmi', 'out-ibw', 'out-abw', 'out-bmr', 'out-fluids', 'out-fluids-ml', 'out-fiber'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = '—';
+            });
+            const calInput = document.getElementById('out-calories-input');
+            if (calInput) calInput.value = '';
+            const bmiTag = document.getElementById('out-bmi-tag');
+            if (bmiTag) bmiTag.textContent = 'أعد الحساب بعد تعديل البيانات';
+            const alerts = document.getElementById('combined-alerts-box');
+            if (alerts) alerts.innerHTML = '<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-xs font-bold text-amber-800 dark:text-amber-200">تم تعديل بيانات الحالة؛ النتائج السابقة أُلغيت. اضغط «احسب النتائج» لتوليد نتائج محدثة.</div>';
+            consult.bmr = null;
+            consult.calories = null;
+            consult.bmi = null;
+        }
+
         function updateEquationHint() {
             const eqKey = document.getElementById('f-equation').value;
             const meta = EQUATIONS_META[eqKey];
@@ -1927,17 +2439,19 @@
                 document.getElementById('eq-ref-badge').textContent = meta.ref;
                 document.getElementById('eq-usage-hint').textContent = meta.hint;
             }
+            toggleEquationInputs();
         }
 
-        function computeBMRByEquation(eqKey, gender, weight, height, ageYears) {
+        function computeBMRByEquation(eqKey, gender, weight, height, ageYears, options = {}) {
             const isMale = gender === 'male';
+            const bmi = weight / Math.pow(height / 100, 2);
             switch (eqKey) {
                 case 'mifflin':
                     return (10 * weight) + (6.25 * height) - (5 * ageYears) + (isMale ? 5 : -161);
                 case 'harris_orig':
                     return isMale
-                        ? 66.47 + (13.75 * weight) + (5.003 * height) - (6.755 * ageYears)
-                        : 655.1 + (9.563 * weight) + (1.850 * height) - (4.676 * ageYears);
+                        ? 66.473 + (13.7516 * weight) + (5.0033 * height) - (6.755 * ageYears)
+                        : 655.0955 + (9.5634 * weight) + (1.8496 * height) - (4.6756 * ageYears);
                 case 'harris_rev':
                     return isMale
                         ? 88.362 + (13.397 * weight) + (4.799 * height) - (5.677 * ageYears)
@@ -1949,21 +2463,36 @@
                     if (ageYears < 30) return isMale ? (15.3 * weight + 679) : (14.7 * weight + 496);
                     if (ageYears < 60) return isMale ? (11.6 * weight + 879) : (8.7 * weight + 829);
                     return isMale ? (13.5 * weight + 487) : (10.5 * weight + 596);
-                case 'schofield':
+                case 'schofield': {
                     const hM = height / 100;
                     if (ageYears < 3) return isMale ? (0.167 * weight + 1517.4 * hM - 617.6) : (16.252 * weight + 1023.2 * hM - 413.5);
                     if (ageYears < 10) return isMale ? (19.59 * weight + 130.3 * hM + 414.9) : (16.969 * weight + 161.8 * hM + 371.2);
                     if (ageYears < 18) return isMale ? (16.25 * weight + 137.2 * hM + 515.5) : (8.365 * weight + 465 * hM + 200);
                     return isMale ? (15.057 * weight + 10.04 * hM + 705.8) : (13.623 * weight + 283 * hM + 98.2);
+                }
                 case 'owen':
                     return isMale ? (879 + 10.2 * weight) : (795 + 7.18 * weight);
                 case 'kcal_25': return weight * 25;
                 case 'kcal_30': return weight * 30;
                 case 'kcal_35': return weight * 35;
-                case 'curreri': return (25 * weight) + (40 * 20);
-                case 'ireton': return isMale ? (1784 - 11 * ageYears + 5 * height + 244) : (1784 - 11 * ageYears + 5 * height);
-                default: return (10 * weight) + (6.25 * height) - (5 * ageYears) + (isMale ? 5 : -161);
+                case 'curreri':
+                    if (!Number.isFinite(options.tbsa)) throw new Error('أدخل نسبة مساحة الحروق TBSA الفعلية قبل الحساب.');
+                    return (25 * weight) + (40 * options.tbsa);
+                case 'ireton':
+                    if (options.iretonMode === 'spont') {
+                        return 629 - (11 * ageYears) + (25 * weight) - (bmi > 27 ? 609 : 0);
+                    }
+                    return 1784 - (11 * ageYears) + (5 * weight) + (isMale ? 244 : 0)
+                        + (options.trauma ? 239 : 0) + (options.burn ? 804 : 0);
+                default:
+                    return (10 * weight) + (6.25 * height) - (5 * ageYears) + (isMale ? 5 : -161);
             }
+        }
+
+        function toggleEquationInputs() {
+            const key = document.getElementById('f-equation')?.value;
+            document.getElementById('curreri-options-box')?.classList.toggle('hidden', key !== 'curreri');
+            document.getElementById('ireton-options-box')?.classList.toggle('hidden', key !== 'ireton');
         }
 
         function goToWizardStep(stepNum) {
@@ -1982,6 +2511,7 @@
                 }
             }
             if (stepNum === 3) renderMealsList();
+            if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
@@ -1997,17 +2527,58 @@
             const activity = parseFloat(document.getElementById('f-activity').value);
             const eqKey = document.getElementById('f-equation').value;
 
-            if (!name || isNaN(ageRaw) || isNaN(weight) || isNaN(height) || weight <= 0 || height <= 0) {
-                showToast('أدخل الاسم والعمر والوزن والطول');
+            if (!name || !Number.isFinite(ageRaw) || !Number.isFinite(weight) || !Number.isFinite(height) || ageRaw <= 0 || weight <= 0 || height <= 0) {
+                showToast('أدخل الاسم والعمر والوزن والطول بقيم صحيحة.');
+                return;
+            }
+            const ageYears = ageUnit === 'months' ? ageRaw / 12 : ageRaw;
+            if (ageYears > 120 || weight > 500 || height < 30 || height > 250) {
+                showToast('راجع العمر أو الوزن أو الطول؛ توجد قيمة خارج النطاق المتوقع.');
+                return;
+            }
+            const prevWeightInput = parseFloat(document.getElementById('f-prev-weight').value);
+            if (Number.isFinite(prevWeightInput) && prevWeightInput <= 0) {
+                showToast('الوزن السابق يجب أن يكون أكبر من صفر.');
+                return;
+            }
+            const tbsaInput = parseFloat(document.getElementById('f-tbsa')?.value);
+            if (eqKey === 'curreri' && (!Number.isFinite(tbsaInput) || tbsaInput <= 0 || tbsaInput > 100)) {
+                showToast('أدخل نسبة الحروق TBSA من 0 إلى 100 قبل استخدام Curreri.');
+                return;
+            }
+            if (eqKey === 'curreri' && (ageYears < 16 || ageYears >= 60)) {
+                showToast('معادلة Curreri التقليدية مخصصة للبالغين تقريباً من 16 إلى 59 سنة؛ اختر معادلة مناسبة للعمر أو قياساً غير مباشر.');
+                return;
+            }
+            if (eqKey === 'ireton' && ageYears < 18) {
+                showToast('معادلة Ireton-Jones هنا مخصصة للبالغين؛ لا تستخدمها للأطفال.');
+                return;
+            }
+            if (eqKey === 'mifflin' && ageYears < 18) {
+                showToast('Mifflin-St Jeor مطورة للبالغين؛ اختر WHO/FAO أو Schofield للأطفال.');
+                return;
+            }
+            if (eqKey === 'mifflin' && (ageYears < 19 || ageYears > 78)) {
+                // The original validation cohort was adults aged 19-78; continue only with a visible limitation.
+            }
+            if (eqKey === 'owen' && ageYears < 18) {
+                showToast('معادلة Owen مخصصة للبالغين؛ اختر معادلة مناسبة للأطفال.');
+                return;
+            }
+            if (['harris_orig', 'harris_rev'].includes(eqKey) && ageYears < 18) {
+                showToast('معادلات Harris-Benedict مخصصة للبالغين؛ اختر WHO/FAO أو Schofield للأطفال.');
+                return;
+            }
+            if (['kcal_25', 'kcal_30', 'kcal_35'].includes(eqKey) && ageYears < 18) {
+                showToast('تقدير kcal/kg بهذه الخيارات ليس بديلاً عن معادلات احتياج الأطفال والنمو. اختر WHO/FAO أو Schofield.');
                 return;
             }
 
             const selectedDiseases = Array.from(document.querySelectorAll('#multi-disease-grid input:checked')).map(cb => cb.value);
-            const ageYears = ageUnit === 'months' ? parseFloat((ageRaw / 12).toFixed(2)) : ageRaw;
 
             consult.name = name; consult.age = ageRaw; consult.ageUnit = ageUnit;
             consult.weight = weight; consult.height = height;
-            consult.prevWeight = !isNaN(prevWeight) ? prevWeight : null;
+            consult.prevWeight = Number.isFinite(prevWeight) && prevWeight > 0 ? prevWeight : null;
             consult.waist = !isNaN(waist) ? waist : null;
             consult.muac = !isNaN(muac) ? muac : null;
             consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases;
@@ -2017,7 +2588,7 @@
             consult.bmi = bmi;
 
             let bmiLabel = 'وزن طبيعي';
-            if (consult.popGroup === 'pediatric' || ageYears < 18) bmiLabel = 'يُطابق مع منحنى WHO';
+            if (consult.popGroup === 'pediatric' || ageYears < 18) bmiLabel = 'قيمة BMI فقط؛ يلزم BMI-for-age Z-score';
             else if (bmi < 18.5) bmiLabel = 'نحافة';
             else if (bmi < 25) bmiLabel = 'طبيعي';
             else if (bmi < 30) bmiLabel = 'زيادة وزن';
@@ -2037,28 +2608,50 @@
                 waistNote.textContent = 'كجم/م²';
             }
 
-            const ibw = ageYears < 18
-                ? (ageYears * 2) + 8
-                : (consult.gender === 'male' ? 50 : 45.5) + 2.3 * Math.max(0, (height / 2.54) - 60);
-            consult.ibw = parseFloat(ibw.toFixed(1));
-
-            const abw = weight > ibw * 1.2 ? ibw + 0.25 * (weight - ibw) : weight;
-            consult.abw = parseFloat(abw.toFixed(1));
-
-            animateNumberValue(document.getElementById('out-ibw'), consult.ibw, 1, 600);
-            animateNumberValue(document.getElementById('out-abw'), consult.abw, 1, 600);
+            if (ageYears < 18 || consult.popGroup === 'pediatric') {
+                consult.ibw = null;
+                consult.abw = null;
+                document.getElementById('out-ibw').textContent = 'غير متاح للأطفال';
+                document.getElementById('out-abw').textContent = '—';
+            } else {
+                const ibw = (consult.gender === 'male' ? 50 : 45.5) + 2.3 * Math.max(0, (height / 2.54) - 60);
+                consult.ibw = parseFloat(ibw.toFixed(1));
+                const abw = weight > ibw * 1.2 ? ibw + 0.25 * (weight - ibw) : weight;
+                consult.abw = parseFloat(abw.toFixed(1));
+                animateNumberValue(document.getElementById('out-ibw'), consult.ibw, 1, 600);
+                animateNumberValue(document.getElementById('out-abw'), consult.abw, 1, 600);
+            }
 
             const wTag = document.getElementById('out-weight-change-tag');
             if (consult.prevWeight) {
                 const pct = (((weight - consult.prevWeight) / consult.prevWeight) * 100).toFixed(1);
                 wTag.textContent = `تغير الوزن: ${pct > 0 ? '+' + pct : pct}%`;
             } else {
-                wTag.textContent = 'Adjusted BW';
+                wTag.textContent = 'لم يُدخل وزن سابق';
             }
 
-            const rawBMR = computeBMRByEquation(eqKey, consult.gender, weight, height, ageYears);
+            const equationOptions = {
+                tbsa: tbsaInput,
+                iretonMode: document.getElementById('f-ireton-mode')?.value || 'vent',
+                trauma: !!document.getElementById('f-ireton-trauma')?.checked,
+                burn: !!document.getElementById('f-ireton-burn')?.checked
+            };
+            let rawBMR;
+            try {
+                rawBMR = computeBMRByEquation(eqKey, consult.gender, weight, height, ageYears, equationOptions);
+            } catch (err) {
+                showToast(err.message || 'تعذر حساب الطاقة؛ راجع المدخلات.');
+                return;
+            }
+            if (!Number.isFinite(rawBMR) || rawBMR <= 0) {
+                showToast('نتيجة معادلة الطاقة غير صالحة؛ راجع البيانات والمعادلة.');
+                return;
+            }
             consult.bmr = Math.round(rawBMR);
-            animateNumberValue(document.getElementById('out-bmr'), consult.bmr, 0, 650);
+            const bmrOutput = document.getElementById('out-bmr');
+            animateNumberValue(bmrOutput, consult.bmr, 0, 650);
+            // The calculation result is authoritative immediately; animation is visual only.
+            if (bmrOutput) bmrOutput.dataset.calculatedValue = String(consult.bmr);
 
             const isDirectKcal = ['kcal_25', 'kcal_30', 'kcal_35', 'curreri', 'ireton'].includes(eqKey);
             let tee = isDirectKcal ? consult.bmr : Math.round(consult.bmr * activity);
@@ -2080,44 +2673,61 @@
             }
 
             if (consult.muac) {
-                const muacMsg = consult.muac < 115
-                    ? `قياس MUAC = ${consult.muac} ملم: سوء تغذية حاد شديد (SAM) — إحالة فورية.`
-                    : (consult.muac < 125 ? `قياس MUAC = ${consult.muac} ملم: سوء تغذية حاد متوسط (MAM).` : `قياس MUAC = ${consult.muac} ملم: طبيعي.`);
-                alertsHtml.push(`<div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/25 text-xs font-bold text-purple-900 dark:text-purple-200">${muacMsg}</div>`);
+                const ageMonths = ageYears * 12;
+                if (ageMonths >= 6 && ageMonths < 60 && (consult.popGroup === 'pediatric' || ageYears < 5)) {
+                    const muacMsg = consult.muac < 115
+                        ? `قياس MUAC = ${consult.muac} ملم: أقل من 115 ملم — مؤشر سوء تغذية حاد شديد (SAM)، ويتطلب تقييماً وإحالة وفق البروتوكول.`
+                        : (consult.muac < 125 ? `قياس MUAC = ${consult.muac} ملم: 115 إلى أقل من 125 ملم — مؤشر سوء تغذية حاد متوسط (MAM).` : `قياس MUAC = ${consult.muac} ملم: 125 ملم أو أكثر — لا يحقق حدّي SAM/MAM بهذا القياس وحده.`);
+                    alertsHtml.push(`<div class="p-3 rounded-2xl bg-purple-500/10 border border-purple-500/25 text-xs font-bold text-purple-900 dark:text-purple-200">${muacMsg}</div>`);
+                } else {
+                    alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">لا تُفسَّر حدود MUAC الخاصة بالأطفال 6–59 شهراً لهذه الفئة العمرية.</div>`);
+                }
             }
 
             if (selectedDiseases.length > 0) {
                 const names = selectedDiseases.map(d => DISEASE_RULES[d].label).join(' + ');
-                selectedDiseases.forEach(d => { totalCalMod += DISEASE_RULES[d].calMod; });
-                totalCalMod = Math.max(-600, Math.min(600, Math.round(totalCalMod / selectedDiseases.length)));
-
-                if (selectedDiseases.includes('ckd')) { pPct = 12; cPct = 58; fPct = 30; }
-                else if (selectedDiseases.includes('diabetes') && selectedDiseases.includes('hypertension')) { pPct = 24; cPct = 46; fPct = 30; }
-                else {
-                    const primary = DISEASE_RULES[selectedDiseases[0]];
-                    pPct = primary.pPct; cPct = primary.cPct; fPct = primary.fPct;
-                }
-
                 const detailsList = selectedDiseases.map(d => `<li>• <strong>${DISEASE_RULES[d].label}:</strong> ${DISEASE_RULES[d].note}</li>`).join('');
                 alertsHtml.push(`
                     <div class="p-3.5 rounded-2xl bg-brand-500/10 border border-brand-500/30 space-y-1 text-xs">
-                        <div class="font-black text-brand-800 dark:text-brand-300">توصيات الحالة (${names}):</div>
+                        <div class="font-black text-brand-800 dark:text-brand-300">حالات تحتاج مراعاتها (${names}):</div>
                         <ul class="space-y-0.5 text-slate-700 dark:text-slate-200">${detailsList}</ul>
+                        <p class="mt-2 font-bold">لم تُطبّق تعديلات سعرات أو نسب ماكروز تلقائية بسبب اختيار المرض؛ يجب تحديدها فردياً حسب التشخيص والمرحلة والتحاليل والخطة العلاجية.</p>
                     </div>
                 `);
+            }
+            if (eqKey === 'ireton' || eqKey === 'curreri') {
+                alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">هذه معادلة تقديرية لحالات خاصة، ولا تضف معامل النشاط إليها. يُفضّل قياس الاستهلاك غير المباشر عند توفره ومراجعة النتيجة بواسطة مختص.</div>`);
+            }
+            if (eqKey === 'mifflin' || eqKey === 'harris_orig' || eqKey === 'harris_rev' || eqKey === 'owen') {
+                alertsHtml.push(`<div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold text-sky-900 dark:text-sky-200">النتيجة تقدير لمعدل الطاقة في الراحة، ثم ضُربت في معامل النشاط المحدد للحصول على تقدير أولي للاحتياج اليومي؛ لا يعوّض ذلك القياس غير المباشر أو التقييم السريري.</div>`);
+            }
+            if (ageYears < 18) {
+                alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">نتيجة الطاقة للأطفال تقديرية؛ يلزم تقييم النمو والعمر والجنس والنشاط والمرض، وقد تحتاج طاقة النمو إلى احتساب منفصل. لا تعتمد هذه النتيجة وحدها لوضع خطة علاجية للأطفال.</div>`);
+            }
+            if (eqKey === 'mifflin' && (ageYears < 19 || ageYears > 78)) {
+                alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">العمر خارج الفئة العمرية لعينة تطوير Mifflin-St Jeor الأصلية (19–78 سنة)؛ تعامل مع الناتج بحذر واختر معادلة أنسب أو قياساً غير مباشر.</div>`);
             }
 
             document.getElementById('combined-alerts-box').innerHTML = alertsHtml.join('');
 
-            consult.calories = Math.max(900, tee + totalCalMod);
+            consult.calories = Math.round(tee + totalCalMod);
+            if (!Number.isFinite(consult.calories) || consult.calories <= 0) { showToast('الاحتياج الحراري الناتج غير صالح؛ راجع المعادلة والمدخلات.'); return; }
             consult.fiber = Math.round((consult.calories / 1000) * 14);
             document.getElementById('out-fiber').textContent = consult.fiber;
 
+            const fluidNeedsIndividualization = selectedDiseases.includes('heart_failure') || selectedDiseases.includes('ckd');
             let totalMl = weight <= 10 ? weight * 100 : (weight <= 20 ? 1000 + (weight - 10) * 50 : (ageYears < 18 ? 1500 + (weight - 20) * 20 : weight * 33));
-            if (selectedDiseases.includes('heart_failure') || selectedDiseases.includes('ckd')) totalMl = Math.min(totalMl, 1800);
-            consult.fluidsLiters = parseFloat((totalMl / 1000).toFixed(1));
-            document.getElementById('out-fluids').textContent = `${consult.fluidsLiters} لتر`;
-            document.getElementById('out-fluids-ml').textContent = `${Math.round(totalMl)} مل / يوم`;
+            if (fluidNeedsIndividualization) {
+                consult.fluidsLiters = null;
+                document.getElementById('out-fluids').textContent = 'تحديد فردي';
+                document.getElementById('out-fluids-ml').textContent = 'لا يُحسب تلقائياً';
+                alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">لم نعرض رقماً عاماً للسوائل بسبب قصور القلب/الكلى؛ يجب تحديد الوارد اليومي فردياً وفق الإدرار، الوذمة، الصوديوم، وظائف القلب والكلى وخطة الفريق المعالج.</div>`);
+                document.getElementById('combined-alerts-box').innerHTML = alertsHtml.join('');
+            } else {
+                consult.fluidsLiters = parseFloat((totalMl / 1000).toFixed(1));
+                document.getElementById('out-fluids').textContent = `${consult.fluidsLiters} لتر`;
+                document.getElementById('out-fluids-ml').textContent = `${Math.round(totalMl)} مل / يوم (تقديري)`;
+            }
 
             document.getElementById('out-calories-input').value = consult.calories;
             consult.macros.pPct = pPct; consult.macros.cPct = cPct; consult.macros.fPct = fPct;
@@ -2129,22 +2739,22 @@
             const meta = EQUATIONS_META[eqKey];
             document.getElementById('exp-ref-source').textContent = `${meta.name} (${meta.ref})`;
             document.getElementById('exp-steps-math').innerHTML = `
-                BMR الأساسي = ${consult.bmr} سعرة/يوم<br>
+                التقدير الأساسي حسب المعادلة = ${consult.bmr} سعرة/يوم<br>
                 الاحتياج الكلي (TEE) = ${tee} سعرة/يوم<br>
-                التعديل العلاجي = ${totalCalMod >= 0 ? '+' + totalCalMod : totalCalMod} سعرة<br>
+                التعديل العلاجي الآلي حسب المرض = ${totalCalMod} سعرة (لا يُطبّق تعديل مرضي تلقائي)<br>
                 الهدف النهائي = ${consult.calories} سعرة/يوم
             `;
 
-            const compareKeys = ['mifflin', 'harris_rev', 'who_fao', 'schofield', 'owen', 'kcal_30'];
+            const compareKeys = ageYears < 18 ? ['who_fao', 'schofield'] : ['mifflin', 'harris_rev', 'who_fao', 'schofield', 'owen'];
             document.getElementById('equations-comparison-list').innerHTML = compareKeys.map(k => {
-                const val = Math.round(computeBMRByEquation(k, consult.gender, weight, height, ageYears));
+                const val = Math.round(computeBMRByEquation(k, consult.gender, weight, height, ageYears, equationOptions));
                 return `<div class="p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200/70 dark:border-slate-700 flex justify-between">
                     <span class="font-bold text-slate-500">${EQUATIONS_META[k].name.split(' ')[0]}</span>
                     <span class="font-black text-brand-600 dark:text-brand-400">${val}</span>
                 </div>`;
             }).join('');
 
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
             goToWizardStep(2);
         }
 
@@ -2357,7 +2967,7 @@
             document.getElementById('m-tar-c').textContent = consult.macros.cG;
             document.getElementById('m-cur-f').textContent = Math.round(sumF);
             document.getElementById('m-tar-f').textContent = consult.macros.fG;
-            lucide.createIcons();
+            if (window.lucide) lucide.createIcons();
         }
 
         function openFoodPicker(slotId, label) {
@@ -2370,6 +2980,7 @@
                 </button>
             `).join('');
             document.getElementById('food-picker-modal').classList.remove('hidden');
+            if (window.lucide) lucide.createIcons();
         }
 
         function closeFoodPicker() {
@@ -2551,7 +3162,19 @@
             `).join('');
         }
 
-        window.onload = initApp;
+        window.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('DOMContentLoaded', () => {
+            const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
+            ids.forEach(id => {
+                const el = document.getElementById(id);
+                if (!el) return;
+                el.addEventListener('input', invalidateCalculationResults);
+                el.addEventListener('change', invalidateCalculationResults);
+            });
+            document.querySelectorAll('#multi-disease-grid input[type="checkbox"]').forEach(el => {
+                el.addEventListener('change', invalidateCalculationResults);
+            });
+        });
     </script>
 </body>
 </html>
