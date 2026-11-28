@@ -1423,6 +1423,7 @@
         // =====================================================================
         const DB_KEY = 'nutriassist_pro_patients_v1';
         const USER_KEY = 'nutriassist_pro_user_v1';
+        const SESSION_KEY = 'nutriassist_session_active_v1';
         const CUSTOM_PWD_HASH_KEY = 'nutriassist_custom_pwd_hash';
         const FOODS_KEY = 'nutriassist_pro_foods_v1';
         const THEME_KEY = 'nutriassist_theme_v1';
@@ -1813,10 +1814,10 @@
                 if (sUser) userProfile = JSON.parse(sUser);
             } catch (_) { userProfile = null; }
 
-            if (!userProfile || !userProfile.name) {
-                showOnboardingScreen();
-            } else {
+            if (userProfile && userProfile.name && localStorage.getItem(SESSION_KEY) === '1') {
                 enterMainApp();
+            } else {
+                showOnboardingScreen();
             }
 
             if (window.lucide) lucide.createIcons();
@@ -1840,12 +1841,10 @@
         }
 
         function logoutUser() {
-            try {
-                localStorage.removeItem(USER_KEY);
-            } catch (_) {}
-            userProfile = null;
+            try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
+            // Preserve profile, password hash and patient records; end only the active session.
             pendingUserProfile = null;
-            obGender = '';
+            obGender = userProfile?.gender || '';
             document.getElementById('force-password-modal').classList.add('hidden');
             document.getElementById('change-password-modal').classList.add('hidden');
             closeProfileSettingsModal();
@@ -1877,65 +1876,48 @@
         async function handleOnboardingSubmit(e) {
             e.preventDefault();
             hideAuthError('ob-auth-error');
-
-            const name = document.getElementById('ob-name').value.trim();
             const trimmedPwd = document.getElementById('ob-password').value.trim();
-
-            if (!name) {
-                showAuthError('ob-auth-error', 'يرجى إدخال الاسم');
-                showToast('يرجى إدخال الاسم');
-                return;
-            }
-            if (!obGender) {
-                showAuthError('ob-auth-error', 'يرجى اختيار الجنس');
-                showToast('يرجى اختيار ذكر أو أنثى');
-                return;
-            }
-            const dob = getDobFromPrefix('ob');
-            if (!dob) {
-                showAuthError('ob-auth-error', 'يرجى إدخال تاريخ الميلاد كاملاً');
-                showToast('يرجى إدخال تاريخ الميلاد');
-                return;
-            }
             if (!trimmedPwd) {
                 showAuthError('ob-auth-error', 'يرجى إدخال كلمة المرور');
                 showToast('يرجى إدخال كلمة المرور');
                 return;
             }
-
             const enteredHash = (await sha256Hex(trimmedPwd)).toLowerCase();
             const customHash = getCustomPasswordHash();
             const defaultHash = (await sha256Hex(DEFAULT_PASSWORD_PLAIN)).toLowerCase();
             EXPECTED_DEFAULT_HASH = defaultHash;
-
-            const candidateProfile = {
-                name: name,
-                gender: obGender,
-                dob: dob,
-                accent: currentAccent
-            };
-
-            if (customHash) {
-                if (enteredHash === customHash) {
-                    userProfile = candidateProfile;
-                    localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
-                    enterMainApp();
-                } else {
+            // Existing account: verify only the current password and keep profile data unchanged.
+            if (userProfile && userProfile.name) {
+                const activeHash = customHash || defaultHash;
+                if (enteredHash === activeHash) enterMainApp();
+                else {
                     showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة');
                     showToast('كلمة المرور غير صحيحة');
                 }
                 return;
             }
-
-            if (enteredHash === defaultHash) {
-                pendingUserProfile = candidateProfile;
-                openForcePasswordModal();
-            } else {
-                showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة');
-                showToast('كلمة المرور غير صحيحة');
+            // First-time setup: collect the account profile once.
+            const name = document.getElementById('ob-name').value.trim();
+            if (!name) { showAuthError('ob-auth-error', 'يرجى إدخال الاسم'); showToast('يرجى إدخال الاسم'); return; }
+            if (!obGender) { showAuthError('ob-auth-error', 'يرجى اختيار الجنس'); showToast('يرجى اختيار ذكر أو أنثى'); return; }
+            const dob = getDobFromPrefix('ob');
+            if (!dob || calculateAgeFromDob(dob) === null) {
+                showAuthError('ob-auth-error', 'يرجى إدخال تاريخ ميلاد صحيح وكامل');
+                showToast('يرجى إدخال تاريخ ميلاد صحيح');
+                return;
             }
+            const candidateProfile = { name: name, gender: obGender, dob: dob, accent: currentAccent };
+            if (customHash) {
+                if (enteredHash === customHash) {
+                    userProfile = candidateProfile;
+                    localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
+                    enterMainApp();
+                } else { showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة'); showToast('كلمة المرور غير صحيحة'); }
+                return;
+            }
+            if (enteredHash === defaultHash) { pendingUserProfile = candidateProfile; openForcePasswordModal(); }
+            else { showAuthError('ob-auth-error', 'كلمة المرور غير صحيحة'); showToast('كلمة المرور غير صحيحة'); }
         }
-
         function openForcePasswordModal() {
             hideAuthError('fp-error-msg');
             document.getElementById('fp-new-password').value = '';
@@ -2031,6 +2013,7 @@
         }
 
         function enterMainApp() {
+            try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
             document.getElementById('onboarding-screen').classList.add('hidden');
             document.getElementById('force-password-modal').classList.add('hidden');
             document.getElementById('change-password-modal').classList.add('hidden');
@@ -2172,6 +2155,18 @@
             `;
         }
 
+        function calculateAgeFromDob(dobStr, referenceDate = new Date()) {
+            if (!dobStr || !/^\d{4}-\d{2}-\d{2}$/.test(dobStr)) return null;
+            const [year, month, day] = dobStr.split('-').map(Number);
+            const dob = new Date(year, month - 1, day);
+            if (dob.getFullYear() !== year || dob.getMonth() !== month - 1 || dob.getDate() !== day) return null;
+            let age = referenceDate.getFullYear() - year;
+            const birthdayNotReached = referenceDate.getMonth() < month - 1 ||
+                (referenceDate.getMonth() === month - 1 && referenceDate.getDate() < day);
+            if (birthdayNotReached) age--;
+            return age >= 0 ? age : null;
+        }
+
         function renderSmartGreeting() {
             const now = new Date();
             const isFemale = userProfile?.gender === 'female';
@@ -2196,9 +2191,10 @@
             decorLayer.innerHTML = '';
 
             if (userProfile?.dob) {
-                const [y] = userProfile.dob.split('-').map(Number);
-                const age = now.getFullYear() - y;
-                dobDisplayEl.textContent = `تاريخ الميلاد: ${userProfile.dob} (${age} سنة)`;
+                const age = calculateAgeFromDob(userProfile.dob, now);
+                dobDisplayEl.textContent = age === null
+                    ? `تاريخ الميلاد: ${userProfile.dob}`
+                    : `تاريخ الميلاد: ${userProfile.dob} (${age} سنة)`;
             } else {
                 dobDisplayEl.textContent = 'تاريخ الميلاد: غير محدد';
             }
