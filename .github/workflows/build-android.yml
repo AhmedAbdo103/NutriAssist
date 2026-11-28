@@ -1,3 +1,4 @@
+
 name: Build NutriAssist Android APK
 
 on:
@@ -35,14 +36,38 @@ jobs:
           python3 - <<'PY'
           from PIL import Image
           import os
-          src = Image.open("assets/nutriassist-icon.jpg").convert("RGB")
-          sizes = {"mdpi":48,"hdpi":72,"xhdpi":96,"xxhdpi":144,"xxxhdpi":192}
+
+          src = Image.open("assets/nutriassist-icon.jpg").convert("RGBA")
+          sizes = {
+              "mdpi": 48,
+              "hdpi": 72,
+              "xhdpi": 96,
+              "xxhdpi": 144,
+              "xxxhdpi": 192
+          }
+
           for density, size in sizes.items():
               folder = f"android/app/src/main/res/mipmap-{density}"
               os.makedirs(folder, exist_ok=True)
               icon = src.resize((size, size), Image.Resampling.LANCZOS)
               icon.save(f"{folder}/ic_launcher.png")
               icon.save(f"{folder}/ic_launcher_round.png")
+              icon.save(f"{folder}/ic_launcher_foreground.png")
+
+          for folder in ["android/app/src/main/res/mipmap-anydpi-v26"]:
+              os.makedirs(folder, exist_ok=True)
+              with open(f"{folder}/ic_launcher.xml", "w") as f:
+                  f.write('''<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/white"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>''')
+              with open(f"{folder}/ic_launcher_round.xml", "w") as f:
+                  f.write('''<?xml version="1.0" encoding="utf-8"?>
+          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+              <background android:drawable="@android:color/white"/>
+              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+          </adaptive-icon>''')
           PY
 
       - name: Sync web app
