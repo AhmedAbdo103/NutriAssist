@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NutriAssist License Manager</title>
+<style>
+:root{font-family:Tahoma,Arial,sans-serif;color:#e8f0f2;background:#07131b}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#164b50 0,transparent 34%),radial-gradient(circle at 90% 80%,#193a58 0,transparent 35%),#07131b;padding:28px 14px}.wrap{max-width:760px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin-bottom:22px}.logo{width:52px;height:52px;border-radius:17px;background:linear-gradient(135deg,#25c5a1,#087a78);display:grid;place-items:center;font-size:25px;box-shadow:0 12px 30px #00b89b33}.brand{font-weight:900;font-size:20px}.sub{color:#8faeb4;font-size:12px;margin-top:4px}.card{background:#10232d;border:1px solid #24424d;border-radius:24px;padding:22px;box-shadow:0 24px 70px #0005}.intro{color:#a9c1c6;line-height:1.8;font-size:13px;margin:0 0 20px}.field{margin:15px 0}label{display:block;font-size:12px;font-weight:700;color:#b6cbd0;margin-bottom:8px}input,textarea{width:100%;border:1px solid #31515c;background:#091922;color:#eaf5f6;border-radius:12px;padding:13px;font:13px Tahoma;outline:none}textarea{resize:vertical;direction:ltr;text-align:left;font-family:monospace}input:focus,textarea:focus{border-color:#21c5a4}.btn{border:0;border-radius:13px;padding:14px 17px;background:linear-gradient(100deg,#0c9f8a,#23c59d);color:#03211e;font-weight:900;cursor:pointer;width:100%;margin-top:10px}.btn:disabled{opacity:.5;cursor:not-allowed}.secondary{background:#1c3742;color:#d8eaec}.result{display:none;margin-top:20px;padding:16px;background:#09251f;border:1px solid #176a59;border-radius:16px}.result textarea{margin-top:9px;min-height:110px}.note{font-size:11px;color:#819da4;line-height:1.8;margin-top:18px}.status{font-size:12px;color:#ffcf78;margin-top:10px;line-height:1.7}.pill{display:inline-block;border:1px solid #27695e;border-radius:99px;padding:5px 10px;color:#68ddbd;font-size:10px;margin-top:8px}
+</style></head>
+<body><main class="wrap">
+<header class="top"><div class="logo">✣</div><div><div class="brand">NutriAssist <span style="color:#48d7b5">License Manager</span></div><div class="sub">لوحة إصدار وإدارة تراخيص النسخة الأصلية</div><span class="pill">OFFLINE · OWNER TOOL</span></div></header>
+<section class="card">
+<p class="intro">هذه الأداة خاصة بمالك NutriAssist. أدخل المفتاح الخاص المحفوظ لديك، ثم بيانات الجهاز التي يرسلها العميل. يتم إنشاء كود موقّع رقمياً ويعمل على الجهاز المرتبط به فقط.</p>
+<div class="field"><label>ملف المفتاح الخاص (PKCS#8 Base64)</label><input id="keyfile" type="file" accept=".txt,.b64,.key"></div>
+<div class="field"><label>أو الصق المفتاح الخاص</label><textarea id="privateKey" rows="3" placeholder="ألصق محتوى ملف المفتاح الخاص هنا"></textarea></div>
+<div class="field"><label>معرّف الجهاز</label><input id="deviceId" placeholder="DEV-XXXXXX" dir="ltr"></div>
+<div class="field"><label>المفتاح العام للجهاز الذي أرسله العميل</label><textarea id="deviceKey" rows="4" placeholder="Base64 public key (SPKI)" ></textarea></div>
+<div class="field"><label>اسم العميل (اختياري)</label><input id="customer" placeholder="اسم الأخصائي أو المؤسسة"></div>
+<button class="btn" id="generate" onclick="generateLicense()">إصدار كود التفعيل</button>
+<div id="status" class="status"></div>
+<div class="result" id="result"><b>تم إنشاء الترخيص</b><textarea id="licenseCode" readonly></textarea><button class="btn" onclick="copyCode()">نسخ كود التفعيل</button><button class="btn secondary" onclick="downloadCode()">حفظ الترخيص في ملف</button></div>
+</section>
+<p class="note">مهم جداً: لا ترسل المفتاح الخاص إلى العملاء ولا ترفعه إلى GitHub أو تشاركه. احتفظ بنسخة احتياطية آمنة منه. هذه الأداة تصدر تراخيص مدى الحياة لجهاز واحد فقط. إذا فقدت المفتاح الخاص فلن تستطيع إصدار تراخيص جديدة متوافقة مع هذه النسخة.</p>
+</main>
+<script>
+const enc=new TextEncoder();
+function b64bytes(s){const b=atob(s.trim());return Uint8Array.from(b,c=>c.charCodeAt(0))}
+function b64url(a){let b='';a.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'')}
+function cleanKey(s){return s.replace(/-----[^-]+-----/g,'').replace(/\s/g,'')}
+document.getElementById('keyfile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)document.getElementById('privateKey').value=(await f.text()).trim()});
+async function generateLicense(){
+ const status=document.getElementById('status'),btn=document.getElementById('generate');status.textContent='';btn.disabled=true;
+ try{
+  const deviceId=document.getElementById('deviceId').value.trim().toUpperCase(),devicePublicKey=cleanKey(document.getElementById('deviceKey').value),pk=cleanKey(document.getElementById('privateKey').value);
+  if(!/^DEV-[A-F0-9]{6}$/.test(deviceId))throw Error('أدخل معرّف جهاز صحيحاً بالشكل DEV-XXXXXX.');
+  if(!devicePublicKey||!pk)throw Error('أدخل المفتاح العام للجهاز والمفتاح الخاص للمالك.');
+  const imported=await crypto.subtle.importKey('pkcs8',b64bytes(pk),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
+  const payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:'lifetime',maxDevices:1,customer:document.getElementById('customer').value.trim(),issuedAt:new Date().toISOString()};
+  const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText)));
+  const token='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);
+  document.getElementById('licenseCode').value=token;document.getElementById('result').style.display='block';status.textContent='تم توقيع الترخيص بنجاح. أرسل الكود للعميل.';
+ }catch(e){status.textContent=e.message||'تعذر إصدار الترخيص.'}
+ finally{btn.disabled=false}
+}
+async function copyCode(){const t=document.getElementById('licenseCode').value;try{await navigator.clipboard.writeText(t)}catch(e){document.getElementById('licenseCode').select();document.execCommand('copy')}document.getElementById('status').textContent='تم نسخ كود التفعيل.'}
+function downloadCode(){const blob=new Blob([document.getElementById('licenseCode').value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NutriAssist-License.txt';a.click();URL.revokeObjectURL(a.href)}
+</script></body></html>
