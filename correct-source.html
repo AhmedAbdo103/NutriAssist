@@ -256,6 +256,28 @@
             .no-print { display: none !important; }
         }
     </style>
+<style>
+.na-exchange-card{background:linear-gradient(145deg,#fffdf6,#f7f5e9);border:1px solid #e5e2cf;border-radius:22px;padding:14px;box-shadow:0 8px 22px rgba(34,55,28,.06);color:#263b24}
+.dark .na-exchange-card{background:linear-gradient(145deg,#17251d,#1c2b22);border-color:#33483a;color:#f4f4e9}
+.na-exchange-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+.na-exchange-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:#e7ecd9;color:#31552d;flex:none}
+.dark .na-exchange-icon{background:#2b4130;color:#c9dfb9}
+.na-exchange-icon svg{width:21px;height:21px}
+.na-exchange-head h4{font-weight:900;font-size:14px}
+.na-exchange-head p{font-size:10px;opacity:.7;margin-top:3px}
+.na-exchange-count{font-size:10px;font-weight:800;background:#e9eddf;padding:5px 8px;border-radius:999px;white-space:nowrap}
+.dark .na-exchange-count{background:#2b4130}
+.na-exchange-macros{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-bottom:10px}
+.na-exchange-macros span{background:rgba(255,255,255,.78);border:1px solid #e9e7d8;border-radius:12px;padding:7px 3px;text-align:center}
+.dark .na-exchange-macros span{background:#17221b;border-color:#354638}
+.na-exchange-macros b{display:block;font-size:13px}.na-exchange-macros small{display:block;font-size:9px;opacity:.65;margin-top:2px}
+.na-exchange-table{border-radius:13px;overflow:hidden;background:rgba(255,255,255,.65)}
+.dark .na-exchange-table{background:#17221b}
+.na-exchange-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 10px;border-top:1px solid rgba(130,145,110,.16);font-size:11px;align-items:center}
+.na-exchange-row b{font-size:10px;color:#61734e;white-space:nowrap}.dark .na-exchange-row b{color:#c3d5a8}
+.na-exchange-label{font-weight:900;font-size:10px;background:#e9eddf;border:0}.dark .na-exchange-label{background:#2b4130}
+@media print{.na-print-report{font-family:Cairo,Arial,sans-serif;color:#17251d}.na-print-report .na-report-cover{border:2px solid #31552d;border-radius:18px;padding:18px;margin-bottom:18px}.na-print-report .na-report-brand{font-size:12px;color:#58734b;font-weight:900}.na-print-report h1{font-size:23px;color:#243d24;margin:8px 0}.na-print-report h2{font-size:16px;color:#31552d;border-bottom:2px solid #dce5d1;padding-bottom:6px;margin:18px 0 8px}.na-print-report table{width:100%;border-collapse:collapse;margin:8px 0 18px}.na-print-report th{background:#e9efdf;color:#263b24}.na-print-report td,.na-print-report th{border:1px solid #d6dece;padding:7px;text-align:right;font-size:10px}.na-print-report .na-report-sign{margin-top:28px;border-top:1px solid #b7c5aa;padding-top:12px;text-align:left;font-weight:800}.na-print-report .na-report-footer{font-size:9px;color:#66745e;margin-top:14px}.na-print-patient{break-after:page;page-break-after:always}@page{size:A4;margin:13mm}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
@@ -1523,7 +1545,129 @@
             { id: 'f9', title: 'شوفان كامل الحبة', portion: '4 ملاعق كبيرة (40 جم)', cal: 152, p: 5.3, c: 27, f: 2.7, notes: 'وزن جاف — ألياف بيتا جلوكان' },
             { id: 'f10', title: 'سلطة خضراء مشكلة', portion: 'طبق متوسط (200 جم)', cal: 45, p: 2, c: 9, f: 0.4, notes: 'طازج — فيتامينات ومعادن' },
             { id: 'f11', title: 'تمر', portion: '3 حبات متوسطة (24 جم)', cal: 68, p: 0.6, c: 18, f: 0.1, notes: 'حصة فاكهة واحدة' },
-            { id: 'f12', title: 'زيت زيتون بكر ممتاز', portion: 'ملعقة كبيرة (14 مل)', cal: 119, p: 0, c: 0, f: 13.5, notes: 'دهون أحادية غير مشبعة' }
+            { id: 'f12', title: 'زيت زيتون بكر ممتاز', portion: 'ملعقة كبيرة (14 مل)', cal: 119, p: 0, c: 0, f: 13.5, notes: 'دهون أحادية غير مشبعة' },
+
+          {
+                    "id": "ye_fahsa",
+                    "title": "فحسة يمنية (وصفة تقديرية)",
+                    "portion": "100 جم",
+                    "cal": 105,
+                    "p": 5.4,
+                    "c": 7.4,
+                    "f": 5.3,
+                    "notes": "طبق يمني مطبوخ؛ تقدير وصفة منشور، يتغير حسب اللحم والدهن والحلبة. المصدر: FriendsPantry، محسوب من مكونات الوصفة."
+          },
+          {
+                    "id": "ye_saltah",
+                    "title": "سلتة يمنية (وصفة تقديرية)",
+                    "portion": "100 جم",
+                    "cal": 92,
+                    "p": 4.1,
+                    "c": 7.4,
+                    "f": 5.3,
+                    "notes": "قيمة تقديرية لكل 100 جم؛ تختلف حسب اللحم والبطاطس والبيض والزيت. المصدر: FriendsPantry."
+          },
+          {
+                    "id": "ye_lahoh",
+                    "title": "لحوح يمني",
+                    "portion": "100 جم",
+                    "cal": 193,
+                    "p": 6,
+                    "c": 40,
+                    "f": 1,
+                    "notes": "خبز مخمر من الدقيق والذرة الرفيعة؛ قيمة تقديرية منشورة لكل 100 جم. المصدر: Me Nutrition."
+          },
+          {
+                    "id": "ye_bint",
+                    "title": "بنت الصحن بالعسل",
+                    "portion": "100 جم",
+                    "cal": 351,
+                    "p": 6.9,
+                    "c": 45.5,
+                    "f": 16.1,
+                    "notes": "تقدير محسوب من وصفة نموذجية؛ يختلف حسب السمن والعسل وسُمك الطبقات. المصدر: FriendsPantry."
+          },
+          {
+                    "id": "ye_sabaya",
+                    "title": "سبايا يمنية",
+                    "portion": "100 جم",
+                    "cal": 462,
+                    "p": 6,
+                    "c": 48,
+                    "f": 36.3,
+                    "notes": "الطاقة والدهون مستندة إلى تحليل مخبري منشور في صنعاء (2025)؛ البروتين والكربوهيدرات تقديرات تقريبية وليست قيماً مخبرية."
+          },
+          {
+                    "id": "ye_maloj",
+                    "title": "ملوج يمني",
+                    "portion": "100 جم",
+                    "cal": 312,
+                    "p": 8,
+                    "c": 63.1,
+                    "f": 4,
+                    "notes": "الطاقة والكربوهيدرات مستندة إلى تحليل مخبري منشور (2025)؛ البروتين والدهون تقدير تقريبي."
+          },
+          {
+                    "id": "ye_zoom",
+                    "title": "الزوم اليمني",
+                    "portion": "100 جم",
+                    "cal": 74,
+                    "p": 3,
+                    "c": 12,
+                    "f": 1,
+                    "notes": "الطاقة مستندة إلى تحليل مخبري منشور (2025)؛ المغذيات الأخرى تقديرية."
+          },
+          {
+                    "id": "ye_mandi_chicken",
+                    "title": "مندي دجاج مع الأرز",
+                    "portion": "100 جم",
+                    "cal": 175,
+                    "p": 12,
+                    "c": 19,
+                    "f": 5,
+                    "notes": "تقدير لوصفة معتادة؛ يتغير حسب نسبة الدجاج إلى الأرز والجلد والزيت. المصدر: Me Nutrition."
+          },
+          {
+                    "id": "ye_haneeth",
+                    "title": "حنيذ لحم",
+                    "portion": "100 جم",
+                    "cal": 197,
+                    "p": 23,
+                    "c": 0,
+                    "f": 11,
+                    "notes": "تقدير غذائي لوصفة معتادة؛ يتغير حسب قطعة اللحم والدهن. المصدر: Me Nutrition."
+          },
+          {
+                    "id": "ye_malawah",
+                    "title": "ملوّح يمني",
+                    "portion": "100 جم",
+                    "cal": 346,
+                    "p": 7,
+                    "c": 43,
+                    "f": 17,
+                    "notes": "تقدير لوصفة معتادة؛ يعتمد على كمية الزيت أو السمن. المصدر: Me Nutrition."
+          },
+          {
+                    "id": "ye_shafout",
+                    "title": "شفوت يمني",
+                    "portion": "100 جم",
+                    "cal": 111,
+                    "p": 5,
+                    "c": 13,
+                    "f": 4,
+                    "notes": "تقدير لوصفة معتادة؛ يختلف حسب اللبن والخبز والصلصة. المصدر: Me Nutrition."
+          },
+          {
+                    "id": "ye_foul",
+                    "title": "فول يمني مطبوخ",
+                    "portion": "100 جم",
+                    "cal": 105,
+                    "p": 7,
+                    "c": 15,
+                    "f": 1,
+                    "notes": "تقدير لوصفة معتادة؛ لا يشمل إضافات الزيت أو الخبز. المصدر: Me Nutrition."
+          }
+
         ];
 
         const MEAL_SLOTS = [
@@ -1803,6 +1947,10 @@
             try {
                 const sFoods = localStorage.getItem(FOODS_KEY);
                 foodsDB = sFoods ? JSON.parse(sFoods) : [...DEFAULT_FOODS];
+                // Add newly shipped foods without overwriting user-created foods or patient data.
+                const knownFoodIds = new Set(foodsDB.map(food => food.id));
+                const newDefaultFoods = DEFAULT_FOODS.filter(food => !knownFoodIds.has(food.id));
+                if (newDefaultFoods.length) { foodsDB.push(...newDefaultFoods); localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB)); }
             } catch (_) { foodsDB = [...DEFAULT_FOODS]; }
 
             try {
@@ -2789,32 +2937,31 @@
             const q = (document.getElementById('food-exchange-search')?.value || '').trim().toLowerCase();
             const host = document.getElementById('food-exchange-groups');
             if (!host) return;
+            const groupIcons = {starches:'wheat',fruits:'apple',other_carbs:'candy',vegetables:'carrot',milk_nonfat:'milk',milk_lowfat:'milk',milk_whole:'milk',meat_very_lean:'fish',meat_lean:'beef',meat_medium:'beef',meat_high:'beef',fats:'droplets'};
             const filtered = FOOD_EXCHANGE_DB.map(group => ({
                 ...group,
                 items: group.items.filter(item => !q || group.name.toLowerCase().includes(q) ||
                     item[0].toLowerCase().includes(q) || item[1].toLowerCase().includes(q))
             })).filter(group => group.items.length);
             host.innerHTML = filtered.map(group => `
-                <article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkbg-800/70 p-3 space-y-2">
-                    <div class="flex items-center justify-between gap-2">
-                        <h4 class="font-black text-sm text-slate-900 dark:text-white">${group.name}</h4>
-                        <span class="text-xs font-black text-brand-600 dark:text-brand-400">${group.cal == null ? 'الطاقة غير محددة' : group.cal + ' سعرة / حصة'}</span>
+                <article class="na-exchange-card">
+                    <div class="na-exchange-head">
+                        <span class="na-exchange-icon"><i data-lucide="${groupIcons[group.id] || 'utensils'}"></i></span>
+                        <div class="min-w-0 flex-1"><h4>${group.name}</h4><p>${group.cal == null ? 'بيانات الحصة قيد الاستكمال' : group.cal + ' سعرة للحصة'}</p></div>
+                        <span class="na-exchange-count">${group.items.length} بديل</span>
                     </div>
-                    <div class="grid grid-cols-3 gap-1 text-[10px] text-center font-bold">
-                        <span class="rounded-lg bg-white dark:bg-darkbg-900 p-1">كارب: ${group.carbs ?? 'غير محدد'}</span>
-                        <span class="rounded-lg bg-white dark:bg-darkbg-900 p-1">بروتين: ${group.protein ?? 'غير محدد'}</span>
-                        <span class="rounded-lg bg-white dark:bg-darkbg-900 p-1">دهون: ${group.fat ?? 'غير محدد'}</span>
+                    <div class="na-exchange-macros">
+                        <span><b>${group.carbs ?? '—'}</b><small>كارب جم</small></span>
+                        <span><b>${group.protein ?? '—'}</b><small>بروتين جم</small></span>
+                        <span><b>${group.fat ?? '—'}</b><small>دهون جم</small></span>
                     </div>
-                    <div class="divide-y divide-slate-200 dark:divide-slate-700">
-                        ${group.items.map(item => `
-                            <div class="flex items-center justify-between gap-3 py-2 text-xs">
-                                <span class="font-bold text-slate-800 dark:text-slate-100">${item[0]}</span>
-                                <span class="text-slate-500 text-left shrink-0">${item[1]}</span>
-                            </div>
-                        `).join('')}
+                    <div class="na-exchange-table">
+                        <div class="na-exchange-row na-exchange-label"><span>البديل الغذائي</span><span>الحصة</span></div>
+                        ${group.items.map(item => `<div class="na-exchange-row"><span>${item[0]}</span><b>${item[1]}</b></div>`).join('')}
                     </div>
                 </article>
             `).join('') || '<p class="col-span-full text-center text-xs text-slate-500 p-5">لا توجد بدائل مطابقة للبحث.</p>';
+            if (window.lucide) lucide.createIcons();
         }
 
         function handleAddCustomFoodToDB(e) {
@@ -3078,27 +3225,22 @@
             const patients=patientId?clinicDB.patients.filter(patient=>patient.id===patientId):clinicDB.patients;
             if(!patients.length){showToast('لا توجد سجلات لتصديرها');return;}
             const area=document.getElementById('print-area');
-            const sup=escapeReportHtml(getUserDisplayTitle(userProfile));
+            const sup=escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
+            const exportDate=new Date().toLocaleDateString('ar');
             const sections=patients.map(patient=>{
                 const visits=Array.isArray(patient.visits)?patient.visits:[];
                 const rows=visits.map(visit=>'<tr><td>'+escapeReportHtml(visit.date)+'</td><td>'+escapeReportHtml(visit.weight)+' كجم</td><td>'+
-                    escapeReportHtml(visit.bmi)+'</td><td>'+escapeReportHtml(visit.calories)+'</td><td>'+escapeReportHtml(visit.fluidsLiters??'تحديد فردي')+
+                    escapeReportHtml(visit.bmi)+'</td><td>'+escapeReportHtml(visit.calories)+'</td><td>'+escapeReportHtml(visit.fluidsLiters??'—')+
                     '</td><td>'+escapeReportHtml(visit.macros&&visit.macros.pG)+' / '+escapeReportHtml(visit.macros&&visit.macros.cG)+' / '+escapeReportHtml(visit.macros&&visit.macros.fG)+
                     ' جم</td><td>'+escapeReportHtml((visit.diseases||[]).join('، '))+'</td></tr>').join('');
-                return '<section class="na-print-patient"><h2>المريض: '+escapeReportHtml(patient.name)+'</h2><p>الجنس: '+
+                return '<section class="na-print-patient"><h2>ملف الحالة: '+escapeReportHtml(patient.name)+'</h2><p>الجنس: '+
                     escapeReportHtml(patient.gender==='female'?'أنثى':'ذكر')+' | العمر: '+escapeReportHtml(patient.age)+' '+
                     escapeReportHtml(patient.ageUnit==='months'?'شهر':'سنة')+' | الطول: '+escapeReportHtml(patient.height)+' سم</p>'+
-                    '<table><thead><tr><th>التاريخ</th><th>الوزن</th><th>BMI</th><th>السعرات</th><th>السوائل</th><th>الماكروز (P/C/F)</th><th>الأمراض</th></tr></thead><tbody>'+
-                    rows+'</tbody></table></section>';
+                    '<table><thead><tr><th>التاريخ</th><th>الوزن</th><th>BMI</th><th>السعرات</th><th>السوائل (لتر)</th><th>الماكروز P/C/F</th><th>الأمراض</th></tr></thead><tbody>'+
+                    (rows||'<tr><td colspan="7">لا توجد زيارات مسجلة</td></tr>')+'</tbody></table></section>';
             }).join('');
-            area.innerHTML='<div class="na-print-report" dir="rtl"><style>'+
-                '.na-print-report{font-family:Cairo,Arial,sans-serif;color:#111827;direction:rtl}.na-print-report h1{font-size:22px;margin:0 0 8px}'+
-                '.na-print-report h2{font-size:17px;margin:18px 0 7px;border-bottom:1px solid #cbd5e1;padding-bottom:5px}'+
-                '.na-print-report p,.na-print-report td,.na-print-report th{font-size:11px;line-height:1.7}'+
-                '.na-print-report table{width:100%;border-collapse:collapse;margin:8px 0 18px}.na-print-report th,.na-print-report td{border:1px solid #cbd5e1;padding:6px;text-align:right;vertical-align:top}'+
-                '.na-print-report th{background:#f1f5f9}.na-print-patient{page-break-after:always;break-after:page}@page{size:A4;margin:14mm}'+
-                '</style><h1>NutriAssist — سجل المرضى</h1><p>إعداد: <strong>'+sup+'</strong> | تاريخ التصدير: '+
-                new Date().toLocaleDateString('ar')+'</p>'+sections+'</div>';
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist | منصة التغذية العلاجية والسريرية</div><h1>التقرير السريري التغذوي</h1><p>إعداد وإشراف: <strong>'+sup+'</strong></p><p>تاريخ إصدار التقرير: '+exportDate+'</p><p>عدد الملفات: '+patients.length+'</p></div>'+sections+
+                '<div class="na-report-sign">توقيع الأخصائي: '+sup+'<br><span style="font-weight:400">NutriAssist</span></div><div class="na-report-footer">هذا التقرير مُنشأ من البيانات المدخلة في التطبيق؛ يجب مراجعته واعتماده من الأخصائي قبل استخدامه سريرياً.</div></div>';
             printNutriAssistPDF(patientId?'NutriAssist-Patient-Record':'NutriAssist-Patient-Records');
         }
 
@@ -3116,15 +3258,13 @@
 
         function exportPlanToPDF() {
             const area = document.getElementById('print-area');
-            const sup = getUserDisplayTitle(userProfile);
-            area.innerHTML = `
-                <div style="font-family:'Cairo',sans-serif;direction:rtl;">
-                    <h2>NutriAssist — التقرير الغذائي</h2>
-                    <p>إشراف: <strong>${sup}</strong> | المريض: <strong>${consult.name || '-'}</strong> | السعرات: <strong>${consult.calories} سعرة</strong></p>
-                    <hr/>
-                    ${MEAL_SLOTS.map(s => `<h4>${s.label}</h4><ul>${(consult.meals[s.id] || []).map(i => `<li>${i.title} (${i.cal} سعرة)</li>`).join('') || '<li>-</li>'}</ul>`).join('')}
-                </div>
-            `;
+            const sup = escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
+            const patient = escapeReportHtml(consult.name || 'غير محدد');
+            const totals = consult.meals;
+            area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist | منصة التغذية العلاجية والسريرية</div><h1>الخطة الغذائية اليومية</h1><p>الأخصائي: <strong>'+sup+'</strong></p><p>الحالة: <strong>'+patient+'</strong> | السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p></div>'+
+                MEAL_SLOTS.map(slot=>'<h2>'+slot.label+'</h2><table><thead><tr><th>الصنف</th><th>السعرات</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>'+
+                    ((totals[slot.id]||[]).map(item=>'<tr><td>'+escapeReportHtml(item.title)+'</td><td>'+item.cal+'</td><td>'+item.p+'</td><td>'+item.c+'</td><td>'+item.f+'</td></tr>').join('')||'<tr><td colspan="5">لم تتم إضافة أصناف</td></tr>')+'</tbody></table>').join('')+
+                '<div class="na-report-sign">توقيع الأخصائي: '+sup+'</div><div class="na-report-footer">تقديرات غذائية مبنية على بيانات الأصناف المدخلة؛ تُراجع الخطة سريرياً قبل اعتمادها.</div></div>';
             printNutriAssistPDF('NutriAssist-Diet-Plan');
         }
 
