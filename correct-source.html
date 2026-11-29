@@ -604,7 +604,8 @@
                         <h2 class="text-sm font-black text-slate-900 dark:text-white">الحالات المسجلة</h2>
                         <div class="flex flex-wrap gap-2">
                             <button type="button" onclick="saveBackupToDevice()" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-[11px] font-extrabold">نسخ احتياطي</button>
-                            <button type="button" onclick="restoreBackupFromDevice()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">استعادة نسخة</button>
+                            <button type="button" onclick="restoreBackupFromDevice()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">استعادة ملف</button>
+                            <button type="button" onclick="restoreAutomaticBackup()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">استعادة النسخة الداخلية</button>
                             <button type="button" onclick="exportPatientRecordsToPDF()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-[11px] font-extrabold">تصدير السجلات PDF</button>
                         </div>
                         <div class="relative w-52>
@@ -1809,6 +1810,9 @@
                 if (sUser) userProfile = JSON.parse(sUser);
             } catch (_) { userProfile = null; }
 
+            // Create/refresh the private on-device backup after stored data is loaded.
+            saveAutomaticBackup();
+
             // Grandfather the already-installed owner's existing profile once, without touching patient/account data.
             if (userProfile && userProfile.name && !localStorage.getItem(LICENSE_STATE_KEY)) {
                 localStorage.setItem(LICENSE_STATE_KEY, 'grandfathered');
@@ -3012,6 +3016,22 @@
                 await plugin.saveAutoBackup({contentBase64:utf8ToBase64(JSON.stringify(buildNutriAssistBackup()))});
                 return true;
             } catch(error) { console.warn('Automatic backup failed',error); return false; }
+        }
+        async function restoreAutomaticBackup() {
+            try {
+                const plugin=NUTRIASSIST_FILES_PLUGIN();
+                if(!plugin||typeof plugin.readAutoBackup!=='function'){showToast('النسخ الداخلية تحتاج إلى نسخة Android المحدثة');return;}
+                const result=await plugin.readAutoBackup();
+                if(!result||!result.found||!result.contentBase64){showToast('لا توجد نسخة تلقائية محفوظة على هذا الجهاز');return;}
+                const backup=JSON.parse(base64ToUtf8(result.contentBase64));
+                if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||backup.version!==1||!backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods))throw Error('النسخة الداخلية غير صالحة');
+                if(!confirm('ستُستبدل السجلات وقاعدة الأغذية الحالية بالنسخة الداخلية المحفوظة. هل تريد المتابعة؟'))return;
+                clinicDB=backup.patients;foodsDB=backup.foods;
+                if(backup.profile&&typeof backup.profile==='object')userProfile=backup.profile;
+                localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
+                if(userProfile)localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+                await saveAutomaticBackup();showToast('تمت استعادة النسخة الداخلية');setTimeout(()=>window.location.reload(),700);
+            }catch(error){showToast(error.message||'تعذرت استعادة النسخة الداخلية');}
         }
         async function saveBackupToDevice() {
             try {
