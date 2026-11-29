@@ -600,9 +600,14 @@
 
                 <!-- قائمة المرضى -->
                 <div class="space-y-2.5">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <h2 class="text-sm font-black text-slate-900 dark:text-white">الحالات المسجلة</h2>
-                        <div class="relative w-52">
+                        <div class="flex flex-wrap gap-2">
+                            <button type="button" onclick="saveBackupToDevice()" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-[11px] font-extrabold">نسخ احتياطي</button>
+                            <button type="button" onclick="restoreBackupFromDevice()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">استعادة نسخة</button>
+                            <button type="button" onclick="exportPatientRecordsToPDF()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-[11px] font-extrabold">تصدير السجلات PDF</button>
+                        </div>
+                        <div class="relative w-52>
                             <input type="text" id="patient-search" oninput="renderPatients()" placeholder="بحث بالاسم..." class="w-full pr-8 pl-3 py-1.5 text-xs font-semibold bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-500">
                             <i data-lucide="search" class="w-3.5 h-3.5 text-slate-400 absolute right-2.5 top-2"></i>
                         </div>
@@ -862,7 +867,7 @@
                                 <input type="number" id="out-calories-input" oninput="onCaloriesManualEdit()" class="w-24 text-lg font-black bg-white/15 border border-white/30 rounded-xl px-2 py-0.5 text-white focus:outline-none">
                                 <span class="text-xs font-bold">سعرة</span>
                             </div>
-                            <span class="text-[10px] text-brand-100 mt-1">REE/تقدير أساسي: <strong id="out-bmr">0</strong> سعرة</span>
+                            <span id="out-bmr-label" class="text-[10px] text-brand-100 mt-1">معدل الأيض الأساسي (REE): <strong id="out-bmr">0</strong> سعرة</span>
                         </div>
                     </div>
 
@@ -1173,6 +1178,7 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="p-followup-btn" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
+                            <button type="button" onclick="exportPatientRecordsToPDF(consult.patientId)" class="bg-rose-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تصدير PDF</button>
                             <button type="button" onclick="deletePatient(consult.patientId)" class="bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold px-4 py-2.5 rounded-xl">حذف ملف المريض</button>
                         </div>
                     </div>
@@ -1468,9 +1474,9 @@
             who_fao: { name: 'WHO / FAO / UNU', ref: 'WHO TRS 724', hint: 'معتمدة للأطفال والمراهقين والبالغين.' },
             schofield: { name: 'Schofield Equation', ref: 'ESPGHAN Pediatric', hint: 'معتمدة للأطفال والمراهقين (0-18 سنة).' },
             owen: { name: 'Owen Equation', ref: 'Krause 16th Ed.', hint: 'تقدير RMR للبالغين.' },
-            kcal_25: { name: '25 kcal/kg', ref: 'ESPEN Guidelines', hint: 'إنقاص وزن تدريجي أو قلة حركة.' },
-            kcal_30: { name: '30 kcal/kg', ref: 'ESPEN Guidelines', hint: 'تثبيت الوزن والأمراض المزمنة المستقرة.' },
-            kcal_35: { name: '35 kcal/kg', ref: 'ASPEN Guidelines', hint: 'سوء التغذية وزيادة الوزن.' },
+            kcal_25: { name: '25 kcal/kg', ref: 'ESPEN Guidelines', hint: 'تقدير مباشر للطاقة اليومية: 25 × الوزن الحالي. لا يعني تلقائياً وجود عجز حراري أو ضمان إنقاص الوزن؛ يلزم تقييم الاحتياج والهدف.' },
+            kcal_30: { name: '30 kcal/kg', ref: 'ESPEN Guidelines', hint: 'تقدير مباشر للطاقة اليومية: 30 × الوزن الحالي؛ يُفرد حسب الحالة السريرية.' },
+            kcal_35: { name: '35 kcal/kg', ref: 'ASPEN Guidelines', hint: 'تقدير مباشر للطاقة اليومية: 35 × الوزن الحالي؛ لا يُستخدم تلقائياً دون تقييم الحالة.' },
             curreri: { name: 'Curreri Equation', ref: 'Curreri et al. — Burn energy estimate', hint: 'للبالغين المصابين بالحروق: 25 × الوزن (كجم) + 40 × نسبة TBSA المحروقة (%). يلزم إدخال النسبة الفعلية.' },
             ireton: { name: 'Ireton-Jones (2002 revised)', ref: 'Ireton-Jones & Jones, Nutr Clin Pract. 2002', hint: 'اختر نمط التنفس وأدخل وجود الرضح/الحروق؛ معادلة تقديرية لمرضى مختارين في العناية الحرجة.' }
         };
@@ -2551,12 +2557,17 @@
                 return;
             }
             consult.bmr = Math.round(rawBMR);
+            const isDirectKcal = ['kcal_25', 'kcal_30', 'kcal_35', 'curreri', 'ireton'].includes(eqKey);
+            const bmrLabel = document.getElementById('out-bmr-label');
+            if (bmrLabel) {
+                const label = isDirectKcal
+                    ? (['kcal_25', 'kcal_30', 'kcal_35'].includes(eqKey) ? 'تقدير الطاقة اليومية حسب الوزن:' : 'تقدير الطاقة للمعادلة الخاصة:')
+                    : 'معدل الأيض الأساسي (REE):';
+                bmrLabel.innerHTML = label + ' <strong id="out-bmr">' + consult.bmr + '</strong> سعرة';
+            }
             const bmrOutput = document.getElementById('out-bmr');
             animateNumberValue(bmrOutput, consult.bmr, 0, 650);
-            // The calculation result is authoritative immediately; animation is visual only.
             if (bmrOutput) bmrOutput.dataset.calculatedValue = String(consult.bmr);
-
-            const isDirectKcal = ['kcal_25', 'kcal_30', 'kcal_35', 'curreri', 'ireton'].includes(eqKey);
             let tee = isDirectKcal ? consult.bmr : Math.round(consult.bmr * activity);
 
             let maternalNote = '';
@@ -2641,12 +2652,13 @@
 
             const meta = EQUATIONS_META[eqKey];
             document.getElementById('exp-ref-source').textContent = `${meta.name} (${meta.ref})`;
-            document.getElementById('exp-steps-math').innerHTML = `
-                التقدير الأساسي حسب المعادلة = ${consult.bmr} سعرة/يوم<br>
-                الاحتياج الكلي (TEE) = ${tee} سعرة/يوم<br>
-                التعديل العلاجي الآلي حسب المرض = ${totalCalMod} سعرة (لا يُطبّق تعديل مرضي تلقائي)<br>
-                الهدف النهائي = ${consult.calories} سعرة/يوم
-            `;
+            const energySteps = isDirectKcal
+                ? 'تقدير الطاقة المباشر حسب المعادلة (' + meta.name + ') = ' + consult.bmr + ' سعرة/يوم<br>معامل النشاط: لا يُضاف إلى هذه المعادلة المباشرة لتجنب الضرب المزدوج.<br>الاحتياج اليومي التقديري (TEE) = ' + tee + ' سعرة/يوم<br>'
+                : 'معدل الأيض الأساسي/الراحة (REE) حسب المعادلة = ' + consult.bmr + ' سعرة/يوم<br>معامل النشاط = ' + activity + '<br>الاحتياج اليومي التقديري (TEE) = ' + tee + ' سعرة/يوم<br>';
+            document.getElementById('exp-steps-math').innerHTML = energySteps +
+                'التعديل العلاجي الآلي حسب المرض = ' + totalCalMod + ' سعرة (لا يُطبّق تعديل مرضي تلقائي)<br>' +
+                'الهدف النهائي = ' + consult.calories + ' سعرة/يوم' +
+                (['kcal_25','kcal_30','kcal_35'].includes(eqKey) ? '<br><strong>تنبيه:</strong> تقدير kcal/kg ليس حساباً لمعدل الأيض الأساسي ولا يثبت وحده أن السعرات تحقق إنقاص الوزن؛ قارن الهدف باحتياج الصيانة وحدد العجز بصورة فردية.' : '');
 
             const compareKeys = ageYears < 18 ? ['who_fao', 'schofield'] : ['mifflin', 'harris_rev', 'who_fao', 'schofield', 'owen'];
             document.getElementById('equations-comparison-list').innerHTML = compareKeys.map(k => {
@@ -2970,9 +2982,104 @@
                 p.visits.push(visit);
             }
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
+            saveAutomaticBackup();
             updateKPIs();
             showToast('تم حفظ ملف المريض');
             viewPatientProfile(p.id);
+        }
+
+
+        const NUTRIASSIST_FILES_PLUGIN = () => window.Capacitor?.Plugins?.NutriAssistFiles;
+        function utf8ToBase64(text) {
+            const bytes = new TextEncoder().encode(String(text));
+            let binary = '';
+            bytes.forEach(byte => binary += String.fromCharCode(byte));
+            return btoa(binary);
+        }
+        function base64ToUtf8(value) {
+            const bytes = Uint8Array.from(atob(value), ch => ch.charCodeAt(0));
+            return new TextDecoder().decode(bytes);
+        }
+        function buildNutriAssistBackup() {
+            return {app:'NutriAssist',format:'nutriassist-backup',version:1,createdAt:new Date().toISOString(),
+                patients:clinicDB,foods:foodsDB,profile:userProfile,
+                theme:localStorage.getItem(THEME_KEY)||'light',accent:localStorage.getItem(ACCENT_KEY)||'emerald'};
+        }
+        async function saveAutomaticBackup() {
+            try {
+                const plugin=NUTRIASSIST_FILES_PLUGIN();
+                if(!plugin || typeof plugin.saveAutoBackup!=='function') return false;
+                await plugin.saveAutoBackup({contentBase64:utf8ToBase64(JSON.stringify(buildNutriAssistBackup()))});
+                return true;
+            } catch(error) { console.warn('Automatic backup failed',error); return false; }
+        }
+        async function saveBackupToDevice() {
+            try {
+                const plugin=NUTRIASSIST_FILES_PLUGIN();
+                if(!plugin || typeof plugin.saveBackupFile!=='function') { showToast('ميزة حفظ الملفات تحتاج إلى نسخة Android المحدثة'); return; }
+                const date=new Date().toISOString().slice(0,10);
+                const result=await plugin.saveBackupFile({fileName:'NutriAssist-Backup-'+date+'.json',contentBase64:utf8ToBase64(JSON.stringify(buildNutriAssistBackup(),null,2))});
+                await saveAutomaticBackup();
+                showToast(result&&result.saved?'تم حفظ النسخة الاحتياطية في الملفات':'اكتمل اختيار مكان الحفظ');
+            } catch(error) { showToast(error.message||'تعذر حفظ النسخة الاحتياطية'); }
+        }
+        async function restoreBackupFromDevice() {
+            try {
+                const plugin=NUTRIASSIST_FILES_PLUGIN();
+                if(!plugin || typeof plugin.openBackupFile!=='function') { showToast('ميزة استعادة الملفات تحتاج إلى نسخة Android المحدثة'); return; }
+                const result=await plugin.openBackupFile();
+                if(!result || !result.contentBase64) return;
+                const backup=JSON.parse(base64ToUtf8(result.contentBase64));
+                if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||backup.version!==1||
+                    !backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods)) throw new Error('ملف النسخة الاحتياطية غير صالح أو غير مدعوم');
+                if(!confirm('ستُستبدل سجلات المرضى وقاعدة الأغذية الحالية بمحتويات النسخة الاحتياطية. هل تريد المتابعة؟')) return;
+                clinicDB=backup.patients; foodsDB=backup.foods;
+                if(backup.profile&&typeof backup.profile==='object') userProfile=backup.profile;
+                localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
+                localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
+                if(userProfile) localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+                if(backup.theme==='dark'||backup.theme==='light') localStorage.setItem(THEME_KEY,backup.theme);
+                if(['emerald','blue','teal','indigo'].includes(backup.accent)) localStorage.setItem(ACCENT_KEY,backup.accent);
+                await saveAutomaticBackup(); showToast('تمت استعادة النسخة الاحتياطية');
+                setTimeout(()=>window.location.reload(),700);
+            } catch(error) { showToast(error.message||'تعذرت استعادة النسخة الاحتياطية'); }
+        }
+        function escapeReportHtml(value) {
+            return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+        async function printNutriAssistPDF(jobName) {
+            try {
+                const plugin=NUTRIASSIST_FILES_PLUGIN();
+                if(plugin&&typeof plugin.printCurrentPage==='function') await plugin.printCurrentPage({jobName:jobName||'NutriAssist'});
+                else window.print();
+            } catch(error) { showToast(error.message||'تعذر فتح نافذة حفظ PDF'); }
+        }
+        function exportPatientRecordsToPDF(patientId=null) {
+            const patients=patientId?clinicDB.patients.filter(patient=>patient.id===patientId):clinicDB.patients;
+            if(!patients.length){showToast('لا توجد سجلات لتصديرها');return;}
+            const area=document.getElementById('print-area');
+            const sup=escapeReportHtml(getUserDisplayTitle(userProfile));
+            const sections=patients.map(patient=>{
+                const visits=Array.isArray(patient.visits)?patient.visits:[];
+                const rows=visits.map(visit=>'<tr><td>'+escapeReportHtml(visit.date)+'</td><td>'+escapeReportHtml(visit.weight)+' كجم</td><td>'+
+                    escapeReportHtml(visit.bmi)+'</td><td>'+escapeReportHtml(visit.calories)+'</td><td>'+escapeReportHtml(visit.fluidsLiters??'تحديد فردي')+
+                    '</td><td>'+escapeReportHtml(visit.macros&&visit.macros.pG)+' / '+escapeReportHtml(visit.macros&&visit.macros.cG)+' / '+escapeReportHtml(visit.macros&&visit.macros.fG)+
+                    ' جم</td><td>'+escapeReportHtml((visit.diseases||[]).join('، '))+'</td></tr>').join('');
+                return '<section class="na-print-patient"><h2>المريض: '+escapeReportHtml(patient.name)+'</h2><p>الجنس: '+
+                    escapeReportHtml(patient.gender==='female'?'أنثى':'ذكر')+' | العمر: '+escapeReportHtml(patient.age)+' '+
+                    escapeReportHtml(patient.ageUnit==='months'?'شهر':'سنة')+' | الطول: '+escapeReportHtml(patient.height)+' سم</p>'+
+                    '<table><thead><tr><th>التاريخ</th><th>الوزن</th><th>BMI</th><th>السعرات</th><th>السوائل</th><th>الماكروز (P/C/F)</th><th>الأمراض</th></tr></thead><tbody>'+
+                    rows+'</tbody></table></section>';
+            }).join('');
+            area.innerHTML='<div class="na-print-report" dir="rtl"><style>'+
+                '.na-print-report{font-family:Cairo,Arial,sans-serif;color:#111827;direction:rtl}.na-print-report h1{font-size:22px;margin:0 0 8px}'+
+                '.na-print-report h2{font-size:17px;margin:18px 0 7px;border-bottom:1px solid #cbd5e1;padding-bottom:5px}'+
+                '.na-print-report p,.na-print-report td,.na-print-report th{font-size:11px;line-height:1.7}'+
+                '.na-print-report table{width:100%;border-collapse:collapse;margin:8px 0 18px}.na-print-report th,.na-print-report td{border:1px solid #cbd5e1;padding:6px;text-align:right;vertical-align:top}'+
+                '.na-print-report th{background:#f1f5f9}.na-print-patient{page-break-after:always;break-after:page}@page{size:A4;margin:14mm}'+
+                '</style><h1>NutriAssist — سجل المرضى</h1><p>إعداد: <strong>'+sup+'</strong> | تاريخ التصدير: '+
+                new Date().toLocaleDateString('ar')+'</p>'+sections+'</div>';
+            printNutriAssistPDF(patientId?'NutriAssist-Patient-Record':'NutriAssist-Patient-Records');
         }
 
         function copyPlanForWhatsApp() {
@@ -2998,7 +3105,7 @@
                     ${MEAL_SLOTS.map(s => `<h4>${s.label}</h4><ul>${(consult.meals[s.id] || []).map(i => `<li>${i.title} (${i.cal} سعرة)</li>`).join('') || '<li>-</li>'}</ul>`).join('')}
                 </div>
             `;
-            window.print();
+            printNutriAssistPDF('NutriAssist-Diet-Plan');
         }
 
         // =====================================================================
@@ -3085,6 +3192,7 @@
 
             clinicDB.patients = clinicDB.patients.filter(item => item.id !== id);
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
+            saveAutomaticBackup();
             if (consult.patientId === id) consult.patientId = null;
             updateKPIs();
             renderPatients();
