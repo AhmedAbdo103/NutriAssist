@@ -46,6 +46,19 @@ jobs:
           fi
           test -s ~/.android/debug.keystore
 
+      - name: Set Android app version
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/build.gradle")
+          s = p.read_text()
+          s = s.replace("versionCode 1", "versionCode 2", 1)
+          s = s.replace('versionName "1.0"', 'versionName "1.1.0"', 1)
+          p.write_text(s)
+          if "versionCode 2" not in s or 'versionName "1.1.0"' not in s:
+              raise SystemExit("Could not set Android versionCode/versionName")
+          PY
+
       - name: Generate Android launcher icons
         run: |
           python3 -m pip install --quiet pillow
