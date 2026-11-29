@@ -30,6 +30,22 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Restore stable Android debug signing key
+        uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: nutriassist-debug-signing-v1
+
+      - name: Prepare stable Android debug signing key
+        run: |
+          mkdir -p ~/.android
+          if [ -n "${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}" ]; then
+            echo "${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}" | base64 --decode > ~/.android/debug.keystore
+          elif [ ! -s ~/.android/debug.keystore ]; then
+            keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NutriAssist Android,O=NutriAssist,C=YE"
+          fi
+          test -s ~/.android/debug.keystore
+
       - name: Generate Android launcher icons
         run: |
           python3 -m pip install --quiet pillow
@@ -175,11 +191,94 @@ jobs:
           public class MainActivity extends BridgeActivity {
               @Override public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(DeviceIdentityPlugin.class);
+                  registerPlugin(NutriAssistFilesPlugin.class);
                   super.onCreate(savedInstanceState);
               }
           }
           JAVA
 
+      - name: Add NutriAssist backup and PDF plugin
+        run: |
+          cat > android/app/src/main/java/com/nutriassist/app/NutriAssistFilesPlugin.java <<'JAVA'
+          package com.nutriassist.app;
+          import android.app.Activity;
+          import android.content.Intent;
+          import android.net.Uri;
+          import android.print.PrintManager;
+          import android.print.PrintAttributes;
+          import android.webkit.WebView;
+          import android.util.Base64;
+          import com.getcapacitor.*;
+          import com.getcapacitor.annotation.*;
+          import java.io.*;
+
+          @CapacitorPlugin(name = "NutriAssistFiles")
+          public class NutriAssistFilesPlugin extends Plugin {
+              private static final String AUTO_BACKUP = "nutriassist-auto-backup-v1.json";
+              @PluginMethod public void saveAutoBackup(PluginCall call) {
+                  try {
+                      String encoded=call.getString("contentBase64");
+                      if(encoded==null||encoded.length()>40000000){call.reject("حجم النسخة غير صالح");return;}
+                      byte[] data=Base64.decode(encoded,Base64.DEFAULT);
+                      File target=new File(getContext().getFilesDir(),AUTO_BACKUP),temp=new File(getContext().getFilesDir(),AUTO_BACKUP+".tmp");
+                      try(FileOutputStream out=new FileOutputStream(temp)){out.write(data);out.getFD().sync();}
+                      if(target.exists()&&!target.delete())throw new IOException("تعذر استبدال النسخة السابقة");
+                      if(!temp.renameTo(target))throw new IOException("تعذر تثبيت النسخة الجديدة");
+                      JSObject r=new JSObject();r.put("saved",true);call.resolve(r);
+                  }catch(Exception e){call.reject("تعذر حفظ النسخة التلقائية",e);}
+              }
+              @PluginMethod public void readAutoBackup(PluginCall call) {
+                  try {
+                      File f=new File(getContext().getFilesDir(),AUTO_BACKUP);
+                      if(!f.exists()){JSObject r=new JSObject();r.put("found",false);call.resolve(r);return;}
+                      if(f.length()>25000000){call.reject("النسخة الداخلية أكبر من الحد المسموح");return;}
+                      byte[] data=new byte[(int)f.length()];
+                      try(FileInputStream in=new FileInputStream(f)){int off=0,n;while(off<data.length&&(n=in.read(data,off,data.length-off))>0)off+=n;}
+                      JSObject r=new JSObject();r.put("found",true);r.put("contentBase64",Base64.encodeToString(data,Base64.NO_WRAP));call.resolve(r);
+                  }catch(Exception e){call.reject("تعذرت قراءة النسخة الداخلية",e);}
+              }
+              @PluginMethod public void saveBackupFile(PluginCall call) {
+                  String encoded=call.getString("contentBase64");if(encoded==null||encoded.length()>40000000){call.reject("محتوى النسخة غير صالح");return;}
+                  Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("application/json");
+                  String name=call.getString("fileName");i.putExtra(Intent.EXTRA_TITLE,name==null?"NutriAssist-Backup.json":name);
+                  startActivityForResult(call,i,"handleSaveBackupFile");
+              }
+              @ActivityCallback private void handleSaveBackupFile(PluginCall call,ActivityResult result) {
+                  if(call==null)return;
+                  try {
+                      if(result.getResultCode()!=Activity.RESULT_OK||result.getData()==null||result.getData().getData()==null){call.reject("أُلغي حفظ النسخة");return;}
+                      Uri uri=result.getData().getData();byte[] data=Base64.decode(call.getString("contentBase64"),Base64.DEFAULT);
+                      try(OutputStream out=getContext().getContentResolver().openOutputStream(uri,"w")){if(out==null)throw new IOException("تعذر فتح الملف");out.write(data);out.flush();}
+                      JSObject r=new JSObject();r.put("saved",true);r.put("uri",uri.toString());call.resolve(r);
+                  }catch(Exception e){call.reject("تعذر حفظ ملف النسخة",e);}
+              }
+              @PluginMethod public void openBackupFile(PluginCall call) {
+                  Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("application/json");
+                  startActivityForResult(call,i,"handleOpenBackupFile");
+              }
+              @ActivityCallback private void handleOpenBackupFile(PluginCall call,ActivityResult result) {
+                  if(call==null)return;
+                  try {
+                      if(result.getResultCode()!=Activity.RESULT_OK||result.getData()==null||result.getData().getData()==null){call.reject("لم يتم اختيار ملف");return;}
+                      Uri uri=result.getData().getData();ByteArrayOutputStream buf=new ByteArrayOutputStream();
+                      try(InputStream in=getContext().getContentResolver().openInputStream(uri)){
+                          if(in==null)throw new IOException("تعذر فتح الملف");byte[] chunk=new byte[8192];int n,total=0;
+                          while((n=in.read(chunk))>0){total+=n;if(total>25000000)throw new IOException("حجم الملف أكبر من 25 ميجابايت");buf.write(chunk,0,n);}
+                      }
+                      JSObject r=new JSObject();r.put("contentBase64",Base64.encodeToString(buf.toByteArray(),Base64.NO_WRAP));call.resolve(r);
+                  }catch(Exception e){call.reject("تعذرت قراءة ملف النسخة",e);}
+              }
+              @PluginMethod public void printCurrentPage(PluginCall call) {
+                  try {
+                      String name=call.getString("jobName");if(name==null)name="NutriAssist";
+                      PrintManager pm=(PrintManager)getContext().getSystemService(android.content.Context.PRINT_SERVICE);
+                      WebView web=getBridge().getWebView();if(pm==null||web==null){call.reject("خدمة الطباعة غير متاحة");return;}
+                      pm.print(name,web.createPrintDocumentAdapter(name),new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setMinMargins(PrintAttributes.Margins.NO_MARGINS).build());
+                      JSObject r=new JSObject();r.put("opened",true);call.resolve(r);
+                  }catch(Exception e){call.reject("تعذر فتح حفظ PDF",e);}
+              }
+          }
+          JAVA
       - name: Sync web app
         run: npx cap sync android
 
