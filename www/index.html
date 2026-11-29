@@ -289,7 +289,11 @@
                 <div><h1 class="text-xl font-black font-en text-slate-900 dark:text-white">NutriAssist</h1><p class="text-xs font-bold text-slate-500 dark:text-slate-400">تفعيل النسخة الأصلية</p></div>
             </div>
             <div class="rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
-                هذا الجهاز يحتاج إلى تفعيل مرة واحدة. أرسل معرّف جهازك ومفتاحه العام إلى م/ أحمد عبده على الرقم 777076608 لاستلام كود التفعيل الخاص بجهازك.
+                هذا الجهاز يحتاج إلى تفعيل مرة واحدة. أرسل معرّف جهازك ومفتاحه العام إلى م/ أحمد عبده لاستلام كود التفعيل الخاص بجهازك.
+                <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20NutriAssist.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D9%85%D8%B9%D8%B1%D9%91%D9%81%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D9%88%D8%A7%D9%84%D9%85%D9%81%D8%AA%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85." target="_blank" rel="noopener" class="mt-3 w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb85a] text-white font-black flex items-center justify-center gap-2 shadow-md">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    تواصل عبر واتساب — 777076608
+                </a>
             </div>
             <div class="space-y-2">
                 <label class="block text-xs font-extrabold text-slate-600 dark:text-slate-300">معرّف الجهاز</label>
@@ -3228,11 +3232,23 @@
             return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
         async function printNutriAssistPDF(jobName) {
+            const plugin = NUTRIASSIST_FILES_PLUGIN();
+            if (plugin && typeof plugin.printCurrentPage === 'function') {
+                try {
+                    await plugin.printCurrentPage({ jobName: jobName || 'NutriAssist' });
+                    return true;
+                } catch (nativeError) {
+                    console.warn('Native PDF print failed; using browser print fallback.', nativeError);
+                }
+            }
             try {
-                const plugin=NUTRIASSIST_FILES_PLUGIN();
-                if(plugin&&typeof plugin.printCurrentPage==='function') await plugin.printCurrentPage({jobName:jobName||'NutriAssist'});
-                else window.print();
-            } catch(error) { showToast(error.message||'تعذر فتح نافذة حفظ PDF'); }
+                window.print();
+                return true;
+            } catch (printError) {
+                console.error('PDF print failed', printError);
+                showToast('تعذر إنشاء PDF. تحقق من خدمة الطباعة في الجهاز ثم أعد المحاولة.');
+                return false;
+            }
         }
         function exportPatientRecordsToPDF(patientId=null) {
             const patients=patientId?clinicDB.patients.filter(patient=>patient.id===patientId):clinicDB.patients;
