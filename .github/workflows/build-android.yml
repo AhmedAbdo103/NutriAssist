@@ -228,6 +228,12 @@ jobs:
           import android.net.Uri;
           import android.print.PrintManager;
           import android.print.PrintAttributes;
+          import android.print.PrintDocumentAdapter;
+          import android.print.PrintDocumentInfo;
+          import android.print.PageRange;
+          import android.os.CancellationSignal;
+          import android.os.Bundle;
+          import android.os.ParcelFileDescriptor;
           import android.webkit.WebView;
           import android.view.ViewGroup;
           import android.util.Base64;
@@ -308,6 +314,7 @@ jobs:
                           if(root==null)throw new IllegalStateException("تعذر الوصول إلى نافذة التطبيق");
                           root.addView(printView,new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT));
                           final boolean[] submitted={false};
+                          final Runnable cleanup=()->{try{if(printView.getParent() instanceof ViewGroup)((ViewGroup)printView.getParent()).removeView(printView);printView.stopLoading();printView.destroy();}catch(Exception ignored){}};
                           printView.setWebViewClient(new android.webkit.WebViewClient(){
                               @Override public void onPageFinished(WebView view,String url){
                                   if(submitted[0])return;
@@ -315,14 +322,21 @@ jobs:
                                   view.postDelayed(()->{
                                       try {
                                           PrintAttributes attrs=new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setMinMargins(new PrintAttributes.Margins(36,36,36,36)).build();
-                                          pm.print(name,view.createPrintDocumentAdapter(name),attrs);
+                                          final PrintDocumentAdapter webAdapter=view.createPrintDocumentAdapter(name);
+                                          PrintDocumentAdapter managedAdapter=new PrintDocumentAdapter(){
+                                              @Override public void onStart(){webAdapter.onStart();}
+                                              @Override public void onLayout(PrintAttributes oldA,PrintAttributes newA,CancellationSignal signal,LayoutResultCallback callback,Bundle extras){webAdapter.onLayout(oldA,newA,signal,callback,extras);}
+                                              @Override public void onWrite(PageRange[] pages,ParcelFileDescriptor destination,CancellationSignal signal,WriteResultCallback callback){webAdapter.onWrite(pages,destination,signal,callback);}
+                                              @Override public void onFinish(){try{webAdapter.onFinish();}finally{view.post(cleanup);}}
+                                          };
+                                          pm.print(name,managedAdapter,attrs);
                                           JSObject result=new JSObject();result.put("opened",true);call.resolve(result);
-                                      }catch(Exception ex){call.reject("تعذر إنشاء مستند الطباعة: "+ex.getMessage(),ex);}
-                                      finally { view.postDelayed(()->{try{if(view.getParent() instanceof ViewGroup)((ViewGroup)view.getParent()).removeView(view);view.destroy();}catch(Exception ignored){}},120000); }
-                                  },700);
+                                          view.postDelayed(cleanup,600000);
+                                      }catch(Exception ex){cleanup.run();call.reject("تعذر إنشاء مستند الطباعة: "+ex.getMessage(),ex);}
+                                  },500);
                               }
                           });
-                          String document="<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>@page{size:A4;margin:12mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff!important;color:#111827!important;font-family:Arial,Tahoma,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.na-print-report{display:block!important;width:100%!important;color:#111827!important}.na-print-report table{width:100%;border-collapse:collapse;page-break-inside:auto}.na-print-report th,.na-print-report td{border:1px solid #cbd5e1;padding:6px;text-align:right;font-size:10pt}.na-print-report tr{page-break-inside:avoid;break-inside:avoid}.na-print-report h1,.na-print-report h2{page-break-after:avoid;break-after:avoid}.na-print-report img{max-width:100%;height:auto}</style></head><body>"+report+"</body></html>";
+                          String document="<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>@page{size:A4;margin:14mm 13mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff!important;color:#172033!important;font-family:'Noto Naskh Arabic',Tahoma,Arial,sans-serif!important;font-size:11pt;line-height:1.8;-webkit-print-color-adjust:exact;print-color-adjust:exact}.na-print-report{display:block!important;width:100%!important;color:#172033!important;font-family:'Noto Naskh Arabic',Tahoma,Arial,sans-serif!important}.na-report-cover{border:1px solid #d5e2df;border-right:5px solid #07866f;border-radius:13px;padding:18px 20px;margin:0 0 18px;background:#f5faf9}.na-report-brand{color:#087f6a;font-family:Arial,sans-serif;font-size:19pt;font-weight:900;letter-spacing:.2px}.na-print-report h1{color:#142c3a;font-size:20pt;font-weight:900;margin:13px 0 8px}.na-print-report h2{color:#087f6a;font-size:14pt;font-weight:900;border-bottom:1px solid #d8e7e2;padding-bottom:6px;margin:18px 0 8px}.na-print-report p{margin:4px 0}.na-print-report table{width:100%;border-collapse:collapse;margin:9px 0 17px;page-break-inside:auto}.na-print-report th{background:#e8f2ef;color:#183b39;font-weight:900}.na-print-report th,.na-print-report td{border:1px solid #d5e0de;padding:7px 6px;text-align:right;font-size:9.5pt}.na-print-report tr{page-break-inside:avoid;break-inside:avoid}.na-print-report h1,.na-print-report h2{page-break-after:avoid;break-after:avoid}.na-print-report img{max-width:100%;height:auto}.na-report-sign{margin-top:30px;border-top:1px solid #cbd8d5;padding-top:10px;color:#174c43;font-weight:700}</style></head><body>"+report+"</body></html>";
                           printView.loadDataWithBaseURL("https://localhost/",document,"text/html","UTF-8",null);
                       }catch(Exception ex){call.reject("تعذر تجهيز صفحة الطباعة: "+ex.getMessage(),ex);}
                   });
