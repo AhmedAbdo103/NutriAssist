@@ -547,7 +547,7 @@
                 </div>
 
                 <!-- الإحصائيات السريعة -->
-                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <div class="stagger-1 card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold text-slate-500">الحالات المسجلة</p>
@@ -572,6 +572,14 @@
                         <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center"><i data-lucide="flask-conical" class="w-4 h-4"></i></div>
                     </div>
 
+                    <div class="stagger-4 card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                        <div><p class="text-[11px] font-bold text-slate-500">الزيارات المسجلة</p><p id="kpi-visits" class="text-xl font-black text-slate-900 dark:text-white mt-0.5">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 flex items-center justify-center"><i data-lucide="calendar-check" class="w-4 h-4"></i></div>
+                    </div>
+                    <div class="stagger-4 card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
+                        <div><p class="text-[11px] font-bold text-slate-500">التحاليل المسجلة</p><p id="kpi-labs" class="text-xl font-black text-slate-900 dark:text-white mt-0.5">0</p></div>
+                        <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 text-amber-600 flex items-center justify-center"><i data-lucide="test-tube" class="w-4 h-4"></i></div>
+                    </div>
                     <div class="stagger-4 card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold text-slate-500">الأغذية</p>
@@ -2594,6 +2602,10 @@
         function updateKPIs() {
             animateNumberValue(document.getElementById('kpi-patients'), clinicDB.patients.length, 0, 450);
             animateNumberValue(document.getElementById('kpi-foods-count'), foodsDB.length, 0, 450);
+            const visits=clinicDB.patients.reduce((n,p)=>n+(Array.isArray(p.visits)?p.visits.length:0),0);
+            const labs=clinicDB.patients.reduce((n,p)=>n+(Array.isArray(p.labs)?p.labs.length:0),0);
+            animateNumberValue(document.getElementById('kpi-visits'),visits,0,450);
+            animateNumberValue(document.getElementById('kpi-labs'),labs,0,450);
         }
 
         // =====================================================================
