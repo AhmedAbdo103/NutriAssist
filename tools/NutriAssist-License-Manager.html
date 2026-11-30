@@ -19,6 +19,17 @@
 <div id="status" class="status"></div>
 <div class="result" id="result"><b>تم إنشاء الترخيص</b><textarea id="licenseCode" readonly></textarea><button class="btn" onclick="copyCode()">نسخ كود التفعيل</button><button class="btn secondary" onclick="downloadCode()">حفظ الترخيص في ملف</button></div>
 </section>
+<section class="card" style="margin-top:18px">
+<h2 style="font-size:17px;margin:0 0 8px">سجل التراخيص الصادرة</h2>
+<p class="intro" style="margin-bottom:12px">يسجل هذا الجهاز محلياً اسم العميل ومعرّف الترخيص والجهاز والمدة وتاريخ الإصدار. لا يتم حفظ كود التفعيل أو المفتاح الخاص في سجل الإدارة.</p>
+<div class="grid" style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px">
+<div style="background:#09251f;border:1px solid #176a59;border-radius:13px;padding:12px"><small style="color:#8faeb4">إجمالي الأكواد</small><div id="licenseCount" style="font-size:24px;font-weight:900">0</div></div>
+<div style="background:#09251f;border:1px solid #176a59;border-radius:13px;padding:12px"><small style="color:#8faeb4">عملاء مسجلون</small><div id="customerCount" style="font-size:24px;font-weight:900">0</div></div>
+<div style="background:#09251f;border:1px solid #176a59;border-radius:13px;padding:12px"><small style="color:#8faeb4">آخر إصدار</small><div id="lastIssued" style="font-size:12px;font-weight:900">—</div></div>
+</div>
+<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn secondary" style="width:auto;flex:1" onclick="exportLicenseHistory()">تصدير سجل الإدارة CSV</button><button class="btn secondary" style="width:auto;flex:1" onclick="clearLicenseHistory()">مسح السجل المحلي</button></div>
+<div id="licenseHistory" style="margin-top:12px;display:grid;gap:8px"></div>
+</section>
 <p class="note">تبدأ مدة الاشتراك من أول تفعيل ناجح على جهاز العميل، وليس من تاريخ إصدار الكود. المدد: 30 أو 90 أو 180 أو 365 يوماً أو مدة مخصصة حتى 36500 يوم، مع خيار مدى الحياة. لا ترسل المفتاح الخاص إلى العملاء ولا ترفعه إلى GitHub؛ احتفظ به في مكان آمن مع نسخة احتياطية.</p>
 </main>
 <script>
@@ -42,10 +53,33 @@ async function generateLicense(){
   const payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel,maxDevices:1,customer:document.getElementById('customer').value.trim(),issuedAt:new Date().toISOString()};
   const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText)));
   const token='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);
-  document.getElementById('licenseCode').value=token;document.getElementById('result').style.display='block';status.textContent='تم إصدار ترخيص '+durationLabel+' بنجاح. تبدأ المدة عند أول تفعيل على جهاز العميل.';
+  document.getElementById('licenseCode').value=token;document.getElementById('result').style.display='block';
+  const history=readLicenseHistory();
+  history.unshift({licenseId:payload.licenseId,customer:payload.customer||'غير مسجل',deviceId:payload.deviceId,durationLabel:payload.durationLabel,issuedAt:payload.issuedAt,licenseType:payload.licenseType});
+  localStorage.setItem('nutriassist_license_issue_history_v1',JSON.stringify(history.slice(0,1000)));
+  renderLicenseHistory();
+  status.textContent='تم إصدار ترخيص '+durationLabel+' بنجاح. تبدأ المدة عند أول تفعيل على جهاز العميل.';
  }catch(e){status.textContent=e.message||'تعذر إصدار الترخيص.'}
  finally{btn.disabled=false}
 }
+function readLicenseHistory(){try{const v=JSON.parse(localStorage.getItem('nutriassist_license_issue_history_v1')||'[]');return Array.isArray(v)?v:[]}catch(e){return[]}}
+function renderLicenseHistory(){
+ const rows=readLicenseHistory(),unique=new Set(rows.map(x=>x.customer).filter(x=>x&&x!=='غير مسجل'));
+ document.getElementById('licenseCount').textContent=rows.length;
+ document.getElementById('customerCount').textContent=unique.size;
+ document.getElementById('lastIssued').textContent=rows[0]?new Date(rows[0].issuedAt).toLocaleDateString('ar'): '—';
+ const box=document.getElementById('licenseHistory');
+ box.innerHTML=rows.length?rows.map(x=>'<div style="border:1px solid #24424d;border-radius:13px;padding:11px;background:#091922"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><b>'+escapeHistory(x.customer)+'</b><small style="color:#8faeb4">'+new Date(x.issuedAt).toLocaleString('ar')+'</small></div><div style="font-size:11px;color:#a9c1c6;margin-top:5px;line-height:1.8">الترخيص: '+escapeHistory(x.licenseId)+'<br>الجهاز: '+escapeHistory(x.deviceId)+'<br>المدة: '+escapeHistory(x.durationLabel)+'</div></div>').join(''):'<p class="note">لا توجد تراخيص مسجلة على هذا الجهاز حتى الآن.</p>';
+}
+function escapeHistory(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function exportLicenseHistory(){
+ const rows=readLicenseHistory();if(!rows.length){document.getElementById('status').textContent='لا يوجد سجل لتصديره.';return}
+ const header=['licenseId','customer','deviceId','durationLabel','issuedAt','licenseType'];
+ const csv=[header.join(','),...rows.map(r=>header.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='NutriAssist-License-History.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+}
+function clearLicenseHistory(){if(!confirm('هل تريد مسح سجل التراخيص المحفوظ على هذا الجهاز؟'))return;localStorage.removeItem('nutriassist_license_issue_history_v1');renderLicenseHistory()}
 async function copyCode(){const t=document.getElementById('licenseCode').value;try{await navigator.clipboard.writeText(t)}catch(e){document.getElementById('licenseCode').select();document.execCommand('copy')}document.getElementById('status').textContent='تم نسخ كود التفعيل.'}
 function downloadCode(){const blob=new Blob([document.getElementById('licenseCode').value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='NutriAssist-License.txt';a.click();URL.revokeObjectURL(a.href)}
+renderLicenseHistory();
 </script></body></html>
