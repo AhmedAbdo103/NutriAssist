@@ -3273,12 +3273,13 @@
                 if(!result||!result.found||!result.contentBase64){showToast('لا توجد نسخة تلقائية محفوظة على هذا الجهاز');return;}
                 const backup=JSON.parse(base64ToUtf8(result.contentBase64));
                 if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||backup.version!==1||!backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods))throw Error('النسخة الداخلية غير صالحة');
-                if(!confirm('ستُستبدل السجلات وقاعدة الأغذية الحالية بالنسخة الداخلية المحفوظة. هل تريد المتابعة؟'))return;
-                clinicDB=backup.patients;foodsDB=backup.foods;
-                if(backup.profile&&typeof backup.profile==='object')userProfile=backup.profile;
-                localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
-                if(userProfile)localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
-                await saveAutomaticBackup();showToast('تمت استعادة النسخة الداخلية');setTimeout(()=>window.location.reload(),700);
+                openConfirmDialog('استعادة النسخة الداخلية','ستُستبدل السجلات وقاعدة الأغذية الحالية بالنسخة الداخلية المحفوظة. هل تريد المتابعة؟',async()=>{
+                    clinicDB=backup.patients;foodsDB=backup.foods;
+                    if(backup.profile&&typeof backup.profile==='object')userProfile=backup.profile;
+                    localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
+                    if(userProfile)localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+                    await saveAutomaticBackup();showToast('تمت استعادة النسخة الداخلية','success');setTimeout(()=>window.location.reload(),700);
+                });
             }catch(error){showToast(error.message||'تعذرت استعادة النسخة الداخلية');}
         }
         async function saveBackupToDevice() {
@@ -3300,16 +3301,17 @@
                 const backup=JSON.parse(base64ToUtf8(result.contentBase64));
                 if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||backup.version!==1||
                     !backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods)) throw new Error('ملف النسخة الاحتياطية غير صالح أو غير مدعوم');
-                if(!confirm('ستُستبدل سجلات المرضى وقاعدة الأغذية الحالية بمحتويات النسخة الاحتياطية. هل تريد المتابعة؟')) return;
-                clinicDB=backup.patients; foodsDB=backup.foods;
-                if(backup.profile&&typeof backup.profile==='object') userProfile=backup.profile;
-                localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
-                localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
-                if(userProfile) localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
-                if(backup.theme==='dark'||backup.theme==='light') localStorage.setItem(THEME_KEY,backup.theme);
-                if(['emerald','blue','teal','indigo'].includes(backup.accent)) localStorage.setItem(ACCENT_KEY,backup.accent);
-                await saveAutomaticBackup(); showToast('تمت استعادة النسخة الاحتياطية');
-                setTimeout(()=>window.location.reload(),700);
+                openConfirmDialog('استعادة النسخة الاحتياطية','ستُستبدل سجلات المرضى وقاعدة الأغذية الحالية بمحتويات النسخة الاحتياطية. هل تريد المتابعة؟',async()=>{
+                    clinicDB=backup.patients; foodsDB=backup.foods;
+                    if(backup.profile&&typeof backup.profile==='object') userProfile=backup.profile;
+                    localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
+                    localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
+                    if(userProfile) localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+                    if(backup.theme==='dark'||backup.theme==='light') localStorage.setItem(THEME_KEY,backup.theme);
+                    if(['emerald','blue','teal','indigo'].includes(backup.accent)) localStorage.setItem(ACCENT_KEY,backup.accent);
+                    await saveAutomaticBackup(); showToast('تمت استعادة النسخة الاحتياطية','success');
+                    setTimeout(()=>window.location.reload(),700);
+                });
             } catch(error) { showToast(error.message||'تعذرت استعادة النسخة الاحتياطية'); }
         }
         function escapeReportHtml(value) {
