@@ -1130,7 +1130,12 @@
                             <input type="number" id="new-food-f" step="0.1" placeholder="دهون" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
-                        <div class="col-span-2 sm:col-span-4">
+                        <div class="col-span-2 sm:col-span-2">
+                            <select id="new-food-category" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                <option value="starches">النشويات والحبوب</option><option value="proteins">اللحوم والبروتينات والبقول</option><option value="dairy">الألبان</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="fats">الدهون والزيوت</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2 sm:col-span-2">
                             <input type="text" id="new-food-notes" placeholder="ملاحظات التحضير (نيئ / مطبوخ)..." class="w-full p-2.5 text-xs font-medium bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div class="col-span-2">
@@ -1144,9 +1149,10 @@
 
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة الأغذية</h3>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة الأغذية حسب المجموعات</h3>
                         <input type="text" id="food-db-search" oninput="renderFoodDatabaseScreen()" placeholder="بحث عن طعام..." class="w-full sm:w-56 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                     </div>
+                    <div id="food-category-tabs" class="flex flex-wrap gap-2"></div>
                     <div id="food-db-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
@@ -1157,6 +1163,15 @@
                     </div>
                     <div id="food-exchange-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                     <p class="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/20 rounded-xl p-3">ملاحظة: بيانات مجموعة الدهون ومعادلات EER غير مكتملة في النص المرسل؛ لذلك تظهر القيم غير المتوفرة دون تخمين. راجع المصدر الأصلي قبل الاستخدام السريري.</p>
+                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-amber-500/30 space-y-3">
+                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة؛ لا يغني عن مراجعة الصيدلي والنشرة الدوائية.</p></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div><label class="block text-xs font-bold mb-1">الدواء أو الفئة الدوائية</label><select id="interaction-drug" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="warfarin">وارفارين</option><option value="levothyroxine">ليفوثيروكسين</option><option value="tetracycline">تتراسيكلين / بعض المضادات الحيوية</option><option value="statin">بعض أدوية الستاتين</option><option value="maoi">مثبطات MAO</option><option value="acei">ACEI / ARB أو مدرات حافظة للبوتاسيوم</option><option value="iron">مكملات الحديد</option></select></div>
+                        <div><label class="block text-xs font-bold mb-1">الغذاء أو المشروب</label><select id="interaction-food" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="vitk">الخضروات الورقية الغنية بفيتامين K</option><option value="calcium">الحليب ومكملات الكالسيوم</option><option value="grapefruit">الجريب فروت</option><option value="tyramine">الأطعمة المعتقة/عالية التيرامين</option><option value="potassium">بدائل الملح المحتوية على البوتاسيوم</option><option value="tea">الشاي والقهوة</option><option value="fiber">الألياف/النخالة بكميات كبيرة</option></select></div>
+                    </div>
+                    <button type="button" onclick="checkFoodDrugInteraction()" class="px-4 py-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">فحص التداخل</button>
+                    <div id="interaction-result" class="hidden rounded-xl p-3 text-xs leading-7 border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20"></div>
+                </div>
                 </div>
             </section>
 
@@ -1707,6 +1722,40 @@
           { "id":"ye_tamr_hindi", "title":"تمر هندي محلى", "portion":"100 مل", "cal":50, "p":0, "c":13, "f":0, "notes":"تقدير لمشروب محلى؛ يعتمد على تركيز التمر الهندي وكمية السكر." }
 
         ];
+
+
+            // إضافات غذائية مرجعية تقريبية لكل 100 جم؛ تختلف حسب الوصفة والتحضير.
+            {id:'na_oats',title:'شوفان مطبوخ بالماء',portion:'100 جم',cal:71,p:2.5,c:12,f:1.5,category:'starches',notes:'قيمة تقديرية؛ دون حليب أو سكر.'},
+            {id:'na_bulgur',title:'برغل مطبوخ',portion:'100 جم',cal:83,p:3.1,c:18.6,f:0.2,category:'starches',notes:'مطبوخ دون زيت — قيمة مرجعية تقريبية.'},
+            {id:'na_potato',title:'بطاطس مسلوقة',portion:'100 جم',cal:87,p:1.9,c:20.1,f:0.1,category:'starches',notes:'دون زيت أو إضافات.'},
+            {id:'na_sweetpotato',title:'بطاطا حلوة مشوية',portion:'100 جم',cal:90,p:2,c:20.7,f:0.2,category:'starches',notes:'دون إضافات.'},
+            {id:'na_pasta',title:'مكرونة مسلوقة',portion:'100 جم',cal:158,p:5.8,c:30.9,f:0.9,category:'starches',notes:'مطبوخة ومصفاة.'},
+            {id:'na_corn',title:'ذرة حلوة مسلوقة',portion:'100 جم',cal:96,p:3.4,c:21,f:1.5,category:'starches',notes:'حبوب مسلوقة.'},
+            {id:'na_tuna',title:'تونة بالماء مصفاة',portion:'100 جم',cal:116,p:25.5,c:0,f:0.8,category:'proteins',notes:'مصفاة؛ راجع الصوديوم على العبوة.'},
+            {id:'na_beef',title:'لحم بقري قليل الدهن مطهو',portion:'100 جم',cal:217,p:26,c:0,f:12,category:'proteins',notes:'تقدير يعتمد على قطعة اللحم ونسبة الدهن.'},
+            {id:'na_lentil',title:'عدس مطبوخ',portion:'100 جم',cal:116,p:9,c:20,f:0.4,category:'proteins',notes:'مطبوخ دون زيت؛ يحتوي أليافاً وكربوهيدرات.'},
+            {id:'na_chickpea',title:'حمص مسلوق',portion:'100 جم',cal:164,p:8.9,c:27.4,f:2.6,category:'proteins',notes:'مسلوق دون إضافات.'},
+            {id:'na_beans',title:'فاصوليا حمراء مطبوخة',portion:'100 جم',cal:127,p:8.7,c:22.8,f:0.5,category:'proteins',notes:'مسلوقة دون ملح مضاف.'},
+            {id:'na_cottage',title:'جبن قريش قليل الدسم',portion:'100 جم',cal:98,p:11.1,c:3.4,f:4.3,category:'dairy',notes:'تختلف القيم حسب نسبة الدسم والملح.'},
+            {id:'na_milk',title:'حليب بقري قليل الدسم',portion:'100 مل',cal:47,p:3.4,c:4.9,f:1.5,category:'dairy',notes:'1.5% دهون تقريباً.'},
+            {id:'na_labneh',title:'لبنة قليلة الدسم',portion:'100 جم',cal:120,p:8,c:6,f:6,category:'dairy',notes:'قيمة تقديرية؛ تختلف حسب التصنيع.'},
+            {id:'na_apple',title:'تفاح طازج',portion:'100 جم',cal:52,p:0.3,c:13.8,f:0.2,category:'fruits',notes:'بالقشر.'},
+            {id:'na_banana',title:'موز طازج',portion:'100 جم',cal:89,p:1.1,c:22.8,f:0.3,category:'fruits',notes:'لب الثمرة.'},
+            {id:'na_orange',title:'برتقال طازج',portion:'100 جم',cal:47,p:0.9,c:11.8,f:0.1,category:'fruits',notes:'الجزء المأكول.'},
+            {id:'na_guava',title:'جوافة طازجة',portion:'100 جم',cal:68,p:2.6,c:14.3,f:1,category:'fruits',notes:'قيمة تقريبية؛ غنية بفيتامين C.'},
+            {id:'na_cucumber',title:'خيار طازج',portion:'100 جم',cal:15,p:0.7,c:3.6,f:0.1,category:'vegetables',notes:'طازج.'},
+            {id:'na_tomato',title:'طماطم طازجة',portion:'100 جم',cal:18,p:0.9,c:3.9,f:0.2,category:'vegetables',notes:'طازج.'},
+            {id:'na_carrot',title:'جزر طازج',portion:'100 جم',cal:41,p:0.9,c:9.6,f:0.2,category:'vegetables',notes:'طازج.'},
+            {id:'na_broccoli',title:'بروكلي مطهو بالبخار',portion:'100 جم',cal:35,p:2.4,c:7.2,f:0.4,category:'vegetables',notes:'دون زيت.'},
+            {id:'na_avocado',title:'أفوكادو',portion:'100 جم',cal:160,p:2,c:8.5,f:14.7,category:'fats',notes:'دهون غير مشبعة؛ يحسب ضمن الطاقة.'},
+            {id:'na_almond',title:'لوز',portion:'30 جم',cal:174,p:6.4,c:6.5,f:15,category:'fats',notes:'مكسرات؛ انتبه للحساسية وحجم الحصة.'},
+            {id:'na_tahini',title:'طحينة سمسم',portion:'ملعقة كبيرة (15 جم)',cal:89,p:2.6,c:3.2,f:8,category:'fats',notes:'تختلف حسب المنتج.'},
+            {id:'na_yemeni_saltah',title:'سلتة يمنية',portion:'100 جم',cal:92,p:4.1,c:7.4,f:5.3,category:'proteins',notes:'تقدير لوصفة منزلية؛ تتغير حسب اللحم والحلبة والزيت.'},
+            {id:'na_yemeni_shafout',title:'شفوت يمني',portion:'100 جم',cal:111,p:5,c:13,f:4,category:'starches',notes:'تقدير تقريبي؛ يعتمد على اللحوح واللبن والإضافات.'},
+            {id:'na_yemeni_areeka',title:'عريكة يمنية',portion:'100 جم',cal:290,p:5,c:43,f:11,category:'starches',notes:'تقدير وصفي؛ العسل والسمن يغيران الطاقة بشكل واضح.'},
+            {id:'na_yemeni_malawah',title:'ملوّح يمني',portion:'100 جم',cal:346,p:7,c:43,f:17,category:'starches',notes:'تقدير؛ يعتمد على كمية الزيت أو السمن.'},
+            {id:'na_yemeni_mandi',title:'مندي دجاج مع الأرز',portion:'100 جم',cal:175,p:12,c:19,f:5,category:'proteins',notes:'تقدير للطبق المركب؛ تختلف النسبة بين الأرز والدجاج.'},
+            {id:'na_yemeni_zurbian',title:'زربيان يمني بالدجاج',portion:'100 جم',cal:185,p:12,c:20,f:6,category:'proteins',notes:'تقدير للطبق المركب؛ يعتمد على الوصفة.'}
 
         const MEAL_SLOTS = [
             { id: 'breakfast', label: 'وجبة الإفطار', icon: 'sunrise' },
@@ -3089,6 +3138,23 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        const FOOD_DRUG_INTERACTIONS = {
+            'warfarin|vitk': 'قد يقلل التغير الكبير في تناول فيتامين K من ثبات INR. لا تمنع الخضروات الورقية؛ حافظ على كمية ثابتة وراقب INR بالتنسيق مع الطبيب.',
+            'levothyroxine|calcium': 'قد يقلل الكالسيوم امتصاص ليفوثيروكسين. افصل تناولهما عادةً بما لا يقل عن 4 ساعات وفق تعليمات الطبيب/النشرة.',
+            'tetracycline|calcium': 'قد ترتبط بعض المضادات الحيوية بالكالسيوم والحديد والمغنيسيوم وتقلل امتصاصها. افصل التوقيت حسب نوع المضاد ونشرته؛ ليست كل المضادات سواء.',
+            'statin|grapefruit': 'قد يرفع الجريب فروت تركيز بعض الستاتينات مثل سيمفاستاتين وأتورفاستاتين، لكن التأثير يختلف بين الأدوية. تحقق من اسم الدواء تحديداً.',
+            'maoi|tyramine': 'الأطعمة عالية التيرامين قد تسبب ارتفاعاً خطيراً في ضغط الدم مع بعض مثبطات MAO. اتبع قائمة المنع الخاصة بالدواء.',
+            'acei|potassium': 'قد تزيد بدائل الملح المحتوية على البوتاسيوم خطر فرط بوتاسيوم الدم مع ACEI/ARB أو المدرات الحافظة للبوتاسيوم، خصوصاً مع مرض الكلى.',
+            'iron|tea': 'الشاي والقهوة قد يقللان امتصاص الحديد غير الهيمي. يفضل الفصل قرابة ساعتين عن جرعة الحديد والوجبات الغنية به.',
+            'levothyroxine|fiber': 'قد تؤثر كميات الألياف الكبيرة وتغيرها المفاجئ في امتصاص ليفوثيروكسين؛ حافظ على نمط ثابت وراجع الطبيب عند تغيير النظام.'
+        };
+        function checkFoodDrugInteraction() {
+            const drug=document.getElementById('interaction-drug').value, food=document.getElementById('interaction-food').value;
+            const out=document.getElementById('interaction-result'), result=FOOD_DRUG_INTERACTIONS[drug+'|'+food];
+            out.classList.remove('hidden');
+            out.textContent=result||'لا توجد في قاعدة الفحص الحالية ملاحظة محددة لهذا الاختيار. هذا لا يثبت عدم وجود تداخل؛ افحص اسم المادة الفعالة والجرعة والنشرة المعتمدة.';
+        }
+
         function handleAddCustomFoodToDB(e) {
             e.preventDefault();
             const title = document.getElementById('new-food-name').value.trim();
@@ -3098,10 +3164,11 @@
             const c = parseFloat(document.getElementById('new-food-c').value) || 0;
             const f = parseFloat(document.getElementById('new-food-f').value) || 0;
             const notes = document.getElementById('new-food-notes').value.trim() || 'صنف غذائي مضاف';
+            const category = document.getElementById('new-food-category')?.value || 'starches';
 
             if (!title || cal <= 0) return;
 
-            foodsDB.unshift({ id: 'cf_' + Date.now(), title, portion, cal, p, c, f, notes });
+            foodsDB.unshift({ id: 'cf_' + Date.now(), title, portion, cal, p, c, f, notes, category });
             localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB));
             e.target.reset();
             renderFoodDatabaseScreen();
@@ -3109,33 +3176,46 @@
             showToast(`تمت إضافة "${title}" (${cal} سعرة)`);
         }
 
+        const FOOD_CATEGORIES = [
+            {id:'starches',name:'النشويات والحبوب',icon:'wheat'},
+            {id:'proteins',name:'اللحوم والبروتينات والبقول',icon:'beef'},
+            {id:'dairy',name:'الألبان',icon:'milk'},
+            {id:'fruits',name:'الفواكه',icon:'apple'},
+            {id:'vegetables',name:'الخضروات',icon:'carrot'},
+            {id:'fats',name:'الدهون والزيوت',icon:'droplet'}
+        ];
+        let activeFoodCategory = 'all';
+        function getFoodCategory(food) {
+            if (FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
+            const t=(String(food.title||'')+' '+String(food.notes||'')).toLowerCase();
+            if(/زيت|سمن|زبدة|طحينة|مايونيز|مكسرات|لوز|جوز|فستق/.test(t)) return 'fats';
+            if(/حليب|لبن|زبادي|جبن|لبنة|قشطة/.test(t)) return 'dairy';
+            if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه/.test(t)) return 'fruits';
+            if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو/.test(t)) return 'vegetables';
+            if(/بيض|دجاج|لحم|سمك|تونة|روبيان|جمبري|عدس|فاصوليا|فول|حمص|بازلاء|فحسة|سلتة|حنيذ|مندي|مظبي|عقدة|زربيان|صيادية/.test(t)) return 'proteins';
+            return 'starches';
+        }
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
-            const list = foodsDB.filter(f => f.title.toLowerCase().includes(q) || f.notes.toLowerCase().includes(q));
-
-            document.getElementById('food-db-cards').innerHTML = list.map(item => `
-                <div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
+            const all = foodsDB.map(f=>({...f,category:getFoodCategory(f)}));
+            const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
+            const tabs=document.getElementById('food-category-tabs');
+            if(tabs) tabs.innerHTML = '<button type="button" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
+            const list = all.filter(f => (activeFoodCategory==='all'||f.category===activeFoodCategory) && (f.title.toLowerCase().includes(q) || String(f.notes||'').toLowerCase().includes(q)));
+            document.getElementById('food-db-cards').innerHTML = list.map(item => {
+                const category=FOOD_CATEGORIES.find(c=>c.id===item.category);
+                return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${item.title}</h4>
-                                <span class="text-[11px] text-slate-500">${item.portion}</span>
-                            </div>
-                            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${item.cal} سعرة</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl">
-                            <span class="text-brand-600">P: ${item.p}جم</span>
-                            <span class="text-sky-600">C: ${item.c}جم</span>
-                            <span class="text-amber-600">F: ${item.f}جم</span>
-                        </div>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes}</p>
-                    </div>
-                    <button type="button" onclick="addFoodDirectlyToLunch('${item.id}')" class="w-full py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">
-                        + إضافة لوجبة الغداء
-                    </button>
-                </div>
-            `).join('');
+                        <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${item.title}</h4><span class="text-[11px] text-slate-500">${item.portion}</span></div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${item.cal} سعرة</span></div>
+                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${item.p}جم</span><span class="text-sky-600">C: ${item.c}جم</span><span class="text-amber-600">F: ${item.f}جم</span></div>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes||''}</p>
+                    </div><button type="button" onclick="addFoodDirectlyToLunch('${item.id}')" class="w-full py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">+ إضافة لوجبة الغداء</button>
+                </div>`;
+            }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
+            if(window.lucide) lucide.createIcons();
         }
+        function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
 
         function addFoodDirectlyToLunch(foodId) {
             const item = foodsDB.find(f => f.id === foodId);
@@ -3237,36 +3317,44 @@
                 showToast('احسب الاحتياج اليومي أولاً قبل تعبئة الوجبات.', 'warning');
                 return;
             }
-            const findFood = id => foodsDB.find(food => food.id === id);
-            const plan = {
-                breakfast: { share: 0.25, ids: ['f1','f4'] },
-                snack1: { share: 0.10, ids: ['f11'] },
-                lunch: { share: 0.35, ids: ['f2','f3','f10'] },
-                snack2: { share: 0.10, ids: ['f7'] },
-                dinner: { share: 0.20, ids: ['f6','f12'] }
+            const allFoods=foodsDB.map(food=>({...food,category:getFoodCategory(food)})).filter(food=>Number(food.cal)>0);
+            const pools={
+                starches:allFoods.filter(f=>f.category==='starches'),
+                proteins:allFoods.filter(f=>f.category==='proteins'),
+                dairy:allFoods.filter(f=>f.category==='dairy'),
+                fruits:allFoods.filter(f=>f.category==='fruits'),
+                vegetables:allFoods.filter(f=>f.category==='vegetables'),
+                fats:allFoods.filter(f=>f.category==='fats')
             };
-            const nextMeals = {};
-            for (const [slot, config] of Object.entries(plan)) {
-                const foods = config.ids.map(findFood).filter(food => food && Number(food.cal) > 0);
-                if (!foods.length) { showToast('تعذر إكمال التعبئة: بعض الأغذية الأساسية غير موجودة في قاعدة البيانات.', 'error'); return; }
-                const baseCalories = foods.reduce((sum, food) => sum + Number(food.cal), 0);
-                const scale = (targetCalories * config.share) / baseCalories;
-                nextMeals[slot] = foods.map(food => {
-                    const servings = scale;
-                    return {
-                        title: food.title + ' — ' + (servings.toFixed(2)) + ' حصة من ' + food.portion,
-                        cal: Math.round(Number(food.cal) * servings),
-                        p: Math.round(Number(food.p || 0) * servings * 10) / 10,
-                        c: Math.round(Number(food.c || 0) * servings * 10) / 10,
-                        f: Math.round(Number(food.f || 0) * servings * 10) / 10
-                    };
-                });
+            const used=new Set();
+            const choose=(groups,limit=1)=>{
+                const candidates=groups.flatMap(g=>pools[g]||[]).filter(f=>!used.has(f.id));
+                const chosen=[];
+                while(candidates.length&&chosen.length<limit){
+                    const idx=Math.floor(Math.random()*candidates.length),f=candidates.splice(idx,1)[0];
+                    chosen.push(f);used.add(f.id);
+                }
+                return chosen;
+            };
+            const plan={
+                breakfast:{share:.25,foods:()=>[...choose(['starches']),...choose(['proteins','dairy']),...choose(['fruits'])]},
+                snack1:{share:.10,foods:()=>choose(['fruits','dairy'])},
+                lunch:{share:.35,foods:()=>[...choose(['proteins']),...choose(['starches']),...choose(['vegetables'])]},
+                snack2:{share:.10,foods:()=>choose(['fruits','dairy','fats'])},
+                dinner:{share:.20,foods:()=>[...choose(['proteins','dairy']),...choose(['starches']),...choose(['vegetables'])]}
+            };
+            const nextMeals={};
+            for(const [slot,config] of Object.entries(plan)){
+                const foods=config.foods().filter(food=>food&&Number(food.cal)>0);
+                if(!foods.length){showToast('قاعدة الأغذية لا تحتوي تنوعاً كافياً لإكمال هذه الوجبة. أضف أصنافاً للمجموعة الناقصة أولاً.','error');return;}
+                const baseCalories=foods.reduce((sum,food)=>sum+Number(food.cal),0);
+                const scale=(targetCalories*config.share)/baseCalories;
+                nextMeals[slot]=foods.map(food=>({title:food.title+' — '+scale.toFixed(2)+' حصة من '+food.portion,cal:Math.round(Number(food.cal)*scale),p:Math.round(Number(food.p||0)*scale*10)/10,c:Math.round(Number(food.c||0)*scale*10)/10,f:Math.round(Number(food.f||0)*scale*10)/10}));
             }
             consult.meals = nextMeals;
             renderMealsList();
-            showToast('تم توزيع السعرات تقريبياً على خمس وجبات. راجع الحصص والماكروز قبل اعتماد الخطة.', 'warning');
+            showToast('تم إنشاء اقتراح متنوع من قاعدة الأغذية، دون تكرار الصنف نفسه في اليوم. راجع الحصص والماكروز قبل اعتماد الخطة.', 'warning');
         }
-
         function saveConsultRecord() {
             if (!consult.name) { showToast('أدخل بيانات الحالة أولاً'); return; }
             const today = new Date().toISOString().split('T')[0];
@@ -3375,11 +3463,11 @@
                 return false;
             }
             const plugin = NUTRIASSIST_FILES_PLUGIN();
-            if (plugin && typeof plugin.printCurrentPage === 'function') {
+            if (plugin && typeof plugin.printReport === 'function') {
                 try {
                     const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: area.innerHTML });
-                    if (result && result.opened === false) throw new Error('لم تفتح نافذة الطباعة');
-                    showToast('تم فتح نافذة الطباعة. اختر الطابعة أو حفظ كملف PDF.', 'success');
+                    if (!result || result.opened !== true) throw new Error('لم يؤكد نظام Android فتح نافذة الطباعة');
+                    showToast('تم إرسال التقرير إلى نافذة الطباعة. اختر حفظ كملف PDF.', 'success');
                     return true;
                 } catch (nativeError) {
                     console.error('Native print failed', nativeError);
@@ -3388,8 +3476,9 @@
                 }
             }
             try {
+                if (!window.matchMedia || !window.matchMedia('print').media) throw new Error('نافذة الطباعة غير مدعومة في هذا العرض');
                 window.print();
-                showToast('تم فتح نافذة الطباعة. اختر الطابعة أو حفظ كملف PDF.', 'success');
+                showToast('تم طلب نافذة الطباعة. إذا لم تظهر، استخدم نسخة Android المحدثة.', 'warning');
                 return true;
             } catch (printError) {
                 console.error('Browser print failed', printError);
@@ -3497,17 +3586,18 @@
             }
             const list = clinicDB.patients.filter(p => p.name.toLowerCase().includes(q));
             grid.innerHTML = list.map(p => {
-                const last = p.visits[p.visits.length - 1];
+                const visits=(Array.isArray(p.visits)?p.visits:[]).filter(v=>Number.isFinite(Number(v.weight))).slice(-6);
+                const last = visits[visits.length - 1] || (p.visits||[]).slice(-1)[0];
+                const vals=visits.map(v=>Number(v.weight)), min=vals.length?Math.min(...vals):0, max=vals.length?Math.max(...vals):0, span=Math.max(1,max-min);
+                const points=vals.map((v,i)=>((i/(Math.max(1,vals.length-1))*180)+5)+','+(35-((v-min)/span*25))).join(' ');
+                const trend=vals.length>1?'<svg viewBox="0 0 190 42" class="w-full h-10 mt-2" role="img" aria-label="منحنى تغير الوزن"><polyline points="'+points+'" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+vals.map((v,i)=>'<circle cx="'+((i/(Math.max(1,vals.length-1))*180)+5)+'" cy="'+(35-((v-min)/span*25))+'" r="2.5" fill="#10b981"/>').join('')+'</svg>':'<p class="text-[10px] text-slate-400 mt-2">سجّل زيارات إضافية لعرض منحنى الوزن</p>';
                 return `
-                    <div class="card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
-                        <div>
-                            <h4 class="text-sm font-black">${p.name}</h4>
-                            <span class="text-[11px] text-slate-400">${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الوزن: ${last?.weight || '-'} كجم</span>
+                    <div class="card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
+                        <div class="flex items-center justify-between gap-3">
+                            <div><h4 class="text-sm font-black">${escapePatientText(p.name)}</h4><span class="text-[11px] text-slate-400">${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الوزن الحالي: ${last?.weight || '-'} كجم</span></div>
+                            <div class="flex items-center gap-2 shrink-0"><button type="button" onclick="viewPatientProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold">فتح الملف</button><button type="button" onclick="deletePatient('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 border border-rose-200 text-xs font-extrabold">حذف</button></div>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="viewPatientProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold">فتح الملف</button>
-                            <button type="button" onclick="deletePatient('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold">حذف</button>
-                        </div>
+                        ${trend}
                     </div>
                 `;
             }).join('');
