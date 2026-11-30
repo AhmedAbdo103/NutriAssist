@@ -632,7 +632,7 @@
                             <button type="button" onclick="saveBackupToDevice()" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-[11px] font-extrabold">نسخ احتياطي</button>
                             <button type="button" onclick="restoreBackupFromDevice()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">استعادة ملف</button>
                             <button type="button" onclick="restoreAutomaticBackup()" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-[11px] font-extrabold">استعادة النسخة الداخلية</button>
-                            <button type="button" onclick="exportPatientRecordsToPDF()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-[11px] font-extrabold">تصدير السجلات PDF</button>
+                            <button type="button" onclick="exportPatientRecordsToPDF()" class="px-3 py-2 rounded-xl bg-rose-600 text-white text-[11px] font-extrabold">طباعة السجلات</button>
                         </div>
                         <div class="relative w-52>
                             <input type="text" id="patient-search" oninput="renderPatients()" placeholder="بحث بالاسم..." class="w-full pr-8 pl-3 py-1.5 text-xs font-semibold bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-800 rounded-xl focus:outline-none focus:border-brand-500">
@@ -1027,7 +1027,7 @@
                         </button>
                         <button type="button" onclick="exportPlanToPDF()" class="bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 font-extrabold py-3 px-4 rounded-2xl transition flex items-center justify-center gap-2 text-xs sm:text-sm">
                             <i data-lucide="printer" class="w-4 h-4"></i>
-                            <span>طباعة / PDF</span>
+                            <span>طباعة</span>
                         </button>
                     </div>
                     <div id="print-area" class="hidden print:block"></div>
@@ -1205,7 +1205,7 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="p-followup-btn" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
-                            <button type="button" onclick="exportPatientRecordsToPDF(consult.patientId)" class="bg-rose-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تصدير PDF</button>
+                            <button type="button" onclick="exportPatientRecordsToPDF(consult.patientId)" class="bg-rose-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">طباعة</button>
                             <button type="button" onclick="deletePatient(consult.patientId)" class="bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold px-4 py-2.5 rounded-xl">حذف ملف المريض</button>
                         </div>
                     </div>
@@ -1215,6 +1215,12 @@
 
             <!-- الشاشة 7: المراجع وعن التطبيق -->
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
+                <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
+                    <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">NutriAssist</h2><p class="text-xs text-slate-300">منصة التغذية العلاجية والسريرية</p></div></div>
+                    <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت لتكون مرجعاً عملياً للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالمراجع</span></div></div>
+                    <p class="text-[10px] text-amber-200 leading-6">الأداة مساعدة تعليمية ومهنية، ولا تستبدل التقييم السريري أو الحكم المهني. يجب مراجعة كل نتيجة وفق حالة المريض والمصدر العلمي المستخدم.</p>
+                </div>
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
                     <h2 class="text-lg font-black text-slate-900 dark:text-white">المراجع العلمية المعتمدة</h2>
                     <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
@@ -1344,6 +1350,13 @@
     </div>
 
     <!-- إشعار Toast -->
+    <div id="confirm-dialog" class="hidden fixed inset-0 z-[70] bg-slate-950/65 backdrop-blur-sm items-center justify-center p-4">
+        <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
+            <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div><div><h3 id="confirm-title" class="font-black text-slate-900 dark:text-white">تأكيد الإجراء</h3><p class="text-[11px] text-slate-500">يرجى مراجعة هذا الإجراء قبل المتابعة</p></div></div>
+            <p id="confirm-message" class="text-sm leading-7 text-slate-700 dark:text-slate-200"></p>
+            <div class="grid grid-cols-2 gap-2"><button type="button" onclick="closeConfirmDialog(false)" class="rounded-xl py-3 bg-slate-100 dark:bg-darkbg-800 font-bold text-sm">إلغاء</button><button type="button" onclick="closeConfirmDialog(true)" class="rounded-xl py-3 bg-rose-600 text-white font-bold text-sm">نعم، احذف</button></div>
+        </div>
+    </div>
     <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
         <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-2xl shadow-xl text-xs font-extrabold flex items-center gap-2">
             <i data-lucide="check-circle" data-toast-icon class="w-4 h-4 text-brand-400"></i>
@@ -2059,7 +2072,7 @@
             e.preventDefault();
             const name = document.getElementById('ob-name').value.trim();
             if (!name) { showToast('أدخل الاسم'); return; }
-            if (!obGender) { showToast('اختر الجنس'); return; }
+            if (!obGender) { showToast('أدخل الجنس', 'success'); return; }
             const dob = getDobFromPrefix('ob');
             if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
             if (userProfile && userProfile.name) { enterMainApp(); return; }
@@ -2422,13 +2435,21 @@
 
         function showToast(msg, type = 'auto') {
             const t = document.getElementById('toast');
+            const panel = t.firstElementChild;
             const message = String(msg ?? '');
-            const failed = type === 'error' || (type === 'auto' && /(فشل|تعذر|خطأ|لم يتم|غير متاح|لا توجد|أكبر من)/i.test(message));
+            const inferred = type === 'auto'
+                ? (/(فشل|تعذر|خطأ|لم يتم|غير متاح)/i.test(message) ? 'error' : (/^(تم|نجح|اكتمل|حُفظ|حفظ)/.test(message) ? 'success' : 'warning'))
+                : type;
             const icon = t.querySelector('[data-toast-icon]');
+            if (panel) {
+                panel.classList.remove('bg-slate-900','dark:bg-white','bg-emerald-600','bg-amber-400','bg-rose-600','text-white','dark:text-slate-900','text-slate-950');
+                panel.classList.add(inferred === 'success' ? 'bg-emerald-600' : inferred === 'error' ? 'bg-rose-600' : 'bg-amber-400');
+                panel.classList.add(inferred === 'warning' ? 'text-slate-950' : 'text-white');
+            }
             if (icon) {
-                icon.setAttribute('data-lucide', failed ? 'x-circle' : 'check-circle');
-                icon.classList.toggle('text-rose-500', failed);
-                icon.classList.toggle('text-brand-400', !failed);
+                icon.setAttribute('data-lucide', inferred === 'success' ? 'check-circle' : inferred === 'error' ? 'x-circle' : 'alert-triangle');
+                icon.classList.remove('text-brand-400','text-rose-500','text-amber-900');
+                icon.classList.add(inferred === 'success' ? 'text-white' : inferred === 'error' ? 'text-white' : 'text-amber-950');
                 if (window.lucide) lucide.createIcons({nodes:[icon]});
             }
             document.getElementById('toast-msg').textContent = message;
@@ -2439,6 +2460,25 @@
                 t.classList.add('opacity-0', '-translate-y-2');
                 t.classList.remove('opacity-100', 'translate-y-0');
             }, 2800);
+        }
+
+        let pendingConfirmAction = null;
+        function openConfirmDialog(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            pendingConfirmAction = onConfirm;
+            const modal = document.getElementById('confirm-dialog');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            if (window.lucide) lucide.createIcons();
+        }
+        function closeConfirmDialog(confirmed) {
+            const modal = document.getElementById('confirm-dialog');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            const action = pendingConfirmAction;
+            pendingConfirmAction = null;
+            if (confirmed && typeof action === 'function') action();
         }
 
         function updateKPIs() {
@@ -3130,16 +3170,43 @@
         }
 
         function applySmartMealPreset() {
-            const toItem = (f) => ({ title: `${f.title} (${f.portion})`, cal: f.cal, p: f.p, c: f.c, f: f.f });
-            consult.meals = {
-                breakfast: [toItem(foodsDB[0]), toItem(foodsDB[3])],
-                snack1: [toItem(foodsDB[10])],
-                lunch: [toItem(foodsDB[1]), toItem(foodsDB[2]), toItem(foodsDB[9])],
-                snack2: [toItem(foodsDB[6])],
-                dinner: [toItem(foodsDB[5]), toItem(foodsDB[11])]
+            if (consult.diseases && consult.diseases.length) {
+                showToast('التعبئة التلقائية العامة متوقفة للحالات المرضية؛ اختر الأغذية والحصص وفق الخطة العلاجية المعتمدة.', 'warning');
+                return;
+            }
+            const targetCalories = Number(consult.calories);
+            if (!Number.isFinite(targetCalories) || targetCalories <= 0) {
+                showToast('احسب الاحتياج اليومي أولاً قبل تعبئة الوجبات.', 'warning');
+                return;
+            }
+            const findFood = id => foodsDB.find(food => food.id === id);
+            const plan = {
+                breakfast: { share: 0.25, ids: ['f1','f4'] },
+                snack1: { share: 0.10, ids: ['f11'] },
+                lunch: { share: 0.35, ids: ['f2','f3','f10'] },
+                snack2: { share: 0.10, ids: ['f7'] },
+                dinner: { share: 0.20, ids: ['f6','f12'] }
             };
+            const nextMeals = {};
+            for (const [slot, config] of Object.entries(plan)) {
+                const foods = config.ids.map(findFood).filter(food => food && Number(food.cal) > 0);
+                if (!foods.length) { showToast('تعذر إكمال التعبئة: بعض الأغذية الأساسية غير موجودة في قاعدة البيانات.', 'error'); return; }
+                const baseCalories = foods.reduce((sum, food) => sum + Number(food.cal), 0);
+                const scale = (targetCalories * config.share) / baseCalories;
+                nextMeals[slot] = foods.map(food => {
+                    const servings = scale;
+                    return {
+                        title: food.title + ' — ' + (servings.toFixed(2)) + ' حصة من ' + food.portion,
+                        cal: Math.round(Number(food.cal) * servings),
+                        p: Math.round(Number(food.p || 0) * servings * 10) / 10,
+                        c: Math.round(Number(food.c || 0) * servings * 10) / 10,
+                        f: Math.round(Number(food.f || 0) * servings * 10) / 10
+                    };
+                });
+            }
+            consult.meals = nextMeals;
             renderMealsList();
-            showToast('تمت تعبئة الخطة الغذائية');
+            showToast('تم توزيع السعرات تقريبياً على خمس وجبات. راجع الحصص والماكروز قبل اعتماد الخطة.', 'warning');
         }
 
         function saveConsultRecord() {
@@ -3246,19 +3313,19 @@
             if (plugin && typeof plugin.printCurrentPage === 'function') {
                 try {
                     await plugin.printCurrentPage({ jobName: jobName || 'NutriAssist' });
+                    showToast('تم فتح نافذة الطباعة', 'success');
                     return true;
                 } catch (nativeError) {
-                    console.error('Native PDF print failed.', nativeError);
-                    showToast('فشل فتح نافذة حفظ PDF: ' + (nativeError && nativeError.message ? nativeError.message : 'خدمة الطباعة غير متاحة'), 'error');
-                    return false;
+                    console.warn('Android print service unavailable; trying browser print.', nativeError);
                 }
             }
             try {
                 window.print();
+                showToast('تم طلب فتح نافذة الطباعة', 'success');
                 return true;
             } catch (printError) {
-                console.error('PDF print failed', printError);
-                showToast('تعذر إنشاء PDF. تحقق من خدمة الطباعة في الجهاز ثم أعد المحاولة.');
+                console.error('Print failed', printError);
+                showToast('تعذر فتح الطباعة على هذا الجهاز. حدّث خدمة الطباعة ثم أعد المحاولة.', 'error');
                 return false;
             }
         }
@@ -3389,16 +3456,16 @@
                 showToast('ملف المريض غير موجود');
                 return;
             }
-            if (!confirm(`هل أنت متأكد من حذف ملف المريض "${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.`)) return;
-
-            clinicDB.patients = clinicDB.patients.filter(item => item.id !== id);
-            localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
-            saveAutomaticBackup();
-            if (consult.patientId === id) consult.patientId = null;
-            updateKPIs();
-            renderPatients();
-            showToast('تم حذف ملف المريض');
-            switchScreen('home');
+            openConfirmDialog('حذف ملف المريض', `هل تريد حذف ملف "${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.`, () => {
+                clinicDB.patients = clinicDB.patients.filter(item => item.id !== id);
+                localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
+                saveAutomaticBackup();
+                if (consult.patientId === id) consult.patientId = null;
+                updateKPIs();
+                renderPatients();
+                showToast('تم حذف ملف المريض', 'success');
+                switchScreen('home');
+            });
         }
 
         function openFollowUpFor(id) {
