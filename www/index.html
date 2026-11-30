@@ -3326,7 +3326,7 @@
             const plugin = NUTRIASSIST_FILES_PLUGIN();
             if (plugin && typeof plugin.printCurrentPage === 'function') {
                 try {
-                    const result = await plugin.printCurrentPage({ jobName: jobName || 'NutriAssist' });
+                    const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: area.innerHTML });
                     if (result && result.opened === false) throw new Error('لم تفتح نافذة الطباعة');
                     showToast('تم فتح نافذة الطباعة. اختر الطابعة أو حفظ كملف PDF.', 'success');
                     return true;
