@@ -1926,6 +1926,7 @@
         async function updateLicenseStatus() {
             const el = document.getElementById('license-status');
             if (!el) return;
+            if (localStorage.getItem(LICENSE_STATE_KEY) === 'grandfathered') { el.textContent='النسخة الحالية مفعّلة'; return; }
             try {
                 const identity = await getNativeDeviceIdentity();
                 const payload = await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY), identity);
