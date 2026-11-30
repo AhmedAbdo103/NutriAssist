@@ -1204,6 +1204,17 @@
                     </div>
                 </div>
 
+                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-3">
+                    <h3 class="text-base font-black text-slate-900 dark:text-white">توثيق ADIME للحالة</h3>
+                    <p class="text-[10px] text-slate-500">Assessment · Diagnosis · Intervention · Monitoring & Evaluation</p>
+                    <label class="block text-xs font-bold">A — التقييم التغذوي</label><textarea id="adime-assessment" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="التاريخ الغذائي، القياسات، التاريخ المرضي، التحاليل..."></textarea>
+                    <label class="block text-xs font-bold">D — التشخيص التغذوي</label><textarea id="adime-diagnosis" rows="2" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="التشخيص التغذوي المرتبط بالسبب والعلامات..."></textarea>
+                    <label class="block text-xs font-bold">I — التدخل التغذوي</label><textarea id="adime-intervention" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="الأهداف، وصفة الطاقة والمغذيات، التثقيف، الإحالة..."></textarea>
+                    <label class="block text-xs font-bold">ME — المتابعة والتقييم</label><textarea id="adime-monitoring" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="مؤشرات المتابعة، الموعد، معيار النجاح..."></textarea>
+                    <div class="flex flex-wrap gap-2"><button type="button" onclick="saveADIMENote()" class="px-4 py-3 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ توثيق ADIME</button><button type="button" onclick="exportADIMENotePDF()" class="px-4 py-3 rounded-xl bg-slate-800 text-white text-xs font-black">تصدير ADIME PDF</button></div>
+                    <p id="adime-save-status" class="text-[10px] text-slate-500">يرتبط التوثيق بملف المريض المحدد؛ وإلا يحفظ كسجل عام على هذا الجهاز.</p>
+                </div>
+
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div class="flex items-center justify-between">
                         <h3 class="text-base font-black text-slate-900 dark:text-white">محاكي الحالات السريرية</h3>
@@ -2186,6 +2197,7 @@
             renderFoodExchangeDatabase();
             generatePESStatement();
             renderSimCase();
+            loadADIMENote();
             switchScreen('home');
             if (window.lucide) lucide.createIcons();
         }
@@ -3536,6 +3548,31 @@
         // =====================================================================
         // 7. ADIME والمحاكي وسجل المرضى
         // =====================================================================
+        function getADIMEStorageKey() { return 'nutriassist_adime_' + String(consult.patientId || 'general'); }
+        function saveADIMENote() {
+            const note={assessment:document.getElementById('adime-assessment').value,diagnosis:document.getElementById('adime-diagnosis').value,intervention:document.getElementById('adime-intervention').value,monitoring:document.getElementById('adime-monitoring').value,updatedAt:new Date().toISOString()};
+            if(![note.assessment,note.diagnosis,note.intervention,note.monitoring].some(v=>String(v).trim())){showToast('اكتب جزءاً واحداً على الأقل قبل الحفظ.','warning');return;}
+            localStorage.setItem(getADIMEStorageKey(),JSON.stringify(note));
+            document.getElementById('adime-save-status').textContent='تم الحفظ: '+new Date(note.updatedAt).toLocaleString('ar');
+            showToast('تم حفظ توثيق ADIME','success');
+        }
+        function loadADIMENote() {
+            try {const note=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null');if(!note)return;
+                document.getElementById('adime-assessment').value=note.assessment||'';
+                document.getElementById('adime-diagnosis').value=note.diagnosis||'';
+                document.getElementById('adime-intervention').value=note.intervention||'';
+                document.getElementById('adime-monitoring').value=note.monitoring||'';
+                document.getElementById('adime-save-status').textContent='آخر حفظ: '+new Date(note.updatedAt).toLocaleString('ar');
+            } catch(_) {}
+        }
+        function exportADIMENotePDF() {
+            const values=[['التقييم التغذوي',document.getElementById('adime-assessment').value],['التشخيص التغذوي',document.getElementById('adime-diagnosis').value],['التدخل التغذوي',document.getElementById('adime-intervention').value],['المتابعة والتقييم',document.getElementById('adime-monitoring').value]];
+            if(!values.some(x=>x[1].trim())){showToast('لا يوجد توثيق ADIME لتصديره.','warning');return;}
+            const area=document.getElementById('print-area'),sup=escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
+            area.innerHTML='<div class="na-print-report" dir="rtl"><h1>توثيق ADIME السريري</h1><p>الأخصائي: '+sup+' | المريض: '+escapeReportHtml(consult.name||'غير محدد')+'</p>'+values.map(x=>'<section><h2>'+x[0]+'</h2><p style="white-space:pre-wrap">'+escapeReportHtml(x[1])+'</p></section>').join('')+'<p>توقيع الأخصائي: '+sup+'</p></div>';
+            printNutriAssistPDF('NutriAssist-ADIME');
+        }
+
         function generatePESStatement() {
             const p = document.getElementById('pes-problem').value;
             const e = document.getElementById('pes-etiology').value;
