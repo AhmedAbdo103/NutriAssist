@@ -3011,29 +3011,50 @@
             const q = (document.getElementById('food-exchange-search')?.value || '').trim().toLowerCase();
             const host = document.getElementById('food-exchange-groups');
             if (!host) return;
-            const groupIcons = {starches:'wheat',fruits:'apple',other_carbs:'candy',vegetables:'carrot',milk_nonfat:'milk',milk_lowfat:'milk',milk_whole:'milk',meat_very_lean:'fish',meat_lean:'beef',meat_medium:'beef',meat_high:'beef',fats:'droplets'};
-            const filtered = FOOD_EXCHANGE_DB.map(group => ({
-                ...group,
-                items: group.items.filter(item => !q || group.name.toLowerCase().includes(q) ||
-                    item[0].toLowerCase().includes(q) || item[1].toLowerCase().includes(q))
-            })).filter(group => group.items.length);
-            host.innerHTML = filtered.map(group => `
-                <article class="na-exchange-card">
-                    <div class="na-exchange-head">
-                        <span class="na-exchange-icon"><i data-lucide="${groupIcons[group.id] || 'utensils'}"></i></span>
-                        <div class="min-w-0 flex-1"><h4>${group.name}</h4><p>${group.cal == null ? 'بيانات الحصة قيد الاستكمال' : group.cal + ' سعرة للحصة'}</p></div>
-                        <span class="na-exchange-count">${group.items.length} بديل</span>
+            const categories = [
+                {id:'starches',name:'النشويات',icon:'wheat',groups:['starches','other_carbs']},
+                {id:'meats',name:'اللحوم والبروتينات',icon:'beef',groups:['meat_very_lean','meat_lean','meat_medium','meat_high']},
+                {id:'dairy',name:'الألبان',icon:'milk',groups:['milk_nonfat','milk_lowfat','milk_whole']},
+                {id:'fruits',name:'الفواكه',icon:'apple',groups:['fruits']},
+                {id:'vegetables',name:'الخضروات',icon:'carrot',groups:['vegetables']},
+                {id:'fats',name:'الدهون',icon:'droplet',groups:['fats']}
+            ];
+            const filtered = categories.map(category => ({
+                ...category,
+                groups: FOOD_EXCHANGE_DB.filter(group => category.groups.includes(group.id)).map(group => ({
+                    ...group,
+                    items: group.items.filter(item => !q || category.name.toLowerCase().includes(q) ||
+                        group.name.toLowerCase().includes(q) || item[0].toLowerCase().includes(q) ||
+                        item[1].toLowerCase().includes(q))
+                })).filter(group => group.items.length)
+            })).filter(category => category.groups.length);
+            host.innerHTML = filtered.map(category => `
+                <section class="col-span-full space-y-3">
+                    <div class="flex items-center gap-3 px-1 pt-2">
+                        <span class="w-10 h-10 rounded-2xl bg-brand-500/10 text-brand-600 flex items-center justify-center border border-brand-500/20"><i data-lucide="${category.icon}" class="w-5 h-5"></i></span>
+                        <div><h3 class="text-sm font-black text-slate-900 dark:text-white">${category.name}</h3><p class="text-[10px] text-slate-500">${category.groups.reduce((n,g)=>n+g.items.length,0)} بديل غذائي</p></div>
                     </div>
-                    <div class="na-exchange-macros">
-                        <span><b>${group.carbs ?? '—'}</b><small>كارب جم</small></span>
-                        <span><b>${group.protein ?? '—'}</b><small>بروتين جم</small></span>
-                        <span><b>${group.fat ?? '—'}</b><small>دهون جم</small></span>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                        ${category.groups.map(group => `
+                            <article class="na-exchange-card">
+                                <div class="na-exchange-head">
+                                    <span class="na-exchange-icon"><i data-lucide="${category.icon}"></i></span>
+                                    <div class="min-w-0 flex-1"><h4>${group.name}</h4><p>${group.cal == null ? 'بيانات الحصة قيد الاستكمال' : group.cal + ' سعرة للحصة'}</p></div>
+                                    <span class="na-exchange-count">${group.items.length} بديل</span>
+                                </div>
+                                <div class="na-exchange-macros">
+                                    <span><b>${group.carbs ?? '—'}</b><small>كارب جم</small></span>
+                                    <span><b>${group.protein ?? '—'}</b><small>بروتين جم</small></span>
+                                    <span><b>${group.fat ?? '—'}</b><small>دهون جم</small></span>
+                                </div>
+                                <div class="na-exchange-table">
+                                    <div class="na-exchange-row na-exchange-label"><span>البديل الغذائي</span><span>الحصة</span></div>
+                                    ${group.items.map(item => `<div class="na-exchange-row"><span>${item[0]}</span><b>${item[1]}</b></div>`).join('')}
+                                </div>
+                            </article>
+                        `).join('')}
                     </div>
-                    <div class="na-exchange-table">
-                        <div class="na-exchange-row na-exchange-label"><span>البديل الغذائي</span><span>الحصة</span></div>
-                        ${group.items.map(item => `<div class="na-exchange-row"><span>${item[0]}</span><b>${item[1]}</b></div>`).join('')}
-                    </div>
-                </article>
+                </section>
             `).join('') || '<p class="col-span-full text-center text-xs text-slate-500 p-5">لا توجد بدائل مطابقة للبحث.</p>';
             if (window.lucide) lucide.createIcons();
         }
@@ -3496,6 +3517,95 @@
             goToWizardStep(1);
         }
 
+        function escapePatientText(value) {
+            return String(value ?? '').replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        function openPatientEditor(id) {
+            const p = clinicDB.patients.find(item => item.id === id);
+            if (!p) return;
+            const overlay = document.createElement('div');
+            overlay.id = 'patient-editor-overlay';
+            overlay.className = 'fixed inset-0 z-[90] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4';
+            overlay.innerHTML = `
+                <form class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-3" onsubmit="savePatientEditor(event,'${escapePatientText(id)}')">
+                    <div class="flex items-center justify-between"><h3 class="font-black text-base">تعديل ملف المريض</h3><button type="button" onclick="document.getElementById('patient-editor-overlay')?.remove()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-darkbg-800"><i data-lucide="x"></i></button></div>
+                    <label class="block text-xs font-bold">اسم المريض<input id="pe-name" required value="${escapePatientText(p.name)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="block text-xs font-bold">الجنس<select id="pe-gender" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><option value="female" ${p.gender==='female'?'selected':''}>أنثى</option><option value="male" ${p.gender==='male'?'selected':''}>ذكر</option></select></label>
+                        <label class="block text-xs font-bold">العمر<input id="pe-age" type="number" min="0" step="0.1" required value="${escapePatientText(p.age)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="block text-xs font-bold">وحدة العمر<select id="pe-age-unit" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><option value="years" ${p.ageUnit!=='months'?'selected':''}>سنة</option><option value="months" ${p.ageUnit==='months'?'selected':''}>شهر</option></select></label>
+                        <label class="block text-xs font-bold">الطول (سم)<input id="pe-height" type="number" min="1" step="0.1" required value="${escapePatientText(p.height)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                    </div>
+                    <div class="flex gap-2"><button class="flex-1 bg-brand-600 text-white rounded-xl py-3 text-sm font-black" type="submit">حفظ التعديلات</button><button class="px-4 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-sm font-bold" type="button" onclick="document.getElementById('patient-editor-overlay')?.remove()">إلغاء</button></div>
+                </form>`;
+            document.body.appendChild(overlay);
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function savePatientEditor(event, id) {
+            event.preventDefault();
+            const p = clinicDB.patients.find(item => item.id === id);
+            if (!p) return;
+            const name = document.getElementById('pe-name').value.trim();
+            const age = Number(document.getElementById('pe-age').value);
+            const height = Number(document.getElementById('pe-height').value);
+            if (!name || !Number.isFinite(age) || age <= 0 || !Number.isFinite(height) || height <= 0) {
+                showToast('راجع الاسم والعمر والطول قبل الحفظ.', 'warning'); return;
+            }
+            p.name = name; p.gender = document.getElementById('pe-gender').value;
+            p.age = age; p.ageUnit = document.getElementById('pe-age-unit').value; p.height = height;
+            localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
+            saveAutomaticBackup(); renderPatients(); renderProfileView();
+            document.getElementById('patient-editor-overlay')?.remove();
+            showToast('تم تحديث ملف المريض.', 'success');
+        }
+
+        function openVisitEditor(patientId, visitIndex) {
+            const p = clinicDB.patients.find(item => item.id === patientId);
+            const v = p?.visits?.[visitIndex];
+            if (!v) return;
+            const overlay = document.createElement('div');
+            overlay.id = 'visit-editor-overlay';
+            overlay.className = 'fixed inset-0 z-[90] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4';
+            overlay.innerHTML = `
+                <form class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-3" onsubmit="saveVisitEditor(event,'${escapePatientText(patientId)}',${visitIndex})">
+                    <h3 class="font-black text-base">تعديل سجل الزيارة</h3>
+                    <div class="grid grid-cols-2 gap-2">
+                        <label class="text-xs font-bold">التاريخ<input id="ve-date" type="date" required value="${escapePatientText(v.date)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="text-xs font-bold">الوزن (كجم)<input id="ve-weight" type="number" min="0.1" step="0.1" required value="${escapePatientText(v.weight)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="text-xs font-bold">BMI<input id="ve-bmi" type="number" min="0" step="0.1" value="${escapePatientText(v.bmi)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="text-xs font-bold">السعرات<input id="ve-calories" type="number" min="0" step="1" value="${escapePatientText(v.calories)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="text-xs font-bold">السوائل (لتر)<input id="ve-fluids" type="number" min="0" step="0.1" value="${escapePatientText(v.fluidsLiters)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="text-xs font-bold">البروتين (جم)<input id="ve-p" type="number" min="0" step="0.1" value="${escapePatientText(v.macros?.pG)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="text-xs font-bold">الكربوهيدرات (جم)<input id="ve-c" type="number" min="0" step="0.1" value="${escapePatientText(v.macros?.cG)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                        <label class="text-xs font-bold">الدهون (جم)<input id="ve-f" type="number" min="0" step="0.1" value="${escapePatientText(v.macros?.fG)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                    </div>
+                    <div class="flex gap-2"><button class="flex-1 bg-brand-600 text-white rounded-xl py-3 text-sm font-black" type="submit">حفظ الزيارة</button><button class="px-4 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-sm font-bold" type="button" onclick="document.getElementById('visit-editor-overlay')?.remove()">إلغاء</button></div>
+                </form>`;
+            document.body.appendChild(overlay);
+        }
+
+        function saveVisitEditor(event, patientId, visitIndex) {
+            event.preventDefault();
+            const p = clinicDB.patients.find(item => item.id === patientId);
+            const v = p?.visits?.[visitIndex];
+            if (!v) return;
+            const val = id => Number(document.getElementById(id).value);
+            const weight = val('ve-weight'), calories = val('ve-calories');
+            if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(calories) || calories < 0) {
+                showToast('راجع الوزن والسعرات قبل الحفظ.', 'warning'); return;
+            }
+            v.date = document.getElementById('ve-date').value;
+            v.weight = weight; v.bmi = val('ve-bmi'); v.calories = calories;
+            v.fluidsLiters = val('ve-fluids');
+            v.macros = {pG:val('ve-p'),cG:val('ve-c'),fG:val('ve-f')};
+            localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
+            saveAutomaticBackup(); renderPatients(); renderProfileView();
+            document.getElementById('visit-editor-overlay')?.remove();
+            showToast('تم تحديث سجل الزيارة.', 'success');
+        }
+
         function renderProfileView() {
             const p = clinicDB.patients.find(item => item.id === consult.patientId);
             if (!p) {
@@ -3506,13 +3616,22 @@
             document.getElementById('prof-no-selection').classList.add('hidden');
             document.getElementById('prof-details').classList.remove('hidden');
             document.getElementById('p-view-name').textContent = p.name;
-            document.getElementById('p-view-meta').textContent = `العمر: ${p.age} • الطول: ${p.height} سم`;
-            document.getElementById('p-visits-timeline').innerHTML = [...p.visits].reverse().map(v => `
-                <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 text-xs space-y-1">
-                    <div class="font-black text-brand-600">زيارة ${v.date} — الوزن: ${v.weight} كجم (BMI: ${v.bmi})</div>
-                    <div>السعرات: ${v.calories} سعرة | السوائل: ${v.fluidsLiters} لتر | P:${v.macros.pG}g C:${v.macros.cG}g F:${v.macros.fG}g</div>
+            document.getElementById('p-view-meta').textContent = `العمر: ${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الطول: ${p.height} سم • الجنس: ${p.gender === 'male' ? 'ذكر' : 'أنثى'}`;
+            const patientActions = document.getElementById('p-view-name').parentElement.parentElement.querySelector('.flex.flex-wrap');
+            if (patientActions && !document.getElementById('p-edit-file-btn')) {
+                const editBtn = document.createElement('button');
+                editBtn.id = 'p-edit-file-btn'; editBtn.type = 'button';
+                editBtn.className = 'bg-amber-500/10 text-amber-700 dark:text-amber-300 border border-amber-500/30 text-xs font-extrabold px-4 py-2.5 rounded-xl';
+                editBtn.textContent = 'تعديل ملف المريض'; editBtn.onclick = () => openPatientEditor(p.id);
+                patientActions.insertBefore(editBtn, patientActions.firstChild);
+            }
+            document.getElementById('p-visits-timeline').innerHTML = [...p.visits].map((v, idx) => ({v,idx})).reverse().map(({v,idx}) => `
+                <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 text-xs space-y-2">
+                    <div class="flex items-center justify-between gap-2"><div class="font-black text-brand-600">زيارة ${escapePatientText(v.date)} — الوزن: ${escapePatientText(v.weight)} كجم (BMI: ${escapePatientText(v.bmi)})</div><button type="button" onclick="openVisitEditor('${escapePatientText(p.id)}',${idx})" class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">تعديل الزيارة</button></div>
+                    <div>السعرات: ${escapePatientText(v.calories)} سعرة | السوائل: ${escapePatientText(v.fluidsLiters)} لتر | P:${escapePatientText(v.macros?.pG)}g C:${escapePatientText(v.macros?.cG)}g F:${escapePatientText(v.macros?.fG)}g</div>
                 </div>
             `).join('');
+            if (window.lucide) lucide.createIcons();
         }
 
         window.addEventListener('DOMContentLoaded', initApp);
