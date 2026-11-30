@@ -1130,7 +1130,12 @@
                             <input type="number" id="new-food-f" step="0.1" placeholder="دهون" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
-                        <div class="col-span-2 sm:col-span-4">
+                        <div class="col-span-2 sm:col-span-2">
+                            <select id="new-food-category" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                <option value="starches">النشويات والحبوب</option><option value="proteins">اللحوم والبروتينات والبقول</option><option value="dairy">الألبان</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="fats">الدهون والزيوت</option>
+                            </select>
+                        </div>
+                        <div class="col-span-2 sm:col-span-2">
                             <input type="text" id="new-food-notes" placeholder="ملاحظات التحضير (نيئ / مطبوخ)..." class="w-full p-2.5 text-xs font-medium bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div class="col-span-2">
@@ -1144,9 +1149,10 @@
 
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-                        <h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة الأغذية</h3>
+                        <h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة الأغذية حسب المجموعات</h3>
                         <input type="text" id="food-db-search" oninput="renderFoodDatabaseScreen()" placeholder="بحث عن طعام..." class="w-full sm:w-56 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                     </div>
+                    <div id="food-category-tabs" class="flex flex-wrap gap-2"></div>
                     <div id="food-db-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
@@ -3098,10 +3104,11 @@
             const c = parseFloat(document.getElementById('new-food-c').value) || 0;
             const f = parseFloat(document.getElementById('new-food-f').value) || 0;
             const notes = document.getElementById('new-food-notes').value.trim() || 'صنف غذائي مضاف';
+            const category = document.getElementById('new-food-category')?.value || 'starches';
 
             if (!title || cal <= 0) return;
 
-            foodsDB.unshift({ id: 'cf_' + Date.now(), title, portion, cal, p, c, f, notes });
+            foodsDB.unshift({ id: 'cf_' + Date.now(), title, portion, cal, p, c, f, notes, category });
             localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB));
             e.target.reset();
             renderFoodDatabaseScreen();
@@ -3109,33 +3116,46 @@
             showToast(`تمت إضافة "${title}" (${cal} سعرة)`);
         }
 
+        const FOOD_CATEGORIES = [
+            {id:'starches',name:'النشويات والحبوب',icon:'wheat'},
+            {id:'proteins',name:'اللحوم والبروتينات والبقول',icon:'beef'},
+            {id:'dairy',name:'الألبان',icon:'milk'},
+            {id:'fruits',name:'الفواكه',icon:'apple'},
+            {id:'vegetables',name:'الخضروات',icon:'carrot'},
+            {id:'fats',name:'الدهون والزيوت',icon:'droplet'}
+        ];
+        let activeFoodCategory = 'all';
+        function getFoodCategory(food) {
+            if (FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
+            const t=(String(food.title||'')+' '+String(food.notes||'')).toLowerCase();
+            if(/زيت|سمن|زبدة|طحينة|مايونيز|مكسرات|لوز|جوز|فستق/.test(t)) return 'fats';
+            if(/حليب|لبن|زبادي|جبن|لبنة|قشطة/.test(t)) return 'dairy';
+            if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه/.test(t)) return 'fruits';
+            if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو/.test(t)) return 'vegetables';
+            if(/بيض|دجاج|لحم|سمك|تونة|روبيان|جمبري|عدس|فاصوليا|فول|حمص|بازلاء|فحسة|سلتة|حنيذ|مندي|مظبي|عقدة|زربيان|صيادية/.test(t)) return 'proteins';
+            return 'starches';
+        }
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
-            const list = foodsDB.filter(f => f.title.toLowerCase().includes(q) || f.notes.toLowerCase().includes(q));
-
-            document.getElementById('food-db-cards').innerHTML = list.map(item => `
-                <div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
+            const all = foodsDB.map(f=>({...f,category:getFoodCategory(f)}));
+            const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
+            const tabs=document.getElementById('food-category-tabs');
+            if(tabs) tabs.innerHTML = '<button type="button" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
+            const list = all.filter(f => (activeFoodCategory==='all'||f.category===activeFoodCategory) && (f.title.toLowerCase().includes(q) || String(f.notes||'').toLowerCase().includes(q)));
+            document.getElementById('food-db-cards').innerHTML = list.map(item => {
+                const category=FOOD_CATEGORIES.find(c=>c.id===item.category);
+                return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
-                        <div class="flex items-start justify-between gap-2">
-                            <div>
-                                <h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${item.title}</h4>
-                                <span class="text-[11px] text-slate-500">${item.portion}</span>
-                            </div>
-                            <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${item.cal} سعرة</span>
-                        </div>
-                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl">
-                            <span class="text-brand-600">P: ${item.p}جم</span>
-                            <span class="text-sky-600">C: ${item.c}جم</span>
-                            <span class="text-amber-600">F: ${item.f}جم</span>
-                        </div>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes}</p>
-                    </div>
-                    <button type="button" onclick="addFoodDirectlyToLunch('${item.id}')" class="w-full py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">
-                        + إضافة لوجبة الغداء
-                    </button>
-                </div>
-            `).join('');
+                        <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${item.title}</h4><span class="text-[11px] text-slate-500">${item.portion}</span></div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${item.cal} سعرة</span></div>
+                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${item.p}جم</span><span class="text-sky-600">C: ${item.c}جم</span><span class="text-amber-600">F: ${item.f}جم</span></div>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes||''}</p>
+                    </div><button type="button" onclick="addFoodDirectlyToLunch('${item.id}')" class="w-full py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">+ إضافة لوجبة الغداء</button>
+                </div>`;
+            }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
+            if(window.lucide) lucide.createIcons();
         }
+        function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
 
         function addFoodDirectlyToLunch(foodId) {
             const item = foodsDB.find(f => f.id === foodId);
@@ -3237,30 +3257,36 @@
                 showToast('احسب الاحتياج اليومي أولاً قبل تعبئة الوجبات.', 'warning');
                 return;
             }
-            const findFood = id => foodsDB.find(food => food.id === id);
-            const plan = {
-                breakfast: { share: 0.25, ids: ['f1','f4'] },
-                snack1: { share: 0.10, ids: ['f11'] },
-                lunch: { share: 0.35, ids: ['f2','f3','f10'] },
-                snack2: { share: 0.10, ids: ['f7'] },
-                dinner: { share: 0.20, ids: ['f6','f12'] }
+            const allFoods=foodsDB.map(food=>({...food,category:getFoodCategory(food)})).filter(food=>Number(food.cal)>0);
+            const pools={
+                starches:allFoods.filter(f=>f.category==='starches'),
+                proteins:allFoods.filter(f=>f.category==='proteins'),
+                dairy:allFoods.filter(f=>f.category==='dairy'),
+                fruits:allFoods.filter(f=>f.category==='fruits'),
+                vegetables:allFoods.filter(f=>f.category==='vegetables'),
+                fats:allFoods.filter(f=>f.category==='fats')
             };
-            const nextMeals = {};
-            for (const [slot, config] of Object.entries(plan)) {
-                const foods = config.ids.map(findFood).filter(food => food && Number(food.cal) > 0);
-                if (!foods.length) { showToast('تعذر إكمال التعبئة: بعض الأغذية الأساسية غير موجودة في قاعدة البيانات.', 'error'); return; }
-                const baseCalories = foods.reduce((sum, food) => sum + Number(food.cal), 0);
-                const scale = (targetCalories * config.share) / baseCalories;
-                nextMeals[slot] = foods.map(food => {
-                    const servings = scale;
-                    return {
-                        title: food.title + ' — ' + (servings.toFixed(2)) + ' حصة من ' + food.portion,
-                        cal: Math.round(Number(food.cal) * servings),
-                        p: Math.round(Number(food.p || 0) * servings * 10) / 10,
-                        c: Math.round(Number(food.c || 0) * servings * 10) / 10,
-                        f: Math.round(Number(food.f || 0) * servings * 10) / 10
-                    };
-                });
+            const used=new Set();
+            const choose=(groups,limit=1)=>{
+                const candidates=groups.flatMap(g=>pools[g]||[]).filter(f=>!used.has(f.id));
+                const chosen=[];
+                while(candidates.length&&chosen.length<limit){const idx=Math.floor(Math.random()*candidates.length),f=candidates.splice(idx,1)[0];chosen.push(f);used.add(f.id);}
+                return chosen;
+            };
+            const plan={
+                breakfast:{share:.25,foods:()=>[...choose(['starches']),...choose(['proteins','dairy']),...choose(['fruits'])]},
+                snack1:{share:.10,foods:()=>choose(['fruits','dairy'])},
+                lunch:{share:.35,foods:()=>[...choose(['proteins']),...choose(['starches']),...choose(['vegetables'])]},
+                snack2:{share:.10,foods:()=>choose(['fruits','dairy'])},
+                dinner:{share:.20,foods:()=>[...choose(['proteins']),...choose(['starches']),...choose(['vegetables'])]}
+            };
+            const nextMeals={};
+            for(const [slot,config] of Object.entries(plan)){
+                const foods=config.foods().filter(food=>food&&Number(food.cal)>0);
+                if(!foods.length){showToast('قاعدة الأغذية لا تحتوي تنوعاً كافياً لإكمال هذه الوجبة. أضف أصنافاً للمجموعة الناقصة أولاً.','error');return;}
+                const baseCalories=foods.reduce((sum,food)=>sum+Number(food.cal),0);
+                const scale=(targetCalories*config.share)/baseCalories;
+                nextMeals[slot]=foods.map(food=>({title:food.title+' — '+scale.toFixed(2)+' حصة من '+food.portion,cal:Math.round(Number(food.cal)*scale),p:Math.round(Number(food.p||0)*scale*10)/10,c:Math.round(Number(food.c||0)*scale*10)/10,f:Math.round(Number(food.f||0)*scale*10)/10}));
             }
             consult.meals = nextMeals;
             renderMealsList();
@@ -3375,11 +3401,11 @@
                 return false;
             }
             const plugin = NUTRIASSIST_FILES_PLUGIN();
-            if (plugin && typeof plugin.printCurrentPage === 'function') {
+            if (plugin && typeof plugin.printReport === 'function') {
                 try {
                     const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: area.innerHTML });
-                    if (result && result.opened === false) throw new Error('لم تفتح نافذة الطباعة');
-                    showToast('تم فتح نافذة الطباعة. اختر الطابعة أو حفظ كملف PDF.', 'success');
+                    if (!result || result.opened !== true) throw new Error('لم يؤكد نظام Android فتح نافذة الطباعة');
+                    showToast('تم إرسال التقرير إلى نافذة الطباعة. اختر حفظ كملف PDF.', 'success');
                     return true;
                 } catch (nativeError) {
                     console.error('Native print failed', nativeError);
@@ -3388,8 +3414,9 @@
                 }
             }
             try {
+                if (!window.matchMedia || !window.matchMedia('print').media) throw new Error('نافذة الطباعة غير مدعومة في هذا العرض');
                 window.print();
-                showToast('تم فتح نافذة الطباعة. اختر الطابعة أو حفظ كملف PDF.', 'success');
+                showToast('تم طلب نافذة الطباعة. إذا لم تظهر، استخدم نسخة Android المحدثة.', 'warning');
                 return true;
             } catch (printError) {
                 console.error('Browser print failed', printError);
