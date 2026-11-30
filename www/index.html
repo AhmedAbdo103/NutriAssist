@@ -247,13 +247,20 @@
         .glass-header { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); }
 
         @media print {
-            body * { visibility: hidden; }
-            #print-area, #print-area * { visibility: visible; }
+            html, body { background: #fff !important; color: #0f172a !important; height: auto !important; overflow: visible !important; }
+            body * { visibility: hidden !important; }
+            #print-area, #print-area * { visibility: visible !important; }
             #print-area {
-                position: absolute; left: 0; top: 0; width: 100%;
-                background: white !important; color: #0f172a !important; padding: 20px;
+                display: block !important; visibility: visible !important;
+                position: absolute !important; left: 0 !important; top: 0 !important;
+                width: 100% !important; height: auto !important; overflow: visible !important;
+                background: white !important; color: #0f172a !important; padding: 8mm !important;
             }
-            .no-print { display: none !important; }
+            #print-area .na-print-report { display: block !important; width: 100% !important; }
+            .no-print, nav, header, #toast, #confirm-dialog { display: none !important; }
+            .na-print-report table { page-break-inside: auto; }
+            .na-print-report tr, .na-print-report img { page-break-inside: avoid; break-inside: avoid; }
+            .na-print-patient { break-after: page; page-break-after: always; }
         }
     </style>
 <style>
@@ -3309,23 +3316,31 @@
             return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
         async function printNutriAssistPDF(jobName) {
+            const area = document.getElementById('print-area');
+            if (!area || !area.innerHTML.trim()) {
+                showToast('لا توجد بيانات جاهزة للطباعة.', 'warning');
+                return false;
+            }
             const plugin = NUTRIASSIST_FILES_PLUGIN();
             if (plugin && typeof plugin.printCurrentPage === 'function') {
                 try {
-                    await plugin.printCurrentPage({ jobName: jobName || 'NutriAssist' });
-                    showToast('تم فتح نافذة الطباعة', 'success');
+                    const result = await plugin.printCurrentPage({ jobName: jobName || 'NutriAssist' });
+                    if (result && result.opened === false) throw new Error('لم تفتح نافذة الطباعة');
+                    showToast('تم فتح نافذة الطباعة. اختر الطابعة أو حفظ كملف PDF.', 'success');
                     return true;
                 } catch (nativeError) {
-                    console.warn('Android print service unavailable; trying browser print.', nativeError);
+                    console.error('Native print failed', nativeError);
+                    showToast('تعذر فتح الطباعة من نسخة Android: ' + (nativeError?.message || 'خطأ غير معروف'), 'error');
+                    return false;
                 }
             }
             try {
                 window.print();
-                showToast('تم طلب فتح نافذة الطباعة', 'success');
+                showToast('تم فتح نافذة الطباعة. اختر الطابعة أو حفظ كملف PDF.', 'success');
                 return true;
             } catch (printError) {
-                console.error('Print failed', printError);
-                showToast('تعذر فتح الطباعة على هذا الجهاز. حدّث خدمة الطباعة ثم أعد المحاولة.', 'error');
+                console.error('Browser print failed', printError);
+                showToast('خدمة الطباعة غير متاحة على هذا الجهاز.', 'error');
                 return false;
             }
         }
