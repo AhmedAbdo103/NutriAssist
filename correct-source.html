@@ -1244,6 +1244,18 @@
                         </div>
                     </div>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
+                    <section class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-sky-500/30 space-y-3">
+                        <div><h3 class="text-sm font-black">الملف المخبري والتحاليل</h3><p class="text-[10px] text-slate-500">سجّل النتيجة والوحدة والمجال المرجعي وتاريخ الفحص؛ تتم مقارنة آخر نتيجة بالسابقة المسجلة.</p></div>
+                        <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+                            <select id="lab-name" class="col-span-2 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border text-xs"><option>HbA1c</option><option>سكر صائم FBG</option><option>الكوليسترول الكلي</option><option>LDL</option><option>HDL</option><option>Triglycerides</option><option>Creatinine</option><option>eGFR</option><option>ALT</option><option>AST</option><option>Urea</option><option>Hemoglobin</option></select>
+                            <input id="lab-value" type="number" step="0.01" placeholder="النتيجة" class="p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border text-xs">
+                            <input id="lab-unit" placeholder="الوحدة" class="p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border text-xs">
+                            <input id="lab-date" type="date" class="p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border text-xs">
+                            <input id="lab-reference" placeholder="المجال المرجعي" class="col-span-2 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border text-xs">
+                            <button type="button" onclick="addPatientLabResult(consult.patientId)" class="col-span-2 sm:col-span-1 rounded-xl bg-brand-600 text-white text-xs font-black p-2">حفظ التحليل</button>
+                        </div>
+                        <div id="patient-labs-list" class="space-y-2"></div>
+                    </section>
                 </div>
             </section>
 
@@ -3763,6 +3775,29 @@
             showToast('تم تحديث سجل الزيارة.', 'success');
         }
 
+        function addPatientLabResult(patientId) {
+            const patient=clinicDB.patients.find(p=>p.id===patientId);if(!patient)return;
+            const value=Number(document.getElementById('lab-value').value),name=document.getElementById('lab-name').value;
+            if(!Number.isFinite(value)||!document.getElementById('lab-value').value.trim()){showToast('أدخل نتيجة التحليل بشكل صحيح.','warning');return;}
+            patient.labs=Array.isArray(patient.labs)?patient.labs:[];
+            patient.labs.push({name,value,unit:document.getElementById('lab-unit').value.trim(),date:document.getElementById('lab-date').value||new Date().toISOString().slice(0,10),reference:document.getElementById('lab-reference').value.trim()});
+            patient.labs.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+            localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));saveAutomaticBackup();
+            document.getElementById('lab-value').value='';document.getElementById('lab-unit').value='';document.getElementById('lab-reference').value='';
+            renderPatientLabs(patient);showToast('تم حفظ نتيجة التحليل','success');
+        }
+        function renderPatientLabs(patient) {
+            const box=document.getElementById('patient-labs-list');if(!box)return;
+            const labs=Array.isArray(patient.labs)?patient.labs:[];
+            if(!labs.length){box.innerHTML='<p class="text-xs text-slate-400">لا توجد نتائج مخبرية مسجلة لهذا المريض.</p>';return;}
+            const byName={};labs.forEach(l=>(byName[l.name]??=[]).push(l));
+            box.innerHTML=Object.entries(byName).map(([name,items])=>{
+                const latest=items[items.length-1],previous=items.length>1?items[items.length-2]:null;
+                const change=previous?(latest.value>previous.value?'ارتفاع عن السابق':latest.value<previous.value?'انخفاض عن السابق':'دون تغير'):'لا توجد نتيجة سابقة للمقارنة';
+                return '<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"><div class="flex justify-between gap-2"><b class="text-xs">'+escapePatientText(name)+'</b><span class="text-xs font-black">'+escapePatientText(latest.value)+' '+escapePatientText(latest.unit)+'</span></div><p class="text-[10px] text-slate-500">التاريخ: '+escapePatientText(latest.date)+' | المجال المرجعي المدخل: '+escapePatientText(latest.reference||'غير محدد')+'</p><p class="text-[10px] text-brand-600">'+change+'</p><p class="text-[10px] text-slate-500">عدد القياسات: '+items.length+'</p></div>';
+            }).join('');
+        }
+
         function renderProfileView() {
             const p = clinicDB.patients.find(item => item.id === consult.patientId);
             if (!p) {
@@ -3788,6 +3823,7 @@
                     <div>السعرات: ${escapePatientText(v.calories)} سعرة | السوائل: ${escapePatientText(v.fluidsLiters)} لتر | P:${escapePatientText(v.macros?.pG)}g C:${escapePatientText(v.macros?.cG)}g F:${escapePatientText(v.macros?.fG)}g</div>
                 </div>
             `).join('');
+            renderPatientLabs(p);
             if (window.lucide) lucide.createIcons();
         }
 
