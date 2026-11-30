@@ -1163,6 +1163,15 @@
                     </div>
                     <div id="food-exchange-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                     <p class="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/20 rounded-xl p-3">ملاحظة: بيانات مجموعة الدهون ومعادلات EER غير مكتملة في النص المرسل؛ لذلك تظهر القيم غير المتوفرة دون تخمين. راجع المصدر الأصلي قبل الاستخدام السريري.</p>
+                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-amber-500/30 space-y-3">
+                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة؛ لا يغني عن مراجعة الصيدلي والنشرة الدوائية.</p></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <div><label class="block text-xs font-bold mb-1">الدواء أو الفئة الدوائية</label><select id="interaction-drug" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="warfarin">وارفارين</option><option value="levothyroxine">ليفوثيروكسين</option><option value="tetracycline">تتراسيكلين / بعض المضادات الحيوية</option><option value="statin">بعض أدوية الستاتين</option><option value="maoi">مثبطات MAO</option><option value="acei">ACEI / ARB أو مدرات حافظة للبوتاسيوم</option><option value="iron">مكملات الحديد</option></select></div>
+                        <div><label class="block text-xs font-bold mb-1">الغذاء أو المشروب</label><select id="interaction-food" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="vitk">الخضروات الورقية الغنية بفيتامين K</option><option value="calcium">الحليب ومكملات الكالسيوم</option><option value="grapefruit">الجريب فروت</option><option value="tyramine">الأطعمة المعتقة/عالية التيرامين</option><option value="potassium">بدائل الملح المحتوية على البوتاسيوم</option><option value="tea">الشاي والقهوة</option><option value="fiber">الألياف/النخالة بكميات كبيرة</option></select></div>
+                    </div>
+                    <button type="button" onclick="checkFoodDrugInteraction()" class="px-4 py-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">فحص التداخل</button>
+                    <div id="interaction-result" class="hidden rounded-xl p-3 text-xs leading-7 border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20"></div>
+                </div>
                 </div>
             </section>
 
@@ -3129,6 +3138,23 @@
             if (window.lucide) lucide.createIcons();
         }
 
+        const FOOD_DRUG_INTERACTIONS = {
+            'warfarin|vitk': 'قد يقلل التغير الكبير في تناول فيتامين K من ثبات INR. لا تمنع الخضروات الورقية؛ حافظ على كمية ثابتة وراقب INR بالتنسيق مع الطبيب.',
+            'levothyroxine|calcium': 'قد يقلل الكالسيوم امتصاص ليفوثيروكسين. افصل تناولهما عادةً بما لا يقل عن 4 ساعات وفق تعليمات الطبيب/النشرة.',
+            'tetracycline|calcium': 'قد ترتبط بعض المضادات الحيوية بالكالسيوم والحديد والمغنيسيوم وتقلل امتصاصها. افصل التوقيت حسب نوع المضاد ونشرته؛ ليست كل المضادات سواء.',
+            'statin|grapefruit': 'قد يرفع الجريب فروت تركيز بعض الستاتينات مثل سيمفاستاتين وأتورفاستاتين، لكن التأثير يختلف بين الأدوية. تحقق من اسم الدواء تحديداً.',
+            'maoi|tyramine': 'الأطعمة عالية التيرامين قد تسبب ارتفاعاً خطيراً في ضغط الدم مع بعض مثبطات MAO. اتبع قائمة المنع الخاصة بالدواء.',
+            'acei|potassium': 'قد تزيد بدائل الملح المحتوية على البوتاسيوم خطر فرط بوتاسيوم الدم مع ACEI/ARB أو المدرات الحافظة للبوتاسيوم، خصوصاً مع مرض الكلى.',
+            'iron|tea': 'الشاي والقهوة قد يقللان امتصاص الحديد غير الهيمي. يفضل الفصل قرابة ساعتين عن جرعة الحديد والوجبات الغنية به.',
+            'levothyroxine|fiber': 'قد تؤثر كميات الألياف الكبيرة وتغيرها المفاجئ في امتصاص ليفوثيروكسين؛ حافظ على نمط ثابت وراجع الطبيب عند تغيير النظام.'
+        };
+        function checkFoodDrugInteraction() {
+            const drug=document.getElementById('interaction-drug').value, food=document.getElementById('interaction-food').value;
+            const out=document.getElementById('interaction-result'), result=FOOD_DRUG_INTERACTIONS[drug+'|'+food];
+            out.classList.remove('hidden');
+            out.textContent=result||'لا توجد في قاعدة الفحص الحالية ملاحظة محددة لهذا الاختيار. هذا لا يثبت عدم وجود تداخل؛ افحص اسم المادة الفعالة والجرعة والنشرة المعتمدة.';
+        }
+
         function handleAddCustomFoodToDB(e) {
             e.preventDefault();
             const title = document.getElementById('new-food-name').value.trim();
@@ -3560,17 +3586,18 @@
             }
             const list = clinicDB.patients.filter(p => p.name.toLowerCase().includes(q));
             grid.innerHTML = list.map(p => {
-                const last = p.visits[p.visits.length - 1];
+                const visits=(Array.isArray(p.visits)?p.visits:[]).filter(v=>Number.isFinite(Number(v.weight))).slice(-6);
+                const last = visits[visits.length - 1] || (p.visits||[]).slice(-1)[0];
+                const vals=visits.map(v=>Number(v.weight)), min=vals.length?Math.min(...vals):0, max=vals.length?Math.max(...vals):0, span=Math.max(1,max-min);
+                const points=vals.map((v,i)=>((i/(Math.max(1,vals.length-1))*180)+5)+','+(35-((v-min)/span*25))).join(' ');
+                const trend=vals.length>1?'<svg viewBox="0 0 190 42" class="w-full h-10 mt-2" role="img" aria-label="منحنى تغير الوزن"><polyline points="'+points+'" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>'+vals.map((v,i)=>'<circle cx="'+((i/(Math.max(1,vals.length-1))*180)+5)+'" cy="'+(35-((v-min)/span*25))+'" r="2.5" fill="#10b981"/>').join('')+'</svg>':'<p class="text-[10px] text-slate-400 mt-2">سجّل زيارات إضافية لعرض منحنى الوزن</p>';
                 return `
-                    <div class="card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between gap-3">
-                        <div>
-                            <h4 class="text-sm font-black">${p.name}</h4>
-                            <span class="text-[11px] text-slate-400">${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الوزن: ${last?.weight || '-'} كجم</span>
+                    <div class="card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800">
+                        <div class="flex items-center justify-between gap-3">
+                            <div><h4 class="text-sm font-black">${escapePatientText(p.name)}</h4><span class="text-[11px] text-slate-400">${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الوزن الحالي: ${last?.weight || '-'} كجم</span></div>
+                            <div class="flex items-center gap-2 shrink-0"><button type="button" onclick="viewPatientProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold">فتح الملف</button><button type="button" onclick="deletePatient('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 border border-rose-200 text-xs font-extrabold">حذف</button></div>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <button type="button" onclick="viewPatientProfile('${p.id}')" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-extrabold">فتح الملف</button>
-                            <button type="button" onclick="deletePatient('${p.id}')" class="px-3 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold">حذف</button>
-                        </div>
+                        ${trend}
                     </div>
                 `;
             }).join('');
