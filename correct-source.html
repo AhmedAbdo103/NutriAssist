@@ -431,6 +431,7 @@
                     </div>
                 </button>
 
+                <div id="license-status" class="w-full text-[10px] font-bold text-brand-700 dark:text-brand-300 px-2 pt-1" aria-live="polite">حالة الترخيص</div>
                 <!-- أدوات الشريط العلوي -->
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
@@ -1891,23 +1892,50 @@
                 const payloadText = new TextDecoder().decode(base64UrlToBytes(parts[1]));
                 const payload = JSON.parse(payloadText);
                 const isLifetime = payload.licenseType === 'lifetime';
-                const isSubscription = payload.licenseType === 'subscription' && Number.isInteger(payload.durationDays) && payload.durationDays >= 1 && payload.durationDays <= 36500;
-                if (payload.product !== 'NutriAssist' || payload.version !== 1 || payload.deviceId !== identity.deviceId || payload.devicePublicKey !== identity.publicKey || (!isLifetime && !isSubscription)) return null;
+                const isSingleSubscription = payload.licenseType === 'subscription' && payload.activationMode !== 'multi-device' && Number.isInteger(payload.durationDays) && payload.durationDays >= 1 && payload.durationDays <= 36500;
+                const isMultiDuration = payload.activationMode === 'multi-device' && payload.licenseType === 'subscription' && Number.isInteger(payload.durationDays) && payload.durationDays >= 1 && payload.durationDays <= 36500;
+                const isCampaign = payload.activationMode === 'multi-device' && payload.licenseType === 'campaign' && Number.isFinite(Date.parse(payload.validFrom)) && Number.isFinite(Date.parse(payload.validUntil)) && Date.parse(payload.validUntil) > Date.parse(payload.validFrom);
+                const isMulti = isMultiDuration || isCampaign;
+                if (payload.product !== 'NutriAssist' || payload.version !== 1 || (!isLifetime && !isSingleSubscription && !isMulti)) return null;
+                if (!isMulti && (payload.deviceId !== identity.deviceId || payload.devicePublicKey !== identity.publicKey)) return null;
                 const vendorKey = await crypto.subtle.importKey('spki', bytesFromB64(LICENSE_VENDOR_PUBLIC_KEY), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
                 const signed = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, vendorKey, base64UrlToBytes(parts[2]), new TextEncoder().encode(payloadText));
                 if (!signed) return null;
-                const deviceKey = await crypto.subtle.importKey('spki', bytesFromB64(payload.devicePublicKey), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
-                const challenge = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
-                const proof = await DEVICE_IDENTITY_PLUGIN().signChallenge({challenge});
-                const proofValid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, deviceKey, derEcdsaToRaw(bytesFromB64(proof.signature)), new TextEncoder().encode(challenge));
-                return proofValid ? payload : null;
+                if (!isMulti) {
+                    const deviceKey = await crypto.subtle.importKey('spki', bytesFromB64(payload.devicePublicKey), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
+                    const challenge = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
+                    const proof = await DEVICE_IDENTITY_PLUGIN().signChallenge({challenge});
+                    const proofValid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, deviceKey, derEcdsaToRaw(bytesFromB64(proof.signature)), new TextEncoder().encode(challenge));
+                    if (!proofValid) return null;
+                }
+                return payload;
             } catch (err) { console.warn('License verification failed', err); return null; }
         }
         async function getNutriAssistLicensePeriod(payload) {
             if (payload.licenseType === 'lifetime') return {active:true, lifetime:true};
+            if (payload.activationMode === 'multi-device' && payload.licenseType === 'campaign') {
+                const now = Date.now(), startsAt = Date.parse(payload.validFrom), expiresAt = Date.parse(payload.validUntil);
+                const active = now >= startsAt && now <= expiresAt;
+                return {active, startsAt, expiresAt, remainingDays:Math.max(0,Math.ceil((expiresAt-now)/86400000)), notStarted:now<startsAt};
+            }
             const plugin = DEVICE_IDENTITY_PLUGIN();
             if (!plugin || typeof plugin.getLicensePeriod !== 'function') throw new Error('نسخة Android لا تدعم إدارة مدة الاشتراك. ثبّت التحديث الجديد.');
-            return await plugin.getLicensePeriod({licenseId:String(payload.licenseId || ''), durationDays:payload.durationDays});
+            const period = await plugin.getLicensePeriod({licenseId:String(payload.licenseId || ''), durationDays:payload.durationDays});
+            return {...period, remainingDays:Math.max(0,Math.ceil((period.expiresAt-Date.now())/86400000))};
+        }
+        async function updateLicenseStatus() {
+            const el = document.getElementById('license-status');
+            if (!el) return;
+            try {
+                const identity = await getNativeDeviceIdentity();
+                const payload = await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY), identity);
+                if (!payload) { el.textContent='تعذر التحقق من الترخيص'; return; }
+                const period = await getNutriAssistLicensePeriod(payload);
+                if (payload.licenseType === 'lifetime') el.textContent='الترخيص: مدى الحياة';
+                else if (period.notStarted) el.textContent='العرض يبدأ في '+new Date(period.startsAt).toLocaleDateString('ar');
+                else if (!period.active) el.textContent='انتهت صلاحية الترخيص';
+                else el.textContent='متبقي '+period.remainingDays+' يوم — ينتهي '+new Date(period.expiresAt).toLocaleDateString('ar');
+            } catch (_) { el.textContent='حالة الترخيص غير متاحة'; }
         }
         async function verifyNutriAssistLicense(token, identity) {
             return !!(await getVerifiedNutriAssistLicensePayload(token, identity));
@@ -2094,6 +2122,7 @@
 
 
             document.getElementById('main-app-shell').classList.remove('hidden');
+            updateLicenseStatus();
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
             selectPopulationGroup('adult');
