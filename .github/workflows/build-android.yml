@@ -229,6 +229,7 @@ jobs:
           import android.print.PrintManager;
           import android.print.PrintAttributes;
           import android.webkit.WebView;
+          import android.view.ViewGroup;
           import android.util.Base64;
           import com.getcapacitor.*;
           import com.getcapacitor.annotation.*;
@@ -298,16 +299,27 @@ jobs:
                       try {
                           PrintManager pm=(PrintManager)getContext().getSystemService(android.content.Context.PRINT_SERVICE);
                           if(pm==null){call.reject("خدمة الطباعة غير متاحة على هذا الجهاز");return;}
-                          WebView printView=new WebView(getContext());
+                          final WebView printView=new WebView(getContext());
                           printView.setBackgroundColor(android.graphics.Color.WHITE);
+                          printView.setAlpha(0f);
+                          printView.setClickable(false);
                           printView.getSettings().setJavaScriptEnabled(false);
+                          final ViewGroup root=(ViewGroup)getActivity().findViewById(android.R.id.content);
+                          if(root==null)throw new IllegalStateException("تعذر الوصول إلى نافذة التطبيق");
+                          root.addView(printView,new ViewGroup.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT,ViewGroup.LayoutParams.MATCH_PARENT));
+                          final boolean[] submitted={false};
                           printView.setWebViewClient(new android.webkit.WebViewClient(){
                               @Override public void onPageFinished(WebView view,String url){
-                                  try {
-                                      PrintAttributes attrs=new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setMinMargins(PrintAttributes.Margins.NO_MARGINS).build();
-                                      pm.print(name,view.createPrintDocumentAdapter(name),attrs);
-                                      JSObject result=new JSObject();result.put("opened",true);call.resolve(result);
-                                  }catch(Exception ex){call.reject("تعذر إنشاء مستند الطباعة: "+ex.getMessage(),ex);}
+                                  if(submitted[0])return;
+                                  submitted[0]=true;
+                                  view.postDelayed(()->{
+                                      try {
+                                          PrintAttributes attrs=new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setMinMargins(new PrintAttributes.Margins(36,36,36,36)).build();
+                                          pm.print(name,view.createPrintDocumentAdapter(name),attrs);
+                                          JSObject result=new JSObject();result.put("opened",true);call.resolve(result);
+                                      }catch(Exception ex){call.reject("تعذر إنشاء مستند الطباعة: "+ex.getMessage(),ex);}
+                                      finally { view.postDelayed(()->{try{if(view.getParent() instanceof ViewGroup)((ViewGroup)view.getParent()).removeView(view);view.destroy();}catch(Exception ignored){}},120000); }
+                                  },700);
                               }
                           });
                           String document="<!doctype html><html lang='ar' dir='rtl'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><style>@page{size:A4;margin:12mm}*{box-sizing:border-box}html,body{margin:0;padding:0;background:#fff!important;color:#111827!important;font-family:Arial,Tahoma,sans-serif!important;-webkit-print-color-adjust:exact;print-color-adjust:exact}.na-print-report{display:block!important;width:100%!important;color:#111827!important}.na-print-report table{width:100%;border-collapse:collapse;page-break-inside:auto}.na-print-report th,.na-print-report td{border:1px solid #cbd5e1;padding:6px;text-align:right;font-size:10pt}.na-print-report tr{page-break-inside:avoid;break-inside:avoid}.na-print-report h1,.na-print-report h2{page-break-after:avoid;break-after:avoid}.na-print-report img{max-width:100%;height:auto}</style></head><body>"+report+"</body></html>";
