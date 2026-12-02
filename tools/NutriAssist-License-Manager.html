@@ -8,6 +8,8 @@
 <p class="intro">أدخل المفتاح الخاص للمالك لإصدار ترخيص موقع رقمياً. المفتاح الخاص لا يُرسل للعملاء ولا ترفعه إلى GitHub.</p>
 <div class="field"><label>ملف المفتاح الخاص PKCS#8 Base64</label><input id="keyfile" type="file" accept=".txt,.b64,.key"></div>
 <div class="field"><label>أو الصق المفتاح الخاص</label><textarea id="privateKey" rows="3" placeholder="Private key Base64"></textarea></div>
+<div class="field"><label>نوع الحساب</label><select id="accountType"><option value="specialist">حساب أخصائي</option><option value="student">حساب طالب</option><option value="developer">حساب مطور</option></select></div>
+<div class="field"><label>الاسم الذي سيظهر في التطبيق</label><input id="accountName" placeholder="اكتب الاسم كما تريد ظهوره" maxlength="80" required></div>
 <div class="field"><label>نوع الترخيص</label><select id="mode" onchange="changeMode()"><option value="single">ترخيص لجهاز واحد (بالطريقة القديمة)</option><option value="promo">كود عرض جماعي — يعمل على أجهزة متعددة</option></select></div>
 <div id="singleFields">
 <div class="field"><label>معرّف الجهاز</label><input id="deviceId" placeholder="DEV-XXXXXX" dir="ltr"></div>
@@ -48,17 +50,17 @@ async function generateLicense(){
  try{
   const pk=cleanKey($('privateKey').value);if(!pk)throw Error('أدخل المفتاح الخاص للمالك.');
   const imported=await crypto.subtle.importKey('pkcs8',b64bytes(pk),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
-  const now=new Date();let payload;
+  const now=new Date();let payload; const accountType=$('accountType').value, accountName=$('accountName').value.trim(); if(!accountName)throw Error('اكتب اسم صاحب الحساب أولاً.');
   if($('mode').value==='promo'){
    const promoType=$('promoType').value, campaign=$('campaign').value.trim()||'عرض جماعي';
    if(promoType==='dates'){
     const from=$('validFrom').value,until=$('validUntil').value;if(!from||!until)throw Error('حدد تاريخ بداية ونهاية العرض.');
     const validFrom=new Date(from+'T00:00:00.000Z').toISOString(),validUntil=new Date(until+'T23:59:59.999Z').toISOString();
     if(new Date(validUntil)<=new Date(validFrom))throw Error('تاريخ نهاية العرض يجب أن يكون بعد تاريخ البداية.');
-    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'campaign',campaign,validFrom,validUntil,maxDevices:0,issuedAt:now.toISOString()};
+    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'campaign',campaign,accountType,accountName,validFrom,validUntil,maxDevices:0,issuedAt:now.toISOString()};
    }else{
     const days=Number($('promoDays').value);if(!Number.isInteger(days)||days<1||days>36500)throw Error('أدخل مدة من يوم إلى 36500 يوماً.');
-    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'subscription',durationDays:days,durationLabel:days+' يوم',campaign,maxDevices:0,issuedAt:now.toISOString()};
+    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'subscription',durationDays:days,durationLabel:days+' يوم',campaign,accountType,accountName,maxDevices:0,issuedAt:now.toISOString()};
    }
   }else{
    const deviceId=$('deviceId').value.trim().toUpperCase(),devicePublicKey=cleanKey($('deviceKey').value);
@@ -66,19 +68,19 @@ async function generateLicense(){
    if(!devicePublicKey)throw Error('أدخل المفتاح العام للجهاز.');
    const selected=$('duration').value,durationDays=selected==='custom'?Number($('customDays').value):Number(selected);
    if(selected==='custom'&&(!Number.isInteger(durationDays)||durationDays<1||durationDays>36500))throw Error('المدة المخصصة يجب أن تكون بين يوم و36500 يوم.');
-   payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',maxDevices:1,customer:$('customer').value.trim(),issuedAt:now.toISOString()};
+   payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',accountType,accountName,maxDevices:1,customer:accountName,issuedAt:now.toISOString()};
   }
   const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText)));
   const token='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);
   $('licenseCode').value=token;$('result').style.display='block';
-  const history=readHistory();history.unshift({licenseId:payload.licenseId,kind:payload.activationMode==='multi-device'?'عرض جماعي':'فردي',campaign:payload.campaign||payload.customer||'—',period:payload.validFrom?new Date(payload.validFrom).toLocaleDateString('ar')+' إلى '+new Date(payload.validUntil).toLocaleDateString('ar'):payload.durationLabel||'—',issuedAt:payload.issuedAt});localStorage.setItem('nutriassist_license_issue_history_v2',JSON.stringify(history.slice(0,1000)));renderHistory();
+  const history=readHistory();history.unshift({licenseId:payload.licenseId,kind:payload.activationMode==='multi-device'?'عرض جماعي':'فردي',campaign:payload.campaign||payload.customer||'—',accountType:payload.accountType||'specialist',accountName:payload.accountName||payload.customer||'—',period:payload.validFrom?new Date(payload.validFrom).toLocaleDateString('ar')+' إلى '+new Date(payload.validUntil).toLocaleDateString('ar'):payload.durationLabel||'—',issuedAt:payload.issuedAt});localStorage.setItem('nutriassist_license_issue_history_v2',JSON.stringify(history.slice(0,1000)));renderHistory();
   status.textContent=payload.activationMode==='multi-device'?'تم إصدار كود العرض الجماعي. انسخه وانشره.':'تم إصدار الترخيص الفردي بنجاح.';
  }catch(e){status.textContent=e.message||'تعذر إصدار الترخيص.'}finally{btn.disabled=false}
 }
 function readHistory(){try{const x=JSON.parse(localStorage.getItem('nutriassist_license_issue_history_v2')||'[]');return Array.isArray(x)?x:[]}catch(e){return[]}}
 function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function renderHistory(){const rows=readHistory();$('licenseCount').textContent=rows.length;$('promoCount').textContent=rows.filter(x=>x.kind==='عرض جماعي').length;$('history').innerHTML=rows.length?rows.map(x=>'<div style="border:1px solid #24424d;border-radius:12px;padding:11px;background:#091922"><b>'+esc(x.kind)+' — '+esc(x.campaign)+'</b><div class="note">ID: '+esc(x.licenseId)+'<br>الصلاحية: '+esc(x.period)+'<br>الإصدار: '+new Date(x.issuedAt).toLocaleString('ar')+'</div></div>').join(''):'<p class="note">لا توجد أكواد مسجلة.</p>'}
-function exportHistory(){const rows=readHistory();if(!rows.length){$('status').textContent='لا يوجد سجل لتصديره.';return}const keys=['licenseId','kind','campaign','period','issuedAt'];const csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='NutriAssist-License-History.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+function exportHistory(){const rows=readHistory();if(!rows.length){$('status').textContent='لا يوجد سجل لتصديره.';return}const keys=['licenseId','kind','accountType','accountName','campaign','period','issuedAt'];const csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='NutriAssist-License-History.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
 function clearHistory(){if(!confirm('مسح السجل المحلي من هذا المتصفح؟'))return;localStorage.removeItem('nutriassist_license_issue_history_v2');renderHistory()}
 async function copyCode(){try{await navigator.clipboard.writeText($('licenseCode').value)}catch(e){$('licenseCode').select();document.execCommand('copy')}$('status').textContent='تم نسخ كود التفعيل.'}
 function downloadCode(){const blob=new Blob([$('licenseCode').value],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NutriAssist-License.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
