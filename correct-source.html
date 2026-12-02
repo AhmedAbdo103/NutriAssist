@@ -778,8 +778,9 @@
                         <div class="col-span-2 rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50/60 dark:bg-sky-950/20 p-3">
                             <label for="height-source" class="block text-xs font-black mb-1">مصدر الطول</label>
                             <select id="height-source" onchange="toggleHeightSource()" class="w-full p-3 text-sm font-bold rounded-xl bg-white dark:bg-darkbg-900 border border-sky-200 dark:border-sky-800">
-                                <option value="measured" selected>قياس الطول الكامل واقفاً (سم) — الأفضل</option>
-                                <option value="estimated">تقدير الطول من قياس بديل — عند تعذر الوقوف</option>
+                                <option value="measured" selected>قياس الطول الكامل واقفاً (سم) — الأفضل للبالغين</option>
+                                <option value="recumbent">قياس طول الاستلقاء — للرضع/الأطفال الذين لا يقفون</option>
+                                <option value="estimated">تقدير الطول من قياس بديل — عند تعذر القياس المباشر</option>
                             </select>
                             <p class="text-[10px] leading-5 text-slate-600 dark:text-slate-300 mt-1">اختر طريقة واحدة فقط. لا تدخل طول الجسم الكامل في خانة الركبة أو الذراع؛ القياس البديل جزء من الجسم يحوّله التطبيق إلى طول تقديري.</p>
                         </div>
@@ -3111,15 +3112,18 @@
         }
 
         function toggleHeightSource() {
-            const estimated = document.getElementById('height-source')?.value === 'estimated';
-            const previous = window.__naHeightSourceLast || 'measured';
-            if (!estimated && previous === 'estimated') {
+            const source = document.getElementById('height-source')?.value || 'measured';
+            const estimated = source === 'estimated';
+            const previous = window.__naHeightSourceLast;
+            if (previous && previous !== source) {
                 const heightInput = document.getElementById('f-height');
                 if (heightInput) heightInput.value = '';
                 const result = document.getElementById('height-est-result');
-                if (result) result.textContent = 'اختر طريقة القياس وأدخل القيمة بالسنتيمتر. لن يتغير الطول إلا بعد الضغط على زر الحساب.';
+                if (result) result.textContent = 'أدخل قياس الجزء المحدد بالسنتيمتر، وليس طول الجسم كاملاً.';
             }
-            window.__naHeightSourceLast = estimated ? 'estimated' : 'measured';
+            window.__naHeightSourceLast = source;
+            const label = document.querySelector('#height-direct-field label');
+            if (label) label.textContent = source === 'recumbent' ? 'طول الاستلقاء المقاس للطفل (سم) *' : 'الطول الكامل المقاس واقفاً (سم) *';
             document.getElementById('height-direct-field')?.classList.toggle('hidden', estimated);
             document.getElementById('height-estimation-panel')?.classList.toggle('hidden', !estimated);
             const input = document.getElementById('f-height');
