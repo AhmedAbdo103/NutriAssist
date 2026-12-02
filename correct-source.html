@@ -4005,6 +4005,10 @@
         function escapeReportHtml(value) {
             return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
+        function reportClinicianBlock(name) {
+            const clinician = escapeReportHtml(name || getUserDisplayTitle(userProfile) || 'غير مسجل');
+            return '<div class="na-report-provider"><div><span class="na-report-provider-label">إعداد ومراجعة</span><strong>'+clinician+'</strong></div><div class="na-report-signature-line"><span>التوقيع</span><i></i></div></div>';
+        }
         async function printNutriAssistPDF(jobName) {
             const area = document.getElementById('print-area');
             if (!area || !area.innerHTML.trim()) {
@@ -4017,31 +4021,37 @@
             const reportStyles = `
                 @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
                 @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
-                @page{size:A4;margin:15mm 14mm}
+                @page{size:A4;margin:13mm 14mm}
                 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-                html,body{margin:0;padding:0;background:#fff;color:#172b36;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:10.5pt;line-height:1.75}
-                .na-print-report{width:100%;max-width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#172b36}
-                .na-report-cover{position:relative;border:1px solid #cbded9;border-right:6px solid #07977d;border-radius:16px;padding:19px 22px;margin:0 0 20px;background:linear-gradient(135deg,#f0faf7 0%,#f8fbff 100%);break-inside:avoid}
-                .na-report-brand{color:#087f6a;font-family:Arial,sans-serif;font-size:18pt;font-weight:900;letter-spacing:.3px}
-                .na-report-cover h1,.na-print-report h1{font-size:20pt;line-height:1.35;color:#123b43;font-weight:900;margin:12px 0 8px}
-                .na-print-report h2{font-size:13pt;line-height:1.4;color:#087f6a;font-weight:900;margin:20px 0 9px;padding:0 0 7px;border-bottom:2px solid #d9ebe5;break-after:avoid}
-                .na-print-report h3{font-size:11pt;color:#155e57;font-weight:800;margin:13px 0 6px;break-after:avoid}
-                .na-print-report p{margin:5px 0}
-                .na-print-report table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;border:1px solid #d7e3e0;border-radius:10px;overflow:hidden;page-break-inside:auto}
+                html,body{margin:0;padding:0;background:#fff;color:#24343d;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:10pt;line-height:1.65}
+                .na-print-report{width:100%;max-width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#24343d}
+                .na-report-cover{position:relative;border:1px solid #d7e5e1;border-right:5px solid #087f6a;border-radius:12px;padding:15px 18px;margin:0 0 15px;background:#f4f9f7;break-inside:avoid;page-break-inside:avoid}
+                .na-report-brand{color:#087f6a;font-family:Arial,sans-serif;font-size:16pt;font-weight:900;letter-spacing:.2px}
+                .na-report-cover h1,.na-print-report h1{font-size:17pt;line-height:1.35;color:#173c43;font-weight:900;margin:8px 0 9px}
+                .na-print-report h2{font-size:12pt;line-height:1.4;color:#087f6a;font-weight:900;margin:15px 0 7px;padding:0 0 5px;border-bottom:1px solid #d9e8e3;break-after:avoid;page-break-after:avoid}
+                .na-print-report h3{font-size:10.5pt;color:#155e57;font-weight:800;margin:10px 0 5px;break-after:avoid}
+                .na-print-report p{margin:3px 0}
+                .na-print-report table{width:100%;table-layout:fixed;border-collapse:collapse;margin:7px 0 13px;border:1px solid #d7e3e0;page-break-inside:auto}
                 .na-print-report thead{display:table-header-group}
-                .na-print-report th{background:#e7f3ef;color:#16443e;font-weight:900}
-                .na-print-report th,.na-print-report td{border-left:1px solid #d7e3e0;border-bottom:1px solid #d7e3e0;padding:8px 7px;text-align:right;vertical-align:middle;font-size:9.3pt}
-                .na-print-report tr:last-child td{border-bottom:0}
+                .na-print-report th{background:#e9f2ef;color:#16443e;font-weight:900}
+                .na-print-report th,.na-print-report td{border:1px solid #d7e3e0;padding:6px 7px;text-align:right;vertical-align:top;font-size:8.8pt;overflow-wrap:anywhere}
+                .na-print-report tbody tr:nth-child(even){background:#f7faf9}
                 .na-print-report tr{break-inside:avoid;page-break-inside:avoid}
-                .na-print-report .na-report-sign{margin-top:30px;padding:13px 0 0;border-top:1px solid #cbdad6;color:#174c43;font-weight:800;break-inside:avoid}
-                .na-print-report .na-report-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
-                .na-print-report .na-report-meta span{display:inline-block;background:#edf5f2;border:1px solid #dbe9e4;border-radius:8px;padding:5px 9px;color:#28524b;font-size:9pt}
-                .na-print-report .na-report-note{background:#f5f8f7;border-right:3px solid #83b8a9;padding:9px 12px;border-radius:8px;color:#455c59}
+                .na-report-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+                .na-report-meta span{display:inline-block;background:#eaf3f0;border:1px solid #dbe9e4;border-radius:7px;padding:4px 8px;color:#28524b;font-size:8.5pt}
+                .na-report-provider{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #d5e3df;color:#244b45}
+                .na-report-provider>div:first-child{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
+                .na-report-provider-label{font-size:8pt;color:#647a75}
+                .na-report-provider strong{font-size:10pt;font-weight:900}
+                .na-report-signature-line{display:flex;align-items:center;gap:7px;font-size:8pt;white-space:nowrap}
+                .na-report-signature-line i{display:inline-block;width:92px;border-bottom:1px solid #78918a;height:12px}
+                .na-report-note{background:#f5f8f7;border-right:3px solid #83b8a9;padding:8px 10px;border-radius:7px;color:#455c59}
                 .na-print-report img{max-width:100%;height:auto}
                 .na-print-report button,.no-print{display:none!important}
                 .na-print-patient{break-after:page;page-break-after:always}
                 @media print{a{color:inherit;text-decoration:none}}
             `;
+
             const reportBody = area.innerHTML.trim();
             const reportContent = reportBody.startsWith('<div class="na-print-report"') && reportBody.endsWith('</div>')
                 ? reportBody.slice(reportBody.indexOf('>')+1, reportBody.length-6)
@@ -4093,8 +4103,8 @@
                     '<table><thead><tr><th>التاريخ</th><th>الوزن</th><th>BMI</th><th>السعرات</th><th>السوائل (لتر)</th><th>الماكروز P/C/F</th><th>الأمراض</th></tr></thead><tbody>'+
                     (rows||'<tr><td colspan="7">لا توجد زيارات مسجلة</td></tr>')+'</tbody></table></section>';
             }).join('');
-            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التقرير السريري التغذوي</h1><p>تاريخ إصدار التقرير: <strong>'+exportDate+'</strong></p><p>عدد الملفات: <strong>'+patients.length+'</strong></p></div>'+sections+
-                '<div class="na-report-sign">توقيع الأخصائي: '+sup+'</div></div>';
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التقرير السريري التغذوي</h1><p>تاريخ إصدار التقرير: <strong>'+exportDate+'</strong></p><p>عدد الملفات: <strong>'+patients.length+'</strong></p>'+reportClinicianBlock(sup)+'</div>'+sections+
+                '</div>';
             printNutriAssistPDF(patientId?'NutriAssist-Patient-Record':'NutriAssist-Patient-Records');
         }
 
@@ -4120,7 +4130,7 @@
                 ['الفواكه','موزة صغيرة','حصة فاكهة صغيرة؛ 17 حبة عنب صغير؛ حبتا برقوق؛ 3 تمرات؛ 4 حبات خوخ'],
                 ['الخضروات غير النشوية','كوب نيئة أو نصف كوب مطبوخة','خيار؛ طماطم؛ خس؛ جرجير؛ كوسة؛ بامية؛ سبانخ؛ خضروات موسمية']
             ];
-            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>جدول البدائل الغذائية المنزلية</h1><p>مرجع حصص تقريبية لتسهيل استبدال الأصناف داخل المجموعة الغذائية.</p></div><table><thead><tr><th>المجموعة</th><th>الحصة المرجعية</th><th>البدائل المنزلية</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeReportHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:9pt;color:#53616b">المصدر: ملف «نظام غذائي وفاء»، صفحة 3. هذه بدائل تقريبية وليست متساوية تماماً في الطاقة أو البروتين أو الصوديوم؛ راجع بطاقة الصنف وطريقة التحضير والحصة الفعلية قبل اعتماد الاستبدال السريري.</p></div>';
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>جدول البدائل الغذائية المنزلية</h1><p>مرجع حصص تقريبية لتسهيل استبدال الأصناف داخل المجموعة الغذائية.</p>'+reportClinicianBlock(getUserDisplayTitle(userProfile))+'</div><table><thead><tr><th>المجموعة</th><th>الحصة المرجعية</th><th>البدائل المنزلية</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeReportHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:9pt;color:#53616b">المصدر: ملف «نظام غذائي وفاء»، صفحة 3. هذه بدائل تقريبية وليست متساوية تماماً في الطاقة أو البروتين أو الصوديوم؛ راجع بطاقة الصنف وطريقة التحضير والحصة الفعلية قبل اعتماد الاستبدال السريري.</p></div>';
             printNutriAssistPDF('NutriAssist-Food-Exchanges');
         }
 
@@ -4130,12 +4140,12 @@
             const patient = escapeReportHtml(consult.name || 'غير محدد');
             const totals = consult.meals;
             const measurementRows = [['الطول',consult.height+' سم ('+(consult.heightSource==='estimated'?'تقديري':'مقاس مباشرة')+')'],['الوزن',consult.weight+' كجم'],['BMI',consult.bmi+' — '+(consult.bmiLabel||'')],['محيط الخصر',consult.waist?consult.waist+' سم':'—'],['محيط الورك',consult.measurements?.hip?consult.measurements.hip+' سم':'—'],['MUAC للبالغين',consult.measurements?.adultMuac?consult.measurements.adultMuac+' سم':'—'],['محيط الساق',consult.measurements?.calf?consult.measurements.calf+' سم':'—'],['ثنية ثلاثية الرؤوس',consult.measurements?.tricepsSF!=null?consult.measurements.tricepsSF+' مم':'—'],['ثنية تحت لوح الكتف',consult.measurements?.subscapularSF!=null?consult.measurements.subscapularSF+' مم':'—']];
-            area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>الخطة الغذائية اليومية والتقييم التغذوي</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p></div><h2>القياسات والتقييم الأنثروبومتري</h2><table><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>'+measurementRows.map(r=>'<tr><td>'+escapeReportHtml(r[0])+'</td><td>'+escapeReportHtml(r[1])+'</td></tr>').join('')+'</tbody></table>'+
+            area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>الخطة الغذائية اليومية والتقييم التغذوي</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p>'+reportClinicianBlock(sup)+'</div><h2>القياسات والتقييم الأنثروبومتري</h2><table><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>'+measurementRows.map(r=>'<tr><td>'+escapeReportHtml(r[0])+'</td><td>'+escapeReportHtml(r[1])+'</td></tr>').join('')+'</tbody></table>'+
                 MEAL_SLOTS.map(slot=>'<h2>'+slot.label+'</h2><table><thead><tr><th>الصنف</th><th>السعرات</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>'+
                     ((totals[slot.id]||[]).map(item=>'<tr><td>'+escapeReportHtml(item.title)+'</td><td>'+item.cal+'</td><td>'+item.p+'</td><td>'+item.c+'</td><td>'+item.f+'</td></tr>').join('')||'<tr><td colspan="5">لم تتم إضافة أصناف</td></tr>')+'</tbody></table>').join('')+
                 (consult.diseases.includes('type1_diabetes') ? '<h2>توزيع الكربوهيدرات — سكري النوع الأول</h2><table><thead><tr><th>الوجبة</th><th>كربوهيدرات (جم)</th><th>تغطية ICR* (وحدة)</th></tr></thead><tbody>'+MEAL_SLOTS.map(slot=>{const carbs=(totals[slot.id]||[]).reduce((n,it)=>n+Number(it.c||0),0);const ratio=Number(document.getElementById('type1-icr')?.value);return '<tr><td>'+slot.label+'</td><td>'+carbs.toFixed(1)+'</td><td>'+(ratio>0?(carbs/ratio).toFixed(2):'—')+'</td></tr>';}).join('')+'</tbody></table><p>* تقدير حسابي للتغطية حسب ICR المدخل فقط، ولا يشمل جرعة التصحيح أو الإنسولين الفعال.</p>' : '')+
                 (document.getElementById('include-exercise-plan')?.checked ? '<h2>خطة النشاط البدني والتمارين</h2><p>'+escapeReportHtml(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent||'')+' — '+escapeReportHtml(document.getElementById('exercise-days')?.value||'—')+' أيام أسبوعياً، '+escapeReportHtml(document.getElementById('exercise-minutes')?.value||'—')+' دقيقة للجلسة، ومقاومة '+escapeReportHtml(document.getElementById('exercise-strength-days')?.value||'—')+' أيام أسبوعياً.</p><p>التمارين: '+escapeReportHtml(Array.from(document.querySelectorAll('.exercise-choice:checked')).map(x=>x.value).join('، ')||'لم تحدد')+'</p><p>'+escapeReportHtml(document.getElementById('exercise-plan-note')?.value||'')+'</p>' : '')+
-                '<div class="na-report-sign">توقيع الأخصائي: '+sup+'</div></div>';
+                '</div>';
             printNutriAssistPDF('NutriAssist-Diet-Plan');
         }
 
@@ -4163,7 +4173,7 @@
             const values=[['التقييم التغذوي',document.getElementById('adime-assessment').value],['التشخيص التغذوي',document.getElementById('adime-diagnosis').value],['التدخل التغذوي',document.getElementById('adime-intervention').value],['المتابعة والتقييم',document.getElementById('adime-monitoring').value]];
             if(!values.some(x=>x[1].trim())){showToast('لا يوجد توثيق ADIME لتصديره.','warning');return;}
             const area=document.getElementById('print-area'),sup=escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
-            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>'+escapeReportHtml(consult.name||'غير محدد')+'</strong></p><p>التاريخ: <strong>'+new Date().toLocaleDateString('ar')+'</strong></p></div>'+values.map(x=>'<section><h2>'+x[0]+'</h2><p style="white-space:pre-wrap">'+escapeReportHtml(x[1])+'</p></section>').join('')+'<div class="na-report-sign">توقيع الأخصائي: '+sup+'</div></div>';
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>'+escapeReportHtml(consult.name||'غير محدد')+'</strong></p><p>التاريخ: <strong>'+new Date().toLocaleDateString('ar')+'</strong></p>'+reportClinicianBlock(sup)+'</div>'+values.map(x=>'<section><h2>'+x[0]+'</h2><p style="white-space:pre-wrap">'+escapeReportHtml(x[1])+'</p></section>').join('')+'</div>';
             printNutriAssistPDF('NutriAssist-ADIME');
         }
 
