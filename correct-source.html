@@ -743,7 +743,7 @@
                         </div>
                     </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">اسم المريض *</label>
                             <input type="text" id="f-name" placeholder="أدخل اسم المريض..." class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
@@ -769,13 +769,12 @@
                         </div>
 
                         <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الوزن الحالي (كجم) *</label>
-                            <input type="number" id="f-weight" step="0.1" placeholder="82.0" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                        </div>
-
-                        <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الطول (سم) *</label>
                             <input type="number" id="f-height" step="0.5" placeholder="168" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الوزن الحالي (كجم) *</label>
+                            <input type="number" id="f-weight" step="0.1" placeholder="82.0" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div class="col-span-2 rounded-2xl border border-brand-200 dark:border-brand-900 bg-brand-50/60 dark:bg-brand-950/20 p-3 space-y-3">
                             <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات البديلة عند تعذّر قياس الطول واقفاً</span></div>
@@ -2319,11 +2318,24 @@
 
             try {
                 const sFoods = localStorage.getItem(FOODS_KEY);
-                foodsDB = sFoods ? JSON.parse(sFoods) : [...DEFAULT_FOODS];
-                // Add newly shipped foods without overwriting user-created foods or patient data.
+                const savedFoods = sFoods ? JSON.parse(sFoods) : [];
+                // Recover safely from old or malformed local food stores; never touch patient records.
+                foodsDB = Array.isArray(savedFoods) ? savedFoods.filter(food => food && typeof food === 'object' && (food.title || food.name)) : [];
+                foodsDB = foodsDB.map((food, index) => ({
+                    id: String(food.id || ('recovered-' + index)),
+                    title: String(food.title || food.name || 'صنف غذائي'),
+                    portion: String(food.portion || food.serving || 'الحصة غير محددة'),
+                    cal: Number.isFinite(Number(food.cal)) ? Number(food.cal) : 0,
+                    p: Number.isFinite(Number(food.p)) ? Number(food.p) : 0,
+                    c: Number.isFinite(Number(food.c)) ? Number(food.c) : 0,
+                    f: Number.isFinite(Number(food.f)) ? Number(food.f) : 0,
+                    notes: String(food.notes || ''),
+                    ...(food.category ? {category:String(food.category)} : {})
+                }));
                 const knownFoodIds = new Set(foodsDB.map(food => food.id));
                 const newDefaultFoods = DEFAULT_FOODS.filter(food => !knownFoodIds.has(food.id));
-                if (newDefaultFoods.length) { foodsDB.push(...newDefaultFoods); localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB)); }
+                if (newDefaultFoods.length) foodsDB.push(...newDefaultFoods);
+                localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB));
             } catch (_) { foodsDB = [...DEFAULT_FOODS]; }
 
             try {
@@ -2774,6 +2786,7 @@
 
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
             if (screenId === 'profile') renderProfileView();
+            if (screenId === 'foods') { renderFoodDatabaseScreen(); renderFoodExchangeDatabase(); }
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -3513,12 +3526,15 @@
         }
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
-            const all = foodsDB.map(f=>({...f,category:getFoodCategory(f)}));
+            const safeFoods = Array.isArray(foodsDB) ? foodsDB.filter(f => f && typeof f === 'object') : [];
+            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),cal:Number(f.cal)||0,p:Number(f.p)||0,c:Number(f.c)||0,f:Number(f.f)||0,category:getFoodCategory(f)}));
             const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
             const tabs=document.getElementById('food-category-tabs');
             if(tabs) tabs.innerHTML = '<button type="button" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
             const list = all.filter(f => (activeFoodCategory==='all'||f.category===activeFoodCategory) && (f.title.toLowerCase().includes(q) || String(f.notes||'').toLowerCase().includes(q)));
-            document.getElementById('food-db-cards').innerHTML = list.map(item => {
+            const cards=document.getElementById('food-db-cards');
+            if(!cards){console.error('NutriAssist: food-db-cards container is missing');return;}
+            cards.innerHTML = list.map(item => {
                 const category=FOOD_CATEGORIES.find(c=>c.id===item.category);
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
