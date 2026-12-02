@@ -303,7 +303,7 @@
 @media print{.na-print-report{font-family:Cairo,Arial,sans-serif;color:#17251d;font-size:11px;line-height:1.7}.na-print-report .na-report-cover{border:2px solid #31552d;border-radius:20px;padding:20px 22px;margin-bottom:18px;background:linear-gradient(135deg,#f7f8ef,#edf3e5);position:relative}.na-print-report .na-report-brand{font-size:12px;color:#58734b;font-weight:900;letter-spacing:.2px}.na-print-report h1{font-size:24px;color:#243d24;margin:10px 0 12px;font-weight:900}.na-print-report h2{font-size:16px;color:#31552d;border-bottom:2px solid #dce5d1;padding-bottom:7px;margin:18px 0 8px}.na-print-report p{margin:4px 0}.na-print-report table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;border:1px solid #d6dece;border-radius:10px;overflow:hidden}.na-print-report th{background:#e9efdf;color:#263b24;font-weight:900}.na-print-report td,.na-print-report th{border-bottom:1px solid #d6dece;border-left:1px solid #d6dece;padding:7px 6px;text-align:right;font-size:9.5px;vertical-align:middle}.na-print-report tr:last-child td{border-bottom:0}.na-print-report .na-report-sign{margin-top:28px;border-top:1px solid #b7c5aa;padding-top:12px;text-align:left;font-weight:900;color:#31552d}.na-print-report .na-report-footer{font-size:9px;color:#66745e;margin-top:14px;padding:8px 10px;background:#f5f7f0;border-radius:8px}.na-print-patient{break-after:page;page-break-after:always}@page{size:A4;margin:13mm}}
 </style>
 </head>
-<body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
+<div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><div class="mt-6 h-1.5 rounded-full overflow-hidden bg-slate-700"><div id="developer-welcome-progress" class="h-full rounded-full bg-emerald-400" style="width:100%;transition:width 5s linear"></div></div></div></div><body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
 
     <div id="activation-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-brand-50/60 to-slate-200 dark:from-darkbg-950 dark:via-brand-950/35 dark:to-darkbg-900">
@@ -2260,6 +2260,16 @@
             }
             if (window.lucide) lucide.createIcons();
         }
+        function showDeveloperWelcome(name) {
+            const overlay=document.getElementById('developer-welcome');
+            const nameEl=document.getElementById('developer-welcome-name');
+            const bar=document.getElementById('developer-welcome-progress');
+            if(!overlay||!nameEl)return;
+            nameEl.textContent=String(name||'شريكنا').slice(0,80);
+            overlay.classList.remove('hidden');
+            if(bar){bar.style.transition='none';bar.style.width='100%';void bar.offsetWidth;bar.style.transition='width 5s linear';bar.style.width='0%';}
+            window.setTimeout(()=>overlay.classList.add('hidden'),5000);
+        }
         async function activateNutriAssist(event) {
             event.preventDefault();
             const errorEl = document.getElementById('activation-error');
@@ -2276,6 +2286,7 @@
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
                 document.getElementById('activation-screen').classList.add('hidden');
                 showOnboardingScreen();
+                if (payload.accountType === 'developer') showDeveloperWelcome(payload.accountName || payload.customer || 'شريكنا');
                 if (payload.licenseType === 'lifetime') {
                     showToast('تم تفعيل NutriAssist بنجاح — الترخيص مدى الحياة');
                 } else {
