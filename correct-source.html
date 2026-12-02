@@ -778,7 +778,8 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">النشاط البدني</label>
                             <select id="f-activity" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="1.2" selected>قليل (1.2)</option>
+                                <option value="1.0">راحة تامة / عناية مركزة (1.0)</option>
+                                <option value="1.1" selected>قليل جداً (1.1)</option>
                                 <option value="1.375">خفيف (1.375)</option>
                                 <option value="1.55">متوسط (1.55)</option>
                                 <option value="1.725">مرتفع (1.725)</option>
@@ -837,6 +838,18 @@
                             <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
                                 <input type="checkbox" value="diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
                                 <span>السكري</span>
+                            </label>
+                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
+                                <input type="checkbox" value="type1_diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
+                                <span>سكري النوع الأول (عد الكربوهيدرات)</span>
+                            </label>
+                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
+                                <input type="checkbox" value="gestational_diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
+                                <span>سكري الحمل</span>
+                            </label>
+                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
+                                <input type="checkbox" value="gestational_hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
+                                <span>ارتفاع ضغط الحمل / ما قبل تسمم الحمل</span>
                             </label>
                             <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
                                 <input type="checkbox" value="hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
@@ -940,7 +953,7 @@
                                     <span>بروتين</span>
                                     <span id="p-per-kg" class="text-[10px] text-slate-500">0.0 جم/كجم</span>
                                 </div>
-                                <input type="range" id="range-p" min="8" max="55" value="25" oninput="syncMacrosFromSlider()" class="w-full h-1.5 rounded-lg cursor-pointer">
+                                <input type="range" id="range-p" min="8" max="55" value="25" oninput="syncMacrosFromSlider('range-p')" class="w-full h-1.5 rounded-lg cursor-pointer">
                                 <div class="flex justify-between text-xs font-black">
                                     <span><span id="val-p-pct">25</span>%</span>
                                     <span class="text-brand-600"><span id="val-p-g">100</span> جم</span>
@@ -952,7 +965,7 @@
                                     <span>كربوهيدرات</span>
                                     <span id="c-per-kg" class="text-[10px] text-slate-500">0.0 جم/كجم</span>
                                 </div>
-                                <input type="range" id="range-c" min="10" max="70" value="45" oninput="syncMacrosFromSlider()" class="w-full h-1.5 rounded-lg cursor-pointer">
+                                <input type="range" id="range-c" min="10" max="70" value="45" oninput="syncMacrosFromSlider('range-c')" class="w-full h-1.5 rounded-lg cursor-pointer">
                                 <div class="flex justify-between text-xs font-black">
                                     <span><span id="val-c-pct">45</span>%</span>
                                     <span class="text-sky-600"><span id="val-c-g">180</span> جم</span>
@@ -964,7 +977,7 @@
                                     <span>دهون</span>
                                     <span class="text-[10px] text-slate-500">9 سعرات/جم</span>
                                 </div>
-                                <input type="range" id="range-f" min="15" max="60" value="30" oninput="syncMacrosFromSlider()" class="w-full h-1.5 rounded-lg cursor-pointer">
+                                <input type="range" id="range-f" min="15" max="60" value="30" oninput="syncMacrosFromSlider('range-f')" class="w-full h-1.5 rounded-lg cursor-pointer">
                                 <div class="flex justify-between text-xs font-black">
                                     <span><span id="val-f-pct">30</span>%</span>
                                     <span class="text-amber-600"><span id="val-f-g">53</span> جم</span>
@@ -1582,6 +1595,9 @@
         const DISEASE_RULES = {
             obesity_loss: { label: 'سمنة (إنقاص وزن)', note: 'تحديد العجز الحراري بصورة فردية بعد تقييم الوزن المستهدف، النشاط، الأمراض المصاحبة ومخاطر فقد الكتلة العضلية.' },
             diabetes: { label: 'السكري', note: 'توزيع الكربوهيدرات ونوعيتها وتوقيت الوجبات بصورة فردية مع مراعاة العلاج ومستويات السكر.' },
+            type1_diabetes: { label: 'سكري النوع الأول', note: 'عدّ الكربوهيدرات بالجرام لكل وجبة وربطها بنسبة الإنسولين إلى الكربوهيدرات (ICR) الموصوفة للمريض؛ لا تُستنتج جرعة الإنسولين من السعرات أو من نسبة ثابتة.' },
+            gestational_diabetes: { label: 'سكري الحمل', note: 'خطة كربوهيدرات موزعة بانتظام مع متابعة سكر الصيام وما بعد الوجبات. الحد المرجعي الغذائي للحمل 175 جم كربوهيدرات يومياً، ويُفرد التوزيع حسب القياسات والعلاج.' },
+            gestational_hypertension: { label: 'ارتفاع ضغط الحمل / ما قبل تسمم الحمل', note: 'لا تُضاف سعرات أو قيود صوديوم شديدة تلقائياً. تُفرد الخطة حسب نمو الجنين، حالة الأم، وظائف الكلى، والوذمة وتعليمات فريق النساء والولادة.' },
             hypertension: { label: 'ارتفاع الضغط', note: 'تقييم الصوديوم ونمط DASH وفق الحالة والأدوية ووظائف الكلى.' },
             ckd: { label: 'قصور الكلى', note: 'تحديد البروتين والسوائل والصوديوم والبوتاسيوم والفوسفور حسب مرحلة المرض والتحاليل وهل المريض على غسيل.' },
             heart_failure: { label: 'قصور القلب', note: 'تحديد الطاقة والصوديوم والسوائل حسب شدة الحالة والإدرار والوذمة وخطة الفريق المعالج.' },
@@ -2923,6 +2939,10 @@
 
             let totalCalMod = 0;
             let pPct = 20, cPct = 50, fPct = 30;
+            const hasGDM = selectedDiseases.includes('gestational_diabetes');
+            const hasType1 = selectedDiseases.includes('type1_diabetes');
+            if (hasGDM) alertsHtml.push('<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-bold">سكري الحمل: الحد المرجعي الأدنى للكربوهيدرات أثناء الحمل 175 جم يومياً، مع توزيعها على الوجبات وفق قراءات السكر وخطة العلاج.</div>');
+            if (hasType1) alertsHtml.push('<div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold">سكري النوع الأول: تُحسب كربوهيدرات كل وجبة. جرعة الإنسولين لا تُحسب إلا باستخدام نسبة ICR موصوفة ومخصصة للمريض.</div>');
             const alertsHtml = [];
 
             if (maternalNote) {
@@ -3021,10 +3041,23 @@
             if (v > 0) { consult.calories = v; recomputeMacrosUI(); }
         }
 
-        function syncMacrosFromSlider() {
-            consult.macros.pPct = parseInt(document.getElementById('range-p').value);
-            consult.macros.cPct = parseInt(document.getElementById('range-c').value);
-            consult.macros.fPct = parseInt(document.getElementById('range-f').value);
+        function syncMacrosFromSlider(changedId) {
+            const limits = { p: [8, 55], c: [10, 70], f: [15, 60] };
+            const key = changedId === 'range-p' ? 'p' : changedId === 'range-c' ? 'c' : 'f';
+            const other = key === 'p' ? ['c','f'] : key === 'c' ? ['p','f'] : ['p','c'];
+            const ids = { p:'range-p', c:'range-c', f:'range-f' };
+            const values = { p:Number(document.getElementById(ids.p).value), c:Number(document.getElementById(ids.c).value), f:Number(document.getElementById(ids.f).value) };
+            values[key] = Math.max(limits[key][0], Math.min(limits[key][1], values[key]));
+            const remainder = 100 - values[key];
+            const ratioTotal = Math.max(1, values[other[0]] + values[other[1]]);
+            let first = Math.round(remainder * values[other[0]] / ratioTotal);
+            first = Math.max(limits[other[0]][0], Math.min(limits[other[0]][1], first));
+            let second = remainder - first;
+            if (second < limits[other[1]][0]) { second = limits[other[1]][0]; first = remainder - second; }
+            if (second > limits[other[1]][1]) { second = limits[other[1]][1]; first = remainder - second; }
+            values[other[0]] = first; values[other[1]] = second;
+            Object.keys(values).forEach(k => { document.getElementById(ids[k]).value = values[k]; });
+            consult.macros.pPct = values.p; consult.macros.cPct = values.c; consult.macros.fPct = values.f;
             recomputeMacrosUI();
         }
 
