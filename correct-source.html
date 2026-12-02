@@ -3817,9 +3817,40 @@
                 return false;
             }
             const plugin = NUTRIASSIST_FILES_PLUGIN();
+            // Self-contained branded A4 styles: Android's native print WebView
+            // does not inherit the main application's CSS.
+            const reportStyles = `
+                @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
+                @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+                @page{size:A4;margin:15mm 14mm}
+                *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+                html,body{margin:0;padding:0;background:#fff;color:#172b36;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:10.5pt;line-height:1.75}
+                .na-print-report{width:100%;max-width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#172b36}
+                .na-report-cover{position:relative;border:1px solid #cbded9;border-right:6px solid #07977d;border-radius:16px;padding:19px 22px;margin:0 0 20px;background:linear-gradient(135deg,#f0faf7 0%,#f8fbff 100%);break-inside:avoid}
+                .na-report-brand{color:#087f6a;font-family:Arial,sans-serif;font-size:18pt;font-weight:900;letter-spacing:.3px}
+                .na-report-cover h1,.na-print-report h1{font-size:20pt;line-height:1.35;color:#123b43;font-weight:900;margin:12px 0 8px}
+                .na-print-report h2{font-size:13pt;line-height:1.4;color:#087f6a;font-weight:900;margin:20px 0 9px;padding:0 0 7px;border-bottom:2px solid #d9ebe5;break-after:avoid}
+                .na-print-report h3{font-size:11pt;color:#155e57;font-weight:800;margin:13px 0 6px;break-after:avoid}
+                .na-print-report p{margin:5px 0}
+                .na-print-report table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;border:1px solid #d7e3e0;border-radius:10px;overflow:hidden;page-break-inside:auto}
+                .na-print-report thead{display:table-header-group}
+                .na-print-report th{background:#e7f3ef;color:#16443e;font-weight:900}
+                .na-print-report th,.na-print-report td{border-left:1px solid #d7e3e0;border-bottom:1px solid #d7e3e0;padding:8px 7px;text-align:right;vertical-align:middle;font-size:9.3pt}
+                .na-print-report tr:last-child td{border-bottom:0}
+                .na-print-report tr{break-inside:avoid;page-break-inside:avoid}
+                .na-print-report .na-report-sign{margin-top:30px;padding:13px 0 0;border-top:1px solid #cbdad6;color:#174c43;font-weight:800;break-inside:avoid}
+                .na-print-report .na-report-meta{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+                .na-print-report .na-report-meta span{display:inline-block;background:#edf5f2;border:1px solid #dbe9e4;border-radius:8px;padding:5px 9px;color:#28524b;font-size:9pt}
+                .na-print-report .na-report-note{background:#f5f8f7;border-right:3px solid #83b8a9;padding:9px 12px;border-radius:8px;color:#455c59}
+                .na-print-report img{max-width:100%;height:auto}
+                .na-print-report button,.no-print{display:none!important}
+                .na-print-patient{break-after:page;page-break-after:always}
+                @media print{a{color:inherit;text-decoration:none}}
+            `;
+            const reportHtml = '<style>'+reportStyles+'</style>'+area.innerHTML;
             if (plugin && typeof plugin.printReport === 'function') {
                 try {
-                    const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: area.innerHTML });
+                    const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: reportHtml });
                     if (!result || result.opened !== true) throw new Error('لم يؤكد نظام Android فتح نافذة الطباعة');
                     showToast('تم إرسال التقرير إلى نافذة الطباعة. اختر حفظ كملف PDF.', 'success');
                     return true;
@@ -3831,8 +3862,13 @@
             }
             try {
                 if (!window.matchMedia || !window.matchMedia('print').media) throw new Error('نافذة الطباعة غير مدعومة في هذا العرض');
+                const original = area.innerHTML;
+                area.innerHTML = reportHtml;
+                const restore = () => { area.innerHTML = original; };
+                window.addEventListener('afterprint', restore, {once:true});
                 window.print();
-                showToast('تم طلب نافذة الطباعة. إذا لم تظهر، استخدم نسخة Android المحدثة.', 'warning');
+                setTimeout(restore, 120000);
+                showToast('تم طلب نافذة الطباعة. اختر حفظ كملف PDF أو طابعة.', 'success');
                 return true;
             } catch (printError) {
                 console.error('Browser print failed', printError);
