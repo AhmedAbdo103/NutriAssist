@@ -843,7 +843,8 @@
                             <label class="text-xs font-black text-slate-800 dark:text-white">معادلة حساب الطاقة</label>
                             <span id="eq-ref-badge" class="text-[10px] font-en font-extrabold px-2 py-0.5 rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">Krause 16th Ed.</span>
                         </div>
-                        <select id="f-equation" onchange="updateEquationHint(); toggleEquationInputs()" class="w-full p-2.5 text-xs font-bold bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div class="na-equation-picker">
+                        <select id="f-equation" onchange="updateEquationHint(); toggleEquationInputs()" class="na-equation-select w-full p-3.5 text-sm font-extrabold bg-white dark:bg-darkbg-900 border-2 border-brand-200 dark:border-brand-900 rounded-2xl shadow-sm focus:ring-2 focus:ring-brand-500">
                             <option value="mifflin">Mifflin-St Jeor (1990) — البالغين والسمنة (Krause)</option>
                             <option value="harris_orig">Harris-Benedict Original (1919)</option>
                             <option value="harris_rev">Harris-Benedict Revised (1984)</option>
@@ -856,6 +857,8 @@
                             <option value="curreri">Curreri Equation — الحروق الشديدة</option>
                             <option value="ireton">Ireton-Jones — العناية المركزة</option>
                         </select>
+                        <div class="mt-2 flex items-center gap-2 text-[10px] font-bold text-brand-700 dark:text-brand-300"><i data-lucide="calculator" class="w-4 h-4"></i><span>اختر المعادلة المناسبة ويمكنك تغييرها قبل الحساب</span></div>
+                        </div>
                         <p id="eq-usage-hint" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
                     </div>
 
@@ -3566,13 +3569,17 @@
         ];
         let activeFoodCategory = 'all';
         function getFoodCategory(food) {
-            if (FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
-            const t=(String(food.title||'')+' '+String(food.notes||'')).toLowerCase();
-            if(/زيت|سمن|زبدة|طحينة|مايونيز|مكسرات|لوز|جوز|فستق/.test(t)) return 'fats';
-            if(/حليب|لبن|زبادي|جبن|لبنة|قشطة/.test(t)) return 'dairy';
-            if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه/.test(t)) return 'fruits';
-            if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو/.test(t)) return 'vegetables';
-            if(/بيض|دجاج|لحم|سمك|تونة|روبيان|جمبري|عدس|فاصوليا|فول|حمص|بازلاء|فحسة|سلتة|حنيذ|مندي|مظبي|عقدة|زربيان|صيادية/.test(t)) return 'proteins';
+            const title=String(food.title||food.name||'').trim().toLowerCase();
+            const t=title+' '+String(food.notes||'').toLowerCase();
+            // Prioritize the actual ingredient name over stale category values saved by older versions.
+            if(/مندي|مظبي|حنيذ|فحسة|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط/.test(title)) return 'yemeni';
+            if(/بيض|دجاج|صدر دجاج|لحم|سمك|تونة|روبيان|جمبري|ديك رومي|كبدة|عدس|فاصوليا|فول|حمص|بازلاء/.test(t)) return 'proteins';
+            if(/زيت|سمن|زبدة|طحينة|مايونيز|مكسرات|لوز|جوز|فستق|أفوكادو/.test(t)) return 'fats';
+            if(/حليب|لبن|زبادي|جبن|لبنة|قشطة|حليب رائب/.test(t)) return 'dairy';
+            if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه|أناناس|جوافة|بابايا|مشمش|برقوق/.test(t)) return 'fruits';
+            if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو|بصل|ثوم|فجل|لفت/.test(t)) return 'vegetables';
+            if(/خبز|أرز|رز|قمح|شوفان|ذرة|معكرونة|مكرونة|برغل|بطاطس|بطاطا|شعير|دقيق|حبوب|نشويات/.test(t)) return 'starches';
+            if(FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
             return 'starches';
         }
         function renderFoodDatabaseScreen() {
@@ -3899,7 +3906,10 @@
                 @media print{a{color:inherit;text-decoration:none}}
             `;
             const reportBody = area.innerHTML.trim();
-            const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report" dir="rtl">'+reportBody.slice(reportBody.indexOf('>')+1, reportBody.lastIndexOf('</div>'))+'</main>';
+            const reportContent = reportBody.startsWith('<div class="na-print-report"') && reportBody.endsWith('</div>')
+                ? reportBody.slice(reportBody.indexOf('>')+1, reportBody.length-6)
+                : reportBody;
+            const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report" dir="rtl">'+reportContent+'</main>';
             if (plugin && typeof plugin.printReport === 'function') {
                 try {
                     const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: reportHtml });
