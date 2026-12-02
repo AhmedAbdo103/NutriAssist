@@ -810,7 +810,7 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">النشاط البدني</label>
                             <select id="f-activity" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="1.0">راحة تامة / عناية مركزة (1.0)</option>
+                                <option value="1.0">راحة تامة خارج العناية (1.0)</option>
                                 <option value="1.1" selected>قليل جداً (1.1)</option>
                                 <option value="1.375">خفيف (1.375)</option>
                                 <option value="1.55">متوسط (1.55)</option>
@@ -2836,7 +2836,7 @@
             const ageRaw=Number(document.getElementById('f-age').value);
             const age=document.getElementById('f-age-unit').value==='months'?ageRaw/12:ageRaw;
             const male=consult.gender==='male';
-            if(!(x>0) || !(age>0)){showToast('أدخل العمر والقياس البديل بصورة صحيحة.');return;}
+            if(!(x>0) || !(age>=18 && age<=80)){showToast('هذه معادلات تقدير طول للبالغين؛ أدخل عمراً بين 18 و80 سنة أو استخدم مرجعاً مناسباً للعمر.');return;}
             let h=0,formula='';
             if(method==='knee'){h=male?(1.924*x)+69.38:(2.225*x)+50.25;formula=male?'1.924 × طول الركبة + 69.38':'2.225 × طول الركبة + 50.25';}
             else if(method==='demi'){h=male?(1.40*x)+57.8:(1.35*x)+60.1;formula=male?'1.40 × نصف امتداد الذراع + 57.8':'1.35 × نصف امتداد الذراع + 60.1';}
