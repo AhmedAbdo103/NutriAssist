@@ -8,7 +8,14 @@
     <!-- الخطوط العربية والإنجليزية الطبية -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
+        @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
+        @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-600-normal.woff2') format('woff2');font-weight:600;font-style:normal;font-display:swap}
+        @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
+        @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-800-normal.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
+        @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-900-normal.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
+    </style>
 
     <!-- Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -22,8 +29,8 @@
             theme: {
                 extend: {
                     fontFamily: {
-                        sans: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
-                        en: ['Plus Jakarta Sans', 'Cairo', 'sans-serif'],
+                        sans: ['NutriCairo', 'Tahoma', 'Arial', 'sans-serif'],
+                        en: ['NutriCairo', 'Arial', 'sans-serif'],
                     },
                     colors: {
                         brand: {
@@ -52,6 +59,12 @@
     </script>
 
     <style>
+        html,body{font-family:'NutriCairo',Tahoma,Arial,sans-serif!important}
+        .card-3d{transform:translateZ(0);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
+        .card-3d:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.12)}
+        .screen-enter{animation:naScreenIn .42s cubic-bezier(.2,.8,.2,1) both}
+        @keyframes naScreenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+        @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
         /* متغيرات الألوان للثيمات الأربعة */
         :root, [data-accent="emerald"] {
             --brand-50: 236 253 245; --brand-100: 209 250 229; --brand-200: 167 243 208;
@@ -1067,6 +1080,15 @@
                     </div>
 
                     <div id="meals-accordion" class="space-y-2.5"></div>
+                    <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+                        <div class="flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-brand-600"></i><h3 class="text-sm font-black">النشاط البدني — اختياري</h3></div>
+                        <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="include-exercise-plan" class="accent-brand-600"> إضافة توصيات نشاط بدني إلى الخطة والتقرير</label>
+                        <select id="exercise-plan-type" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
+                            <option value="">بدون توصيات محددة</option><option value="walking">المشي حسب القدرة والتحمل</option><option value="resistance">تمارين مقاومة خفيفة حسب الحالة</option><option value="combined">مشي وتمارين مقاومة حسب القدرة</option><option value="custom">تعليمات مخصصة يكتبها المختص</option>
+                        </select>
+                        <textarea id="exercise-plan-note" rows="2" placeholder="المدة والتكرار والقيود الخاصة بالحالة (اختياري)" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+                    </div>
+
                     <div class="pt-2 no-print"><button type="button" onclick="printFoodExchanges()" class="w-full py-3 rounded-2xl border border-brand-500/40 bg-brand-500/10 text-brand-700 dark:text-brand-300 font-extrabold text-xs flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i>طباعة جدول البدائل الغذائية</button></div>
 
 
@@ -3671,6 +3693,7 @@
             area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>الخطة الغذائية اليومية</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p></div>'+
                 MEAL_SLOTS.map(slot=>'<h2>'+slot.label+'</h2><table><thead><tr><th>الصنف</th><th>السعرات</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>'+
                     ((totals[slot.id]||[]).map(item=>'<tr><td>'+escapeReportHtml(item.title)+'</td><td>'+item.cal+'</td><td>'+item.p+'</td><td>'+item.c+'</td><td>'+item.f+'</td></tr>').join('')||'<tr><td colspan="5">لم تتم إضافة أصناف</td></tr>')+'</tbody></table>').join('')+
+                (document.getElementById('include-exercise-plan')?.checked ? '<h2>النشاط البدني</h2><p>'+escapeReportHtml(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent||'')+' — '+escapeReportHtml(document.getElementById('exercise-plan-note')?.value||'')+'</p>' : '')+
                 '<div class="na-report-sign">توقيع الأخصائي: '+sup+'</div></div>';
             printNutriAssistPDF('NutriAssist-Diet-Plan');
         }
