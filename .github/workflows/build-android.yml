@@ -343,6 +343,14 @@ jobs:
               }
           }
           JAVA
+      - name: Sync latest source and bundled Arabic font
+        run: |
+          mkdir -p www/fonts
+          cp correct-source.html www/index.html
+          for weight in 400 500 600 700 800 900; do
+            cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
+          done
+
       - name: Sync web app
         run: npx cap sync android
 
