@@ -4006,7 +4006,7 @@
             return String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
         }
         function reportClinicianBlock(name) {
-            const clinician = escapeReportHtml(name || getUserDisplayTitle(userProfile) || 'غير مسجل');
+            const clinician = String(name || escapeReportHtml(getUserDisplayTitle(userProfile)) || 'غير مسجل');
             return '<div class="na-report-provider"><div><span class="na-report-provider-label">إعداد ومراجعة</span><strong>'+clinician+'</strong></div><div class="na-report-signature-line"><span>التوقيع</span><i></i></div></div>';
         }
         async function printNutriAssistPDF(jobName) {
@@ -4130,7 +4130,7 @@
                 ['الفواكه','موزة صغيرة','حصة فاكهة صغيرة؛ 17 حبة عنب صغير؛ حبتا برقوق؛ 3 تمرات؛ 4 حبات خوخ'],
                 ['الخضروات غير النشوية','كوب نيئة أو نصف كوب مطبوخة','خيار؛ طماطم؛ خس؛ جرجير؛ كوسة؛ بامية؛ سبانخ؛ خضروات موسمية']
             ];
-            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>جدول البدائل الغذائية المنزلية</h1><p>مرجع حصص تقريبية لتسهيل استبدال الأصناف داخل المجموعة الغذائية.</p>'+reportClinicianBlock(getUserDisplayTitle(userProfile))+'</div><table><thead><tr><th>المجموعة</th><th>الحصة المرجعية</th><th>البدائل المنزلية</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeReportHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:9pt;color:#53616b">المصدر: ملف «نظام غذائي وفاء»، صفحة 3. هذه بدائل تقريبية وليست متساوية تماماً في الطاقة أو البروتين أو الصوديوم؛ راجع بطاقة الصنف وطريقة التحضير والحصة الفعلية قبل اعتماد الاستبدال السريري.</p></div>';
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>جدول البدائل الغذائية المنزلية</h1><p>مرجع حصص تقريبية لتسهيل استبدال الأصناف داخل المجموعة الغذائية.</p>'+reportClinicianBlock(escapeReportHtml(getUserDisplayTitle(userProfile)))+'</div><table><thead><tr><th>المجموعة</th><th>الحصة المرجعية</th><th>البدائل المنزلية</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeReportHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:9pt;color:#53616b">المصدر: ملف «نظام غذائي وفاء»، صفحة 3. هذه بدائل تقريبية وليست متساوية تماماً في الطاقة أو البروتين أو الصوديوم؛ راجع بطاقة الصنف وطريقة التحضير والحصة الفعلية قبل اعتماد الاستبدال السريري.</p></div>';
             printNutriAssistPDF('NutriAssist-Food-Exchanges');
         }
 
