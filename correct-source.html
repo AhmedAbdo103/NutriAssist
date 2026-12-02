@@ -764,6 +764,25 @@
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الطول (سم) *</label>
                             <input type="number" id="f-height" step="0.5" placeholder="168" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
+                        <div class="col-span-2 rounded-2xl border border-brand-200 dark:border-brand-900 bg-brand-50/60 dark:bg-brand-950/20 p-3 space-y-3">
+                            <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات البديلة عند تعذّر قياس الطول واقفاً</span></div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div><label class="text-[11px] font-bold">طريقة تقدير الطول</label><select id="height-est-method" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"><option value="knee">طول الركبة</option><option value="demi">نصف امتداد الذراع (Demi-span)</option><option value="arm">امتداد الذراع الكامل</option></select></div>
+                                <div><label class="text-[11px] font-bold">القياس (سم)</label><input id="height-est-value" type="number" min="1" step="0.1" placeholder="أدخل القياس" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                            </div>
+                            <button type="button" onclick="applyEstimatedHeight()" class="w-full py-2 rounded-xl bg-brand-600 text-white text-xs font-black">حساب الطول التقديري وإضافته</button>
+                            <p id="height-est-result" class="text-[10px] leading-5 text-slate-600 dark:text-slate-300">اختر طريقة القياس وأدخل القيمة بالسنتيمتر. لن يتغير الطول إلا بعد الضغط على زر الحساب.</p>
+                            <div class="border-t border-brand-200 dark:border-brand-900 pt-3 space-y-2">
+                                <div class="text-xs font-black">تقدير الوزن للحالات التي يتعذّر فيها الوزن المباشر</div>
+                                <div class="grid grid-cols-2 gap-2">
+                                    <div><label class="text-[11px] font-bold">طول الركبة (سم)</label><input id="weight-est-knee" type="number" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                    <div><label class="text-[11px] font-bold">محيط منتصف العضد MAC (سم)</label><input id="weight-est-mac" type="number" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                </div>
+                                <button type="button" onclick="applyEstimatedWeight()" class="w-full py-2 rounded-xl bg-slate-800 dark:bg-slate-700 text-white text-xs font-black">حساب الوزن التقديري وإضافته</button>
+                                <p id="weight-est-result" class="text-[10px] leading-5 text-slate-600 dark:text-slate-300">معادلات تقديرية للبالغين 19–80 سنة بحسب الجنس والعمر؛ لا تستخدم للأطفال أو خارج الفئات المحددة.</p>
+                            </div>
+                            <p class="text-[9px] text-slate-500">المصدر: محاضرة Nutrition Assessment، الصفحات 5 و8–10. التقدير ليس بديلاً مكافئاً للقياس المباشر، ودقة المعادلة تعتمد على الفئة السكانية وطريقة القياس.</p>
+                        </div>
 
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الوزن السابق (اختياري)</label>
@@ -1048,6 +1067,8 @@
                     </div>
 
                     <div id="meals-accordion" class="space-y-2.5"></div>
+                    <div class="pt-2 no-print"><button type="button" onclick="printFoodExchanges()" class="w-full py-3 rounded-2xl border border-brand-500/40 bg-brand-500/10 text-brand-700 dark:text-brand-300 font-extrabold text-xs flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i>طباعة جدول البدائل الغذائية</button></div>
+
 
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 no-print">
                         <button type="button" onclick="saveConsultRecord()" class="bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-xs sm:text-sm">
@@ -1599,9 +1620,9 @@
             gestational_diabetes: { label: 'سكري الحمل', note: 'خطة كربوهيدرات موزعة بانتظام مع متابعة سكر الصيام وما بعد الوجبات. الحد المرجعي الغذائي للحمل 175 جم كربوهيدرات يومياً، ويُفرد التوزيع حسب القياسات والعلاج.' },
             gestational_hypertension: { label: 'ارتفاع ضغط الحمل / ما قبل تسمم الحمل', note: 'لا تُضاف سعرات أو قيود صوديوم شديدة تلقائياً. تُفرد الخطة حسب نمو الجنين، حالة الأم، وظائف الكلى، والوذمة وتعليمات فريق النساء والولادة.' },
             hypertension: { label: 'ارتفاع الضغط', note: 'تقييم الصوديوم ونمط DASH وفق الحالة والأدوية ووظائف الكلى.' },
-            ckd: { label: 'قصور الكلى', note: 'تحديد البروتين والسوائل والصوديوم والبوتاسيوم والفوسفور حسب مرحلة المرض والتحاليل وهل المريض على غسيل.' },
+            ckd: { label: 'قصور الكلى', note: 'مرجع البروتين للبالغين: KDIGO 2024 يقترح نحو 0.8 جم/كجم/يوم في CKD G3–G5 مع تجنب أكثر من 1.3 جم/كجم/يوم عند المعرضين للتدهور. مرضى الغسيل المستقرون غالباً 1.0–1.2 جم/كجم/يوم وفق KDOQI 2020. لا تطبق قيمة واحدة قبل تحديد المرحلة والغسيل والاستقرار الغذائي.' },
             heart_failure: { label: 'قصور القلب', note: 'تحديد الطاقة والصوديوم والسوائل حسب شدة الحالة والإدرار والوذمة وخطة الفريق المعالج.' },
-            liver: { label: 'أمراض الكبد', note: 'تقييم شدة المرض والاستسقاء والاعتلال الدماغي والحالة الغذائية قبل تحديد البروتين والطاقة.' },
+            liver: { label: 'أمراض الكبد', note: 'في تشمع الكبد: ESPEN يوصي عادةً بنحو 1.2 جم بروتين/كجم/يوم للحالة المعوضة غير المصابة بسوء تغذية، و1.5 جم/كجم/يوم عند سوء التغذية أو نقص الكتلة العضلية. لا يُقيّد البروتين روتينياً في الاعتلال الدماغي الكبدي. يلزم تحديد الوزن المرجعي والحالة السريرية.' },
             malnutrition: { label: 'نحافة / سوء تغذية', note: 'تقييم شدة سوء التغذية وخطر إعادة التغذية وتصحيح المدخول تدريجياً مع متابعة الشوارد.' },
             anemia: { label: 'فقر الدم (أنيميا)', note: 'تحديد سبب فقر الدم ونوع النقص قبل اختيار التدخل الغذائي أو المكملات.' }
         };
@@ -2778,6 +2799,40 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function applyEstimatedHeight() {
+            const method=document.getElementById('height-est-method').value;
+            const x=Number(document.getElementById('height-est-value').value);
+            const ageRaw=Number(document.getElementById('f-age').value);
+            const age=document.getElementById('f-age-unit').value==='months'?ageRaw/12:ageRaw;
+            const male=consult.gender==='male';
+            if(!(x>0) || !(age>0)){showToast('أدخل العمر والقياس البديل بصورة صحيحة.');return;}
+            let h=0,formula='';
+            if(method==='knee'){h=male?(1.924*x)+69.38:(2.225*x)+50.25;formula=male?'1.924 × طول الركبة + 69.38':'2.225 × طول الركبة + 50.25';}
+            else if(method==='demi'){h=male?(1.40*x)+57.8:(1.35*x)+60.1;formula=male?'1.40 × نصف امتداد الذراع + 57.8':'1.35 × نصف امتداد الذراع + 60.1';}
+            else {if(age<18||age>80){showToast('معادلة امتداد الذراع في المرجع مخصصة للبالغين؛ استخدم طريقة مناسبة للعمر.');return;}h=male?118.24+(0.28*x)-(0.07*age):63.18+(0.63*x)-(0.17*age);formula=male?'118.24 + (0.28 × امتداد الذراع) − (0.07 × العمر)':'63.18 + (0.63 × امتداد الذراع) − (0.17 × العمر)';}
+            if(!Number.isFinite(h)||h<80||h>230){showToast('الناتج خارج النطاق المتوقع؛ راجع القياس وطريقة إدخاله.');return;}
+            h=Math.round(h*10)/10;document.getElementById('f-height').value=h;
+            document.getElementById('height-est-result').textContent='الطول التقديري: '+h+' سم — المعادلة: '+formula+'. مصدر المعادلة: محاضرة التقييم الغذائي.';
+            showToast('تم إدخال الطول التقديري: '+h+' سم');
+        }
+        function applyEstimatedWeight() {
+            const kh=Number(document.getElementById('weight-est-knee').value);
+            const mac=Number(document.getElementById('weight-est-mac').value);
+            const ageRaw=Number(document.getElementById('f-age').value);
+            const age=document.getElementById('f-age-unit').value==='months'?ageRaw/12:ageRaw;
+            const male=consult.gender==='male';
+            if(!(kh>0&&mac>0&&age>=19&&age<=80)){showToast('أدخل طول الركبة ومحيط منتصف العضد، ويجب أن يكون العمر 19–80 سنة.');return;}
+            let w,formula;
+            if(male&&age<60){w=kh*1.19+mac*3.21-86.82;formula='(1.19 × الركبة) + (3.21 × MAC) − 86.82';}
+            else if(male){w=kh*1.10+mac*3.07-75.81;formula='(1.10 × الركبة) + (3.07 × MAC) − 75.81';}
+            else if(age<60){w=kh*1.01+mac*2.81-66.04;formula='(1.01 × الركبة) + (2.81 × MAC) − 66.04';}
+            else{w=kh*1.09+mac*2.68-65.51;formula='(1.09 × الركبة) + (2.68 × MAC) − 65.51';}
+            if(!Number.isFinite(w)||w<20||w>300){showToast('الوزن الناتج غير منطقي؛ تحقق من القياسات.');return;}
+            w=Math.round(w*10)/10;document.getElementById('f-weight').value=w;
+            document.getElementById('weight-est-result').textContent='الوزن التقديري: '+w+' كجم — '+formula+'. المصدر: محاضرة التقييم الغذائي، صفحة 5.';
+            showToast('تم إدخال الوزن التقديري: '+w+' كجم');
+        }
+
         function calculateAndNext() {
             const name = document.getElementById('f-name').value.trim();
             const ageRaw = parseFloat(document.getElementById('f-age').value);
@@ -3593,6 +3648,19 @@
             const ta = document.createElement('textarea');
             ta.value = txt; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
             showToast('تم نسخ التقرير لواتساب');
+        }
+
+        function printFoodExchanges() {
+            const area=document.getElementById('print-area');
+            const rows=[
+                ['النشويات','30 جم خبز','5 ملاعق طعام أرز أو مكرونة أو برغل مطبوخ؛ 30 جم لحوح؛ كدم صغير؛ شريحة توست؛ 5 ملاعق ذرة'],
+                ['الحليب','200 مل حليب','علبة صغيرة لبن/زبادي؛ تُراعى نسبة الدسم المحددة بالخطة'],
+                ['البروتين','30 جم لحم','30 جم دجاج أو سمك؛ بيضة؛ نصف علبة تونة مصفاة؛ نصف قطعة جبن صغيرة؛ بقوليات (مع اختلاف محتواها الغذائي)'],
+                ['الدهون','ملعقة صغيرة زيت زيتون','ملعقة صغيرة شيا أو بذور قرع أو دوار الشمس أو سمسم؛ 6 مكسرات؛ 8 زيتون أسود؛ 10 زيتون أخضر؛ ملعقتان صغيرتان طحينية'],
+                ['الفواكه','موزة صغيرة','حصة فاكهة صغيرة؛ 17 حبة عنب صغير؛ حبتا برقوق؛ 3 تمرات؛ 4 حبات خوخ']
+            ];
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>جدول البدائل الغذائية المنزلية</h1><p>مرجع حصص تقريبية لتسهيل استبدال الأصناف داخل المجموعة الغذائية.</p></div><table><thead><tr><th>المجموعة</th><th>الحصة المرجعية</th><th>البدائل المنزلية</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeReportHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:9pt;color:#53616b">المصدر: ملف «نظام غذائي وفاء»، صفحة 3. هذه بدائل تقريبية وليست متساوية تماماً في الطاقة أو البروتين أو الصوديوم؛ راجع بطاقة الصنف وطريقة التحضير والحصة الفعلية قبل اعتماد الاستبدال السريري.</p></div>';
+            printNutriAssistPDF('NutriAssist-Food-Exchanges');
         }
 
         function exportPlanToPDF() {
