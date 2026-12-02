@@ -1080,6 +1080,15 @@
                     </div>
 
                     <div id="meals-accordion" class="space-y-2.5"></div>
+                    <div id="type1-carb-panel" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-3">
+                        <div class="flex items-center gap-2"><i data-lucide="syringe" class="w-5 h-5 text-sky-600"></i><h3 class="font-black text-sm">عدّ الكربوهيدرات — سكري النوع الأول</h3></div>
+                        <label class="block text-xs font-bold">نسبة ICR الموصوفة: كم جرام كربوهيدرات تغطيها وحدة إنسولين واحدة؟
+                            <input id="type1-icr" type="number" min="1" step="0.5" placeholder="أدخل النسبة المقررة للمريض" oninput="renderMealsList()" class="w-full mt-1 p-3 rounded-xl bg-white dark:bg-darkbg-900 border border-sky-200 dark:border-sky-700">
+                        </label>
+                        <div id="type1-carb-table" class="overflow-x-auto"></div>
+                        <p class="text-[10px] leading-5 text-sky-900 dark:text-sky-200">تقدير تغطية كربوهيدرات الوجبة = جرامات الكربوهيدرات ÷ ICR. لا يشمل جرعة التصحيح أو سكر الدم الحالي أو الإنسولين الفعال أو النشاط، ولا يمثل توصية جرعة مستقلة. أدخل النسبة التي حددها فريق علاج السكري فقط.</p>
+                    </div>
+
                     <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-4 space-y-3">
                         <div class="flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-brand-600"></i><h3 class="text-sm font-black">النشاط البدني — اختياري</h3></div>
                         <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="include-exercise-plan" class="accent-brand-600"> إضافة توصيات نشاط بدني إلى الخطة والتقرير</label>
@@ -3423,6 +3432,16 @@
             document.getElementById('m-tar-c').textContent = consult.macros.cG;
             document.getElementById('m-cur-f').textContent = Math.round(sumF);
             document.getElementById('m-tar-f').textContent = consult.macros.fG;
+            const type1Panel=document.getElementById('type1-carb-panel');
+            const isType1=(consult.diseases||[]).includes('type1_diabetes');
+            if(type1Panel) type1Panel.classList.toggle('hidden',!isType1);
+            if(isType1){
+                const ratio=Number(document.getElementById('type1-icr')?.value);
+                const table=document.getElementById('type1-carb-table');
+                if(table) table.innerHTML='<table class="w-full text-xs text-right border-collapse"><thead><tr class="bg-sky-100 dark:bg-sky-900/40"><th class="p-2">الوجبة</th><th class="p-2">كربوهيدرات (جم)</th><th class="p-2">تغطية ICR* (وحدة)</th></tr></thead><tbody>'+
+                    MEAL_SLOTS.map(slot=>{const carbs=(consult.meals[slot.id]||[]).reduce((n,it)=>n+Number(it.c||0),0);return '<tr class="border-b border-sky-100 dark:border-sky-900"><td class="p-2">'+slot.label+'</td><td class="p-2 font-black">'+carbs.toFixed(1)+'</td><td class="p-2 font-black">'+(ratio>0?(carbs/ratio).toFixed(2):'—')+'</td></tr>';}).join('')+
+                    '<tr class="font-black bg-sky-100/70 dark:bg-sky-900/30"><td class="p-2">الإجمالي اليومي</td><td class="p-2">'+sumC.toFixed(1)+'</td><td class="p-2">'+(ratio>0?(sumC/ratio).toFixed(2):'—')+'</td></tr></tbody></table><p class="text-[10px] mt-2">* حساب رياضي لكربوهيدرات الوجبة وفق ICR المدخل فقط.</p>';
+            }
             if (window.lucide) lucide.createIcons();
         }
 
@@ -3693,6 +3712,7 @@
             area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>الخطة الغذائية اليومية</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p></div>'+
                 MEAL_SLOTS.map(slot=>'<h2>'+slot.label+'</h2><table><thead><tr><th>الصنف</th><th>السعرات</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>'+
                     ((totals[slot.id]||[]).map(item=>'<tr><td>'+escapeReportHtml(item.title)+'</td><td>'+item.cal+'</td><td>'+item.p+'</td><td>'+item.c+'</td><td>'+item.f+'</td></tr>').join('')||'<tr><td colspan="5">لم تتم إضافة أصناف</td></tr>')+'</tbody></table>').join('')+
+                (consult.diseases.includes('type1_diabetes') ? '<h2>توزيع الكربوهيدرات — سكري النوع الأول</h2><table><thead><tr><th>الوجبة</th><th>كربوهيدرات (جم)</th><th>تغطية ICR* (وحدة)</th></tr></thead><tbody>'+MEAL_SLOTS.map(slot=>{const carbs=(totals[slot.id]||[]).reduce((n,it)=>n+Number(it.c||0),0);const ratio=Number(document.getElementById('type1-icr')?.value);return '<tr><td>'+slot.label+'</td><td>'+carbs.toFixed(1)+'</td><td>'+(ratio>0?(carbs/ratio).toFixed(2):'—')+'</td></tr>';}).join('')+'</tbody></table><p>* تقدير حسابي للتغطية حسب ICR المدخل فقط، ولا يشمل جرعة التصحيح أو الإنسولين الفعال.</p>' : '')+
                 (document.getElementById('include-exercise-plan')?.checked ? '<h2>النشاط البدني</h2><p>'+escapeReportHtml(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent||'')+' — '+escapeReportHtml(document.getElementById('exercise-plan-note')?.value||'')+'</p>' : '')+
                 '<div class="na-report-sign">توقيع الأخصائي: '+sup+'</div></div>';
             printNutriAssistPDF('NutriAssist-Diet-Plan');
