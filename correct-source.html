@@ -768,16 +768,24 @@
                             </div>
                         </div>
 
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الطول (سم) *</label>
-                            <input type="number" id="f-height" step="0.5" placeholder="168" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <div class="col-span-2 rounded-2xl border border-sky-200 dark:border-sky-900 bg-sky-50/60 dark:bg-sky-950/20 p-3">
+                            <label for="height-source" class="block text-xs font-black mb-1">مصدر الطول</label>
+                            <select id="height-source" onchange="toggleHeightSource()" class="w-full p-3 text-sm font-bold rounded-xl bg-white dark:bg-darkbg-900 border border-sky-200 dark:border-sky-800">
+                                <option value="measured" selected>قياس الطول الكامل واقفاً (سم) — الأفضل</option>
+                                <option value="estimated">تقدير الطول من قياس بديل — عند تعذر الوقوف</option>
+                            </select>
+                            <p class="text-[10px] leading-5 text-slate-600 dark:text-slate-300 mt-1">اختر طريقة واحدة فقط. لا تدخل طول الجسم الكامل في خانة الركبة أو الذراع؛ القياس البديل جزء من الجسم يحوّله التطبيق إلى طول تقديري.</p>
+                        </div>
+                        <div id="height-direct-field">
+                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الطول الكامل المقاس (سم) *</label>
+                            <input type="number" id="f-height" step="0.5" placeholder="مثال: 168" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الوزن الحالي (كجم) *</label>
                             <input type="number" id="f-weight" step="0.1" placeholder="82.0" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
-                        <div class="col-span-2 rounded-2xl border border-brand-200 dark:border-brand-900 bg-brand-50/60 dark:bg-brand-950/20 p-3 space-y-3">
-                            <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات البديلة عند تعذّر قياس الطول واقفاً</span></div>
+                        <div id="height-estimation-panel" class="col-span-2 hidden rounded-2xl border border-brand-200 dark:border-brand-900 bg-brand-50/60 dark:bg-brand-950/20 p-3 space-y-3">
+                            <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">تقدير الطول — اختر قياساً واحداً فقط</span></div>
                             <div class="grid grid-cols-2 gap-2">
                                 <div><label class="text-[11px] font-bold">طريقة تقدير الطول</label><select id="height-est-method" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"><option value="knee">طول الركبة</option><option value="demi">نصف امتداد الذراع (Demi-span)</option><option value="arm">امتداد الذراع الكامل</option></select></div>
                                 <div><label class="text-[11px] font-bold">القياس (سم)</label><input id="height-est-value" type="number" min="1" step="0.1" placeholder="أدخل القياس" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"></div>
@@ -806,6 +814,19 @@
                             <input type="number" id="f-waist" step="0.5" placeholder="اختياري" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
+                        <div class="col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3 space-y-3">
+                            <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">قسم القياسات الجسمية الإضافية</span></div>
+                            <p class="text-[10px] leading-5 text-slate-500">اختيارية حسب هدف التقييم. المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر. لا تُستخدم منفردة للتشخيص.</p>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <div><label class="text-[10px] font-bold">محيط الورك (سم)</label><input id="f-hip" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                <div><label class="text-[10px] font-bold">MUAC للبالغين (سم)</label><input id="f-muac-adult" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                <div><label class="text-[10px] font-bold">محيط الساق (سم)</label><input id="f-calf" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                <div><label class="text-[10px] font-bold">ثنية ثلاثية الرؤوس (مم)</label><input id="f-triceps-sf" type="number" min="0" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                <div><label class="text-[10px] font-bold">ثنية تحت لوح الكتف (مم)</label><input id="f-subscapular-sf" type="number" min="0" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                <div><label class="text-[10px] font-bold">محيط الرقبة (سم)</label><input id="f-neck" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                            </div>
+                            <div id="anthropometry-result" class="text-[10px] leading-5 text-slate-600 dark:text-slate-300">ستظهر نسبة الخصر إلى الورك وتفسير MUAC للبالغين بعد الحساب عند إدخال القياسات.</div>
+                        </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">النشاط البدني</label>
                             <select id="f-activity" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
@@ -1095,9 +1116,28 @@
                         <div class="flex items-center gap-2"><i data-lucide="activity" class="w-4 h-4 text-brand-600"></i><h3 class="text-sm font-black">النشاط البدني — اختياري</h3></div>
                         <label class="flex items-center gap-2 text-xs font-bold"><input type="checkbox" id="include-exercise-plan" class="accent-brand-600"> إضافة توصيات نشاط بدني إلى الخطة والتقرير</label>
                         <select id="exercise-plan-type" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs font-bold">
-                            <option value="">بدون توصيات محددة</option><option value="walking">المشي حسب القدرة والتحمل</option><option value="resistance">تمارين مقاومة خفيفة حسب الحالة</option><option value="combined">مشي وتمارين مقاومة حسب القدرة</option><option value="custom">تعليمات مخصصة يكتبها المختص</option>
+                            <option value="">بدون توصيات محددة</option><option value="walking">مشي / كارديو خفيف</option><option value="resistance">مقاومة خفيفة</option><option value="combined">مشي + مقاومة</option><option value="mobility">مرونة وحركة</option><option value="custom">تعليمات مخصصة</option>
                         </select>
-                        <textarea id="exercise-plan-note" rows="2" placeholder="المدة والتكرار والقيود الخاصة بالحالة (اختياري)" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                            <div><label class="text-[10px] font-bold">أيام النشاط أسبوعياً</label><input id="exercise-days" type="number" min="1" max="7" value="5" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                            <div><label class="text-[10px] font-bold">دقائق الجلسة</label><input id="exercise-minutes" type="number" min="5" max="180" value="30" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                            <div><label class="text-[10px] font-bold">أيام المقاومة</label><input id="exercise-strength-days" type="number" min="0" max="7" value="2" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                        </div>
+                        <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 space-y-2">
+                            <p class="text-[10px] font-black">مكتبة تمارين اختيارية</p>
+                            <div class="grid grid-cols-2 gap-2 text-[10px] font-bold">
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="المشي"> المشي</label>
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="الدراجة الثابتة"> الدراجة الثابتة</label>
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="القرفصاء إلى كرسي"> القرفصاء إلى كرسي</label>
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="دفع الحائط"> دفع الحائط</label>
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="رفع الكعبين"> رفع الكعبين</label>
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="سحب شريط مقاومة"> سحب شريط مقاومة</label>
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="إطالة لطيفة"> إطالة لطيفة</label>
+                                <label class="flex gap-2 items-center"><input type="checkbox" class="exercise-choice" value="توازن بسيط"> توازن بسيط</label>
+                            </div>
+                        </div>
+                        <textarea id="exercise-plan-note" rows="2" placeholder="القيود الطبية ومستوى الشدة والراحة (اختياري)" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></textarea>
+                        <p class="text-[10px] leading-5 text-amber-700 dark:text-amber-300">تُخصّص التمارين للعمر والقدرة والأمراض والأدوية. أوقف النشاط عند ألم الصدر أو الدوخة الشديدة أو ضيق النفس غير المعتاد. أضف الإحماء والتهدئة.</p>
                     </div>
 
                     <div class="pt-2 no-print"><button type="button" onclick="printFoodExchanges()" class="w-full py-3 rounded-2xl border border-brand-500/40 bg-brand-500/10 text-brand-700 dark:text-brand-300 font-extrabold text-xs flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i>طباعة جدول البدائل الغذائية</button></div>
@@ -2120,7 +2160,7 @@
 
         let consult = {
             patientId: null, name: '', popGroup: 'adult', gender: 'female',
-            age: 45, ageUnit: 'years', weight: 80, prevWeight: null, height: 168,
+            age: 45, ageUnit: 'years', weight: 80, prevWeight: null, height: 168, heightSource: 'measured', measurements: {},
             waist: null, muac: null, maternalStage: 'preg2', prePregWeight: null,
             activity: 1.375, equation: 'mifflin', diseases: [],
             bmi: 0, bmiLabel: '', ibw: 0, abw: 0, bmr: 0,
@@ -3063,6 +3103,15 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
+        function toggleHeightSource() {
+            const estimated = document.getElementById('height-source')?.value === 'estimated';
+            document.getElementById('height-direct-field')?.classList.toggle('hidden', estimated);
+            document.getElementById('height-estimation-panel')?.classList.toggle('hidden', !estimated);
+            const input = document.getElementById('f-height');
+            if (input) input.required = !estimated;
+            if (estimated) document.getElementById('height-est-result').textContent = 'أدخل قياس الركبة أو نصف امتداد الذراع أو امتداد الذراع الكامل بالسنتيمتر، وليس طول الجسم كاملاً.';
+        }
+
         function applyEstimatedHeight() {
             const method=document.getElementById('height-est-method').value;
             const x=Number(document.getElementById('height-est-value').value);
@@ -3075,7 +3124,7 @@
             else if(method==='demi'){h=male?(1.40*x)+57.8:(1.35*x)+60.1;formula=male?'1.40 × نصف امتداد الذراع + 57.8':'1.35 × نصف امتداد الذراع + 60.1';}
             else {if(age<18||age>80){showToast('معادلة امتداد الذراع في المرجع مخصصة للبالغين؛ استخدم طريقة مناسبة للعمر.');return;}h=male?118.24+(0.28*x)-(0.07*age):63.18+(0.63*x)-(0.17*age);formula=male?'118.24 + (0.28 × امتداد الذراع) − (0.07 × العمر)':'63.18 + (0.63 × امتداد الذراع) − (0.17 × العمر)';}
             if(!Number.isFinite(h)||h<80||h>230){showToast('الناتج خارج النطاق المتوقع؛ راجع القياس وطريقة إدخاله.');return;}
-            h=Math.round(h*10)/10;document.getElementById('f-height').value=h;
+            h=Math.round(h*10)/10;document.getElementById('height-source').value='estimated';toggleHeightSource();document.getElementById('f-height').value=h;
             document.getElementById('height-est-result').textContent='الطول التقديري: '+h+' سم — المعادلة: '+formula+'. مصدر المعادلة: محاضرة التقييم الغذائي.';
             showToast('تم إدخال الطول التقديري: '+h+' سم');
         }
@@ -3103,9 +3152,16 @@
             const ageUnit = document.getElementById('f-age-unit').value;
             const weight = parseFloat(document.getElementById('f-weight').value);
             const height = parseFloat(document.getElementById('f-height').value);
+            const heightSource = document.getElementById('height-source')?.value || 'measured';
             const prevWeight = parseFloat(document.getElementById('f-prev-weight').value);
             const waist = parseFloat(document.getElementById('f-waist').value);
             const muac = parseFloat(document.getElementById('f-muac').value);
+            const hip = parseFloat(document.getElementById('f-hip')?.value);
+            const adultMuac = parseFloat(document.getElementById('f-muac-adult')?.value);
+            const calf = parseFloat(document.getElementById('f-calf')?.value);
+            const tricepsSF = parseFloat(document.getElementById('f-triceps-sf')?.value);
+            const subscapularSF = parseFloat(document.getElementById('f-subscapular-sf')?.value);
+            const neck = parseFloat(document.getElementById('f-neck')?.value);
             const activity = parseFloat(document.getElementById('f-activity').value);
             const eqKey = document.getElementById('f-equation').value;
 
@@ -3136,6 +3192,7 @@
                 showToast('معادلة Ireton-Jones هنا مخصصة للبالغين؛ لا تستخدمها للأطفال.');
                 return;
             }
+            if (eqKey === 'schofield' && ageYears >= 18) { showToast('Schofield في هذا التطبيق مخصص للأطفال والمراهقين دون 18 سنة؛ للبالغين اختر معادلة أخرى مناسبة.'); return; }
             if (eqKey === 'mifflin' && ageYears < 18) {
                 showToast('Mifflin-St Jeor مطورة للبالغين؛ اختر WHO/FAO أو Schofield للأطفال.');
                 return;
@@ -3159,10 +3216,18 @@
             const selectedDiseases = Array.from(document.querySelectorAll('#multi-disease-grid input:checked')).map(cb => cb.value);
 
             consult.name = name; consult.age = ageRaw; consult.ageUnit = ageUnit;
-            consult.weight = weight; consult.height = height;
+            consult.weight = weight; consult.height = height; consult.heightSource = heightSource;
             consult.prevWeight = Number.isFinite(prevWeight) && prevWeight > 0 ? prevWeight : null;
-            consult.waist = !isNaN(waist) ? waist : null;
-            consult.muac = !isNaN(muac) ? muac : null;
+            consult.waist = Number.isFinite(waist) && waist > 0 ? waist : null;
+            consult.muac = Number.isFinite(muac) && muac > 0 ? muac : null;
+            consult.measurements = {
+                hip: Number.isFinite(hip) && hip > 0 ? hip : null,
+                adultMuac: Number.isFinite(adultMuac) && adultMuac > 0 ? adultMuac : null,
+                calf: Number.isFinite(calf) && calf > 0 ? calf : null,
+                tricepsSF: Number.isFinite(tricepsSF) && tricepsSF >= 0 ? tricepsSF : null,
+                subscapularSF: Number.isFinite(subscapularSF) && subscapularSF >= 0 ? subscapularSF : null,
+                neck: Number.isFinite(neck) && neck > 0 ? neck : null
+            };
             consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases;
 
             const hM = height / 100;
@@ -3260,10 +3325,9 @@
             let pPct = 20, cPct = 50, fPct = 30;
             const hasGDM = selectedDiseases.includes('gestational_diabetes');
             const hasType1 = selectedDiseases.includes('type1_diabetes');
+            const alertsHtml = [];
             if (hasGDM) alertsHtml.push('<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-bold">سكري الحمل: الحد المرجعي الأدنى للكربوهيدرات أثناء الحمل 175 جم يومياً، مع توزيعها على الوجبات وفق قراءات السكر وخطة العلاج.</div>');
             if (hasType1) alertsHtml.push('<div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold">سكري النوع الأول: تُحسب كربوهيدرات كل وجبة. جرعة الإنسولين لا تُحسب إلا باستخدام نسبة ICR موصوفة ومخصصة للمريض.</div>');
-            const alertsHtml = [];
-
             if (maternalNote) {
                 alertsHtml.push(`<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-bold text-rose-800 dark:text-rose-200">${maternalNote}</div>`);
             }
@@ -3304,6 +3368,18 @@
                 alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">العمر خارج الفئة العمرية لعينة تطوير Mifflin-St Jeor الأصلية (19–78 سنة)؛ تعامل مع الناتج بحذر واختر معادلة أنسب أو قياساً غير مباشر.</div>`);
             }
 
+            const anthroNotes = [];
+            if (consult.measurements?.hip && consult.waist) {
+                const whr = consult.waist / consult.measurements.hip;
+                const threshold = consult.gender === 'male' ? 0.90 : 0.85;
+                anthroNotes.push('نسبة الخصر إلى الورك WHR = ' + whr.toFixed(2) + (whr >= threshold ? ' — أعلى من الحد المرجعي المذكور في المحاضرة.' : ' — دون الحد المرجعي المذكور في المحاضرة.'));
+            }
+            if (consult.measurements?.adultMuac) {
+                const cut = consult.gender === 'male' ? 23 : 22;
+                anthroNotes.push('MUAC للبالغين = ' + consult.measurements.adultMuac + ' سم؛ مرجع المحاضرة: ' + (consult.measurements.adultMuac < cut ? 'أقل من ' + cut + ' سم ويحتاج تقييماً شاملاً.' : cut + ' سم أو أكثر.'));
+            }
+            const anthroEl = document.getElementById('anthropometry-result');
+            if (anthroEl) anthroEl.textContent = anthroNotes.join(' ') || 'أدخل محيط الخصر والورك أو MUAC للبالغين لعرض مؤشرات إضافية. الحدود مرجعية تعليمية وليست تشخيصاً منفرداً.';
             document.getElementById('combined-alerts-box').innerHTML = alertsHtml.join('');
 
             consult.calories = Math.round(tee + totalCalMod);
@@ -3777,7 +3853,8 @@
             if (!consult.name) { showToast('أدخل بيانات الحالة أولاً'); return; }
             const today = new Date().toISOString().split('T')[0];
             const visit = {
-                date: today, weight: consult.weight, bmi: consult.bmi,
+                date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
+                bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                 calories: consult.calories, fluidsLiters: consult.fluidsLiters,
                 macros: { ...consult.macros }, diseases: [...consult.diseases]
             };
@@ -3989,7 +4066,8 @@
                 ['الحليب','200 مل حليب','علبة صغيرة لبن/زبادي؛ تُراعى نسبة الدسم المحددة بالخطة'],
                 ['البروتين','30 جم لحم','30 جم دجاج أو سمك؛ بيضة؛ نصف علبة تونة مصفاة؛ نصف قطعة جبن صغيرة؛ بقوليات (مع اختلاف محتواها الغذائي)'],
                 ['الدهون','ملعقة صغيرة زيت زيتون','ملعقة صغيرة شيا أو بذور قرع أو دوار الشمس أو سمسم؛ 6 مكسرات؛ 8 زيتون أسود؛ 10 زيتون أخضر؛ ملعقتان صغيرتان طحينية'],
-                ['الفواكه','موزة صغيرة','حصة فاكهة صغيرة؛ 17 حبة عنب صغير؛ حبتا برقوق؛ 3 تمرات؛ 4 حبات خوخ']
+                ['الفواكه','موزة صغيرة','حصة فاكهة صغيرة؛ 17 حبة عنب صغير؛ حبتا برقوق؛ 3 تمرات؛ 4 حبات خوخ'],
+                ['الخضروات غير النشوية','كوب نيئة أو نصف كوب مطبوخة','خيار؛ طماطم؛ خس؛ جرجير؛ كوسة؛ بامية؛ سبانخ؛ خضروات موسمية']
             ];
             area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>جدول البدائل الغذائية المنزلية</h1><p>مرجع حصص تقريبية لتسهيل استبدال الأصناف داخل المجموعة الغذائية.</p></div><table><thead><tr><th>المجموعة</th><th>الحصة المرجعية</th><th>البدائل المنزلية</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeReportHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:9pt;color:#53616b">المصدر: ملف «نظام غذائي وفاء»، صفحة 3. هذه بدائل تقريبية وليست متساوية تماماً في الطاقة أو البروتين أو الصوديوم؛ راجع بطاقة الصنف وطريقة التحضير والحصة الفعلية قبل اعتماد الاستبدال السريري.</p></div>';
             printNutriAssistPDF('NutriAssist-Food-Exchanges');
@@ -4000,11 +4078,12 @@
             const sup = escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
             const patient = escapeReportHtml(consult.name || 'غير محدد');
             const totals = consult.meals;
-            area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>الخطة الغذائية اليومية</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p></div>'+
+            const measurementRows = [['الطول',consult.height+' سم ('+(consult.heightSource==='estimated'?'تقديري':'مقاس مباشرة')+')'],['الوزن',consult.weight+' كجم'],['BMI',consult.bmi+' — '+(consult.bmiLabel||'')],['محيط الخصر',consult.waist?consult.waist+' سم':'—'],['محيط الورك',consult.measurements?.hip?consult.measurements.hip+' سم':'—'],['MUAC للبالغين',consult.measurements?.adultMuac?consult.measurements.adultMuac+' سم':'—'],['محيط الساق',consult.measurements?.calf?consult.measurements.calf+' سم':'—'],['ثنية ثلاثية الرؤوس',consult.measurements?.tricepsSF!=null?consult.measurements.tricepsSF+' مم':'—'],['ثنية تحت لوح الكتف',consult.measurements?.subscapularSF!=null?consult.measurements.subscapularSF+' مم':'—']];
+            area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>الخطة الغذائية اليومية والتقييم التغذوي</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p></div><h2>القياسات والتقييم الأنثروبومتري</h2><table><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>'+measurementRows.map(r=>'<tr><td>'+escapeReportHtml(r[0])+'</td><td>'+escapeReportHtml(r[1])+'</td></tr>').join('')+'</tbody></table>'+
                 MEAL_SLOTS.map(slot=>'<h2>'+slot.label+'</h2><table><thead><tr><th>الصنف</th><th>السعرات</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>'+
                     ((totals[slot.id]||[]).map(item=>'<tr><td>'+escapeReportHtml(item.title)+'</td><td>'+item.cal+'</td><td>'+item.p+'</td><td>'+item.c+'</td><td>'+item.f+'</td></tr>').join('')||'<tr><td colspan="5">لم تتم إضافة أصناف</td></tr>')+'</tbody></table>').join('')+
                 (consult.diseases.includes('type1_diabetes') ? '<h2>توزيع الكربوهيدرات — سكري النوع الأول</h2><table><thead><tr><th>الوجبة</th><th>كربوهيدرات (جم)</th><th>تغطية ICR* (وحدة)</th></tr></thead><tbody>'+MEAL_SLOTS.map(slot=>{const carbs=(totals[slot.id]||[]).reduce((n,it)=>n+Number(it.c||0),0);const ratio=Number(document.getElementById('type1-icr')?.value);return '<tr><td>'+slot.label+'</td><td>'+carbs.toFixed(1)+'</td><td>'+(ratio>0?(carbs/ratio).toFixed(2):'—')+'</td></tr>';}).join('')+'</tbody></table><p>* تقدير حسابي للتغطية حسب ICR المدخل فقط، ولا يشمل جرعة التصحيح أو الإنسولين الفعال.</p>' : '')+
-                (document.getElementById('include-exercise-plan')?.checked ? '<h2>النشاط البدني</h2><p>'+escapeReportHtml(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent||'')+' — '+escapeReportHtml(document.getElementById('exercise-plan-note')?.value||'')+'</p>' : '')+
+                (document.getElementById('include-exercise-plan')?.checked ? '<h2>خطة النشاط البدني والتمارين</h2><p>'+escapeReportHtml(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent||'')+' — '+escapeReportHtml(document.getElementById('exercise-days')?.value||'—')+' أيام أسبوعياً، '+escapeReportHtml(document.getElementById('exercise-minutes')?.value||'—')+' دقيقة للجلسة، ومقاومة '+escapeReportHtml(document.getElementById('exercise-strength-days')?.value||'—')+' أيام أسبوعياً.</p><p>التمارين: '+escapeReportHtml(Array.from(document.querySelectorAll('.exercise-choice:checked')).map(x=>x.value).join('، ')||'لم تحدد')+'</p><p>'+escapeReportHtml(document.getElementById('exercise-plan-note')?.value||'')+'</p>' : '')+
                 '<div class="na-report-sign">توقيع الأخصائي: '+sup+'</div></div>';
             printNutriAssistPDF('NutriAssist-Diet-Plan');
         }
