@@ -810,7 +810,7 @@
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">النشاط البدني</label>
                             <select id="f-activity" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="1.0">راحة تامة خارج العناية (1.0)</option>
+                                <option value="1.0">راحة تامة / عناية (1.0) — راجع تنبيه المعادلة</option>
                                 <option value="1.1" selected>قليل جداً (1.1)</option>
                                 <option value="1.375">خفيف (1.375)</option>
                                 <option value="1.55">متوسط (1.55)</option>
@@ -1631,7 +1631,7 @@
         ];
 
         const EQUATIONS_META = {
-            mifflin: { name: 'Mifflin-St Jeor (1990)', ref: 'Am J Clin Nutr. 1990;51:241-247', hint: 'تقدير REE للبالغين؛ لا يُعد قياساً مباشراً، وتُفسر النتيجة ضمن الحالة السريرية.' },
+            mifflin: { name: 'Mifflin-St Jeor (1990)', ref: 'Am J Clin Nutr. 1990;51:241-247', hint: 'تقدير REE للبالغين غير المصابين بمرض حرج. معامل 1.0 يعني راحة تامة فقط؛ لا تجعل Mifflin بديلاً عن القياس غير المباشر أو معادلات العناية الحرجة المناسبة.' },
             harris_orig: { name: 'Harris-Benedict Original', ref: 'Krause 16th Ed.', hint: 'المعادلة الكلاسيكية للبالغين.' },
             harris_rev: { name: 'Harris-Benedict Revised', ref: 'Roza & Shizgal (1984)', hint: 'النسخة المحدثة للبالغين.' },
             who_fao: { name: 'WHO / FAO / UNU', ref: 'WHO TRS 724', hint: 'معتمدة للأطفال والمراهقين والبالغين.' },
