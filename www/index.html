@@ -799,8 +799,9 @@
                             </div>
                             <button type="button" onclick="applyEstimatedHeight()" class="w-full py-2 rounded-xl bg-brand-600 text-white text-xs font-black">حساب الطول التقديري وإضافته</button>
                             <p id="height-est-result" class="text-[10px] leading-5 text-slate-600 dark:text-slate-300">اختر طريقة القياس وأدخل القيمة بالسنتيمتر. لن يتغير الطول إلا بعد الضغط على زر الحساب.</p>
-                            <div class="border-t border-brand-200 dark:border-brand-900 pt-3 space-y-2">
-                                <div class="text-xs font-black">تقدير الوزن للحالات التي يتعذّر فيها الوزن المباشر</div>
+                            </div>
+                        <div id="weight-estimation-panel" class="col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-darkbg-800 p-3 space-y-2">
+                                <div class="text-xs font-black">تقدير الوزن — مستقل عن طريقة قياس الطول</div>
                                 <div class="grid grid-cols-2 gap-2">
                                     <div><label class="text-[11px] font-bold">طول الركبة (سم)</label><input id="weight-est-knee" type="number" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"></div>
                                     <div><label class="text-[11px] font-bold">محيط منتصف العضد MAC (سم)</label><input id="weight-est-mac" type="number" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-xs"></div>
@@ -3112,6 +3113,14 @@
 
         function toggleHeightSource() {
             const estimated = document.getElementById('height-source')?.value === 'estimated';
+            const previous = window.__naHeightSourceLast || 'measured';
+            if (!estimated && previous === 'estimated') {
+                const heightInput = document.getElementById('f-height');
+                if (heightInput) heightInput.value = '';
+                const result = document.getElementById('height-est-result');
+                if (result) result.textContent = 'اختر طريقة القياس وأدخل القيمة بالسنتيمتر. لن يتغير الطول إلا بعد الضغط على زر الحساب.';
+            }
+            window.__naHeightSourceLast = estimated ? 'estimated' : 'measured';
             document.getElementById('height-direct-field')?.classList.toggle('hidden', estimated);
             document.getElementById('height-estimation-panel')?.classList.toggle('hidden', !estimated);
             const input = document.getElementById('f-height');
