@@ -3515,18 +3515,27 @@
                         <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${item.cal} سعرة</span></div>
                         <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${item.p}جم</span><span class="text-sky-600">C: ${item.c}جم</span><span class="text-amber-600">F: ${item.f}جم</span></div>
                         <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes||''}</p>
-                    </div><button type="button" onclick="addFoodDirectlyToLunch('${item.id}')" class="w-full py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">+ إضافة لوجبة الغداء</button>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
+                        <input id="food-qty-${item.id}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" class="w-20 p-2 rounded-lg bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-center text-xs font-black">
+                        <button type="button" onclick="addFoodDirectlyToLunch('${item.id}', document.getElementById('food-qty-${item.id}').value)" class="flex-1 py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">+ إضافة للوجبة</button>
+                    </div>
                 </div>`;
             }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
             if(window.lucide) lucide.createIcons();
         }
         function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
 
-        function addFoodDirectlyToLunch(foodId) {
+        function addFoodDirectlyToLunch(foodId, quantity = 1) {
             const item = foodsDB.find(f => f.id === foodId);
             if (!item) return;
-            consult.meals.lunch.push({ title: `${item.title} (${item.portion})`, cal: item.cal, p: item.p, c: item.c, f: item.f });
-            showToast(`أُضيف "${item.title}" للغداء`);
+            const qty = Number(quantity);
+            if (!Number.isFinite(qty) || qty < 0.25 || qty > 20) { showToast('أدخل عدد حصص بين 0.25 و20.','error'); return; }
+            const round = n => Math.round((Number(n) * qty) * 10) / 10;
+            consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${item.portion})`, cal: round(item.cal), p: round(item.p), c: round(item.c), f: round(item.f) });
+            renderMealsList();
+            showToast(`أُضيف ${qty} حصة من "${item.title}" للغداء`);
         }
 
         // =====================================================================
