@@ -3898,7 +3898,8 @@
                 .na-print-patient{break-after:page;page-break-after:always}
                 @media print{a{color:inherit;text-decoration:none}}
             `;
-            const reportHtml = '<style>'+reportStyles+'</style>'+area.innerHTML;
+            const reportBody = area.innerHTML.trim();
+            const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report" dir="rtl">'+reportBody.slice(reportBody.indexOf('>')+1, reportBody.lastIndexOf('</div>'))+'</main>';
             if (plugin && typeof plugin.printReport === 'function') {
                 try {
                     const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: reportHtml });
