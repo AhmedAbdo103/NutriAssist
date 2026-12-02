@@ -67,6 +67,38 @@
         .na-equation-picker option{white-space:normal;max-width:100%}
         @media(max-width:520px){.na-equation-picker select{font-size:12px!important;padding:11px!important}#f-equation{min-height:58px}}
 
+        /* إصلاح شبكة نموذج المريض على الشاشات الضيقة:
+           col-span-2 داخل شبكة عمود واحد كان ينشئ أعمدة ضمنية ويضغط المحتوى */
+        @media(max-width:639px){
+            .grid.grid-cols-1 > .col-span-2{
+                grid-column:1 / -1 !important;
+                width:100%;
+                min-width:0;
+            }
+            .grid.grid-cols-1 > *,
+            #height-direct-field,#height-estimation-panel,#weight-estimation-panel{
+                min-width:0;
+                max-width:100%;
+            }
+            #height-estimation-panel .grid,
+            #weight-estimation-panel .grid,
+            #f-hip,
+            #f-muac-adult,
+            #f-calf,
+            #f-triceps-sf,
+            #f-subscapular-sf,
+            #f-neck{
+                min-width:0;
+            }
+            .na-equation-picker,
+            .na-equation-picker select,
+            #f-equation{
+                width:100%;
+                min-width:0;
+                max-width:100%;
+            }
+        }
+
         .card-3d{transform:translateZ(0);transition:transform .28s cubic-bezier(.2,.8,.2,1),box-shadow .28s ease,border-color .28s ease}
         .card-3d:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(15,23,42,.12)}
         .screen-enter{animation:naScreenIn .42s cubic-bezier(.2,.8,.2,1) both}
