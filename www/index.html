@@ -475,7 +475,7 @@
         body.na-preview-student [data-nav="profile"],
         body.na-preview-student #patients-grid,
         body.na-preview-student #patient-search,
-        body.na-preview-student #btn-new-consultation{display:none!important}
+        body.na-preview-student #btn-new-consultation,body.na-preview-student #btn-new-consultation-card,body.na-preview-student #kpi-patients{display:none!important}
         body.na-preview-student #screen-profile{display:none!important}
         body.na-preview-student #print-area{display:none!important}
         #na-role-preview-modal{display:none}
@@ -674,7 +674,7 @@
 
                 <!-- الأقسام الرئيسية -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <button type="button" onclick="startNewConsultation()" class="stagger-1 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
+                    <button type="button" id="btn-new-consultation-card" onclick="startNewConsultation()" class="stagger-1 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0"><i data-lucide="heart-pulse" class="w-5 h-5"></i></div>
                         <div>
                             <span class="text-sm font-black text-slate-900 dark:text-white block">التقييم والحالات المركبة</span>
