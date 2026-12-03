@@ -2648,7 +2648,8 @@
 
             const extractHijri = (locale) => {
                 try {
-                    const parts = new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric' }).formatToParts(now);
+                    const hijriReferenceDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); // تصحيح فرق اليوم وفق التقويم المحلي المعتمد مبدئياً
+                    const parts = new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric' }).formatToParts(hijriReferenceDate);
                     const m = Number(parts.find(p => p.type === 'month')?.value || 0);
                     const d = Number(parts.find(p => p.type === 'day')?.value || 0);
                     if (m > 0 && d > 0) return { m, d };
@@ -2742,7 +2743,8 @@
             document.getElementById('header-user-badge').textContent = title;
 
             try {
-                const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+                const hijriReferenceDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); // تصحيح تقديم التاريخ الهجري يوماً
+                const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(hijriReferenceDate);
                 document.getElementById('hijri-date-display').textContent = arHijri;
             } catch (_) {}
 
