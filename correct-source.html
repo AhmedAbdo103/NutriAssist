@@ -3333,7 +3333,7 @@
             else if(method==='demi'){h=male?(1.40*x)+57.8:(1.35*x)+60.1;formula=male?'1.40 × نصف امتداد الذراع + 57.8':'1.35 × نصف امتداد الذراع + 60.1';}
             else {if(age<18||age>80){showToast('معادلة امتداد الذراع في المرجع مخصصة للبالغين؛ استخدم طريقة مناسبة للعمر.');return;}h=male?118.24+(0.28*x)-(0.07*age):63.18+(0.63*x)-(0.17*age);formula=male?'118.24 + (0.28 × امتداد الذراع) − (0.07 × العمر)':'63.18 + (0.63 × امتداد الذراع) − (0.17 × العمر)';}
             if(!Number.isFinite(h)||h<80||h>230){showToast('الناتج خارج النطاق المتوقع؛ راجع القياس وطريقة إدخاله.');return;}
-            h=Math.round(h*10)/10;document.getElementById('height-source').value='estimated';toggleHeightSource();document.getElementById('f-height').value=h;
+            h=Math.round(h*10)/10;const heightSourceSelect=document.getElementById('height-source');heightSourceSelect.value='estimated';heightSourceSelect.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('f-height').value=h;
             document.getElementById('height-est-result').textContent='الطول التقديري: '+h+' سم — المعادلة: '+formula+'. مصدر المعادلة: محاضرة التقييم الغذائي.';
             showToast('تم إدخال الطول التقديري: '+h+' سم');
         }
