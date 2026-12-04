@@ -488,6 +488,65 @@
           #print-area .na-print-report{font-family:'NutriCairo',Tahoma,Arial,sans-serif!important}
         }
     </style>
+
+    <style id="na-redesign-v1">
+      :root{--na-ink:#17343b;--na-muted:#647780;--na-line:#e3eaec;--na-surface:#fff;--na-shadow:0 10px 30px rgba(20,52,60,.06)}
+      html.dark{--na-ink:#e7f0f1;--na-muted:#9aadb2;--na-line:#263c42;--na-surface:#12242a;--na-shadow:0 12px 34px rgba(0,0,0,.18)}
+      #main-app-shell{max-width:1440px!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+      #main-app-shell>header{padding:12px clamp(14px,2vw,28px)!important;border-color:var(--na-line)!important;box-shadow:0 4px 20px rgba(12,38,44,.045)}
+      #main-app-shell>header>div{gap:12px!important}
+      #main-app-shell>header button{border-radius:14px}
+      #main-app-shell>header button:first-child>div:first-child{border-radius:14px!important}
+      #main-app-shell>nav.hidden.md\:flex{padding:14px clamp(14px,2vw,28px) 0!important;justify-content:flex-start!important}
+      #main-app-shell>nav.hidden.md\:flex>div{width:100%;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:thin;border-radius:17px!important;padding:6px!important;background:var(--na-surface)!important;box-shadow:var(--na-shadow)!important}
+      .nav-pill{min-height:42px;padding-inline:14px!important;border-radius:12px!important;white-space:nowrap}
+      #main-app-shell main{padding:20px clamp(14px,2vw,28px) 28px!important;gap:20px!important}
+      #screen-home{gap:18px!important}
+      #hero-greeting-card{cursor:default!important;border-radius:22px!important;padding:clamp(18px,3vw,30px)!important;box-shadow:0 14px 34px rgba(10,45,51,.14)!important;background:linear-gradient(112deg,#102b36 0%,#15514e 58%,#1d665c 100%)!important}
+      #hero-greeting-card #birthday-confetti-layer,#hero-greeting-card #occasion-decor-layer,#hero-greeting-card>.orb-motion,#hero-greeting-card>svg{display:none!important}
+      #hero-greeting-card #occasion-badge-pill{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.18)!important}
+      #hero-greeting-card h1{font-size:clamp(21px,2.5vw,30px)!important;letter-spacing:-.4px}
+      #screen-home .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6{gap:10px!important}
+      #screen-home .card-3d{border-radius:17px!important;padding:15px!important;box-shadow:0 5px 18px rgba(15,45,52,.035);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+      #screen-home .card-3d:hover{transform:translateY(-2px);box-shadow:var(--na-shadow)}
+      #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3>button{min-height:104px;border-radius:18px!important;padding:17px!important;align-items:flex-start}
+      #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3>button>div:first-child{width:42px;height:42px;border-radius:13px}
+      #screen-home h2{font-size:15px!important;letter-spacing:-.2px}
+      .na-exchange-card{border-radius:18px!important;overflow:hidden;box-shadow:0 5px 20px rgba(15,45,52,.045)}
+      .app-screen{animation:na-screen-in .2s ease both}
+      @keyframes na-screen-in{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+      #main-app-shell input:not([type=checkbox]),#main-app-shell select,#main-app-shell textarea{border-radius:12px!important;min-height:42px}
+      #main-app-shell input:focus,#main-app-shell select:focus,#main-app-shell textarea:focus{outline:2px solid rgba(16,145,124,.16);border-color:#15947f!important}
+      #main-app-shell button{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+      #main-app-shell button:focus-visible{outline:3px solid rgba(16,145,124,.3);outline-offset:2px}
+      #main-app-shell .rounded-3xl{border-radius:20px!important}
+      #main-app-shell .rounded-2xl{border-radius:16px!important}
+      #main-app-shell .glass-header{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+      #main-app-shell>nav.md\:hidden{padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.94)!important;box-shadow:0 -8px 28px rgba(20,48,54,.09);border-top:1px solid var(--na-line)!important;gap:3px}
+      html.dark #main-app-shell>nav.md\:hidden{background:rgba(13,29,34,.96)!important}
+      .mobile-nav-btn{min-height:48px;border-radius:13px!important;font-size:10px!important}
+      .mobile-nav-btn i{width:19px!important;height:19px!important}
+      .mobile-nav-btn.bg-brand-500\/10{background:rgba(16,145,124,.12)!important}
+      #na-role-preview-banner{margin-inline:14px}
+      @media(max-width:767px){
+        #main-app-shell{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+        #main-app-shell>header{position:sticky;top:0}
+        #main-app-shell>header>div{align-items:center}
+        #main-app-shell>header #license-status{width:auto!important;flex:1 0 100%;padding:0 2px!important}
+        #main-app-shell>header>div>div:last-child{width:100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}
+        #main-app-shell>header>div>div:last-child>button{justify-content:center;min-height:39px;padding:7px 5px!important}
+        #main-app-shell>header>div>div:last-child>button span{font-size:10px}
+        #main-app-shell>header>div>div:last-child>button:nth-child(2){grid-column:span 1}
+        #main-app-shell>header>div>div:last-child>button:nth-child(3){grid-column:span 1}
+        #main-app-shell>header>div>div:last-child>button:nth-child(4){grid-column:span 1}
+        #screen-home .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+        #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3{grid-template-columns:1fr}
+        #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3>button{min-height:82px}
+        #screen-home .card-3d{padding:12px!important}
+      }
+      @media(prefers-reduced-motion:reduce){.app-screen{animation:none!important}#main-app-shell button{transition:none!important}}
+    </style>
+
     <!-- ===================================================================== -->
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
     <!-- ===================================================================== -->
@@ -561,19 +620,19 @@
                 </button>
                 <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="calculator" class="w-4 h-4"></i>
-                    <span>التقييم والمعادلات</span>
+                    <span>التقييم السريري</span>
                 </button>
                 <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="flask-conical" class="w-4 h-4"></i>
-                    <span>النورملات والتحاليل</span>
+                    <span>التحاليل المرجعية</span>
                 </button>
                 <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="utensils" class="w-4 h-4"></i>
-                    <span>الأغذية والسعرات</span>
+                    <span>الغذاء والبدائل</span>
                 </button>
                 <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                    <span>ADIME والمحاكي</span>
+                    <span>التوثيق والتدريب</span>
                 </button>
                 <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="folder-heart" class="w-4 h-4"></i>
@@ -581,7 +640,7 @@
                 </button>
                 <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="book-marked" class="w-4 h-4"></i>
-                    <span>المراجع</span>
+                    <span>المكتبة العلمية</span>
                 </button>
             </div>
         </nav>
@@ -592,7 +651,7 @@
             <!-- الشاشة 1: الرئيسية -->
             <section id="screen-home" class="app-screen screen-enter space-y-4">
                 <!-- بطاقة الترحيب التفاعلية التلقائية -->
-                <div id="hero-greeting-card" onclick="triggerHeroBurst(event)" title="انقر لإطلاق ومضات تفاعلية!" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30 cursor-pointer select-none transition-all duration-500">
+                <div id="hero-greeting-card" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30 cursor-pointer select-none transition-all duration-500">
                     <div id="birthday-confetti-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
                     <div id="occasion-decor-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
                     <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-brand-400/20 blur-2xl orb-motion pointer-events-none"></div>
@@ -687,7 +746,7 @@
                     <button type="button" onclick="switchScreen('normals')" class="stagger-2 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="flask-conical" class="w-5 h-5"></i></div>
                         <div>
-                            <span class="text-sm font-black text-slate-900 dark:text-white block">النورملات والتحاليل</span>
+                            <span class="text-sm font-black text-slate-900 dark:text-white block">التحاليل المرجعية</span>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">القيم الطبيعية للفيتامينات والمعادن للأطفال والنساء والرجال والحوامل.</p>
                         </div>
                     </button>
@@ -695,7 +754,7 @@
                     <button type="button" onclick="switchScreen('foods')" class="stagger-3 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="utensils" class="w-5 h-5"></i></div>
                         <div>
-                            <span class="text-sm font-black text-slate-900 dark:text-white block">الأغذية والسعرات</span>
+                            <span class="text-sm font-black text-slate-900 dark:text-white block">الغذاء والبدائل</span>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">إضافة أكلات جديدة بسعراتها وقيمها الغذائية وبناء الوجبات.</p>
                         </div>
                     </button>
@@ -744,7 +803,7 @@
                 </div>
             </section>
 
-            <!-- الشاشة 2: التقييم والمعادلات وتعدد الأمراض -->
+            <!-- الشاشة 2: التقييم السريري وتعدد الأمراض -->
             <section id="screen-wizard" class="app-screen hidden screen-enter space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-2 border border-slate-200/80 dark:border-slate-800">
                     <div class="grid grid-cols-3 gap-2">
@@ -1230,7 +1289,7 @@
                 </div>
             </section>
 
-            <!-- الشاشة 3: النورملات والتحاليل -->
+            <!-- الشاشة 3: التحاليل المرجعية -->
             <section id="screen-normals" class="app-screen hidden screen-enter space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-4">
                     <div>
@@ -1296,7 +1355,7 @@
                 </div>
             </section>
 
-            <!-- الشاشة 4: الأغذية والسعرات -->
+            <!-- الشاشة 4: الغذاء والبدائل -->
             <section id="screen-foods" class="app-screen hidden screen-enter space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-3">
                     <h2 class="text-base font-black text-slate-900 dark:text-white">إضافة أكلة جديدة بسعراتها</h2>
@@ -1363,7 +1422,7 @@
                 </div>
             </section>
 
-            <!-- الشاشة 5: ADIME والمحاكي -->
+            <!-- الشاشة 5: التوثيق والتدريب -->
             <section id="screen-adime" class="app-screen hidden screen-enter space-y-4">
                 <div id="na-intake-questionnaire" class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-4">
                     <div class="flex items-center justify-between gap-2 flex-wrap"><div><h2 class="text-base font-black">استبيان استقبال المريض</h2><p class="text-[11px] text-slate-500 mt-1">نموذج الأخصائي — احفظ الإجابات ضمن ملف الحالة الحالي</p></div><span class="text-[10px] px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 font-bold">خاص بواجهة الأخصائي</span></div>
@@ -1509,7 +1568,7 @@
                 <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span>
             </button>
             <button type="button" onclick="switchScreen('about')" data-nav="about" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="book-marked" class="w-4 h-4"></i><span>المراجع</span>
+                <i data-lucide="book-marked" class="w-4 h-4"></i><span>المكتبة العلمية</span>
             </button>
         </nav>
 
@@ -3608,7 +3667,7 @@
         }
 
         // =====================================================================
-        // 4. النورملات والتحاليل
+        // 4. التحاليل المرجعية
         // =====================================================================
         function populateNormalsDropdown() {
             const sel = document.getElementById('norm-analyte');
@@ -4274,7 +4333,7 @@
         }
 
         // =====================================================================
-        // 7. ADIME والمحاكي وسجل المرضى
+        // 7. التوثيق والتدريب وسجل المرضى
         // =====================================================================
         const INTAKE_QUESTION_GROUPS = [
             {title:'البيانات الأساسية',items:['الاسم','العمر','الجنس','الطول (سم)','الوزن الحالي (كجم)','أعلى وزن سابق (كجم)','أقل وزن سابق (كجم)','هل الوزن ثابت أم يزيد أم ينقص؟','ما الهدف من الزيارة؟']},
