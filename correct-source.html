@@ -341,6 +341,37 @@
 .na-exchange-label{font-weight:900;font-size:10px;background:#e9eddf;border:0}.dark .na-exchange-label{background:#2b4130}
 @media print{.na-print-report{font-family:Cairo,Arial,sans-serif;color:#17251d;font-size:11px;line-height:1.7}.na-print-report .na-report-cover{border:2px solid #31552d;border-radius:20px;padding:20px 22px;margin-bottom:18px;background:linear-gradient(135deg,#f7f8ef,#edf3e5);position:relative}.na-print-report .na-report-brand{font-size:12px;color:#58734b;font-weight:900;letter-spacing:.2px}.na-print-report h1{font-size:24px;color:#243d24;margin:10px 0 12px;font-weight:900}.na-print-report h2{font-size:16px;color:#31552d;border-bottom:2px solid #dce5d1;padding-bottom:7px;margin:18px 0 8px}.na-print-report p{margin:4px 0}.na-print-report table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;border:1px solid #d6dece;border-radius:10px;overflow:hidden}.na-print-report th{background:#e9efdf;color:#263b24;font-weight:900}.na-print-report td,.na-print-report th{border-bottom:1px solid #d6dece;border-left:1px solid #d6dece;padding:7px 6px;text-align:center;font-size:9.5px;vertical-align:middle}.na-print-report tr:last-child td{border-bottom:0}.na-print-report .na-report-sign{margin-top:28px;border-top:1px solid #b7c5aa;padding-top:12px;text-align:center;font-weight:900;color:#31552d}.na-print-report .na-report-footer{font-size:9px;color:#66745e;margin-top:14px;padding:8px 10px;background:#f5f7f0;border-radius:8px}.na-print-patient{break-after:page;page-break-after:always}@page{size:A4;margin:13mm}}
 </style>
+<style id="na-native-picker-v2">
+/* NutriAssist native-select replacement: consistent Android/iOS/desktop picker */
+.na-picker-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important}
+.na-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:12px 14px;border:1px solid rgb(var(--brand-500)/.28);border-radius:14px;background:var(--na-field-bg,#fff);color:var(--na-field-text,#172033);font:700 13px/1.6 'NutriCairo',Tahoma,Arial,sans-serif;text-align:right;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .18s,box-shadow .18s}
+.dark .na-picker-trigger{--na-field-bg:#111b2b;--na-field-text:#f1f5f9;border-color:#334155}
+.na-picker-trigger:focus-visible{outline:3px solid rgb(var(--brand-500)/.22);border-color:rgb(var(--brand-500));}
+.na-picker-trigger .na-picker-chevron{flex:none;color:rgb(var(--brand-600));transition:transform .2s}
+.na-picker-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(2,8,23,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.na-picker-sheet{width:min(100%,520px);max-height:min(78dvh,680px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(148,163,184,.22);border-radius:24px;background:#fff;color:#172033;box-shadow:0 24px 80px rgba(0,0,0,.28);animation:naPickerIn .2s ease-out}
+.dark .na-picker-sheet{background:#101a2a;color:#f1f5f9;border-color:#334155}
+.na-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid #e8edf3}
+.dark .na-picker-head{border-color:#263449}
+.na-picker-title{font-size:15px;font-weight:900}
+.na-picker-subtitle{margin-top:3px;font-size:11px;color:#64748b}
+.dark .na-picker-subtitle{color:#94a3b8}
+.na-picker-close{width:36px;height:36px;border:0;border-radius:12px;background:#f1f5f9;color:#334155;font-size:22px}
+.dark .na-picker-close{background:#1e293b;color:#e2e8f0}
+.na-picker-options{overflow:auto;padding:8px 12px max(14px,env(safe-area-inset-bottom))}
+.na-picker-option{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border:0;border-bottom:1px solid #edf1f5;background:transparent;color:inherit;text-align:right;font:700 13px/1.7 'NutriCairo',Tahoma,Arial,sans-serif}
+.dark .na-picker-option{border-color:#263449}
+.na-picker-option:last-child{border-bottom:0}
+.na-picker-option:active{background:rgb(var(--brand-500)/.08)}
+.na-picker-radio{flex:none;width:21px;height:21px;border:2px solid #cbd5e1;border-radius:50%;display:grid;place-items:center}
+.na-picker-option[aria-selected="true"] .na-picker-radio{border-color:rgb(var(--brand-600))}
+.na-picker-option[aria-selected="true"] .na-picker-radio:after{content:'';width:10px;height:10px;border-radius:50%;background:rgb(var(--brand-600))}
+.na-picker-option[aria-selected="true"]{color:rgb(var(--brand-700))}
+.dark .na-picker-option[aria-selected="true"]{color:#6ee7b7}
+@keyframes naPickerIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){.na-picker-overlay{align-items:center}.na-picker-sheet{max-height:75vh}}
+@media(prefers-reduced-motion:reduce){.na-picker-sheet{animation:none}}
+</style>
 </head>
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div><body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
@@ -4631,7 +4662,95 @@
             if (window.lucide) lucide.createIcons();
         }
 
+
+        // Unified picker for long native select menus that render inconsistently in Android WebView.
+        function initNutriAssistPickers() {
+            const ids = ['height-source','height-est-method','f-age-unit','f-equation'];
+            ids.forEach(id => {
+                const select = document.getElementById(id);
+                if (!select || select.dataset.naPickerReady === '1' || !select.options.length) return;
+                select.dataset.naPickerReady = '1';
+                select.classList.add('na-picker-native');
+                const label = select.labels?.[0]?.textContent?.trim() || select.closest('div')?.querySelector('label')?.textContent?.trim() || 'اختر من القائمة';
+                const trigger = document.createElement('button');
+                trigger.type = 'button';
+                trigger.className = 'na-picker-trigger';
+                trigger.setAttribute('aria-haspopup','dialog');
+                trigger.setAttribute('aria-label',label);
+                const value = document.createElement('span');
+                value.className = 'na-picker-value';
+                const chevron = document.createElement('span');
+                chevron.className = 'na-picker-chevron';
+                chevron.setAttribute('aria-hidden','true');
+                chevron.textContent = '⌄';
+                trigger.append(value,chevron);
+                select.insertAdjacentElement('afterend',trigger);
+                const sync = () => { value.textContent = select.selectedOptions[0]?.textContent?.trim() || 'اختر'; };
+                sync();
+                select.addEventListener('change',sync);
+                trigger.addEventListener('click',() => {
+                    document.querySelector('.na-picker-overlay')?.remove();
+                    const overlay = document.createElement('div');
+                    overlay.className = 'na-picker-overlay';
+                    overlay.setAttribute('role','presentation');
+                    const sheet = document.createElement('section');
+                    sheet.className = 'na-picker-sheet';
+                    sheet.setAttribute('role','dialog');
+                    sheet.setAttribute('aria-modal','true');
+                    sheet.setAttribute('aria-label',label);
+                    const head = document.createElement('div');
+                    head.className = 'na-picker-head';
+                    const heading = document.createElement('div');
+                    const title = document.createElement('div');
+                    title.className = 'na-picker-title';
+                    title.textContent = label;
+                    const subtitle = document.createElement('div');
+                    subtitle.className = 'na-picker-subtitle';
+                    subtitle.textContent = 'اختر خياراً واحداً للمتابعة';
+                    heading.append(title,subtitle);
+                    const close = document.createElement('button');
+                    close.type = 'button';
+                    close.className = 'na-picker-close';
+                    close.setAttribute('aria-label','إغلاق');
+                    close.textContent = '×';
+                    head.append(heading,close);
+                    const list = document.createElement('div');
+                    list.className = 'na-picker-options';
+                    Array.from(select.options).forEach(option => {
+                        if (option.disabled) return;
+                        const item = document.createElement('button');
+                        item.type = 'button';
+                        item.className = 'na-picker-option';
+                        item.setAttribute('aria-selected',String(option.value === select.value));
+                        const radio = document.createElement('span');
+                        radio.className = 'na-picker-radio';
+                        const text = document.createElement('span');
+                        text.textContent = option.textContent.trim();
+                        item.append(radio,text);
+                        item.addEventListener('click',() => {
+                            select.value = option.value;
+                            select.dispatchEvent(new Event('change',{bubbles:true}));
+                            overlay.remove();
+                            trigger.focus();
+                        });
+                        list.appendChild(item);
+                    });
+                    const dismiss = () => overlay.remove();
+                    close.addEventListener('click',dismiss);
+                    overlay.addEventListener('click',e => { if(e.target === overlay) dismiss(); });
+                    sheet.append(head,list);
+                    overlay.appendChild(sheet);
+                    document.body.appendChild(overlay);
+                    close.focus();
+                    const esc = e => { if(e.key === 'Escape'){dismiss();document.removeEventListener('keydown',esc);} };
+                    document.addEventListener('keydown',esc);
+                    close.addEventListener('click',() => document.removeEventListener('keydown',esc),{once:true});
+                });
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('DOMContentLoaded', initNutriAssistPickers);
         window.addEventListener('DOMContentLoaded', () => {
             const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
             ids.forEach(id => {
