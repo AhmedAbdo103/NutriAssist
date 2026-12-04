@@ -1365,6 +1365,12 @@
 
             <!-- الشاشة 5: ADIME والمحاكي -->
             <section id="screen-adime" class="app-screen hidden screen-enter space-y-4">
+                <div id="na-intake-questionnaire" class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-4">
+                    <div class="flex items-center justify-between gap-2 flex-wrap"><div><h2 class="text-base font-black">استبيان استقبال المريض</h2><p class="text-[11px] text-slate-500 mt-1">نموذج الأخصائي — احفظ الإجابات ضمن ملف الحالة الحالي</p></div><span class="text-[10px] px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 font-bold">خاص بواجهة الأخصائي</span></div>
+                    <div id="na-intake-questionnaire-fields" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+                    <div class="flex flex-wrap gap-2"><button type="button" onclick="saveIntakeQuestionnaire()" class="px-5 py-3 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ الاستبيان</button><button type="button" onclick="clearIntakeQuestionnaire()" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-xs font-bold">مسح الإجابات</button><span id="na-intake-save-status" class="text-[10px] text-slate-500 self-center"></span></div>
+                </div>
+
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <h2 class="text-base font-black text-slate-900 dark:text-white">مولّد التشخيص التغذوي (ADIME / PES)</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
@@ -2987,6 +2993,7 @@
 
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
             if (screenId === 'profile') renderProfileView();
+            if (screenId === 'adime') renderIntakeQuestionnaire();
             if (screenId === 'foods') {
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
@@ -4258,6 +4265,33 @@
         // =====================================================================
         // 7. ADIME والمحاكي وسجل المرضى
         // =====================================================================
+        const INTAKE_QUESTION_GROUPS = [
+            {title:'البيانات الأساسية',items:['الاسم','العمر','الجنس','الطول (سم)','الوزن الحالي (كجم)','أعلى وزن سابق (كجم)','أقل وزن سابق (كجم)','هل الوزن ثابت أم يزيد أم ينقص؟','ما الهدف من الزيارة؟']},
+            {title:'التاريخ المرضي',items:['هل لديك أمراض مشخصة؟ وما هي؟','متى تم تشخيصها؟','هل أجريت عمليات جراحية؟','هل يوجد تاريخ مرضي في العائلة؟']},
+            {title:'الأدوية والمكملات',items:['ما الأدوية المستخدمة؟','ما جرعات الأدوية؟','هل تستخدم مكملات أو فيتامينات؟ وما هي؟']},
+            {title:'الأعراض والحساسية',items:['هل تعاني من إمساك أو إسهال؟','هل تعاني من انتفاخ أو غازات أو حرقة؟','هل تعاني من تعب أو خمول أو جوع شديد؟','هل تعاني من فقدان شهية أو تساقط شعر أو اضطراب نوم؟','أعراض أخرى','هل لديك حساسية من أطعمة؟','هل لديك حساسية من أدوية؟']},
+            {title:'النشاط والنوم ونمط الحياة',items:['هل تمارس الرياضة؟ كم مرة أسبوعياً؟','ما مدة التمرين ونوعه؟','ما طبيعة العمل؟','كم ساعة تنام؟ وهل النوم متواصل؟','هل تستيقظ ليلاً؟ وهل تشعر بالنشاط صباحاً؟','هل تدخن؟','كم تشرب من الماء يومياً؟','كم تتناول من القهوة أو مشروبات الطاقة؟','ما مستوى التوتر؟']},
+            {title:'التاريخ الغذائي والالتزام',items:['صف يومك الغذائي بالتفصيل','كم وجبة تتناول يومياً؟','هل تتناول وجبات خفيفة؟','كم مرة تأكل خارج المنزل؟','هل تشرب مشروبات محلاة؟','هل توجد أطعمة لا تحبها أو تتجنبها؟','هل سبق واتبعت نظاماً غذائياً؟','ما الذي نجح معك؟','ما الصعوبات التي تواجهك؟']},
+            {title:'أسئلة خاصة بتكيس المبايض عند الحاجة',items:['هل الدورة الشهرية منتظمة؟ وكم مدتها؟','هل تتأخر الدورة أو يكون النزيف غزيراً؟','هل توجد زيادة شعر أو حب شباب أو تساقط شعر؟','هل يوجد اسوداد في الرقبة أو الإبط؟','هل توجد صعوبة في نزول الوزن؟','هل تخططين للحمل؟ وهل سبق الحمل أو الإجهاض؟','متى شُخّص التكيس وكيف تم التشخيص؟','هل تستخدمين ميتفورمين أو موانع حمل أو إينوزيتول أو علاجاً هرمونياً؟','تحاليل متوفرة (HbA1c، سكر صائم، إنسولين، HOMA-IR، Vitamin D، Ferritin، B12، دهون الدم، TSH، هرمونات المبايض)']}
+        ];
+        function intakeStorageKey(){return 'nutriassist_intake_'+String(consult.patientId||'general');}
+        function renderIntakeQuestionnaire(){
+            const host=document.getElementById('na-intake-questionnaire-fields');if(!host||host.dataset.ready==='1')return;
+            host.innerHTML=INTAKE_QUESTION_GROUPS.map((group,gi)=>'<section class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 p-3 space-y-3"><h3 class="font-black text-sm text-brand-700 dark:text-brand-300">'+group.title+'</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'+group.items.map((q,qi)=>{const id='na-intake-'+gi+'-'+qi;return '<label class="block text-xs font-bold text-slate-700 dark:text-slate-300">'+q+'<input id="'+id+'" data-intake-question="'+escapeReportHtml(q)+'" type="text" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 font-normal" placeholder="اكتب الإجابة هنا"></label>';}).join('')+'</div></section>').join('');
+            host.dataset.ready='1';loadIntakeQuestionnaire();
+        }
+        function loadIntakeQuestionnaire(){
+            try{const saved=JSON.parse(localStorage.getItem(intakeStorageKey())||'{}');document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>{el.value=saved[el.dataset.intakeQuestion]||'';});}catch(_){}
+        }
+        function saveIntakeQuestionnaire(){
+            const data={};document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>data[el.dataset.intakeQuestion]=el.value.trim());
+            localStorage.setItem(intakeStorageKey(),JSON.stringify(data));const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم الحفظ على هذا الجهاز';showToast('تم حفظ استبيان استقبال المريض','success');
+        }
+        function clearIntakeQuestionnaire(){
+            if(!confirm('هل تريد مسح إجابات الاستبيان لهذه الحالة؟'))return;
+            localStorage.removeItem(intakeStorageKey());document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>el.value='');const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم مسح الإجابات';
+        }
+
         function getADIMEStorageKey() { return 'nutriassist_adime_' + String(consult.patientId || 'general'); }
         function saveADIMENote() {
             const note={assessment:document.getElementById('adime-assessment').value,diagnosis:document.getElementById('adime-diagnosis').value,intervention:document.getElementById('adime-intervention').value,monitoring:document.getElementById('adime-monitoring').value,updatedAt:new Date().toISOString()};
