@@ -4093,11 +4093,21 @@
             const oldCover = report.querySelector('.na-report-cover');
             const titleNode = oldCover?.querySelector('h1') || report.querySelector('h1');
             const titleText = (titleNode?.textContent || String(jobName || 'التقرير الغذائي').replace(/^NutriAssist[-_]?/i, '').replace(/[-_]/g, ' ')).trim();
+            const retainedCoverDetails = oldCover ? Array.from(oldCover.children).filter(el =>
+                el.tagName !== 'H1' && !el.classList.contains('na-report-brand') &&
+                !el.classList.contains('na-report-provider') && !/^التاريخ[:：]/.test(el.textContent.trim())
+            ).map(el => el.cloneNode(true)) : [];
             if (oldCover) oldCover.remove();
             const header = document.createElement('header');
             header.className = 'na-report-modern-header';
             header.innerHTML = '<div class="na-report-date">التاريخ: ' + escapeReportHtml(dateText) + '</div><div class="na-report-app">NutriAssist</div><div class="na-report-title">' + escapeReportHtml(titleText) + '</div>';
             report.insertBefore(header, report.firstChild);
+            if (retainedCoverDetails.length) {
+                const details = document.createElement('section');
+                details.className = 'na-report-patient-details';
+                retainedCoverDetails.forEach(el => details.appendChild(el));
+                header.insertAdjacentElement('afterend', details);
+            }
             report.querySelectorAll('.na-report-provider,.na-report-footer,.na-report-sources').forEach(el => el.remove());
             report.querySelectorAll('h2').forEach(h => {
                 if (/^المصادر|^المراجع|^references/i.test(h.textContent.trim())) {
@@ -4120,6 +4130,7 @@
                 return false;
             }
             prepareNutriAssistReportLayout(jobName);
+            const reportAccent = (getComputedStyle(document.documentElement).getPropertyValue('--brand-700') || '4 120 87').trim();
             const plugin = NUTRIASSIST_FILES_PLUGIN();
             // Self-contained branded A4 styles: Android's native print WebView
             // does not inherit the main application's CSS.
@@ -4131,9 +4142,9 @@
                 html,body{margin:0;padding:0;background:#fff;color:#24343d;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:10pt;line-height:1.65}
                 .na-print-report{width:100%;max-width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#24343d}
                 .na-report-cover{position:relative;border:1px solid #d7e5e1;border-right:5px solid #087f6a;border-radius:12px;padding:15px 18px;margin:0 0 15px;background:#f4f9f7;break-inside:avoid;page-break-inside:avoid}
-                .na-report-modern-header{position:relative;border:1.5px solid rgb(${accent});border-radius:14px;padding:15px 18px 13px;margin:0 0 16px;background:rgba(0,0,0,.025);text-align:center;break-inside:avoid;page-break-inside:avoid}
+                .na-report-modern-header{position:relative;border:1.5px solid rgb(${reportAccent});border-radius:14px;padding:15px 18px 13px;margin:0 0 16px;background:rgba(0,0,0,.025);text-align:center;break-inside:avoid;page-break-inside:avoid}
                 .na-report-modern-header .na-report-date{position:absolute;left:14px;top:12px;font-size:8.5pt;color:#52616b;text-align:left}
-                .na-report-modern-header .na-report-app{font-size:18pt;font-weight:900;color:rgb(${accent});text-align:center}
+                .na-report-modern-header .na-report-app{font-size:18pt;font-weight:900;color:rgb(${reportAccent});text-align:center}
                 .na-report-modern-header .na-report-title{font-size:12pt;font-weight:800;color:#24343d;text-align:center;margin-top:2px}
                 .na-print-report,.na-print-report *{text-align:center!important}
                 .na-print-report .na-report-sign{margin:26px auto 0;padding-top:12px;border-top:1px solid #b8c7c4;text-align:center;font-weight:900;max-width:340px}
