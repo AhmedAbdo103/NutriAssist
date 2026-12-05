@@ -356,6 +356,13 @@ jobs:
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
           done
 
+      - name: Bundle offline UI assets
+        run: |
+          npm run build:css
+          cp node_modules/lucide/dist/umd/lucide.js www/lucide.js
+          test -s www/tailwind.css
+          test -s www/lucide.js
+
       - name: Sync web app
         run: npx cap sync android
 
