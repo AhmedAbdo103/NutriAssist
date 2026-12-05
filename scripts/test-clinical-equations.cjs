@@ -31,6 +31,7 @@ near(calc("owen", "male", 70, 175, 30), 1593, "Owen male");
 near(calc("curreri", "male", 70, 175, 30, { tbsa: 20 }), 2550, "Curreri adult burn example");
 near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, burn: false }), 2227, "Ireton-Jones ventilated example");
 near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: false }), 389, "Ireton-Jones spontaneous example");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: true }), 1580, "Ireton-Jones spontaneous obesity factor");
 
 assert.throws(() => calc("mifflin", "male", 70, 175, 18), /19–78/);
 assert.throws(() => calc("curreri", "male", 70, 175, 60, { tbsa: 20 }), /16–59/);
@@ -56,4 +57,4 @@ assert(source.includes("function initNutriAssistPickers"), "Unified picker initi
 assert(source.includes("verifiedDeveloperSession === true"), "Developer session must rely on verified runtime state");
 assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
 
-console.log("NutriAssist checks passed: 14 equation cases + guard checks + food exchange + offline/picker/role integrity.");
+console.log("NutriAssist checks passed: 14 equation spot checks + guard checks + food exchange + offline/picker/role integrity.");
