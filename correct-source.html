@@ -4511,7 +4511,7 @@ pt>
         }
         function saveIntakeQuestionnaire(){
             const data={};document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>data[el.dataset.intakeQuestion]=el.value.trim());
-            localStorage.setItem(intakeStorageKey(),JSON.stringify(data));const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم الحفظ على هذا الجهاز';showToast('تم حفظ استبيان استقبال المريض','success');
+            localStorage.setItem(intakeStorageKey(),JSON.stringify(data));saveAutomaticBackup();const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم الحفظ على هذا الجهاز';showToast('تم حفظ استبيان استقبال المريض','success');
         }
         function clearIntakeQuestionnaire(){
             openConfirmDialog('مسح إجابات الاستبيان','سيتم حذف إجابات الاستبيان لهذه الحالة من هذا الجهاز. لا يمكن التراجع عن هذه الخطوة.',()=>{
@@ -4527,6 +4527,7 @@ pt>
             const note={assessment:document.getElementById('adime-assessment').value,diagnosis:document.getElementById('adime-diagnosis').value,intervention:document.getElementById('adime-intervention').value,monitoring:document.getElementById('adime-monitoring').value,updatedAt:new Date().toISOString()};
             if(![note.assessment,note.diagnosis,note.intervention,note.monitoring].some(v=>String(v).trim())){showToast('اكتب جزءاً واحداً على الأقل قبل الحفظ.','warning');return;}
             localStorage.setItem(getADIMEStorageKey(),JSON.stringify(note));
+            saveAutomaticBackup();
             document.getElementById('adime-save-status').textContent='تم الحفظ: '+new Date(note.updatedAt).toLocaleString('ar');
             showToast('تم حفظ توثيق ADIME','success');
         }
@@ -4626,14 +4627,22 @@ pt>
                 showToast('ملف المريض غير موجود');
                 return;
             }
-            openConfirmDialog('حذف ملف المريض', `هل تريد حذف ملف "${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.`, () => {
-                clinicDB.patients = clinicDB.patients.filter(item => item.id !== id);
-                localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
-                saveAutomaticBackup();
+            openConfirmDialog('حذف ملف المريض', `هل تريد حذف ملف "${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.`, async () => {
+                const nextDB = { ...clinicDB, patients: clinicDB.patients.filter(item => item.id !== id) };
+                try {
+                    localStorage.setItem(DB_KEY, JSON.stringify(nextDB));
+                } catch (error) {
+                    showToast('تعذر حفظ عملية الحذف؛ لم يتم حذف الملف. تحقق من مساحة التخزين.','error');
+                    return;
+                }
+                clinicDB = nextDB;
+                localStorage.removeItem('nutriassist_adime_' + String(id));
+                localStorage.removeItem('nutriassist_intake_' + String(id));
+                await saveAutomaticBackup();
                 if (consult.patientId === id) consult.patientId = null;
                 updateKPIs();
                 renderPatients();
-                showToast('تم حذف ملف المريض', 'success');
+                showToast('تم حذف ملف المريض وزياراته وتقييمه المرتبط.','success');
                 switchScreen('home');
             });
         }
