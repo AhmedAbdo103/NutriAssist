@@ -372,6 +372,26 @@
 @media(min-width:700px){.na-picker-overlay{align-items:center}.na-picker-sheet{max-height:75vh}}
 @media(prefers-reduced-motion:reduce){.na-picker-sheet{animation:none}}
 </style>
+<style id="na-refinement-v3">
+/* NutriAssist refinement: developer workspace, consistent selects, calm motion */
+.na-developer-mode-box{border:1px solid rgb(var(--brand-500)/.25);border-radius:16px;padding:13px;background:rgb(var(--brand-500)/.055)}
+.na-mode-choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #dbe4e8;border-radius:14px;background:#fff;color:#1e293b;text-align:right;font-weight:800;font-size:12px}
+.dark .na-mode-choice{background:#14232b;border-color:#30434c;color:#e5eef0}
+.na-mode-choice[aria-pressed="true"]{border-color:rgb(var(--brand-600));background:rgb(var(--brand-500)/.1);box-shadow:0 0 0 2px rgb(var(--brand-500)/.1)}
+.na-mode-choice .na-mode-dot{width:10px;height:10px;border-radius:50%;background:#94a3b8;flex:none}
+.na-mode-choice[aria-pressed="true"] .na-mode-dot{background:rgb(var(--brand-600));box-shadow:0 0 0 4px rgb(var(--brand-500)/.13)}
+#hero-greeting-card.na-greeting-enter{animation:naGreetingEnter .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes naGreetingEnter{0%{opacity:.4;transform:translateY(9px) scale(.99)}65%{opacity:1;transform:translateY(-2px) scale(1.005)}100%{transform:translateY(0) scale(1)}}
+#screen-foods #food-category-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 9px}
+#screen-foods #food-category-tabs button{border-radius:999px!important;padding:9px 13px!important;min-height:38px;border:1px solid var(--na-line);background:var(--na-surface);color:var(--na-ink)}
+#screen-foods #food-category-tabs button.bg-brand-600{background:rgb(var(--brand-600))!important;color:white!important;border-color:transparent!important}
+#screen-foods #food-db-cards{gap:12px!important}
+#screen-foods #food-db-cards>div{border-radius:17px!important}
+#screen-foods .na-food-empty{grid-column:1/-1;text-align:center;padding:28px 12px;color:var(--na-muted)}
+.na-confirm-sheet{width:min(100%,420px);border-radius:22px;background:white;color:#172033;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.dark .na-confirm-sheet{background:#101a2a;color:#f1f5f9}
+@media(prefers-reduced-motion:reduce){#hero-greeting-card.na-greeting-enter{animation:none}}
+</style>
 </head>
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div><body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 
@@ -809,7 +829,7 @@
                     <button type="button" onclick="switchScreen('about')" class="stagger-6 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0"><i data-lucide="book-marked" class="w-5 h-5"></i></div>
                         <div>
-                            <span class="text-sm font-black text-slate-900 dark:text-white block">المراجع وعن التطبيق</span>
+                            <span class="text-sm font-black text-slate-900 dark:text-white block">عن التطبيق</span>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">توثيق المصادر العلمية المعتمدة ومعلومات التصميم.</p>
                         </div>
                     </button>
@@ -1455,13 +1475,7 @@
 
             <!-- الشاشة 5: التوثيق والتدريب -->
             <section id="screen-adime" class="app-screen hidden screen-enter space-y-4">
-                <div id="na-intake-questionnaire" class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-4">
-                    <div class="flex items-center justify-between gap-2 flex-wrap"><div><h2 class="text-base font-black">استبيان استقبال المريض</h2><p class="text-[11px] text-slate-500 mt-1">نموذج الأخصائي — احفظ الإجابات ضمن ملف الحالة الحالي</p></div><span class="text-[10px] px-3 py-1 rounded-full bg-brand-500/10 text-brand-600 font-bold">خاص بواجهة الأخصائي</span></div>
-                    <div id="na-intake-questionnaire-fields" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                    <div class="flex flex-wrap gap-2"><button type="button" onclick="saveIntakeQuestionnaire()" class="px-5 py-3 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ الاستبيان</button><button type="button" onclick="clearIntakeQuestionnaire()" class="px-5 py-3 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-xs font-bold">مسح الإجابات</button><span id="na-intake-save-status" class="text-[10px] text-slate-500 self-center"></span></div>
-                </div>
-
-                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
+<div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <h2 class="text-base font-black text-slate-900 dark:text-white">مولّد التشخيص التغذوي (ADIME / PES)</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
@@ -1543,29 +1557,13 @@
                 </div>
             </section>
 
-            <!-- الشاشة 7: المراجع وعن التطبيق -->
+            <!-- الشاشة 7: عن التطبيق -->
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
                     <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">NutriAssist</h2><p class="text-xs text-slate-300">منصة التغذية العلاجية والسريرية</p></div></div>
                     <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت لتكون مرجعاً عملياً للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
                     <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالمراجع</span></div></div>
                     <p class="text-[10px] text-amber-200 leading-6">الأداة مساعدة تعليمية ومهنية، ولا تستبدل التقييم السريري أو الحكم المهني. يجب مراجعة كل نتيجة وفق حالة المريض والمصدر العلمي المستخدم.</p>
-                </div>
-                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-                    <h2 class="text-lg font-black text-slate-900 dark:text-white">المراجع العلمية المعتمدة</h2>
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>Krause's Food & the Nutrition Care Process (16th Ed.)</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>ASPEN & ESPEN Clinical Guidelines</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>WHO / FAO / UNU & CDC Standards</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>NIH / DRIs & USDA FoodData Central</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>KDIGO 2024 Clinical Practice Guideline for CKD</strong> — توصيات البروتين حسب مرحلة المرض والاستقرار الأيضي.</li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>ESPEN Practical Guideline: Clinical Nutrition in Liver Disease (2020)</strong> — احتياجات البروتين في تشمع الكبد وسوء التغذية.</li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>Takruri et al. (2020), Composition of Local Jordanian Food Dishes</strong> — مرجع الأطباق الأردنية المحلية.</li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>Bawadi et al. (2009), Middle Eastern appetisers and desserts commonly consumed in Jordan</strong> — بيانات بدائل وحصص لأطباق أردنية.</li>
-                    </ul>
-                    <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200">
-                        هذا النظام أداة مساعدة لاتخاذ القرار الغذائي للأطباء والأخصائيين والطلاب، ولا يغني عن التقييم السريري المباشر للطبيب المعالج.
-                    </div>
                 </div>
 
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-900 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl flex items-center justify-between">
@@ -1670,6 +1668,14 @@
 
                 </div>
 
+                <div id="na-developer-mode-box" class="na-developer-mode-box hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2"><div><div class="text-xs font-black text-brand-700 dark:text-brand-300">مساحة المطور</div><p class="text-[10px] text-slate-500 mt-1">حساب المطور يتيح العمل الفعلي بواجهتي الطالب والأخصائي.</p></div><span class="text-[10px] font-black px-2 py-1 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-300">مطور</span></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="na-mode-student" class="na-mode-choice" aria-pressed="false" onclick="setDeveloperWorkspaceMode('student')"><span class="na-mode-dot"></span><span>دخول كطالب</span></button>
+                        <button type="button" id="na-mode-specialist" class="na-mode-choice" aria-pressed="true" onclick="setDeveloperWorkspaceMode('specialist')"><span class="na-mode-dot"></span><span>دخول كأخصائي</span></button>
+                    </div>
+                    <p class="text-[10px] leading-5 text-slate-500">التبديل يغيّر مساحة العمل والقوائم الظاهرة، ولا يغيّر كود المطور أو مدة الترخيص.</p>
+                </div>
                 <div class="grid grid-cols-2 gap-2 pt-1">
                     <button type="button" onclick="saveProfileSettings()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 rounded-2xl shadow-md text-xs sm:text-sm transition">
                         حفظ التعديلات
@@ -2548,6 +2554,7 @@
                 if (!period.active) throw new Error(period.clockRollback ? 'تم رصد تغيير في ساعة الجهاز. أعد ضبط التاريخ والوقت تلقائياً.' : 'انتهت مدة هذا الاشتراك. اطلب تجديد الترخيص.');
                 localStorage.setItem(LICENSE_CODE_KEY, token);
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
+                restoreVerifiedDeveloperWorkspace(payload);
                 document.getElementById('activation-screen').classList.add('hidden');
                 showOnboardingScreen();
                 if (payload.accountType === 'developer') showDeveloperWelcome(payload.accountName || payload.customer || 'شريكنا');
@@ -2624,6 +2631,7 @@
                     if (payload) {
                         const period = await getNutriAssistLicensePeriod(payload);
                         licenseAllowed = !!period.active;
+                        if(licenseAllowed)restoreVerifiedDeveloperWorkspace(payload);
                     }
                 } catch (_) { licenseAllowed = false; }
             }
@@ -2708,6 +2716,7 @@
 
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
+            if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
             selectPopulationGroup('adult');
@@ -3000,6 +3009,9 @@
             selectModalGender(modalGender);
             setDobValues('set', userProfile?.dob || '');
             selectAccentColor(userProfile?.accent || currentAccent);
+            const developerBox=document.getElementById('na-developer-mode-box');
+            if(developerBox) developerBox.classList.toggle('hidden',!isVerifiedDeveloperAccount());
+            syncDeveloperWorkspaceButtons();
             document.getElementById('profile-settings-modal').classList.remove('hidden');
             if (window.lucide) lucide.createIcons();
         }
@@ -3025,6 +3037,7 @@
             }
             const dob = getDobFromPrefix('set');
             userProfile = {
+                ...userProfile,
                 name: val, gender: modalGender,
                 dob: dob, accent: currentAccent
             };
@@ -3032,6 +3045,45 @@
             renderSmartGreeting();
             closeProfileSettingsModal();
             showToast('تم حفظ التعديلات');
+        }
+
+
+        const DEVELOPER_ACCOUNT_KEY = 'nutriassist_verified_developer_v1';
+        const WORKSPACE_MODE_KEY = 'nutriassist_workspace_mode_v1';
+        function isVerifiedDeveloperAccount() {
+            return localStorage.getItem(DEVELOPER_ACCOUNT_KEY) === '1' && localStorage.getItem(LICENSE_STATE_KEY) === 'activated';
+        }
+        function syncDeveloperWorkspaceButtons() {
+            const mode=localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist';
+            ['student','specialist'].forEach(role=>{const b=document.getElementById('na-mode-'+role);if(b)b.setAttribute('aria-pressed',String(mode===role));});
+        }
+        function setDeveloperWorkspaceMode(mode) {
+            if(!isVerifiedDeveloperAccount()){showToast('هذا الخيار مخصص لحساب المطور المفعّل بكود مطور.','error');return;}
+            if(!['student','specialist'].includes(mode))return;
+            localStorage.setItem(WORKSPACE_MODE_KEY,mode);
+            applyWorkspaceMode(mode);
+            syncDeveloperWorkspaceButtons();
+            closeProfileSettingsModal();
+            showToast(mode==='student'?'تم الدخول إلى مساحة الطالب':'تم الدخول إلى مساحة الأخصائي','success');
+        }
+        function applyWorkspaceMode(mode) {
+            const student=mode==='student';
+            document.body.classList.toggle('na-preview-student',student);
+            document.body.classList.toggle('na-preview-specialist',!student);
+            const banner=document.getElementById('na-role-preview-banner');
+            const label=document.getElementById('na-role-preview-label');
+            if(banner){banner.style.display='flex';}
+            if(label)label.textContent=student?'مساحة المطور — تعمل الآن كطالب':'مساحة المطور — تعمل الآن كأخصائي';
+            const aboutLabel=document.querySelector('[data-nav="about"]');
+            if(student && document.querySelector('#screen-profile:not(.hidden)'))switchScreen('home');
+            if(window.lucide)lucide.createIcons();
+        }
+        function restoreVerifiedDeveloperWorkspace(payload) {
+            const developer=!!(payload&&payload.accountType==='developer');
+            if(developer)localStorage.setItem(DEVELOPER_ACCOUNT_KEY,'1');
+            else {localStorage.removeItem(DEVELOPER_ACCOUNT_KEY);localStorage.removeItem(WORKSPACE_MODE_KEY);}
+            if(developer)applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
+            else {document.body.classList.remove('na-preview-student','na-preview-specialist');const b=document.getElementById('na-role-preview-banner');if(b)b.style.display='none';}
         }
 
         function openRolePreviewModal() {
@@ -3083,7 +3135,6 @@
 
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
             if (screenId === 'profile') renderProfileView();
-            if (screenId === 'adime') renderIntakeQuestionnaire();
             if (screenId === 'foods') {
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
@@ -3852,27 +3903,27 @@
         }
 
         const FOOD_CATEGORIES = [
-            {id:'starches',name:'النشويات والحبوب',icon:'wheat'},
-            {id:'proteins',name:'اللحوم والبروتينات والبقول',icon:'beef'},
-            {id:'dairy',name:'الألبان',icon:'milk'},
+            {id:'starches',name:'الحبوب والنشويات',icon:'wheat'},
+            {id:'proteins',name:'مصادر البروتين',icon:'beef'},
+            {id:'dairy',name:'الحليب ومشتقاته',icon:'milk'},
             {id:'fruits',name:'الفواكه',icon:'apple'},
             {id:'vegetables',name:'الخضروات',icon:'carrot'},
-            {id:'fats',name:'الدهون والزيوت',icon:'droplet'},
-            {id:'yemeni',name:'الأطباق اليمنية',icon:'utensils'},
-            {id:'jordanian',name:'الأطباق الأردنية',icon:'chef-hat'}
+            {id:'fats',name:'الدهون الصحية والزيوت',icon:'droplet'},
+            {id:'dishes',name:'الأطباق المركبة والوصفات',icon:'cooking-pot'}
         ];
         let activeFoodCategory = 'all';
         function getFoodCategory(food) {
             const title=String(food.title||food.name||'').trim().toLowerCase();
             const t=title+' '+String(food.notes||'').toLowerCase();
             // Prioritize the actual ingredient name over stale category values saved by older versions.
-            if(/مندي|مظبي|حنيذ|فحسة|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط/.test(title)) return 'yemeni';
+            if(/مندي|مظبي|حنيذ|فحسة|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط|منسف|مقلوبة|مجدرة|مسخن|رشوف|فتة|كبة|ورق عنب/.test(title)) return 'dishes';
             if(/بيض|دجاج|صدر دجاج|لحم|سمك|تونة|روبيان|جمبري|ديك رومي|كبدة|عدس|فاصوليا|فول|حمص|بازلاء/.test(t)) return 'proteins';
             if(/زيت|سمن|زبدة|طحينة|مايونيز|مكسرات|لوز|جوز|فستق|أفوكادو/.test(t)) return 'fats';
             if(/حليب|لبن|زبادي|جبن|لبنة|قشطة|حليب رائب/.test(t)) return 'dairy';
             if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه|أناناس|جوافة|بابايا|مشمش|برقوق/.test(t)) return 'fruits';
             if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو|بصل|ثوم|فجل|لفت/.test(t)) return 'vegetables';
             if(/خبز|أرز|رز|قمح|شوفان|ذرة|معكرونة|مكرونة|برغل|بطاطس|بطاطا|شعير|دقيق|حبوب|نشويات/.test(t)) return 'starches';
+            if(food.category==='yemeni'||food.category==='jordanian')return 'dishes';
             if(FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
             return 'starches';
         }
@@ -4665,13 +4716,13 @@
 
         // Unified picker for long native select menus that render inconsistently in Android WebView.
         function initNutriAssistPickers() {
-            const ids = ['height-source','height-est-method','f-age-unit','f-equation'];
+            const ids = ['height-source','height-est-method','f-age-unit','f-equation','new-food-category','interaction-drug','interaction-food'];
             ids.forEach(id => {
                 const select = document.getElementById(id);
                 if (!select || select.dataset.naPickerReady === '1' || !select.options.length) return;
                 select.dataset.naPickerReady = '1';
                 select.classList.add('na-picker-native');
-                const label = select.labels?.[0]?.textContent?.trim() || select.closest('div')?.querySelector('label')?.textContent?.trim() || 'اختر من القائمة';
+                const label = select.labels?.[0]?.textContent?.trim() || select.closest('div')?.querySelector('label')?.textContent?.trim() || (id==='new-food-category'?'المجموعة الغذائية':id==='interaction-drug'?'الدواء أو الفئة الدوائية':id==='interaction-food'?'الغذاء أو المشروب':'اختر من القائمة');
                 const trigger = document.createElement('button');
                 trigger.type = 'button';
                 trigger.className = 'na-picker-trigger';
