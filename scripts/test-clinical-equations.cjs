@@ -40,6 +40,9 @@ near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, bur
 assert.throws(() => calc("mifflin", "male", 70, 175, 18), /19–78/);
 assert.throws(() => calc("curreri", "male", 70, 175, 60, { tbsa: 20 }), /16–59/);
 assert.throws(() => calc("curreri", "male", 70, 175, 30, { tbsa: 0 }), /TBSA/);
+assert.throws(() => calc("owen", "male", 70, 175, 83), /18–82/);
+assert.throws(() => calc("owen", "female", 60, 165, 66), /18–65/);
+assert.throws(() => calc("ireton", "male", 80, 175, 17, { iretonMode: "spont" }), /بالغين/);
 
 // Ensure the exchange table's previously missing fat exchange is no longer null.
 const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\[[\s\S]*?\]);\s*function renderFoodExchangeDatabase/);
@@ -70,6 +73,8 @@ assert(source.includes("لا يوجد توثيق ADIME محفوظ لهذه ال�
 assert(source.includes("function prepareNutriAssistReportLayout") && source.includes("function printNutriAssistPDF"), "Branded report and print pipeline must exist");
 assert(source.includes("(bmi > 27 ? 609 : 0)"), "Ireton-Jones spontaneous BMI threshold must be 27");
 assert(source.includes("(options.burn ? 840 : 0)"), "Ireton-Jones burn coefficient must be 840");
+assert(source.includes("معادلة Owen دُرست للرجال 18–82 سنة والنساء 18–65 سنة"), "Owen age ranges must be enforced");
+assert(source.includes("معادلة Ireton–Jones مخصصة للبالغين"), "Ireton-Jones must be adult-only");
 assert(!source.includes("f-ireton-obese"), "Manual obesity checkbox must not override the published BMI criterion");
 assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not remain");
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
