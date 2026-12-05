@@ -1,0 +1,108 @@
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+
+const source = fs.readFileSync("correct-source.html", "utf8");
+const start = source.indexOf("function computeBMRByEquation(");
+const end = source.indexOf("\n        function toggleEquationInputs()", start);
+assert(start >= 0 && end > start, "Could not locate computeBMRByEquation in source");
+const functionSource = source.slice(start, end);
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(functionSource + "\nthis.computeBMRByEquation = computeBMRByEquation;", sandbox);
+const calc = sandbox.computeBMRByEquation;
+
+function near(actual, expected, label, tolerance = 0.02) {
+  assert.ok(Number.isFinite(actual), label + ": result must be finite");
+  assert.ok(Math.abs(actual - expected) <= tolerance, label + ": expected " + expected + ", got " + actual);
+}
+
+// Published-formula spot checks using fixed reference inputs.
+near(calc("mifflin", "male", 70, 175, 30), 1648.75, "Mifflin male");
+near(calc("mifflin", "female", 60, 165, 30), 1320.25, "Mifflin female");
+near(calc("harris_orig", "male", 70, 175, 30), 1702.0125, "Harris-Benedict original male");
+near(calc("harris_rev", "female", 60, 165, 30), 1383.683, "Harris-Benedict revised female");
+near(calc("who_fao", "male", 70, 175, 25), 1750, "WHO/FAO/UNU male 18-30");
+near(calc("who_fao", "female", 60, 165, 25), 1378, "WHO/FAO/UNU female 18-30");
+near(calc("schofield", "male", 70, 175, 25), 1746.19, "Schofield male 18-30");
+near(calc("schofield", "male", 12, 90, 2), 683.744, "Schofield male under 3");
+near(calc("schofield", "female", 20, 110, 5), 892.2, "Schofield female 3-10");
+near(calc("schofield", "male", 50, 165, 15), 1542.5, "Schofield male 10-18");
+near(calc("schofield", "female", 60, 165, 45), 1333.16, "Schofield female 30-60");
+near(calc("schofield", "male", 70, 175, 65), 1407.47, "Schofield male over 60");
+near(calc("owen", "male", 70, 175, 30), 1593, "Owen male");
+near(calc("curreri", "male", 70, 175, 30, { tbsa: 20 }), 2550, "Curreri adult burn example");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, burn: false }), 2227, "Ireton-Jones ventilated example");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont" }), 2189, "Ireton-Jones spontaneous BMI at or below 27");
+near(calc("ireton", "male", 90, 175, 40, { iretonMode: "spont" }), 1830, "Ireton-Jones spontaneous BMI above 27");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, burn: true }), 3067, "Ireton-Jones ventilated with burn");
+
+assert.throws(() => calc("mifflin", "male", 70, 175, 18), /19–78/);
+assert.throws(() => calc("curreri", "male", 70, 175, 60, { tbsa: 20 }), /16–59/);
+assert.throws(() => calc("curreri", "male", 70, 175, 30, { tbsa: 0 }), /TBSA/);
+assert.throws(() => calc("owen", "male", 70, 175, 83), /18–82/);
+assert.throws(() => calc("owen", "female", 60, 165, 66), /18–65/);
+assert.throws(() => calc("ireton", "male", 80, 175, 17, { iretonMode: "spont" }), /بالغين/);
+
+// Ensure the exchange table's previously missing fat exchange is no longer null.
+const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\[[\s\S]*?\]);\s*function renderFoodExchangeDatabase/);
+assert(exchangeMatch, "Could not locate FOOD_EXCHANGE_DB");
+const exchanges = JSON.parse(exchangeMatch[1]);
+const fatExchange = exchanges.find(item => item.id === "fats");
+assert(fatExchange, "Fat exchange group missing");
+assert.equal(fatExchange.cal, "45", "Fat exchange calories should be 45 kcal");
+assert.equal(fatExchange.fat, "5", "Fat exchange fat should be 5 g");
+assert.notEqual(fatExchange.cal, null, "Fat exchange calories must not be null");
+const foodMarker = source.indexOf("DEFAULT_FOODS = [");
+assert(foodMarker >= 0, "Default food database missing");
+const foodStart = source.indexOf("[", foodMarker);
+let depth = 0, quote = null, escaped = false, foodEnd = -1;
+for (let i = foodStart; i < source.length; i++) {
+  const ch = source[i];
+  if (quote) {
+    if (escaped) escaped = false;
+    else if (ch === "\\") escaped = true;
+    else if (ch === quote) quote = null;
+    continue;
+  }
+  if (ch === "'" || ch === '"' || ch === "`") { quote = ch; continue; }
+  if (ch === "[") depth++;
+  else if (ch === "]" && --depth === 0) { foodEnd = i + 1; break; }
+}
+assert(foodEnd > foodStart, "Could not parse default food database");
+const defaultFoods = vm.runInNewContext(source.slice(foodStart, foodEnd));
+assert(defaultFoods.length >= 250, "Default food database unexpectedly shrank");
+assert(defaultFoods.every(food => [food.cal, food.p, food.c, food.f].every(Number.isFinite)), "Every default food must have numeric kcal and macros");
+assert(source.includes("const readRequiredNumber = id =>"), "Blank food nutrient fields must not become zero");
+assert(source.includes("saveAutomaticBackup();\n            e.target.reset();"), "Custom food additions must refresh automatic backup");
+assert(source.includes("dispatchEvent(new Event('change', {bubbles:true}))"), "Food category picker must refresh after form reset");
+
+// Offline and duplicated-picker regression checks.
+assert(!source.includes("https://cdn.tailwindcss.com"), "Tailwind CDN must not be required at runtime");
+assert(!source.includes("https://unpkg.com/lucide"), "Lucide CDN must not be required at runtime");
+assert(source.includes('href="tailwind.css"'), "Local Tailwind stylesheet link missing");
+assert(source.includes('src="lucide.js"'), "Local Lucide script link missing");
+assert(!source.includes("function initNutriCustomSelects"), "Obsolete duplicate picker initializer remains");
+assert(source.includes("function initNutriAssistPickers"), "Unified picker initializer missing");
+assert(source.includes("verifiedDeveloperSession === true"), "Developer session must rely on verified runtime state");
+assert(source.includes("function setDeveloperWorkspaceMode"), "Actual developer workspace switch missing");
+assert(source.includes("na-workspace-status-banner"), "Developer workspace status banner missing");
+assert(!source.includes("setRolePreview(") && !source.includes("na-role-preview-modal"), "Obsolete preview-only role UI remains");
+assert(source.includes("localStorage.removeItem('nutriassist_adime_' + String(id))"), "Patient deletion must remove its ADIME record");
+assert(source.includes("localStorage.removeItem('nutriassist_intake_' + String(id))"), "Patient deletion must remove its intake record");
+assert(source.includes("const adime={},intake={}"), "Backup must include both ADIME and intake data");
+assert(source.includes("hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0)"), "Backup must include the local Hijri adjustment");
+assert(source.includes("لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد."), "ADIME must clear when switching to a patient without a note");
+assert(source.includes("function prepareNutriAssistReportLayout") && source.includes("function printNutriAssistPDF"), "Branded report and print pipeline must exist");
+assert(source.includes("const safeCompareKeys = compareKeys.filter"), "Equation comparison must filter invalid age ranges");
+assert(source.includes("(bmi > 27 ? 609 : 0)"), "Ireton-Jones spontaneous BMI threshold must be 27");
+assert(source.includes("(options.burn ? 840 : 0)"), "Ireton-Jones burn coefficient must be 840");
+assert(source.includes("معادلة Owen دُرست للرجال 18–82 سنة والنساء 18–65 سنة"), "Owen age ranges must be enforced");
+assert(source.includes("معادلة Ireton–Jones مخصصة للبالغين"), "Ireton-Jones must be adult-only");
+assert(source.includes("const safeCompareKeys = compareKeys.filter") && source.includes("ageYears > 78"), "Comparison list must respect equation age limits");
+assert(!source.includes("f-ireton-obese"), "Manual obesity checkbox must not override the published BMI criterion");
+assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not remain");
+assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
+assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
+
+console.log("NutriAssist checks passed: 18 equation spot checks, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");

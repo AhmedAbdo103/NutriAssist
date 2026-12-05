@@ -6,8 +6,6 @@
     <title>NutriAssist | منصة التغذية العلاجية والسريرية</title>
 
     <!-- الخطوط العربية والإنجليزية الطبية -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <style>
         @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-400-normal.woff2') format('woff2');font-weight:400;font-style:normal;font-display:swap}
         @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-500-normal.woff2') format('woff2');font-weight:500;font-style:normal;font-display:swap}
@@ -18,45 +16,12 @@
     </style>
 
     <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="tailwind.css">
 
     <!-- Lucide Icons -->
-    <script src="https://unpkg.com/lucide@latest"></script>
+    <script defer src="lucide.js"></script>
 
-    <script>
-        tailwind.config = {
-            darkMode: 'class',
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['NutriCairo', 'Tahoma', 'Arial', 'sans-serif'],
-                        en: ['NutriCairo', 'Arial', 'sans-serif'],
-                    },
-                    colors: {
-                        brand: {
-                            50: 'rgb(var(--brand-50) / <alpha-value>)',
-                            100: 'rgb(var(--brand-100) / <alpha-value>)',
-                            200: 'rgb(var(--brand-200) / <alpha-value>)',
-                            300: 'rgb(var(--brand-300) / <alpha-value>)',
-                            400: 'rgb(var(--brand-400) / <alpha-value>)',
-                            500: 'rgb(var(--brand-500) / <alpha-value>)',
-                            600: 'rgb(var(--brand-600) / <alpha-value>)',
-                            700: 'rgb(var(--brand-700) / <alpha-value>)',
-                            800: 'rgb(var(--brand-800) / <alpha-value>)',
-                            900: 'rgb(var(--brand-900) / <alpha-value>)',
-                            950: 'rgb(var(--brand-950) / <alpha-value>)',
-                        },
-                        darkbg: {
-                            950: '#060a12',
-                            900: '#0f172a',
-                            800: '#1e293b',
-                            700: '#334155'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+pt>
 
     <style>
         html,body{font-family:'NutriCairo',Tahoma,Arial,sans-serif!important}
@@ -304,7 +269,7 @@
             body * { visibility:hidden!important; }
             #print-area,#print-area * { visibility:visible!important; }
             #print-area { display:block!important;position:absolute!important;left:0!important;top:0!important;width:100%!important;height:auto!important;overflow:visible!important;background:#fff!important;color:#172033!important;padding:0!important; }
-            #print-area .na-print-report { display:block!important;width:100%!important;font-family:'Noto Naskh Arabic',Tahoma,Arial,sans-serif!important;font-size:10.5pt!important;line-height:1.85!important;color:#172033!important; }
+            #print-area .na-print-report { display:block!important;width:100%!important;font-family:'NutriCairo',Tahoma,Arial,sans-serif!important;font-size:10.5pt!important;line-height:1.85!important;color:#172033!important; }
             .no-print,nav,header,#toast,#confirm-dialog { display:none!important; }
             .na-print-report .na-report-cover { border:1px solid #d5e2df!important;border-right:5px solid #07866f!important;border-radius:13px!important;padding:18px 20px!important;margin:0 0 18px!important;background:#f5faf9!important; }
             .na-print-report .na-report-brand { color:#087f6a!important;font-family:Arial,sans-serif!important;font-size:19pt!important;font-weight:900!important; }
@@ -313,7 +278,7 @@
             .na-print-report p { margin:4px 0!important; }
             .na-print-report table { width:100%!important;border-collapse:collapse!important;margin:9px 0 17px!important;page-break-inside:auto!important; }
             .na-print-report th { background:#e8f2ef!important;color:#183b39!important;font-weight:900!important; }
-            .na-print-report th,.na-print-report td { border:1px solid #d5e0de!important;padding:7px 6px!important;text-align:right!important;font-size:9.5pt!important; }
+            .na-print-report th,.na-print-report td { border:1px solid #d5e0de!important;padding:7px 6px!important;text-align:center!important;font-size:9.5pt!important; }
             .na-print-report tr,.na-print-report img { page-break-inside:avoid!important;break-inside:avoid!important; }
             .na-print-report .na-report-sign { margin-top:30px!important;border-top:1px solid #cbd8d5!important;padding-top:10px!important;color:#174c43!important; }
             .na-print-patient { break-after:page!important;page-break-after:always!important; }
@@ -339,7 +304,64 @@
 .na-exchange-row{display:grid;grid-template-columns:1fr auto;gap:10px;padding:9px 10px;border-top:1px solid rgba(130,145,110,.16);font-size:11px;align-items:center}
 .na-exchange-row b{font-size:10px;color:#61734e;white-space:nowrap}.dark .na-exchange-row b{color:#c3d5a8}
 .na-exchange-label{font-weight:900;font-size:10px;background:#e9eddf;border:0}.dark .na-exchange-label{background:#2b4130}
-@media print{.na-print-report{font-family:Cairo,Arial,sans-serif;color:#17251d;font-size:11px;line-height:1.7}.na-print-report .na-report-cover{border:2px solid #31552d;border-radius:20px;padding:20px 22px;margin-bottom:18px;background:linear-gradient(135deg,#f7f8ef,#edf3e5);position:relative}.na-print-report .na-report-brand{font-size:12px;color:#58734b;font-weight:900;letter-spacing:.2px}.na-print-report h1{font-size:24px;color:#243d24;margin:10px 0 12px;font-weight:900}.na-print-report h2{font-size:16px;color:#31552d;border-bottom:2px solid #dce5d1;padding-bottom:7px;margin:18px 0 8px}.na-print-report p{margin:4px 0}.na-print-report table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;border:1px solid #d6dece;border-radius:10px;overflow:hidden}.na-print-report th{background:#e9efdf;color:#263b24;font-weight:900}.na-print-report td,.na-print-report th{border-bottom:1px solid #d6dece;border-left:1px solid #d6dece;padding:7px 6px;text-align:right;font-size:9.5px;vertical-align:middle}.na-print-report tr:last-child td{border-bottom:0}.na-print-report .na-report-sign{margin-top:28px;border-top:1px solid #b7c5aa;padding-top:12px;text-align:left;font-weight:900;color:#31552d}.na-print-report .na-report-footer{font-size:9px;color:#66745e;margin-top:14px;padding:8px 10px;background:#f5f7f0;border-radius:8px}.na-print-patient{break-after:page;page-break-after:always}@page{size:A4;margin:13mm}}
+@media print{.na-print-report{font-family:Cairo,Arial,sans-serif;color:#17251d;font-size:11px;line-height:1.7}.na-print-report .na-report-cover{border:2px solid #31552d;border-radius:20px;padding:20px 22px;margin-bottom:18px;background:linear-gradient(135deg,#f7f8ef,#edf3e5);position:relative}.na-print-report .na-report-brand{font-size:12px;color:#58734b;font-weight:900;letter-spacing:.2px}.na-print-report h1{font-size:24px;color:#243d24;margin:10px 0 12px;font-weight:900}.na-print-report h2{font-size:16px;color:#31552d;border-bottom:2px solid #dce5d1;padding-bottom:7px;margin:18px 0 8px}.na-print-report p{margin:4px 0}.na-print-report table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;border:1px solid #d6dece;border-radius:10px;overflow:hidden}.na-print-report th{background:#e9efdf;color:#263b24;font-weight:900}.na-print-report td,.na-print-report th{border-bottom:1px solid #d6dece;border-left:1px solid #d6dece;padding:7px 6px;text-align:center;font-size:9.5px;vertical-align:middle}.na-print-report tr:last-child td{border-bottom:0}.na-print-report .na-report-sign{margin-top:28px;border-top:1px solid #b7c5aa;padding-top:12px;text-align:center;font-weight:900;color:#31552d}.na-print-report .na-report-footer{font-size:9px;color:#66745e;margin-top:14px;padding:8px 10px;background:#f5f7f0;border-radius:8px}.na-print-patient{break-after:page;page-break-after:always}@page{size:A4;margin:13mm}}
+.na-food-tab{min-height:42px;padding:9px 8px;border-radius:13px;font-size:11px;font-weight:900;color:#64748b;transition:background .18s,color .18s,box-shadow .18s}
+.dark .na-food-tab{color:#a8b5c7}
+.na-food-tab.is-active{background:#fff;color:rgb(var(--brand-700));box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.dark .na-food-tab.is-active{background:#263548;color:#6ee7b7}
+.na-food-tab:focus-visible{outline:3px solid rgb(var(--brand-500)/.25);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.na-food-tab{transition:none}}
+</style>
+<style id="na-native-picker-v2">
+/* NutriAssist native-select replacement: consistent Android/iOS/desktop picker */
+.na-picker-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important}
+.na-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:50px;padding:12px 14px;border:1px solid rgb(var(--brand-500)/.28);border-radius:14px;background:var(--na-field-bg,#fff);color:var(--na-field-text,#172033);font:700 13px/1.6 'NutriCairo',Tahoma,Arial,sans-serif;text-align:right;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .18s,box-shadow .18s}
+.dark .na-picker-trigger{--na-field-bg:#111b2b;--na-field-text:#f1f5f9;border-color:#334155}
+.na-picker-trigger:focus-visible{outline:3px solid rgb(var(--brand-500)/.22);border-color:rgb(var(--brand-500));}
+.na-picker-trigger .na-picker-chevron{flex:none;color:rgb(var(--brand-600));transition:transform .2s}
+.na-picker-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(2,8,23,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.na-picker-sheet{width:min(100%,520px);max-height:min(78dvh,680px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(148,163,184,.22);border-radius:24px;background:#fff;color:#172033;box-shadow:0 24px 80px rgba(0,0,0,.28);animation:naPickerIn .2s ease-out}
+.dark .na-picker-sheet{background:#101a2a;color:#f1f5f9;border-color:#334155}
+.na-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid #e8edf3}
+.dark .na-picker-head{border-color:#263449}
+.na-picker-title{font-size:15px;font-weight:900}
+.na-picker-subtitle{margin-top:3px;font-size:11px;color:#64748b}
+.dark .na-picker-subtitle{color:#94a3b8}
+.na-picker-close{width:36px;height:36px;border:0;border-radius:12px;background:#f1f5f9;color:#334155;font-size:22px}
+.dark .na-picker-close{background:#1e293b;color:#e2e8f0}
+.na-picker-options{overflow:auto;padding:8px 12px max(14px,env(safe-area-inset-bottom))}
+.na-picker-option{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border:0;border-bottom:1px solid #edf1f5;background:transparent;color:inherit;text-align:right;font:700 13px/1.7 'NutriCairo',Tahoma,Arial,sans-serif}
+.dark .na-picker-option{border-color:#263449}
+.na-picker-option:last-child{border-bottom:0}
+.na-picker-option:active{background:rgb(var(--brand-500)/.08)}
+.na-picker-radio{flex:none;width:21px;height:21px;border:2px solid #cbd5e1;border-radius:50%;display:grid;place-items:center}
+.na-picker-option[aria-selected="true"] .na-picker-radio{border-color:rgb(var(--brand-600))}
+.na-picker-option[aria-selected="true"] .na-picker-radio:after{content:'';width:10px;height:10px;border-radius:50%;background:rgb(var(--brand-600))}
+.na-picker-option[aria-selected="true"]{color:rgb(var(--brand-700))}
+.dark .na-picker-option[aria-selected="true"]{color:#6ee7b7}
+@keyframes naPickerIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(min-width:700px){.na-picker-overlay{align-items:center}.na-picker-sheet{max-height:75vh}}
+@media(prefers-reduced-motion:reduce){.na-picker-sheet{animation:none}}
+</style>
+<style id="na-refinement-v3">
+/* NutriAssist refinement: developer workspace, consistent selects, calm motion */
+.na-developer-mode-box{border:1px solid rgb(var(--brand-500)/.25);border-radius:16px;padding:13px;background:rgb(var(--brand-500)/.055)}
+.na-mode-choice{display:flex;align-items:center;gap:10px;padding:12px;border:1px solid #dbe4e8;border-radius:14px;background:#fff;color:#1e293b;text-align:right;font-weight:800;font-size:12px}
+.dark .na-mode-choice{background:#14232b;border-color:#30434c;color:#e5eef0}
+.na-mode-choice[aria-pressed="true"]{border-color:rgb(var(--brand-600));background:rgb(var(--brand-500)/.1);box-shadow:0 0 0 2px rgb(var(--brand-500)/.1)}
+.na-mode-choice .na-mode-dot{width:10px;height:10px;border-radius:50%;background:#94a3b8;flex:none}
+.na-mode-choice[aria-pressed="true"] .na-mode-dot{background:rgb(var(--brand-600));box-shadow:0 0 0 4px rgb(var(--brand-500)/.13)}
+#hero-greeting-card.na-greeting-enter{animation:naGreetingEnter .65s cubic-bezier(.2,.8,.2,1) both}
+@keyframes naGreetingEnter{0%{opacity:.4;transform:translateY(9px) scale(.99)}65%{opacity:1;transform:translateY(-2px) scale(1.005)}100%{transform:translateY(0) scale(1)}}
+#screen-foods #food-category-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 9px}
+#screen-foods #food-category-tabs button{border-radius:999px!important;padding:9px 13px!important;min-height:38px;border:1px solid var(--na-line);background:var(--na-surface);color:var(--na-ink)}
+#screen-foods #food-category-tabs button.bg-brand-600{background:rgb(var(--brand-600))!important;color:white!important;border-color:transparent!important}
+#screen-foods #food-db-cards{gap:12px!important}
+#screen-foods #food-db-cards>div{border-radius:17px!important}
+#screen-foods .na-food-empty{grid-column:1/-1;text-align:center;padding:28px 12px;color:var(--na-muted)}
+.na-confirm-sheet{width:min(100%,420px);border-radius:22px;background:white;color:#172033;padding:20px;box-shadow:0 24px 70px rgba(0,0,0,.28)}
+.dark .na-confirm-sheet{background:#101a2a;color:#f1f5f9}
+@media(prefers-reduced-motion:reduce){#hero-greeting-card.na-greeting-enter{animation:none}}
 </style>
 </head>
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div><body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -457,6 +479,14 @@
                     </div>
                 </div>
 
+
+                <div id="na-onboarding-developer-mode" class="hidden rounded-2xl border border-brand-500/30 bg-brand-500/5 p-3 space-y-2">
+                    <div class="flex items-center justify-between"><div><p class="text-xs font-black text-brand-700 dark:text-brand-300">حساب المطور</p><p class="text-[10px] text-slate-500">اختر مساحة العمل التي تريد الدخول بها. يمكنك التبديل لاحقاً من تعديل الاسم.</p></div><i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="na-onboard-mode-student" onclick="selectOnboardingDeveloperMode('student')" class="na-mode-choice"><span class="na-mode-dot"></span><span>دخول كطالب</span></button>
+                        <button type="button" id="na-onboard-mode-specialist" onclick="selectOnboardingDeveloperMode('specialist')" class="na-mode-choice"><span class="na-mode-dot"></span><span>دخول كأخصائي</span></button>
+                    </div>
+                </div>
                 <button type="submit" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
                     <span>دخول التطبيق</span>
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -469,10 +499,106 @@
         </div>
     </div>
 
+    <style id="na-workspace-styles">
+        #na-workspace-status-banner{display:none}
+        body.na-workspace-student #na-workspace-status-banner{display:flex}
+        body.na-workspace-student [data-nav="profile"],
+        body.na-workspace-student [data-nav="adime"],
+        body.na-workspace-student #screen-adime,
+        body.na-workspace-student #patients-grid,
+        body.na-workspace-student #patient-search,
+        body.na-workspace-student #btn-new-consultation,body.na-workspace-student #btn-new-consultation-card,body.na-workspace-student #kpi-patients{display:none!important}
+        body.na-workspace-student #screen-profile,
+        body.na-workspace-student #screen-wizard{display:none!important}
+        body.na-workspace-student #print-area{display:none!important}
+        @media print{
+          .na-print-report,.na-print-report *{text-align:center!important}
+          .na-print-report th,.na-print-report td{vertical-align:middle!important}
+          #print-area .na-print-report{font-family:'NutriCairo',Tahoma,Arial,sans-serif!important}
+        }
+    </style>
+
+
+<style id="na-native-select-redesign">
+.na-native-select-source{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
+.na-select-shell{position:relative;width:100%;min-width:0}
+.na-select-trigger{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid var(--na-line,#dce6e8);border-radius:14px;background:var(--na-surface,#fff);color:var(--na-ink,#17343b);font:inherit;font-size:12px;font-weight:800;text-align:right;box-shadow:0 3px 12px rgba(20,52,60,.035);transition:border-color .18s,box-shadow .18s}
+.na-select-trigger:focus-visible{outline:3px solid rgba(16,185,129,.22);border-color:#10a37f}
+.na-select-menu{position:absolute;z-index:80;top:calc(100% + 7px);inset-inline:0;max-height:260px;overflow:auto;padding:6px;border:1px solid var(--na-line,#dce6e8);border-radius:16px;background:var(--na-surface,#fff);box-shadow:0 18px 42px rgba(10,35,40,.18);display:none}
+.na-select-shell.open .na-select-menu{display:block;animation:naSelectIn .16s ease-out}
+.na-select-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 10px;border:0;border-radius:10px;background:transparent;color:var(--na-ink,#17343b);font:inherit;font-size:12px;font-weight:700;text-align:right}
+.na-select-option:hover,.na-select-option[aria-selected="true"]{background:rgba(16,163,127,.10);color:#087f6a}
+.dark .na-select-trigger,.dark .na-select-menu{background:#12242a;color:#e7f0f1;border-color:#294047}
+.dark .na-select-option{color:#e7f0f1}
+@keyframes naSelectIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.na-select-menu{animation:none!important}}
+</style>
+    <style id="na-redesign-v1">
+      :root{--na-ink:#17343b;--na-muted:#647780;--na-line:#e3eaec;--na-surface:#fff;--na-shadow:0 10px 30px rgba(20,52,60,.06)}
+      html.dark{--na-ink:#e7f0f1;--na-muted:#9aadb2;--na-line:#263c42;--na-surface:#12242a;--na-shadow:0 12px 34px rgba(0,0,0,.18)}
+      #main-app-shell{max-width:1440px!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+      #main-app-shell>header{padding:12px clamp(14px,2vw,28px)!important;border-color:var(--na-line)!important;box-shadow:0 4px 20px rgba(12,38,44,.045)}
+      #main-app-shell>header>div{gap:12px!important}
+      #main-app-shell>header button{border-radius:14px}
+      #main-app-shell>header button:first-child>div:first-child{border-radius:14px!important}
+      #main-app-shell>nav.hidden.md\:flex{padding:14px clamp(14px,2vw,28px) 0!important;justify-content:flex-start!important}
+      #main-app-shell>nav.hidden.md\:flex>div{width:100%;justify-content:flex-start!important;overflow-x:auto;scrollbar-width:thin;border-radius:17px!important;padding:6px!important;background:var(--na-surface)!important;box-shadow:var(--na-shadow)!important}
+      .nav-pill{min-height:42px;padding-inline:14px!important;border-radius:12px!important;white-space:nowrap}
+      #main-app-shell main{padding:20px clamp(14px,2vw,28px) 28px!important;gap:20px!important}
+      #screen-home{gap:18px!important}
+      #hero-greeting-card{cursor:default!important;border-radius:22px!important;padding:clamp(18px,3vw,30px)!important;box-shadow:0 14px 34px rgba(10,45,51,.14)!important;background:linear-gradient(112deg,#102b36 0%,#15514e 58%,#1d665c 100%)!important}
+      #hero-greeting-card>.orb-motion,#hero-greeting-card>svg{display:none!important}
+      #hero-greeting-card #occasion-badge-pill{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.18)!important}
+      #hero-greeting-card h1{font-size:clamp(21px,2.5vw,30px)!important;letter-spacing:-.4px}
+      #screen-home .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6{gap:10px!important}
+      #screen-home .card-3d{border-radius:17px!important;padding:15px!important;box-shadow:0 5px 18px rgba(15,45,52,.035);transition:border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+      #screen-home .card-3d:hover{transform:translateY(-2px);box-shadow:var(--na-shadow)}
+      #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3>button{min-height:104px;border-radius:18px!important;padding:17px!important;align-items:flex-start}
+      #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3>button>div:first-child{width:42px;height:42px;border-radius:13px}
+      #screen-home h2{font-size:15px!important;letter-spacing:-.2px}
+      .na-exchange-card{border-radius:18px!important;overflow:hidden;box-shadow:0 5px 20px rgba(15,45,52,.045)}
+      .app-screen{animation:na-screen-in .2s ease both}
+      @keyframes na-screen-in{from{opacity:.55;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+      #main-app-shell input:not([type=checkbox]),#main-app-shell select,#main-app-shell textarea{border-radius:12px!important;min-height:42px}
+      #main-app-shell input:focus,#main-app-shell select:focus,#main-app-shell textarea:focus{outline:2px solid rgba(16,145,124,.16);border-color:#15947f!important}
+      #main-app-shell button{transition:background-color .16s ease,border-color .16s ease,box-shadow .16s ease,transform .16s ease}
+      #main-app-shell button:focus-visible{outline:3px solid rgba(16,145,124,.3);outline-offset:2px}
+      #main-app-shell .rounded-3xl{border-radius:20px!important}
+      #main-app-shell .rounded-2xl{border-radius:16px!important}
+      #main-app-shell .glass-header{backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+      #main-app-shell>nav.md\:hidden{padding:7px 7px calc(7px + env(safe-area-inset-bottom))!important;background:rgba(255,255,255,.94)!important;box-shadow:0 -8px 28px rgba(20,48,54,.09);border-top:1px solid var(--na-line)!important;gap:3px}
+      html.dark #main-app-shell>nav.md\:hidden{background:rgba(13,29,34,.96)!important}
+      .mobile-nav-btn{min-height:48px;border-radius:13px!important;font-size:10px!important}
+      .mobile-nav-btn i{width:19px!important;height:19px!important}
+      .mobile-nav-btn.bg-brand-500\/10{background:rgba(16,145,124,.12)!important}
+      #na-workspace-status-banner{margin-inline:14px}
+      @media(max-width:767px){
+        #main-app-shell{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
+        #main-app-shell>header{position:sticky;top:0}
+        #main-app-shell>header>div{align-items:center}
+        #main-app-shell>header #license-status{width:auto!important;flex:1 0 100%;padding:0 2px!important}
+        #main-app-shell>header>div>div:last-child{width:100%;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px!important}
+        #main-app-shell>header>div>div:last-child>button{justify-content:center;min-height:39px;padding:7px 5px!important}
+        #main-app-shell>header>div>div:last-child>button span{font-size:10px}
+        #main-app-shell>header>div>div:last-child>button:nth-child(2){grid-column:span 1}
+        #main-app-shell>header>div>div:last-child>button:nth-child(3){grid-column:span 1}
+        #main-app-shell>header>div>div:last-child>button:nth-child(4){grid-column:span 1}
+        #screen-home .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6{grid-template-columns:repeat(2,minmax(0,1fr))}
+        #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3{grid-template-columns:1fr}
+        #screen-home .grid.grid-cols-1.sm\:grid-cols-2.lg\:grid-cols-3>button{min-height:82px}
+        #screen-home .card-3d{padding:12px!important}
+      }
+      @media(prefers-reduced-motion:reduce){.app-screen{animation:none!important}#main-app-shell button{transition:none!important}}
+    </style>
+
     <!-- ===================================================================== -->
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
     <!-- ===================================================================== -->
     <div id="main-app-shell" class="hidden max-w-6xl mx-auto min-h-screen flex flex-col pb-24 md:pb-10">
+        <div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
+            <span id="na-workspace-status-label">مساحة المطور المفعّلة</span>
+            <button type="button" onclick="openProfileSettingsModal()" class="px-3 py-1 rounded-lg bg-brand-200/70 dark:bg-brand-900/60">تغيير المساحة</button>
+        </div>
 
         <!-- الشريط العلوي -->
         <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkbg-900/95 glass-header border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2.5 transition-colors">
@@ -497,6 +623,12 @@
                         <button type="button" onclick="selectAccentColor('indigo')" title="البنفسجي" class="w-4 h-4 rounded-full bg-[#6366f1] hover:scale-125 transition"></button>
                     </div>
 
+                    <!-- معاينة واجهات الاشتراك -->
+                    <button type="button" onclick="openProfileSettingsModal()" title="معاينة واجهة الطالب والأخصائي" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-bold transition border border-brand-200/70 dark:border-brand-500/30">
+                        <i data-lucide="panels-top-left" class="w-4 h-4 shrink-0"></i>
+                        <span>تبديل مساحة المطور</span>
+                    </button>
+
                     <!-- الملف الشخصي -->
                     <button type="button" onclick="openProfileSettingsModal()" title="تعديل الملف الشخصي" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition border border-slate-200/70 dark:border-slate-700">
                         <i data-lucide="user-cog" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0"></i>
@@ -509,7 +641,7 @@
                     </button>
 
                     <!-- حالة جديدة -->
-                    <button type="button" onclick="startNewConsultation()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-md shadow-brand-600/20 transition active:scale-95 flex items-center gap-1.5 shrink-0">
+                    <button type="button" id="btn-new-consultation" onclick="startNewConsultation()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-md shadow-brand-600/20 transition active:scale-95 flex items-center gap-1.5 shrink-0">
                         <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
                         <span>حالة جديدة</span>
                     </button>
@@ -532,19 +664,19 @@
                 </button>
                 <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="calculator" class="w-4 h-4"></i>
-                    <span>التقييم والمعادلات</span>
+                    <span>التقييم السريري</span>
                 </button>
                 <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="flask-conical" class="w-4 h-4"></i>
-                    <span>النورملات والتحاليل</span>
+                    <span>التحاليل المرجعية</span>
                 </button>
                 <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="utensils" class="w-4 h-4"></i>
-                    <span>الأغذية والسعرات</span>
+                    <span>الغذاء والبدائل</span>
                 </button>
                 <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                    <span>ADIME والمحاكي</span>
+                    <span>التوثيق والتدريب</span>
                 </button>
                 <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="folder-heart" class="w-4 h-4"></i>
@@ -552,7 +684,7 @@
                 </button>
                 <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="book-marked" class="w-4 h-4"></i>
-                    <span>المراجع</span>
+                    <span>عن التطبيق</span>
                 </button>
             </div>
         </nav>
@@ -563,7 +695,7 @@
             <!-- الشاشة 1: الرئيسية -->
             <section id="screen-home" class="app-screen screen-enter space-y-4">
                 <!-- بطاقة الترحيب التفاعلية التلقائية -->
-                <div id="hero-greeting-card" onclick="triggerHeroBurst(event)" title="انقر لإطلاق ومضات تفاعلية!" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30 cursor-pointer select-none transition-all duration-500">
+                <div id="hero-greeting-card" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30 cursor-pointer select-none transition-all duration-500">
                     <div id="birthday-confetti-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
                     <div id="occasion-decor-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
                     <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-brand-400/20 blur-2xl orb-motion pointer-events-none"></div>
@@ -647,7 +779,7 @@
 
                 <!-- الأقسام الرئيسية -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                    <button type="button" onclick="startNewConsultation()" class="stagger-1 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
+                    <button type="button" id="btn-new-consultation-card" onclick="startNewConsultation()" class="stagger-1 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 flex items-center justify-center shrink-0"><i data-lucide="heart-pulse" class="w-5 h-5"></i></div>
                         <div>
                             <span class="text-sm font-black text-slate-900 dark:text-white block">التقييم والحالات المركبة</span>
@@ -658,7 +790,7 @@
                     <button type="button" onclick="switchScreen('normals')" class="stagger-2 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0"><i data-lucide="flask-conical" class="w-5 h-5"></i></div>
                         <div>
-                            <span class="text-sm font-black text-slate-900 dark:text-white block">النورملات والتحاليل</span>
+                            <span class="text-sm font-black text-slate-900 dark:text-white block">التحاليل المرجعية</span>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">القيم الطبيعية للفيتامينات والمعادن للأطفال والنساء والرجال والحوامل.</p>
                         </div>
                     </button>
@@ -666,7 +798,7 @@
                     <button type="button" onclick="switchScreen('foods')" class="stagger-3 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shrink-0"><i data-lucide="utensils" class="w-5 h-5"></i></div>
                         <div>
-                            <span class="text-sm font-black text-slate-900 dark:text-white block">الأغذية والسعرات</span>
+                            <span class="text-sm font-black text-slate-900 dark:text-white block">الغذاء والبدائل</span>
                             <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">إضافة أكلات جديدة بسعراتها وقيمها الغذائية وبناء الوجبات.</p>
                         </div>
                     </button>
@@ -690,8 +822,8 @@
                     <button type="button" onclick="switchScreen('about')" class="stagger-6 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0"><i data-lucide="book-marked" class="w-5 h-5"></i></div>
                         <div>
-                            <span class="text-sm font-black text-slate-900 dark:text-white block">المراجع وعن التطبيق</span>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">توثيق المصادر العلمية المعتمدة ومعلومات التصميم.</p>
+                            <span class="text-sm font-black text-slate-900 dark:text-white block">عن التطبيق</span>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">معلومات المنصة وطريقة الاستخدام.</p>
                         </div>
                     </button>
                 </div>
@@ -715,7 +847,7 @@
                 </div>
             </section>
 
-            <!-- الشاشة 2: التقييم والمعادلات وتعدد الأمراض -->
+            <!-- الشاشة 2: التقييم السريري وتعدد الأمراض -->
             <section id="screen-wizard" class="app-screen hidden screen-enter space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-2 border border-slate-200/80 dark:border-slate-800">
                     <div class="grid grid-cols-3 gap-2">
@@ -896,7 +1028,7 @@
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-trauma" class="accent-brand-600"> وجود إصابة/رضح</label>
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-burn" class="accent-brand-600"> وجود حروق</label>
                         </div>
-                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في نمط التنفس التلقائي يُحدد عامل السمنة تلقائياً عند BMI أكبر من 27. لا تضف معامل نشاط لهذه المعادلة.</p>
+                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في التنفس التلقائي يُطبق معامل 609 تلقائياً عندما يكون BMI أكبر من 27. وفي التهوية الميكانيكية يُستخدم معامل 840 عند وجود حروق.</p>
                     </div>
 
                     <div class="bg-slate-50 dark:bg-darkbg-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
@@ -1201,7 +1333,7 @@
                 </div>
             </section>
 
-            <!-- الشاشة 3: النورملات والتحاليل -->
+            <!-- الشاشة 3: التحاليل المرجعية -->
             <section id="screen-normals" class="app-screen hidden screen-enter space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-4">
                     <div>
@@ -1267,8 +1399,14 @@
                 </div>
             </section>
 
-            <!-- الشاشة 4: الأغذية والسعرات -->
+            <!-- الشاشة 4: الغذاء والبدائل -->
             <section id="screen-foods" class="app-screen hidden screen-enter space-y-4">
+                <div id="foods-workspace-tabs" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700">
+                    <button type="button" data-food-tab="database" aria-pressed="true" onclick="setFoodWorkspaceTab('database')" class="na-food-tab is-active">قاعدة الأغذية</button>
+                    <button type="button" data-food-tab="exchanges" aria-pressed="false" onclick="setFoodWorkspaceTab('exchanges')" class="na-food-tab">البدائل</button>
+                    <button type="button" data-food-tab="interactions" aria-pressed="false" onclick="setFoodWorkspaceTab('interactions')" class="na-food-tab">التداخلات</button>
+                </div>
+                <div id="food-panel-database" data-food-panel="database" class="space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-3">
                     <h2 class="text-base font-black text-slate-900 dark:text-white">إضافة أكلة جديدة بسعراتها</h2>
                     <form onsubmit="handleAddCustomFoodToDB(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
@@ -1282,16 +1420,16 @@
                             <input type="number" id="new-food-cal" required min="1" placeholder="السعرات *" class="w-full p-2.5 text-xs font-black bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div>
-                            <input type="number" id="new-food-p" step="0.1" placeholder="بروتين (جم)" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="number" id="new-food-p" step="0.1" min="0" required placeholder="بروتين (جم)" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div class="flex gap-1">
-                            <input type="number" id="new-food-c" step="0.1" placeholder="كارب" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                            <input type="number" id="new-food-f" step="0.1" placeholder="دهون" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="number" id="new-food-c" step="0.1" min="0" required placeholder="كارب" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="number" id="new-food-f" step="0.1" min="0" required placeholder="دهون" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
                         <div class="col-span-2 sm:col-span-2">
                             <select id="new-food-category" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="starches">النشويات والحبوب</option><option value="proteins">اللحوم والبروتينات والبقول</option><option value="dairy">الألبان</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="fats">الدهون والزيوت</option>
+                                <option value="starches">النشويات والحبوب</option><option value="proteins">اللحوم والبروتينات والبقول</option><option value="dairy">الألبان</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="dishes">الأطباق المركبة والوصفات</option><option value="fats">الدهون الصحية والزيوت</option>
                             </select>
                         </div>
                         <div class="col-span-2 sm:col-span-2">
@@ -1314,6 +1452,8 @@
                     <div id="food-category-tabs" class="flex flex-wrap gap-2"></div>
                     <div id="food-db-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
+                </div>
+                <div id="food-panel-exchanges" data-food-panel="exchanges" class="space-y-4 hidden">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div><h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة البدائل الغذائية</h3>
@@ -1321,9 +1461,12 @@
                         <input type="text" id="food-exchange-search" oninput="renderFoodExchangeDatabase()" placeholder="ابحث عن مجموعة أو بديل..." class="w-full sm:w-64 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                     </div>
                     <div id="food-exchange-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                    <p class="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/20 rounded-xl p-3">ملاحظة: بيانات مجموعة الدهون ومعادلات EER غير مكتملة في النص المرسل؛ لذلك تظهر القيم غير المتوفرة دون تخمين. راجع المصدر الأصلي قبل الاستخدام السريري.</p>
+                    <p class="text-[10px] text-slate-500 bg-slate-50 dark:bg-darkbg-800 rounded-xl p-3">قيم البدائل تقديرية للحصة القياسية؛ قد تختلف الأصناف والوصفات المحلية، ويجب وزن الحصة ومراجعة بياناتها عند التخطيط السريري.</p>
+                </div>
+                </div>
+                <div id="food-panel-interactions" data-food-panel="interactions" class="space-y-4 hidden">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-amber-500/30 space-y-3">
-                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة؛ لا يغني عن مراجعة الصيدلي والنشرة الدوائية.</p></div>
+                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة. النتيجة تعتمد على المادة الفعالة والجرعة ووظائف الأعضاء؛ عدم ظهور نتيجة لا يعني عدم وجود تداخل.</p></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div><label class="block text-xs font-bold mb-1">الدواء أو الفئة الدوائية</label><select id="interaction-drug" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="warfarin">وارفارين</option><option value="levothyroxine">ليفوثيروكسين</option><option value="tetracycline">تتراسيكلين / بعض المضادات الحيوية</option><option value="statin">بعض أدوية الستاتين</option><option value="maoi">مثبطات MAO</option><option value="acei">ACEI / ARB أو مدرات حافظة للبوتاسيوم</option><option value="iron">مكملات الحديد</option></select></div>
                         <div><label class="block text-xs font-bold mb-1">الغذاء أو المشروب</label><select id="interaction-food" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="vitk">الخضروات الورقية الغنية بفيتامين K</option><option value="calcium">الحليب ومكملات الكالسيوم</option><option value="grapefruit">الجريب فروت</option><option value="tyramine">الأطعمة المعتقة/عالية التيرامين</option><option value="potassium">بدائل الملح المحتوية على البوتاسيوم</option><option value="tea">الشاي والقهوة</option><option value="fiber">الألياف/النخالة بكميات كبيرة</option></select></div>
@@ -1334,9 +1477,9 @@
                 </div>
             </section>
 
-            <!-- الشاشة 5: ADIME والمحاكي -->
+            <!-- الشاشة 5: التوثيق والتدريب -->
             <section id="screen-adime" class="app-screen hidden screen-enter space-y-4">
-                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
+<div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <h2 class="text-base font-black text-slate-900 dark:text-white">مولّد التشخيص التغذوي (ADIME / PES)</h2>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                         <div>
@@ -1418,29 +1561,13 @@
                 </div>
             </section>
 
-            <!-- الشاشة 7: المراجع وعن التطبيق -->
+            <!-- الشاشة 7: عن التطبيق -->
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
                     <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">NutriAssist</h2><p class="text-xs text-slate-300">منصة التغذية العلاجية والسريرية</p></div></div>
-                    <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت لتكون مرجعاً عملياً للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
-                    <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالمراجع</span></div></div>
+                    <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت كأداة عملية للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالنطاقات المخبرية</span></div></div>
                     <p class="text-[10px] text-amber-200 leading-6">الأداة مساعدة تعليمية ومهنية، ولا تستبدل التقييم السريري أو الحكم المهني. يجب مراجعة كل نتيجة وفق حالة المريض والمصدر العلمي المستخدم.</p>
-                </div>
-                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-6 border border-slate-200/80 dark:border-slate-800 space-y-4">
-                    <h2 class="text-lg font-black text-slate-900 dark:text-white">المراجع العلمية المعتمدة</h2>
-                    <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs text-slate-600 dark:text-slate-300">
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>Krause's Food & the Nutrition Care Process (16th Ed.)</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>ASPEN & ESPEN Clinical Guidelines</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>WHO / FAO / UNU & CDC Standards</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>NIH / DRIs & USDA FoodData Central</strong></li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>KDIGO 2024 Clinical Practice Guideline for CKD</strong> — توصيات البروتين حسب مرحلة المرض والاستقرار الأيضي.</li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>ESPEN Practical Guideline: Clinical Nutrition in Liver Disease (2020)</strong> — احتياجات البروتين في تشمع الكبد وسوء التغذية.</li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>Takruri et al. (2020), Composition of Local Jordanian Food Dishes</strong> — مرجع الأطباق الأردنية المحلية.</li>
-                        <li class="p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800/70">• <strong>Bawadi et al. (2009), Middle Eastern appetisers and desserts commonly consumed in Jordan</strong> — بيانات بدائل وحصص لأطباق أردنية.</li>
-                    </ul>
-                    <div class="p-3.5 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/50 text-xs text-amber-900 dark:text-amber-200">
-                        هذا النظام أداة مساعدة لاتخاذ القرار الغذائي للأطباء والأخصائيين والطلاب، ولا يغني عن التقييم السريري المباشر للطبيب المعالج.
-                    </div>
                 </div>
 
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-900 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl flex items-center justify-between">
@@ -1474,7 +1601,7 @@
                 <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span>
             </button>
             <button type="button" onclick="switchScreen('about')" data-nav="about" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="book-marked" class="w-4 h-4"></i><span>المراجع</span>
+                <i data-lucide="book-marked" class="w-4 h-4"></i><span>عن التطبيق</span>
             </button>
         </nav>
 
@@ -1519,6 +1646,13 @@
                     </div>
                 </div>
 
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" for="set-hijri-day-offset">مطابقة التاريخ الهجري مع إعلان اليمن</label>
+                    <select id="set-hijri-day-offset" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <option value="0">بدون تعديل</option><option value="-1">اليوم السابق (-1)</option><option value="1">اليوم التالي (+1)</option>
+                    </select>
+                    <p class="text-[10px] leading-5 text-slate-500">لأن التطبيق يعمل دون اتصال، لا يستطيع جلب إعلان رؤية الهلال الرسمي تلقائياً. عدّل اليوم هنا عند صدور الإعلان اليمني إذا اختلف عن التقويم الحسابي.</p>
+                </div>
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">لون الواجهة</label>
                     <div class="grid grid-cols-4 gap-2">
@@ -1545,6 +1679,14 @@
 
                 </div>
 
+                <div id="na-developer-mode-box" class="na-developer-mode-box hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2"><div><div class="text-xs font-black text-brand-700 dark:text-brand-300">مساحة المطور</div><p class="text-[10px] text-slate-500 mt-1">حساب المطور يتيح العمل الفعلي بواجهتي الطالب والأخصائي.</p></div><span class="text-[10px] font-black px-2 py-1 rounded-full bg-brand-500/10 text-brand-700 dark:text-brand-300">مطور</span></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="na-mode-student" class="na-mode-choice" aria-pressed="false" onclick="setDeveloperWorkspaceMode('student')"><span class="na-mode-dot"></span><span>دخول كطالب</span></button>
+                        <button type="button" id="na-mode-specialist" class="na-mode-choice" aria-pressed="true" onclick="setDeveloperWorkspaceMode('specialist')"><span class="na-mode-dot"></span><span>دخول كأخصائي</span></button>
+                    </div>
+                    <p class="text-[10px] leading-5 text-slate-500">التبديل يغيّر مساحة العمل والقوائم الظاهرة، ولا يغيّر كود المطور أو مدة الترخيص.</p>
+                </div>
                 <div class="grid grid-cols-2 gap-2 pt-1">
                     <button type="button" onclick="saveProfileSettings()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 rounded-2xl shadow-md text-xs sm:text-sm transition">
                         حفظ التعديلات
@@ -1584,6 +1726,7 @@
         const FOODS_KEY = 'nutriassist_pro_foods_v1';
         const THEME_KEY = 'nutriassist_theme_v1';
         const ACCENT_KEY = 'nutriassist_accent_v1';
+        const HIJRI_DAY_OFFSET_KEY = 'nutriassist_hijri_day_offset_v1';
         const LICENSE_STATE_KEY = 'nutriassist_license_state_v1';
         const LICENSE_CODE_KEY = 'nutriassist_license_code_v1';
         const LICENSE_VENDOR_PUBLIC_KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE19/UB+l08/hyihQ8jbSPGEUyRKilt58OV485zDU511A7SHts9bOGEEI9ZHmTTdU5KvrYQpXwTINkJLZ4fPPORw==';
@@ -2423,6 +2566,7 @@
                 if (!period.active) throw new Error(period.clockRollback ? 'تم رصد تغيير في ساعة الجهاز. أعد ضبط التاريخ والوقت تلقائياً.' : 'انتهت مدة هذا الاشتراك. اطلب تجديد الترخيص.');
                 localStorage.setItem(LICENSE_CODE_KEY, token);
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
+                restoreVerifiedDeveloperWorkspace(payload);
                 document.getElementById('activation-screen').classList.add('hidden');
                 showOnboardingScreen();
                 if (payload.accountType === 'developer') showDeveloperWelcome(payload.accountName || payload.customer || 'شريكنا');
@@ -2465,10 +2609,10 @@
                     id: String(food.id || ('recovered-' + index)),
                     title: String(food.title || food.name || 'صنف غذائي'),
                     portion: String(food.portion || food.serving || 'الحصة غير محددة'),
-                    cal: Number.isFinite(Number(food.cal)) ? Number(food.cal) : 0,
-                    p: Number.isFinite(Number(food.p)) ? Number(food.p) : 0,
-                    c: Number.isFinite(Number(food.c)) ? Number(food.c) : 0,
-                    f: Number.isFinite(Number(food.f)) ? Number(food.f) : 0,
+                    cal: food.cal == null || food.cal === '' ? null : (Number.isFinite(Number(food.cal)) ? Number(food.cal) : null),
+                    p: food.p == null || food.p === '' ? null : (Number.isFinite(Number(food.p)) ? Number(food.p) : null),
+                    c: food.c == null || food.c === '' ? null : (Number.isFinite(Number(food.c)) ? Number(food.c) : null),
+                    f: food.f == null || food.f === '' ? null : (Number.isFinite(Number(food.f)) ? Number(food.f) : null),
                     notes: String(food.notes || ''),
                     ...(food.category ? {category:String(food.category)} : {})
                 }));
@@ -2499,6 +2643,7 @@
                     if (payload) {
                         const period = await getNutriAssistLicensePeriod(payload);
                         licenseAllowed = !!period.active;
+                        if(licenseAllowed)restoreVerifiedDeveloperWorkspace(payload);
                     }
                 } catch (_) { licenseAllowed = false; }
             }
@@ -2516,6 +2661,7 @@
         function showOnboardingScreen() {
             document.getElementById('onboarding-screen').classList.remove('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
+            syncOnboardingDeveloperMode();
             selectOnboardingGender(userProfile?.gender || '');
             document.getElementById('ob-name').value = userProfile?.name || '';
 
@@ -2563,6 +2709,20 @@
             });
         }
 
+        let onboardingDeveloperMode = 'specialist';
+        function selectOnboardingDeveloperMode(mode){
+            if(!isVerifiedDeveloperAccount() || !['student','specialist'].includes(mode))return;
+            onboardingDeveloperMode=mode;
+            ['student','specialist'].forEach(role=>{const b=document.getElementById('na-onboard-mode-'+role);if(b)b.setAttribute('aria-pressed',String(role===mode));});
+        }
+        function syncOnboardingDeveloperMode(){
+            const panel=document.getElementById('na-onboarding-developer-mode');
+            if(!panel)return;
+            const developer=isVerifiedDeveloperAccount();
+            panel.classList.toggle('hidden',!developer);
+            if(developer){onboardingDeveloperMode=localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist';selectOnboardingDeveloperMode(onboardingDeveloperMode);}
+        }
+
         function handleOnboardingSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('ob-name').value.trim();
@@ -2570,8 +2730,9 @@
             if (!obGender) { showToast('أدخل الجنس', 'success'); return; }
             const dob = getDobFromPrefix('ob');
             if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
-            if (userProfile && userProfile.name) { enterMainApp(); return; }
+            if (userProfile && userProfile.name) { if(isVerifiedDeveloperAccount())localStorage.setItem(WORKSPACE_MODE_KEY,onboardingDeveloperMode); enterMainApp(); return; }
             userProfile = { name, gender: obGender, dob, accent: currentAccent };
+            if(isVerifiedDeveloperAccount())localStorage.setItem(WORKSPACE_MODE_KEY,onboardingDeveloperMode);
             localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
             enterMainApp();
         }
@@ -2583,6 +2744,7 @@
 
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
+            if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
             selectPopulationGroup('adult');
@@ -2594,6 +2756,7 @@
             renderNormalsTable();
             renderFoodDatabaseScreen();
             renderFoodExchangeDatabase();
+            // Shared picker enhancement is initialized once after DOM parsing.
             generatePESStatement();
             renderSimCase();
             loadADIMENote();
@@ -2643,12 +2806,19 @@
             spawnBurstParticles(originX, originY);
         }
 
+        function getHijriReferenceDate(now = new Date()) {
+            const stored = Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY) || 0);
+            const offset = [-1,0,1].includes(stored) ? stored : 0;
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        }
+
         function detectAutomaticOccasion(now) {
             let hijriMonth = 0, hijriDay = 0;
 
             const extractHijri = (locale) => {
                 try {
-                    const parts = new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric' }).formatToParts(now);
+                    const hijriReferenceDate = getHijriReferenceDate(now);
+                    const parts = new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric' }).formatToParts(hijriReferenceDate);
                     const m = Number(parts.find(p => p.type === 'month')?.value || 0);
                     const d = Number(parts.find(p => p.type === 'day')?.value || 0);
                     if (m > 0 && d > 0) return { m, d };
@@ -2742,7 +2912,8 @@
             document.getElementById('header-user-badge').textContent = title;
 
             try {
-                const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(now);
+                const hijriReferenceDate = getHijriReferenceDate(now);
+                const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(hijriReferenceDate);
                 document.getElementById('hijri-date-display').textContent = arHijri;
             } catch (_) {}
 
@@ -2776,6 +2947,7 @@
             const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7'];
 
             const spawnConfetti = (count) => {
+                if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
                 for (let i = 0; i < count; i++) {
                     const piece = document.createElement('span');
                     piece.className = 'confetti-piece';
@@ -2864,6 +3036,8 @@
             }
 
             document.getElementById('greeting-title').textContent = greet;
+            const greetingCard=document.getElementById('hero-greeting-card');
+            if(greetingCard){greetingCard.classList.remove('na-greeting-enter');void greetingCard.offsetWidth;greetingCard.classList.add('na-greeting-enter');}
             if (window.lucide) lucide.createIcons();
         }
 
@@ -2873,6 +3047,11 @@
             selectModalGender(modalGender);
             setDobValues('set', userProfile?.dob || '');
             selectAccentColor(userProfile?.accent || currentAccent);
+            const hijriOffset=document.getElementById('set-hijri-day-offset');
+            if(hijriOffset)hijriOffset.value=String(Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0));
+            const developerBox=document.getElementById('na-developer-mode-box');
+            if(developerBox) developerBox.classList.toggle('hidden',!isVerifiedDeveloperAccount());
+            syncDeveloperWorkspaceButtons();
             document.getElementById('profile-settings-modal').classList.remove('hidden');
             if (window.lucide) lucide.createIcons();
         }
@@ -2897,7 +3076,11 @@
                 return;
             }
             const dob = getDobFromPrefix('set');
+            const hijriOffset = Number(document.getElementById('set-hijri-day-offset')?.value || 0);
+            if(![-1,0,1].includes(hijriOffset)){showToast('قيمة تعديل التاريخ الهجري غير صحيحة.','warning');return;}
+            localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(hijriOffset));
             userProfile = {
+                ...userProfile,
                 name: val, gender: modalGender,
                 dob: dob, accent: currentAccent
             };
@@ -2907,7 +3090,52 @@
             showToast('تم حفظ التعديلات');
         }
 
+
+        const DEVELOPER_ACCOUNT_KEY = 'nutriassist_verified_developer_v1';
+        const WORKSPACE_MODE_KEY = 'nutriassist_workspace_mode_v1';
+        let verifiedDeveloperSession = false;
+        function isVerifiedDeveloperAccount() {
+            return verifiedDeveloperSession === true && localStorage.getItem(LICENSE_STATE_KEY) === 'activated';
+        }
+        function syncDeveloperWorkspaceButtons() {
+            const mode=localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist';
+            ['student','specialist'].forEach(role=>{const b=document.getElementById('na-mode-'+role);if(b)b.setAttribute('aria-pressed',String(mode===role));});
+        }
+        function setDeveloperWorkspaceMode(mode) {
+            if(!isVerifiedDeveloperAccount()){showToast('هذا الخيار مخصص لحساب المطور المفعّل بكود مطور.','error');return;}
+            if(!['student','specialist'].includes(mode))return;
+            localStorage.setItem(WORKSPACE_MODE_KEY,mode);
+            applyWorkspaceMode(mode);
+            syncDeveloperWorkspaceButtons();
+            closeProfileSettingsModal();
+            showToast(mode==='student'?'تم الدخول إلى مساحة الطالب':'تم الدخول إلى مساحة الأخصائي','success');
+        }
+        function applyWorkspaceMode(mode) {
+            const student=mode==='student';
+            document.body.classList.toggle('na-workspace-student',student);
+            document.body.classList.toggle('na-workspace-specialist',!student);
+            const banner=document.getElementById('na-workspace-status-banner');
+            const label=document.getElementById('na-workspace-status-label');
+            if(banner){banner.style.display='flex';}
+            if(label)label.textContent=student?'مساحة المطور — تعمل الآن كطالب':'مساحة المطور — تعمل الآن كأخصائي';
+            const aboutLabel=document.querySelector('[data-nav="about"]');
+            if(student && document.querySelector('#screen-profile:not(.hidden)'))switchScreen('home');
+            if(window.lucide)lucide.createIcons();
+        }
+        function restoreVerifiedDeveloperWorkspace(payload) {
+            const developer=!!(payload&&payload.accountType==='developer');
+            verifiedDeveloperSession = developer;
+            if(developer)localStorage.setItem(DEVELOPER_ACCOUNT_KEY,'1');
+            else {localStorage.removeItem(DEVELOPER_ACCOUNT_KEY);localStorage.removeItem(WORKSPACE_MODE_KEY);}
+            if(developer)applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
+            else {document.body.classList.remove('na-workspace-student','na-workspace-specialist');const b=document.getElementById('na-workspace-status-banner');if(b)b.style.display='none';}
+        }
+
         function switchScreen(screenId) {
+            if(isVerifiedDeveloperAccount() && localStorage.getItem(WORKSPACE_MODE_KEY)==='student' && ['wizard','profile','adime'].includes(screenId)){
+                showToast('التقييم السريري وسجل المرضى والتوثيق متاحة في مساحة الأخصائي فقط.','warning');
+                screenId='home';
+            }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
             if (target) target.classList.remove('hidden');
@@ -3075,6 +3303,7 @@
             const bmi = weight / Math.pow(height / 100, 2);
             switch (eqKey) {
                 case 'mifflin':
+                    if (ageYears < 19 || ageYears > 78) throw new Error('معادلة Mifflin–St Jeor دُرست للبالغين بعمر 19–78 سنة؛ اختر معادلة مناسبة للعمر.');
                     return (10 * weight) + (6.25 * height) - (5 * ageYears) + (isMale ? 5 : -161);
                 case 'harris_orig':
                     return isMale
@@ -3089,29 +3318,32 @@
                     if (ageYears < 10) return isMale ? (22.7 * weight + 495) : (22.5 * weight + 499);
                     if (ageYears < 18) return isMale ? (17.5 * weight + 651) : (12.2 * weight + 746);
                     if (ageYears < 30) return isMale ? (15.3 * weight + 679) : (14.7 * weight + 496);
-                    if (ageYears < 60) return isMale ? (11.6 * weight + 879) : (8.7 * weight + 829);
+                    if (ageYears <= 60) return isMale ? (11.6 * weight + 879) : (8.7 * weight + 829);
                     return isMale ? (13.5 * weight + 487) : (10.5 * weight + 596);
-                case 'schofield': {
-                    const hM = height / 100;
-                    if (ageYears < 3) return isMale ? (0.167 * weight + 1517.4 * hM - 617.6) : (16.252 * weight + 1023.2 * hM - 413.5);
-                    if (ageYears < 10) return isMale ? (19.59 * weight + 130.3 * hM + 414.9) : (16.969 * weight + 161.8 * hM + 371.2);
-                    if (ageYears < 18) return isMale ? (16.25 * weight + 137.2 * hM + 515.5) : (8.365 * weight + 465 * hM + 200);
-                    return isMale ? (15.057 * weight + 10.04 * hM + 705.8) : (13.623 * weight + 283 * hM + 98.2);
-                }
+                case 'schofield':
+                    if (ageYears < 3) return isMale ? (59.512 * weight - 30.4) : (58.317 * weight - 31.1);
+                    if (ageYears < 10) return isMale ? (22.706 * weight + 504.3) : (20.315 * weight + 485.9);
+                    if (ageYears < 18) return isMale ? (17.686 * weight + 658.2) : (13.384 * weight + 692.6);
+                    if (ageYears < 30) return isMale ? (15.057 * weight + 692.2) : (14.818 * weight + 486.6);
+                    if (ageYears <= 60) return isMale ? (11.472 * weight + 873.1) : (8.126 * weight + 845.6);
+                    return isMale ? (11.711 * weight + 587.7) : (9.082 * weight + 658.5);
                 case 'owen':
+                    if (ageYears < 18 || (isMale && ageYears > 82) || (!isMale && ageYears > 65)) throw new Error('معادلة Owen دُرست للرجال 18–82 سنة والنساء 18–65 سنة؛ اختر معادلة مناسبة للعمر.');
                     return isMale ? (879 + 10.2 * weight) : (795 + 7.18 * weight);
                 case 'kcal_25': return weight * 25;
                 case 'kcal_30': return weight * 30;
                 case 'kcal_35': return weight * 35;
                 case 'curreri':
-                    if (!Number.isFinite(options.tbsa)) throw new Error('أدخل نسبة مساحة الحروق TBSA الفعلية قبل الحساب.');
+                    if (ageYears < 16 || ageYears >= 60) throw new Error('معادلة Curreri التقليدية مخصصة للبالغين بعمر 16–59 سنة؛ استخدم معادلة مناسبة للعمر والحروق.');
+                    if (!Number.isFinite(options.tbsa) || options.tbsa <= 0 || options.tbsa > 100) throw new Error('أدخل نسبة مساحة الحروق TBSA بين 0 و100 قبل الحساب.');
                     return (25 * weight) + (40 * options.tbsa);
                 case 'ireton':
+                    if (ageYears < 18) throw new Error('معادلة Ireton–Jones مخصصة للبالغين في العناية الحرجة، ولا تُستخدم للأطفال.');
                     if (options.iretonMode === 'spont') {
                         return 629 - (11 * ageYears) + (25 * weight) - (bmi > 27 ? 609 : 0);
                     }
                     return 1784 - (11 * ageYears) + (5 * weight) + (isMale ? 244 : 0)
-                        + (options.trauma ? 239 : 0) + (options.burn ? 804 : 0);
+                        + (options.trauma ? 239 : 0) + (options.burn ? 840 : 0);
                 default:
                     return (10 * weight) + (6.25 * height) - (5 * ageYears) + (isMale ? 5 : -161);
             }
@@ -3175,7 +3407,7 @@
             else if(method==='demi'){h=male?(1.40*x)+57.8:(1.35*x)+60.1;formula=male?'1.40 × نصف امتداد الذراع + 57.8':'1.35 × نصف امتداد الذراع + 60.1';}
             else {if(age<18||age>80){showToast('معادلة امتداد الذراع في المرجع مخصصة للبالغين؛ استخدم طريقة مناسبة للعمر.');return;}h=male?118.24+(0.28*x)-(0.07*age):63.18+(0.63*x)-(0.17*age);formula=male?'118.24 + (0.28 × امتداد الذراع) − (0.07 × العمر)':'63.18 + (0.63 × امتداد الذراع) − (0.17 × العمر)';}
             if(!Number.isFinite(h)||h<80||h>230){showToast('الناتج خارج النطاق المتوقع؛ راجع القياس وطريقة إدخاله.');return;}
-            h=Math.round(h*10)/10;document.getElementById('height-source').value='estimated';toggleHeightSource();document.getElementById('f-height').value=h;
+            h=Math.round(h*10)/10;const heightSourceSelect=document.getElementById('height-source');heightSourceSelect.value='estimated';heightSourceSelect.dispatchEvent(new Event('change',{bubbles:true}));document.getElementById('f-height').value=h;
             document.getElementById('height-est-result').textContent='الطول التقديري: '+h+' سم — المعادلة: '+formula+'. مصدر المعادلة: محاضرة التقييم الغذائي.';
             showToast('تم إدخال الطول التقديري: '+h+' سم');
         }
@@ -3470,7 +3702,12 @@
                 (['kcal_25','kcal_30','kcal_35'].includes(eqKey) ? '<br><strong>تنبيه:</strong> تقدير kcal/kg ليس حساباً لمعدل الأيض الأساسي ولا يثبت وحده أن السعرات تحقق إنقاص الوزن؛ قارن الهدف باحتياج الصيانة وحدد العجز بصورة فردية.' : '');
 
             const compareKeys = ageYears < 18 ? ['who_fao', 'schofield'] : ['mifflin', 'harris_rev', 'who_fao', 'schofield', 'owen'];
-            document.getElementById('equations-comparison-list').innerHTML = compareKeys.map(k => {
+            const safeCompareKeys = compareKeys.filter(k => {
+                if (k === 'mifflin' && (ageYears < 19 || ageYears > 78)) return false;
+                if (k === 'owen' && (ageYears < 18 || (consult.gender === 'male' ? ageYears > 82 : ageYears > 65))) return false;
+                return true;
+            });
+            document.getElementById('equations-comparison-list').innerHTML = safeCompareKeys.map(k => {
                 const val = Math.round(computeBMRByEquation(k, consult.gender, weight, height, ageYears, equationOptions));
                 return `<div class="p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200/70 dark:border-slate-700 flex justify-between">
                     <span class="font-bold text-slate-500">${EQUATIONS_META[k].name.split(' ')[0]}</span>
@@ -3540,7 +3777,7 @@
         }
 
         // =====================================================================
-        // 4. النورملات والتحاليل
+        // 4. التحاليل المرجعية
         // =====================================================================
         function populateNormalsDropdown() {
             const sel = document.getElementById('norm-analyte');
@@ -3601,7 +3838,7 @@
 
         // Food exchange database transcribed from the user's supplied tables.
         // Null means the supplied text did not provide a reliable value; do not infer it.
-        const FOOD_EXCHANGE_DB = [{"id":"starches","name":"النشويات","carbs":"15","protein":"3","fat":"0–1","cal":"80","items":[["خبز صغير","1/2 رغيف"],["خبز كبير","1/4 رغيف"],["الحبوب","1/2 كوب"],["دقيق جاف","3 ملاعق كبيرة"],["المكرونة / الأرز","1/3 كوب"],["الذرة","1/2 كوب"],["البطاطا","1/2 حبة متوسطة أو 1/2 كوب"],["القرع / اليقطين","1 كوب"],["بسكويت صغير","6 حبات"]]},{"id":"fruits","name":"الفواكه","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["تفاح صغير غير مقشر","حبة"],["موز","حبة"],["كيوي","حبة"],["برتقال","حبة"],["جريب فروت","1/2 حبة كبيرة"],["عنب صغير","17 حبة"],["تين طازج أو مجفف","1.5 حبة كبيرة"],["توت","3/4 كوب"],["بلح أو تمر","3 حبات"],["مانجا صغيرة","1/2 حبة"],["كرز","12 حبة"],["كمثرى كبيرة","1/2 حبة"],["أناناس طازج","3/4 كوب"],["برقوق","حبتان"],["فراولة","1 1/4 كوب"],["بطيخ","1 1/4 كوب"],["شمام","1 كوب مكعبات"],["بابايا","1 كوب"],["زبيب","2 ملعقة كبيرة"]]},{"id":"other_carbs","name":"الكربوهيدرات الأخرى","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["عسل","1 ملعقة كبيرة"],["سكر المائدة","1 ملعقة كبيرة"],["مربى","1 ملعقة كبيرة"],["محلول سكري","1 ملعقة كبيرة"],["بسكويت محشي بالكريما","حبتان"],["حليب بالشوكولاتة","1 كوب"],["مشروبات الطاقة","1 كوب"],["آيس كريم","1/2 كوب"],["جيلاتين","1/2 كوب"]]},{"id":"vegetables","name":"الخضروات غير النشوية","carbs":"5","protein":"2","fat":"—","cal":"25","items":[["خضروات مطبوخة","1/2 كوب"],["عصير خضروات","1/2 كوب"],["خضروات طازجة","1 كوب"]]},{"id":"milk_nonfat","name":"حليب خالي الدسم","carbs":"12","protein":"8","fat":"0–3","cal":"90","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_lowfat","name":"حليب منخفض الدسم","carbs":"12","protein":"8","fat":"5","cal":"120","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_whole","name":"حليب كامل الدسم","carbs":"12","protein":"8","fat":"8","cal":"150","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"meat_very_lean","name":"لحوم قليلة الدهون جداً","carbs":"—","protein":"7","fat":"0–1","cal":"35","items":[["صدر دجاج منزوع الجلد","30 جم"],["سمك السالمون / التونا","30 جم"],["جمبري","30 جم"],["جبن خالي الدسم","1/4 كوب"],["بياض البيض","بياض بيضتين"]]},{"id":"meat_lean","name":"لحوم قليلة الدهون","carbs":"—","protein":"7","fat":"3","cal":"55","items":[["لحم بقر بعد إزالة الدهن","30 جم"],["لحم خروف (فخذ أو ساق)","30 جم"],["دجاج (ساق بدون جلد أو صدر مع جلد)","30 جم"],["لحم إوز / أرنب","30 جم"],["تونا معلبة بالزيت","30 جم"]]},{"id":"meat_medium","name":"لحوم متوسطة الدهون","carbs":"—","protein":"7","fat":"5","cal":"75","items":[["باقي أجزاء لحم البقر","30 جم"],["لحم خروف (الأضلاع)","30 جم"],["دجاج مفروم","30 جم"],["سمك مقلي","30 جم"],["بيض","بيضة"],["جبنة بيضاء","30 جم"],["لبنة","1 ملعقة كبيرة"]]},{"id":"meat_high","name":"لحوم عالية الدهون","carbs":"—","protein":"7","fat":"8","cal":"100","items":[["جبن قابل للدهن","30 جم"],["نقانق دجاج أو لحم عالية الدهن","إصبع"]]},{"id":"fats","name":"الدهون","carbs":null,"protein":null,"fat":null,"cal":null,"items":[["أفوكادو متوسطة الحجم","2 ملعقة كبيرة"],["الزيوت","1 ملعقة صغيرة"],["زيتون أسود","8 حبات"],["زيتون أخضر","10 حبات"],["مكسرات (كاجو، لوز، فستق)","6 حبات"],["زبدة الفول السوداني","1/2 ملعقة كبيرة"],["حبوب السمسم / الكتان / الحبة السوداء","1 ملعقة كبيرة"],["طحينة","2 ملعقة صغيرة"],["زبدة","1 ملعقة صغيرة"],["جوز الهند","1 ملعقة كبيرة"],["قشطة","2 ملعقة كبيرة"]]}];
+        const FOOD_EXCHANGE_DB = [{"id":"starches","name":"النشويات","carbs":"15","protein":"3","fat":"0–1","cal":"80","items":[["خبز صغير","1/2 رغيف"],["خبز كبير","1/4 رغيف"],["الحبوب","1/2 كوب"],["دقيق جاف","3 ملاعق كبيرة"],["المكرونة / الأرز","1/3 كوب"],["الذرة","1/2 كوب"],["البطاطا","1/2 حبة متوسطة أو 1/2 كوب"],["القرع / اليقطين","1 كوب"],["بسكويت صغير","6 حبات"]]},{"id":"fruits","name":"الفواكه","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["تفاح صغير غير مقشر","حبة"],["موز","حبة"],["كيوي","حبة"],["برتقال","حبة"],["جريب فروت","1/2 حبة كبيرة"],["عنب صغير","17 حبة"],["تين طازج أو مجفف","1.5 حبة كبيرة"],["توت","3/4 كوب"],["بلح أو تمر","3 حبات"],["مانجا صغيرة","1/2 حبة"],["كرز","12 حبة"],["كمثرى كبيرة","1/2 حبة"],["أناناس طازج","3/4 كوب"],["برقوق","حبتان"],["فراولة","1 1/4 كوب"],["بطيخ","1 1/4 كوب"],["شمام","1 كوب مكعبات"],["بابايا","1 كوب"],["زبيب","2 ملعقة كبيرة"]]},{"id":"other_carbs","name":"الكربوهيدرات الأخرى","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["عسل","1 ملعقة كبيرة"],["سكر المائدة","1 ملعقة كبيرة"],["مربى","1 ملعقة كبيرة"],["محلول سكري","1 ملعقة كبيرة"],["بسكويت محشي بالكريما","حبتان"],["حليب بالشوكولاتة","1 كوب"],["مشروبات الطاقة","1 كوب"],["آيس كريم","1/2 كوب"],["جيلاتين","1/2 كوب"]]},{"id":"vegetables","name":"الخضروات غير النشوية","carbs":"5","protein":"2","fat":"—","cal":"25","items":[["خضروات مطبوخة","1/2 كوب"],["عصير خضروات","1/2 كوب"],["خضروات طازجة","1 كوب"]]},{"id":"milk_nonfat","name":"حليب خالي الدسم","carbs":"12","protein":"8","fat":"0–3","cal":"90","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_lowfat","name":"حليب منخفض الدسم","carbs":"12","protein":"8","fat":"5","cal":"120","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_whole","name":"حليب كامل الدسم","carbs":"12","protein":"8","fat":"8","cal":"150","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"meat_very_lean","name":"لحوم قليلة الدهون جداً","carbs":"—","protein":"7","fat":"0–1","cal":"35","items":[["صدر دجاج منزوع الجلد","30 جم"],["سمك السالمون / التونا","30 جم"],["جمبري","30 جم"],["جبن خالي الدسم","1/4 كوب"],["بياض البيض","بياض بيضتين"]]},{"id":"meat_lean","name":"لحوم قليلة الدهون","carbs":"—","protein":"7","fat":"3","cal":"55","items":[["لحم بقر بعد إزالة الدهن","30 جم"],["لحم خروف (فخذ أو ساق)","30 جم"],["دجاج (ساق بدون جلد أو صدر مع جلد)","30 جم"],["لحم إوز / أرنب","30 جم"],["تونا معلبة بالزيت","30 جم"]]},{"id":"meat_medium","name":"لحوم متوسطة الدهون","carbs":"—","protein":"7","fat":"5","cal":"75","items":[["باقي أجزاء لحم البقر","30 جم"],["لحم خروف (الأضلاع)","30 جم"],["دجاج مفروم","30 جم"],["سمك مقلي","30 جم"],["بيض","بيضة"],["جبنة بيضاء","30 جم"],["لبنة","1 ملعقة كبيرة"]]},{"id":"meat_high","name":"لحوم عالية الدهون","carbs":"—","protein":"7","fat":"8","cal":"100","items":[["جبن قابل للدهن","30 جم"],["نقانق دجاج أو لحم عالية الدهن","إصبع"]]},{"id":"fats","name":"الدهون","carbs":"—","protein":"—","fat":"5","cal":"45","items":[["أفوكادو متوسطة الحجم","2 ملعقة كبيرة"],["الزيوت","1 ملعقة صغيرة"],["زيتون أسود","8 حبات"],["زيتون أخضر","10 حبات"],["مكسرات (كاجو، لوز، فستق)","6 حبات"],["زبدة الفول السوداني","1/2 ملعقة كبيرة"],["حبوب السمسم / الكتان / الحبة السوداء","1 ملعقة كبيرة"],["طحينة","2 ملعقة صغيرة"],["زبدة","1 ملعقة صغيرة"],["جوز الهند","1 ملعقة كبيرة"],["قشطة","2 ملعقة كبيرة"]]}];
 
         function renderFoodExchangeDatabase() {
             const q = (document.getElementById('food-exchange-search')?.value || '').trim().toLowerCase();
@@ -3676,52 +3913,62 @@
             e.preventDefault();
             const title = document.getElementById('new-food-name').value.trim();
             const portion = document.getElementById('new-food-portion').value.trim();
-            const cal = parseFloat(document.getElementById('new-food-cal').value) || 0;
-            const p = parseFloat(document.getElementById('new-food-p').value) || 0;
-            const c = parseFloat(document.getElementById('new-food-c').value) || 0;
-            const f = parseFloat(document.getElementById('new-food-f').value) || 0;
+            const readRequiredNumber = id => {
+                const raw = document.getElementById(id).value.trim();
+                return raw === '' ? NaN : Number(raw);
+            };
+            const cal = readRequiredNumber('new-food-cal');
+            const p = readRequiredNumber('new-food-p');
+            const c = readRequiredNumber('new-food-c');
+            const f = readRequiredNumber('new-food-f');
             const notes = document.getElementById('new-food-notes').value.trim() || 'صنف غذائي مضاف';
             const category = document.getElementById('new-food-category')?.value || 'starches';
 
-            if (!title || cal <= 0) return;
+            if (!title || !portion || !Number.isFinite(cal) || cal <= 0 || ![p,c,f].every(v => Number.isFinite(v) && v >= 0)) {
+                showToast('أكمل السعرات والبروتين والكربوهيدرات والدهون بقيم صحيحة قبل الحفظ.','warning');
+                return;
+            }
 
             foodsDB.unshift({ id: 'cf_' + Date.now(), title, portion, cal, p, c, f, notes, category });
             localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB));
+            saveAutomaticBackup();
             e.target.reset();
+            document.getElementById('new-food-category')?.dispatchEvent(new Event('change', {bubbles:true}));
             renderFoodDatabaseScreen();
             updateKPIs();
             showToast(`تمت إضافة "${title}" (${cal} سعرة)`);
         }
 
         const FOOD_CATEGORIES = [
-            {id:'starches',name:'النشويات والحبوب',icon:'wheat'},
-            {id:'proteins',name:'اللحوم والبروتينات والبقول',icon:'beef'},
-            {id:'dairy',name:'الألبان',icon:'milk'},
+            {id:'starches',name:'الحبوب والنشويات',icon:'wheat'},
+            {id:'proteins',name:'مصادر البروتين',icon:'beef'},
+            {id:'dairy',name:'الحليب ومشتقاته',icon:'milk'},
             {id:'fruits',name:'الفواكه',icon:'apple'},
             {id:'vegetables',name:'الخضروات',icon:'carrot'},
-            {id:'fats',name:'الدهون والزيوت',icon:'droplet'},
-            {id:'yemeni',name:'الأطباق اليمنية',icon:'utensils'},
-            {id:'jordanian',name:'الأطباق الأردنية',icon:'chef-hat'}
+            {id:'fats',name:'الدهون الصحية والزيوت',icon:'droplet'},
+            {id:'dishes',name:'الأطباق المركبة والوصفات',icon:'cooking-pot'}
         ];
         let activeFoodCategory = 'all';
         function getFoodCategory(food) {
             const title=String(food.title||food.name||'').trim().toLowerCase();
             const t=title+' '+String(food.notes||'').toLowerCase();
             // Prioritize the actual ingredient name over stale category values saved by older versions.
-            if(/مندي|مظبي|حنيذ|فحسة|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط/.test(title)) return 'yemeni';
+            if(/مندي|مظبي|حنيذ|فحسة|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط|منسف|مقلوبة|مجدرة|مسخن|رشوف|فتة|كبة|ورق عنب/.test(title)) return 'dishes';
             if(/بيض|دجاج|صدر دجاج|لحم|سمك|تونة|روبيان|جمبري|ديك رومي|كبدة|عدس|فاصوليا|فول|حمص|بازلاء/.test(t)) return 'proteins';
             if(/زيت|سمن|زبدة|طحينة|مايونيز|مكسرات|لوز|جوز|فستق|أفوكادو/.test(t)) return 'fats';
             if(/حليب|لبن|زبادي|جبن|لبنة|قشطة|حليب رائب/.test(t)) return 'dairy';
             if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه|أناناس|جوافة|بابايا|مشمش|برقوق/.test(t)) return 'fruits';
             if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو|بصل|ثوم|فجل|لفت/.test(t)) return 'vegetables';
             if(/خبز|أرز|رز|قمح|شوفان|ذرة|معكرونة|مكرونة|برغل|بطاطس|بطاطا|شعير|دقيق|حبوب|نشويات/.test(t)) return 'starches';
+            if(food.category==='yemeni'||food.category==='jordanian')return 'dishes';
             if(FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
             return 'starches';
         }
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
             const safeFoods = Array.isArray(foodsDB) ? foodsDB.filter(f => f && typeof f === 'object') : [];
-            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),cal:Number(f.cal)||0,p:Number(f.p)||0,c:Number(f.c)||0,f:Number(f.f)||0,category:getFoodCategory(f)}));
+            const nutrient = value => value == null || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
+            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),cal:nutrient(f.cal),p:nutrient(f.p),c:nutrient(f.c),f:nutrient(f.f),category:getFoodCategory(f)}));
             const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
             const tabs=document.getElementById('food-category-tabs');
             if(tabs) tabs.innerHTML = '<button type="button" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
@@ -3730,29 +3977,42 @@
             if(!cards){console.error('NutriAssist: food-db-cards container is missing');return;}
             cards.innerHTML = list.map(item => {
                 const category=FOOD_CATEGORIES.find(c=>c.id===item.category);
+                const complete=Number.isFinite(item.cal)&&[item.p,item.c,item.f].every(Number.isFinite);
+                const shown=value=>Number.isFinite(value)?value:'غير متوفر';
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${item.title}</h4><span class="text-[11px] text-slate-500">${item.portion}</span></div>
-                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${item.cal} سعرة</span></div>
-                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${item.p}جم</span><span class="text-sky-600">C: ${item.c}جم</span><span class="text-amber-600">F: ${item.f}جم</span></div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
+                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
                         <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes||''}</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
                         <input id="food-qty-${item.id}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" class="w-20 p-2 rounded-lg bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-center text-xs font-black">
-                        <button type="button" onclick="addFoodDirectlyToLunch('${item.id}', document.getElementById('food-qty-${item.id}').value)" class="flex-1 py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">+ إضافة للوجبة</button>
+                        <button type="button" ${complete?'':'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} onclick="addFoodDirectlyToLunch('${item.id}', document.getElementById('food-qty-${item.id}').value)" class="flex-1 py-2 rounded-xl ${complete?'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400':'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete?'+ إضافة للوجبة':'أكمل القيم أولاً'}</button>
                     </div>
                 </div>`;
             }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
             if(window.lucide) lucide.createIcons();
         }
         function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
+        function setFoodWorkspaceTab(tab) {
+            const allowed=['database','exchanges','interactions'];
+            if(!allowed.includes(tab))return;
+            document.querySelectorAll('[data-food-panel]').forEach(panel=>panel.classList.toggle('hidden',panel.dataset.foodPanel!==tab));
+            document.querySelectorAll('[data-food-tab]').forEach(button=>{
+                const active=button.dataset.foodTab===tab;
+                button.setAttribute('aria-pressed',String(active));
+                button.classList.toggle('is-active',active);
+            });
+        }
 
         function addFoodDirectlyToLunch(foodId, quantity = 1) {
             const item = foodsDB.find(f => f.id === foodId);
             if (!item) return;
             const qty = Number(quantity);
             if (!Number.isFinite(qty) || qty < 0.25 || qty > 20) { showToast('أدخل عدد حصص بين 0.25 و20.','error'); return; }
+            if (![item.cal,item.p,item.c,item.f].every(v => Number.isFinite(v))) { showToast('لا يمكن إضافة هذا الصنف إلى حساب الوجبة قبل استكمال السعرات والماكروز.','warning'); return; }
             const round = n => Math.round((Number(n) * qty) * 10) / 10;
             consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${item.portion})`, cal: round(item.cal), p: round(item.p), c: round(item.c), f: round(item.f) });
             renderMealsList();
@@ -3938,9 +4198,14 @@
             return new TextDecoder().decode(bytes);
         }
         function buildNutriAssistBackup() {
-            const adime={};Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')).forEach(k=>adime[k]=localStorage.getItem(k));
+            const adime={},intake={};
+            Object.keys(localStorage).forEach(key=>{
+                if(key.startsWith('nutriassist_adime_'))adime[key]=localStorage.getItem(key);
+                if(key.startsWith('nutriassist_intake_'))intake[key]=localStorage.getItem(key);
+            });
             return {app:'NutriAssist',format:'nutriassist-backup',version:1,createdAt:new Date().toISOString(),
-                patients:clinicDB,foods:foodsDB,profile:userProfile,adime,
+                patients:clinicDB,foods:foodsDB,profile:userProfile,adime,intake,
+                hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0),
                 theme:localStorage.getItem(THEME_KEY)||'light',accent:localStorage.getItem(ACCENT_KEY)||'emerald'};
         }
         async function saveAutomaticBackup() {
@@ -3961,10 +4226,15 @@
                 if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||backup.version!==1||!backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods))throw Error('النسخة الداخلية غير صالحة');
                 openConfirmDialog('استعادة النسخة الداخلية','ستُستبدل السجلات وقاعدة الأغذية الحالية بالنسخة الداخلية المحفوظة. هل تريد المتابعة؟',async()=>{
                     clinicDB=backup.patients;foodsDB=backup.foods;
+                    Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')||k.startsWith('nutriassist_intake_')).forEach(k=>localStorage.removeItem(k));
                     if(backup.adime&&typeof backup.adime==='object')Object.entries(backup.adime).forEach(([k,v])=>{if(k.startsWith('nutriassist_adime_')&&typeof v==='string')localStorage.setItem(k,v);});
+                    if(backup.intake&&typeof backup.intake==='object')Object.entries(backup.intake).forEach(([k,v])=>{if(k.startsWith('nutriassist_intake_')&&typeof v==='string')localStorage.setItem(k,v);});
                     if(backup.profile&&typeof backup.profile==='object')userProfile=backup.profile;
                     localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
                     if(userProfile)localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+                    if(backup.theme==='dark'||backup.theme==='light')localStorage.setItem(THEME_KEY,backup.theme);
+                    if(['emerald','blue','teal','indigo'].includes(backup.accent))localStorage.setItem(ACCENT_KEY,backup.accent);
+                    if([-1,0,1].includes(Number(backup.hijriDayOffset)))localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(Number(backup.hijriDayOffset)));
                     await saveAutomaticBackup();showToast('تمت استعادة النسخة الداخلية','success');setTimeout(()=>window.location.reload(),700);
                 });
             }catch(error){showToast(error.message||'تعذرت استعادة النسخة الداخلية');}
@@ -3990,13 +4260,16 @@
                     !backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods)) throw new Error('ملف النسخة الاحتياطية غير صالح أو غير مدعوم');
                 openConfirmDialog('استعادة النسخة الاحتياطية','ستُستبدل سجلات المرضى وقاعدة الأغذية الحالية بمحتويات النسخة الاحتياطية. هل تريد المتابعة؟',async()=>{
                     clinicDB=backup.patients; foodsDB=backup.foods;
+                    Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')||k.startsWith('nutriassist_intake_')).forEach(k=>localStorage.removeItem(k));
                     if(backup.adime&&typeof backup.adime==='object')Object.entries(backup.adime).forEach(([k,v])=>{if(k.startsWith('nutriassist_adime_')&&typeof v==='string')localStorage.setItem(k,v);});
+                    if(backup.intake&&typeof backup.intake==='object')Object.entries(backup.intake).forEach(([k,v])=>{if(k.startsWith('nutriassist_intake_')&&typeof v==='string')localStorage.setItem(k,v);});
                     if(backup.profile&&typeof backup.profile==='object') userProfile=backup.profile;
                     localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
                     localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
                     if(userProfile) localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
                     if(backup.theme==='dark'||backup.theme==='light') localStorage.setItem(THEME_KEY,backup.theme);
                     if(['emerald','blue','teal','indigo'].includes(backup.accent)) localStorage.setItem(ACCENT_KEY,backup.accent);
+                    if([-1,0,1].includes(Number(backup.hijriDayOffset)))localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(Number(backup.hijriDayOffset)));
                     await saveAutomaticBackup(); showToast('تمت استعادة النسخة الاحتياطية','success');
                     setTimeout(()=>window.location.reload(),700);
                 });
@@ -4009,12 +4282,60 @@
             const clinician = String(name || escapeReportHtml(getUserDisplayTitle(userProfile)) || 'غير مسجل');
             return '<div class="na-report-provider"><div><span class="na-report-provider-label">إعداد ومراجعة</span><strong>'+clinician+'</strong></div><div class="na-report-signature-line"><span>التوقيع</span><i></i></div></div>';
         }
+        function prepareNutriAssistReportLayout(jobName) {
+            const area = document.getElementById('print-area');
+            if (!area) return;
+            const accent = (getComputedStyle(document.documentElement).getPropertyValue('--brand-700') || '4 120 87').trim();
+            const dateText = new Date().toLocaleDateString('ar');
+            let report = area.querySelector('.na-print-report');
+            if (!report) {
+                report = document.createElement('div');
+                report.className = 'na-print-report';
+                report.setAttribute('dir', 'rtl');
+                while (area.firstChild) report.appendChild(area.firstChild);
+                area.appendChild(report);
+            }
+            const oldCover = report.querySelector('.na-report-cover');
+            const titleNode = oldCover?.querySelector('h1') || report.querySelector('h1');
+            const titleText = (titleNode?.textContent || String(jobName || 'التقرير الغذائي').replace(/^NutriAssist[-_]?/i, '').replace(/[-_]/g, ' ')).trim();
+            const retainedCoverDetails = oldCover ? Array.from(oldCover.children).filter(el =>
+                el.tagName !== 'H1' && !el.classList.contains('na-report-brand') &&
+                !el.classList.contains('na-report-provider') && !/^التاريخ[:：]/.test(el.textContent.trim())
+            ).map(el => el.cloneNode(true)) : [];
+            if (oldCover) oldCover.remove();
+            const header = document.createElement('header');
+            header.className = 'na-report-modern-header';
+            header.innerHTML = '<div class="na-report-date">التاريخ: ' + escapeReportHtml(dateText) + '</div><div class="na-report-app">NutriAssist</div><div class="na-report-title">' + escapeReportHtml(titleText) + '</div>';
+            report.insertBefore(header, report.firstChild);
+            if (retainedCoverDetails.length) {
+                const details = document.createElement('section');
+                details.className = 'na-report-patient-details';
+                retainedCoverDetails.forEach(el => details.appendChild(el));
+                header.insertAdjacentElement('afterend', details);
+            }
+            report.querySelectorAll('.na-report-provider,.na-report-footer,.na-report-sources').forEach(el => el.remove());
+            report.querySelectorAll('h2').forEach(h => {
+                if (/^المصادر|^المراجع|^references/i.test(h.textContent.trim())) {
+                    let node = h.nextElementSibling;
+                    h.remove();
+                    while (node && !/^H[1-3]$/.test(node.tagName)) { const next = node.nextElementSibling; node.remove(); node = next; }
+                }
+            });
+            const sign = document.createElement('div');
+            sign.className = 'na-report-sign';
+            const clinician = getUserDisplayTitle(userProfile) || '';
+            sign.innerHTML = '<strong>' + escapeReportHtml(clinician) + '</strong><div class="na-report-signature-line"><span>التوقيع</span><i></i></div>';
+            report.appendChild(sign);
+        }
+
         async function printNutriAssistPDF(jobName) {
             const area = document.getElementById('print-area');
             if (!area || !area.innerHTML.trim()) {
                 showToast('لا توجد بيانات جاهزة للطباعة.', 'warning');
                 return false;
             }
+            prepareNutriAssistReportLayout(jobName);
+            const reportAccent = (getComputedStyle(document.documentElement).getPropertyValue('--brand-700') || '4 120 87').trim();
             const plugin = NUTRIASSIST_FILES_PLUGIN();
             // Self-contained branded A4 styles: Android's native print WebView
             // does not inherit the main application's CSS.
@@ -4026,6 +4347,14 @@
                 html,body{margin:0;padding:0;background:#fff;color:#24343d;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:10pt;line-height:1.65}
                 .na-print-report{width:100%;max-width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#24343d}
                 .na-report-cover{position:relative;border:1px solid #d7e5e1;border-right:5px solid #087f6a;border-radius:12px;padding:15px 18px;margin:0 0 15px;background:#f4f9f7;break-inside:avoid;page-break-inside:avoid}
+                .na-report-modern-header{position:relative;border:1.5px solid rgb(${reportAccent});border-radius:14px;padding:15px 18px 13px;margin:0 0 16px;background:rgba(0,0,0,.025);text-align:center;break-inside:avoid;page-break-inside:avoid}
+                .na-report-modern-header .na-report-date{position:absolute;left:14px;top:12px;font-size:8.5pt;color:#52616b;text-align:left}
+                .na-report-modern-header .na-report-app{font-size:18pt;font-weight:900;color:rgb(${reportAccent});text-align:center}
+                .na-report-modern-header .na-report-title{font-size:12pt;font-weight:800;color:#24343d;text-align:center;margin-top:2px}
+                .na-print-report,.na-print-report *{text-align:center!important}
+                .na-print-report .na-report-sign{margin:26px auto 0;padding-top:12px;border-top:1px solid #b8c7c4;text-align:center;font-weight:900;max-width:340px}
+                .na-report-signature-line{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
+                .na-report-signature-line i{display:inline-block;width:130px;border-bottom:1px solid #53646a;height:15px}
                 .na-report-brand{color:#087f6a;font-family:Arial,sans-serif;font-size:16pt;font-weight:900;letter-spacing:.2px}
                 .na-report-cover h1,.na-print-report h1{font-size:17pt;line-height:1.35;color:#173c43;font-weight:900;margin:8px 0 9px}
                 .na-print-report h2{font-size:12pt;line-height:1.4;color:#087f6a;font-weight:900;margin:15px 0 7px;padding:0 0 5px;border-bottom:1px solid #d9e8e3;break-after:avoid;page-break-after:avoid}
@@ -4150,24 +4479,65 @@
         }
 
         // =====================================================================
-        // 7. ADIME والمحاكي وسجل المرضى
+        // 7. التوثيق والتدريب وسجل المرضى
         // =====================================================================
+        const INTAKE_QUESTION_GROUPS = [
+            {title:'البيانات الأساسية',items:['الاسم','العمر','الجنس','الطول (سم)','الوزن الحالي (كجم)','أعلى وزن سابق (كجم)','أقل وزن سابق (كجم)','هل الوزن ثابت أم يزيد أم ينقص؟','ما الهدف من الزيارة؟']},
+            {title:'التاريخ المرضي',items:['هل لديك أمراض مشخصة؟ وما هي؟','متى تم تشخيصها؟','هل أجريت عمليات جراحية؟','هل يوجد تاريخ مرضي في العائلة؟']},
+            {title:'الأدوية والمكملات',items:['ما الأدوية المستخدمة؟','ما جرعات الأدوية؟','هل تستخدم مكملات أو فيتامينات؟ وما هي؟']},
+            {title:'الأعراض والحساسية',items:['هل تعاني من إمساك أو إسهال؟','هل تعاني من انتفاخ أو غازات أو حرقة؟','هل تعاني من تعب أو خمول أو جوع شديد؟','هل تعاني من فقدان شهية أو تساقط شعر أو اضطراب نوم؟','أعراض أخرى','هل لديك حساسية من أطعمة؟','هل لديك حساسية من أدوية؟']},
+            {title:'النشاط والنوم ونمط الحياة',items:['هل تمارس الرياضة؟ كم مرة أسبوعياً؟','ما مدة التمرين ونوعه؟','ما طبيعة العمل؟','كم ساعة تنام؟ وهل النوم متواصل؟','هل تستيقظ ليلاً؟ وهل تشعر بالنشاط صباحاً؟','هل تدخن؟','كم تشرب من الماء يومياً؟','كم تتناول من القهوة أو مشروبات الطاقة؟','ما مستوى التوتر؟']},
+            {title:'التاريخ الغذائي والالتزام',items:['صف يومك الغذائي بالتفصيل','كم وجبة تتناول يومياً؟','هل تتناول وجبات خفيفة؟','كم مرة تأكل خارج المنزل؟','هل تشرب مشروبات محلاة؟','هل توجد أطعمة لا تحبها أو تتجنبها؟','هل سبق واتبعت نظاماً غذائياً؟','ما الذي نجح معك؟','ما الصعوبات التي تواجهك؟']},
+            {title:'أسئلة خاصة بتكيس المبايض عند الحاجة',items:['هل الدورة الشهرية منتظمة؟ وكم مدتها؟','هل تتأخر الدورة أو يكون النزيف غزيراً؟','هل توجد زيادة شعر أو حب شباب أو تساقط شعر؟','هل يوجد اسوداد في الرقبة أو الإبط؟','هل توجد صعوبة في نزول الوزن؟','هل تخططين للحمل؟ وهل سبق الحمل أو الإجهاض؟','متى شُخّص التكيس وكيف تم التشخيص؟','هل تستخدمين ميتفورمين أو موانع حمل أو إينوزيتول أو علاجاً هرمونياً؟','تحاليل متوفرة (HbA1c، سكر صائم، إنسولين، HOMA-IR، Vitamin D، Ferritin، B12، دهون الدم، TSH، هرمونات المبايض)']}
+        ];
+        function intakeStorageKey(){return 'nutriassist_intake_'+String(consult.patientId||'general');}
+        function renderIntakeQuestionnaire(){
+            const host=document.getElementById('na-intake-questionnaire-fields');if(!host||host.dataset.ready==='1')return;
+            host.innerHTML=INTAKE_QUESTION_GROUPS.map((group,gi)=>'<section class="md:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 p-3 space-y-3"><h3 class="font-black text-sm text-brand-700 dark:text-brand-300">'+group.title+'</h3><div class="grid grid-cols-1 sm:grid-cols-2 gap-3">'+group.items.map((q,qi)=>{const id='na-intake-'+gi+'-'+qi;return '<label class="block text-xs font-bold text-slate-700 dark:text-slate-300">'+q+'<input id="'+id+'" data-intake-question="'+escapeReportHtml(q)+'" type="text" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 font-normal" placeholder="اكتب الإجابة هنا"></label>';}).join('')+'</div></section>').join('');
+            host.dataset.ready='1';loadIntakeQuestionnaire();
+        }
+        function loadIntakeQuestionnaire(){
+            try{const saved=JSON.parse(localStorage.getItem(intakeStorageKey())||'{}');document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>{el.value=saved[el.dataset.intakeQuestion]||'';});}catch(_){}
+        }
+        function saveIntakeQuestionnaire(){
+            const data={};document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>data[el.dataset.intakeQuestion]=el.value.trim());
+            localStorage.setItem(intakeStorageKey(),JSON.stringify(data));saveAutomaticBackup();const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم الحفظ على هذا الجهاز';showToast('تم حفظ استبيان استقبال المريض','success');
+        }
+        function clearIntakeQuestionnaire(){
+            openConfirmDialog('مسح إجابات الاستبيان','سيتم حذف إجابات الاستبيان لهذه الحالة من هذا الجهاز. لا يمكن التراجع عن هذه الخطوة.',()=>{
+                localStorage.removeItem(intakeStorageKey());
+                document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>{if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';});
+                const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم مسح الإجابات';
+                showToast('تم مسح إجابات الاستبيان','success');
+            });
+        }
+
         function getADIMEStorageKey() { return 'nutriassist_adime_' + String(consult.patientId || 'general'); }
         function saveADIMENote() {
             const note={assessment:document.getElementById('adime-assessment').value,diagnosis:document.getElementById('adime-diagnosis').value,intervention:document.getElementById('adime-intervention').value,monitoring:document.getElementById('adime-monitoring').value,updatedAt:new Date().toISOString()};
             if(![note.assessment,note.diagnosis,note.intervention,note.monitoring].some(v=>String(v).trim())){showToast('اكتب جزءاً واحداً على الأقل قبل الحفظ.','warning');return;}
             localStorage.setItem(getADIMEStorageKey(),JSON.stringify(note));
+            saveAutomaticBackup();
             document.getElementById('adime-save-status').textContent='تم الحفظ: '+new Date(note.updatedAt).toLocaleString('ar');
             showToast('تم حفظ توثيق ADIME','success');
         }
         function loadADIMENote() {
-            try {const note=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null');if(!note)return;
-                document.getElementById('adime-assessment').value=note.assessment||'';
-                document.getElementById('adime-diagnosis').value=note.diagnosis||'';
-                document.getElementById('adime-intervention').value=note.intervention||'';
-                document.getElementById('adime-monitoring').value=note.monitoring||'';
-                document.getElementById('adime-save-status').textContent='آخر حفظ: '+new Date(note.updatedAt).toLocaleString('ar');
-            } catch(_) {}
+            const fields={
+                assessment:document.getElementById('adime-assessment'),
+                diagnosis:document.getElementById('adime-diagnosis'),
+                intervention:document.getElementById('adime-intervention'),
+                monitoring:document.getElementById('adime-monitoring')
+            };
+            try {
+                const note=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null')||{};
+                Object.entries(fields).forEach(([key,el])=>{if(el)el.value=String(note[key]||'');});
+                const status=document.getElementById('adime-save-status');
+                if(status)status.textContent=note.updatedAt?'آخر حفظ: '+new Date(note.updatedAt).toLocaleString('ar'):'لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد.';
+            } catch(_) {
+                Object.values(fields).forEach(el=>{if(el)el.value='';});
+                const status=document.getElementById('adime-save-status');
+                if(status)status.textContent='تعذر قراءة التوثيق المحفوظ؛ تم إفراغ الحقول لمنع خلط بيانات المرضى.';
+            }
         }
         function exportADIMENotePDF() {
             const values=[['التقييم التغذوي',document.getElementById('adime-assessment').value],['التشخيص التغذوي',document.getElementById('adime-diagnosis').value],['التدخل التغذوي',document.getElementById('adime-intervention').value],['المتابعة والتقييم',document.getElementById('adime-monitoring').value]];
@@ -4256,14 +4626,22 @@
                 showToast('ملف المريض غير موجود');
                 return;
             }
-            openConfirmDialog('حذف ملف المريض', `هل تريد حذف ملف "${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.`, () => {
-                clinicDB.patients = clinicDB.patients.filter(item => item.id !== id);
-                localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
-                saveAutomaticBackup();
+            openConfirmDialog('حذف ملف المريض', `هل تريد حذف ملف "${patient.name}" وجميع زياراته؟ لا يمكن التراجع عن هذا الإجراء.`, async () => {
+                const nextDB = { ...clinicDB, patients: clinicDB.patients.filter(item => item.id !== id) };
+                try {
+                    localStorage.setItem(DB_KEY, JSON.stringify(nextDB));
+                } catch (error) {
+                    showToast('تعذر حفظ عملية الحذف؛ لم يتم حذف الملف. تحقق من مساحة التخزين.','error');
+                    return;
+                }
+                clinicDB = nextDB;
+                localStorage.removeItem('nutriassist_adime_' + String(id));
+                localStorage.removeItem('nutriassist_intake_' + String(id));
+                await saveAutomaticBackup();
                 if (consult.patientId === id) consult.patientId = null;
                 updateKPIs();
                 renderPatients();
-                showToast('تم حذف ملف المريض', 'success');
+                showToast('تم حذف ملف المريض وزياراته وتقييمه المرتبط.','success');
                 switchScreen('home');
             });
         }
@@ -4421,7 +4799,95 @@
             if (window.lucide) lucide.createIcons();
         }
 
+
+        // Unified picker for long native select menus that render inconsistently in Android WebView.
+        function initNutriAssistPickers() {
+            const ids = ['height-source','height-est-method','f-age-unit','f-equation','new-food-category','interaction-drug','interaction-food','set-hijri-day-offset'];
+            ids.forEach(id => {
+                const select = document.getElementById(id);
+                if (!select || select.dataset.naPickerReady === '1' || !select.options.length) return;
+                select.dataset.naPickerReady = '1';
+                select.classList.add('na-picker-native');
+                const label = select.labels?.[0]?.textContent?.trim() || select.closest('div')?.querySelector('label')?.textContent?.trim() || (id==='new-food-category'?'المجموعة الغذائية':id==='interaction-drug'?'الدواء أو الفئة الدوائية':id==='interaction-food'?'الغذاء أو المشروب':'اختر من القائمة');
+                const trigger = document.createElement('button');
+                trigger.type = 'button';
+                trigger.className = 'na-picker-trigger';
+                trigger.setAttribute('aria-haspopup','dialog');
+                trigger.setAttribute('aria-label',label);
+                const value = document.createElement('span');
+                value.className = 'na-picker-value';
+                const chevron = document.createElement('span');
+                chevron.className = 'na-picker-chevron';
+                chevron.setAttribute('aria-hidden','true');
+                chevron.textContent = '⌄';
+                trigger.append(value,chevron);
+                select.insertAdjacentElement('afterend',trigger);
+                const sync = () => { value.textContent = select.selectedOptions[0]?.textContent?.trim() || 'اختر'; };
+                sync();
+                select.addEventListener('change',sync);
+                trigger.addEventListener('click',() => {
+                    document.querySelector('.na-picker-overlay')?.remove();
+                    const overlay = document.createElement('div');
+                    overlay.className = 'na-picker-overlay';
+                    overlay.setAttribute('role','presentation');
+                    const sheet = document.createElement('section');
+                    sheet.className = 'na-picker-sheet';
+                    sheet.setAttribute('role','dialog');
+                    sheet.setAttribute('aria-modal','true');
+                    sheet.setAttribute('aria-label',label);
+                    const head = document.createElement('div');
+                    head.className = 'na-picker-head';
+                    const heading = document.createElement('div');
+                    const title = document.createElement('div');
+                    title.className = 'na-picker-title';
+                    title.textContent = label;
+                    const subtitle = document.createElement('div');
+                    subtitle.className = 'na-picker-subtitle';
+                    subtitle.textContent = 'اختر خياراً واحداً للمتابعة';
+                    heading.append(title,subtitle);
+                    const close = document.createElement('button');
+                    close.type = 'button';
+                    close.className = 'na-picker-close';
+                    close.setAttribute('aria-label','إغلاق');
+                    close.textContent = '×';
+                    head.append(heading,close);
+                    const list = document.createElement('div');
+                    list.className = 'na-picker-options';
+                    Array.from(select.options).forEach(option => {
+                        if (option.disabled) return;
+                        const item = document.createElement('button');
+                        item.type = 'button';
+                        item.className = 'na-picker-option';
+                        item.setAttribute('aria-selected',String(option.value === select.value));
+                        const radio = document.createElement('span');
+                        radio.className = 'na-picker-radio';
+                        const text = document.createElement('span');
+                        text.textContent = option.textContent.trim();
+                        item.append(radio,text);
+                        item.addEventListener('click',() => {
+                            select.value = option.value;
+                            select.dispatchEvent(new Event('change',{bubbles:true}));
+                            overlay.remove();
+                            trigger.focus();
+                        });
+                        list.appendChild(item);
+                    });
+                    const dismiss = () => overlay.remove();
+                    close.addEventListener('click',dismiss);
+                    overlay.addEventListener('click',e => { if(e.target === overlay) dismiss(); });
+                    sheet.append(head,list);
+                    overlay.appendChild(sheet);
+                    document.body.appendChild(overlay);
+                    close.focus();
+                    const esc = e => { if(e.key === 'Escape'){dismiss();document.removeEventListener('keydown',esc);} };
+                    document.addEventListener('keydown',esc);
+                    close.addEventListener('click',() => document.removeEventListener('keydown',esc),{once:true});
+                });
+            });
+        }
+
         window.addEventListener('DOMContentLoaded', initApp);
+        window.addEventListener('DOMContentLoaded', initNutriAssistPickers);
         window.addEventListener('DOMContentLoaded', () => {
             const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
             ids.forEach(id => {

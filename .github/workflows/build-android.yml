@@ -4,7 +4,11 @@ name: Build NutriAssist Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/nutriassist-clinical-v2]
+
+concurrency:
+  group: nutriassist-android-build
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -23,6 +27,9 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
+
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
 
       - name: Install dependencies
         run: npm install
@@ -351,12 +358,40 @@ jobs:
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
           done
 
+      - name: Run clinical calculation and offline integrity tests
+        run: node scripts/test-clinical-equations.cjs
+
+      - name: Bundle offline UI assets
+        run: |
+          npm run build:css
+          cp node_modules/lucide/dist/umd/lucide.js www/lucide.js
+          test -s www/tailwind.css
+          test -s www/lucide.js
+
       - name: Sync web app
         run: npx cap sync android
 
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt ${attempt}/3"
+            if ./gradlew assembleDebug --no-daemon --max-workers=2 2>&1 | tee /tmp/nutriassist-gradle.log; then
+              exit 0
+            fi
+            if ! grep -Eqi '429|Too Many Requests|timed out|Connection reset|Could not GET' /tmp/nutriassist-gradle.log; then
+              echo "Build failed for a non-transient reason; stopping retries."
+              exit 1
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              echo "Maven/network rate limit detected; waiting before retry."
+              sleep $((attempt * 25))
+            fi
+          done
+          echo "Gradle build still blocked after three transient retries."
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
