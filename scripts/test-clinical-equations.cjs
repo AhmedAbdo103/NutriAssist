@@ -55,6 +55,14 @@ assert(source.includes('src="lucide.js"'), "Local Lucide script link missing");
 assert(!source.includes("function initNutriCustomSelects"), "Obsolete duplicate picker initializer remains");
 assert(source.includes("function initNutriAssistPickers"), "Unified picker initializer missing");
 assert(source.includes("verifiedDeveloperSession === true"), "Developer session must rely on verified runtime state");
+assert(source.includes("localStorage.removeItem('nutriassist_adime_' + String(id))"), "Patient deletion must remove its ADIME record");
+assert(source.includes("localStorage.removeItem('nutriassist_intake_' + String(id))"), "Patient deletion must remove its intake record");
+assert(source.includes("const adime={},intake={}"), "Backup must include both ADIME and intake data");
+assert(source.includes("hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0)"), "Backup must include the local Hijri adjustment");
+assert(source.includes("لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد."), "ADIME must clear when switching to a patient without a note");
+assert(source.includes("function prepareNutriAssistReportLayout") && source.includes("function printNutriAssistPDF"), "Branded report and print pipeline must exist");
+assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not remain");
+assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
 assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
 
 console.log("NutriAssist checks passed: 14 equation spot checks + guard checks + food exchange + offline/picker/role integrity.");
