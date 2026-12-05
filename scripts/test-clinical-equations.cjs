@@ -53,6 +53,29 @@ assert(fatExchange, "Fat exchange group missing");
 assert.equal(fatExchange.cal, "45", "Fat exchange calories should be 45 kcal");
 assert.equal(fatExchange.fat, "5", "Fat exchange fat should be 5 g");
 assert.notEqual(fatExchange.cal, null, "Fat exchange calories must not be null");
+const foodMarker = source.indexOf("DEFAULT_FOODS = [");
+assert(foodMarker >= 0, "Default food database missing");
+const foodStart = source.indexOf("[", foodMarker);
+let depth = 0, quote = null, escaped = false, foodEnd = -1;
+for (let i = foodStart; i < source.length; i++) {
+  const ch = source[i];
+  if (quote) {
+    if (escaped) escaped = false;
+    else if (ch === "\\\\") escaped = true;
+    else if (ch === quote) quote = null;
+    continue;
+  }
+  if (ch === "'" || ch === '"' || ch === "`") { quote = ch; continue; }
+  if (ch === "[") depth++;
+  else if (ch === "]" && --depth === 0) { foodEnd = i + 1; break; }
+}
+assert(foodEnd > foodStart, "Could not parse default food database");
+const defaultFoods = vm.runInNewContext(source.slice(foodStart, foodEnd));
+assert(defaultFoods.length >= 250, "Default food database unexpectedly shrank");
+assert(defaultFoods.every(food => [food.cal, food.p, food.c, food.f].every(Number.isFinite)), "Every default food must have numeric kcal and macros");
+assert(source.includes("const readRequiredNumber = id =>"), "Blank food nutrient fields must not become zero");
+assert(source.includes("saveAutomaticBackup();\n            e.target.reset();"), "Custom food additions must refresh automatic backup");
+assert(source.includes("dispatchEvent(new Event('change', {bubbles:true}))"), "Food category picker must refresh after form reset");
 
 // Offline and duplicated-picker regression checks.
 assert(!source.includes("https://cdn.tailwindcss.com"), "Tailwind CDN must not be required at runtime");
@@ -71,6 +94,7 @@ assert(source.includes("const adime={},intake={}"), "Backup must include both AD
 assert(source.includes("hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0)"), "Backup must include the local Hijri adjustment");
 assert(source.includes("لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد."), "ADIME must clear when switching to a patient without a note");
 assert(source.includes("function prepareNutriAssistReportLayout") && source.includes("function printNutriAssistPDF"), "Branded report and print pipeline must exist");
+assert(source.includes("const safeCompareKeys = compareKeys.filter"), "Equation comparison must filter invalid age ranges");
 assert(source.includes("(bmi > 27 ? 609 : 0)"), "Ireton-Jones spontaneous BMI threshold must be 27");
 assert(source.includes("(options.burn ? 840 : 0)"), "Ireton-Jones burn coefficient must be 840");
 assert(source.includes("معادلة Owen دُرست للرجال 18–82 سنة والنساء 18–65 سنة"), "Owen age ranges must be enforced");
@@ -81,4 +105,4 @@ assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not 
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
 assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
 
-console.log("NutriAssist checks passed: 18 equation spot checks + guard checks + food exchange + offline/picker/role integrity.");
+console.log("NutriAssist checks passed: 18 equation spot checks, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
