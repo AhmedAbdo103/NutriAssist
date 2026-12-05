@@ -26,6 +26,9 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install dependencies
         run: npm install
 
@@ -358,7 +361,25 @@ jobs:
 
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt ${attempt}/3"
+            if ./gradlew assembleDebug --no-daemon --max-workers=2 2>&1 | tee /tmp/nutriassist-gradle.log; then
+              exit 0
+            fi
+            if ! grep -Eqi '429|Too Many Requests|timed out|Connection reset|Could not GET' /tmp/nutriassist-gradle.log; then
+              echo "Build failed for a non-transient reason; stopping retries."
+              exit 1
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              echo "Maven/network rate limit detected; waiting before retry."
+              sleep $((attempt * 25))
+            fi
+          done
+          echo "Gradle build still blocked after three transient retries."
+          exit 1
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
