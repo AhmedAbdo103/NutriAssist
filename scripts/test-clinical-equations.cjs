@@ -105,4 +105,11 @@ assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not 
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
 assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
 
+// HTML structure and untrusted custom-food rendering regressions.
+assert(!source.includes("\\npt>\\n"), "Stray malformed text must not remain in the document head");
+assert(source.indexOf('<body ') < source.indexOf('id="developer-welcome"'), "Developer welcome overlay must be inside the body");
+assert(source.includes('${escapeReportHtml(item.title)}') && source.includes('${escapeReportHtml(item.portion)}') && source.includes('${escapeReportHtml(item.notes||\'\')}'), "Custom food text must be escaped before rendering");
+assert(source.includes('data-food-add=') && source.includes("button.addEventListener('click'"), "Food cards must use delegated-safe data attributes rather than inline JavaScript");
+assert(source.includes('role="status" aria-live="polite"'), "Interaction results must announce updates accessibly");
+
 console.log("NutriAssist checks passed: 18 equation spot checks, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
