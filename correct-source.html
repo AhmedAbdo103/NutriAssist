@@ -3119,6 +3119,10 @@
         }
 
         function switchScreen(screenId) {
+            if(isVerifiedDeveloperAccount() && localStorage.getItem(WORKSPACE_MODE_KEY)==='student' && screenId==='profile'){
+                showToast('سجل المرضى متاح في مساحة الأخصائي فقط.','warning');
+                screenId='home';
+            }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
             if (target) target.classList.remove('hidden');
