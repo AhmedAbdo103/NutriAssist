@@ -853,7 +853,7 @@
                         <div class="w-10 h-10 rounded-xl bg-slate-500/10 text-slate-600 dark:text-slate-400 flex items-center justify-center shrink-0"><i data-lucide="book-marked" class="w-5 h-5"></i></div>
                         <div>
                             <span class="text-sm font-black text-slate-900 dark:text-white block">عن التطبيق</span>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">توثيق المصادر العلمية المعتمدة ومعلومات التصميم.</p>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">معلومات المنصة وطريقة الاستخدام.</p>
                         </div>
                     </button>
                 </div>
@@ -1054,11 +1054,12 @@
                             <option value="vent">معتمد على جهاز التنفس الصناعي</option>
                             <option value="spont">يتنفس تلقائياً</option>
                         </select>
-                        <div class="grid grid-cols-2 gap-2 text-xs font-bold text-violet-900 dark:text-violet-200">
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-bold text-violet-900 dark:text-violet-200">
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-trauma" class="accent-brand-600"> وجود إصابة/رضح</label>
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-burn" class="accent-brand-600"> وجود حروق</label>
+                            <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-obese" class="accent-brand-600"> الوزن أكثر من 130% من المثالي</label>
                         </div>
-                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في نمط التنفس التلقائي يُحدد عامل السمنة تلقائياً عند BMI أكبر من 27. لا تضف معامل نشاط لهذه المعادلة.</p>
+                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في التنفس التلقائي حدد عامل السمنة فقط إذا كان الوزن يتجاوز 130% من الوزن المثالي. في التهوية الميكانيكية لا يُستخدم هذا العامل في الصيغة المعروضة.</p>
                     </div>
 
                     <div class="bg-slate-50 dark:bg-darkbg-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
@@ -1444,11 +1445,11 @@
                             <input type="number" id="new-food-cal" required min="1" placeholder="السعرات *" class="w-full p-2.5 text-xs font-black bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div>
-                            <input type="number" id="new-food-p" step="0.1" placeholder="بروتين (جم)" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="number" id="new-food-p" step="0.1" min="0" required placeholder="بروتين (جم)" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div class="flex gap-1">
-                            <input type="number" id="new-food-c" step="0.1" placeholder="كارب" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                            <input type="number" id="new-food-f" step="0.1" placeholder="دهون" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="number" id="new-food-c" step="0.1" min="0" required placeholder="كارب" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="number" id="new-food-f" step="0.1" min="0" required placeholder="دهون" class="w-1/2 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
                         <div class="col-span-2 sm:col-span-2">
@@ -1483,9 +1484,9 @@
                         <input type="text" id="food-exchange-search" oninput="renderFoodExchangeDatabase()" placeholder="ابحث عن مجموعة أو بديل..." class="w-full sm:w-64 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                     </div>
                     <div id="food-exchange-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                    <p class="text-[10px] text-amber-700 dark:text-amber-300 bg-amber-50 dark:bg-amber-950/20 rounded-xl p-3">ملاحظة: بيانات مجموعة الدهون ومعادلات EER غير مكتملة في النص المرسل؛ لذلك تظهر القيم غير المتوفرة دون تخمين. راجع المصدر الأصلي قبل الاستخدام السريري.</p>
+                    <p class="text-[10px] text-slate-500 bg-slate-50 dark:bg-darkbg-800 rounded-xl p-3">قيم البدائل تقديرية للحصة القياسية؛ قد تختلف الأصناف والوصفات المحلية، ويجب وزن الحصة ومراجعة بياناتها عند التخطيط السريري.</p>
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-amber-500/30 space-y-3">
-                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة؛ لا يغني عن مراجعة الصيدلي والنشرة الدوائية.</p></div>
+                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة. النتيجة تعتمد على المادة الفعالة والجرعة ووظائف الأعضاء؛ عدم ظهور نتيجة لا يعني عدم وجود تداخل.</p></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div><label class="block text-xs font-bold mb-1">الدواء أو الفئة الدوائية</label><select id="interaction-drug" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="warfarin">وارفارين</option><option value="levothyroxine">ليفوثيروكسين</option><option value="tetracycline">تتراسيكلين / بعض المضادات الحيوية</option><option value="statin">بعض أدوية الستاتين</option><option value="maoi">مثبطات MAO</option><option value="acei">ACEI / ARB أو مدرات حافظة للبوتاسيوم</option><option value="iron">مكملات الحديد</option></select></div>
                         <div><label class="block text-xs font-bold mb-1">الغذاء أو المشروب</label><select id="interaction-food" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="vitk">الخضروات الورقية الغنية بفيتامين K</option><option value="calcium">الحليب ومكملات الكالسيوم</option><option value="grapefruit">الجريب فروت</option><option value="tyramine">الأطعمة المعتقة/عالية التيرامين</option><option value="potassium">بدائل الملح المحتوية على البوتاسيوم</option><option value="tea">الشاي والقهوة</option><option value="fiber">الألياف/النخالة بكميات كبيرة</option></select></div>
@@ -2620,10 +2621,10 @@
                     id: String(food.id || ('recovered-' + index)),
                     title: String(food.title || food.name || 'صنف غذائي'),
                     portion: String(food.portion || food.serving || 'الحصة غير محددة'),
-                    cal: Number.isFinite(Number(food.cal)) ? Number(food.cal) : 0,
-                    p: Number.isFinite(Number(food.p)) ? Number(food.p) : 0,
-                    c: Number.isFinite(Number(food.c)) ? Number(food.c) : 0,
-                    f: Number.isFinite(Number(food.f)) ? Number(food.f) : 0,
+                    cal: food.cal == null || food.cal === '' ? null : (Number.isFinite(Number(food.cal)) ? Number(food.cal) : null),
+                    p: food.p == null || food.p === '' ? null : (Number.isFinite(Number(food.p)) ? Number(food.p) : null),
+                    c: food.c == null || food.c === '' ? null : (Number.isFinite(Number(food.c)) ? Number(food.c) : null),
+                    f: food.f == null || food.f === '' ? null : (Number.isFinite(Number(food.f)) ? Number(food.f) : null),
                     notes: String(food.notes || ''),
                     ...(food.category ? {category:String(food.category)} : {})
                 }));
@@ -2767,7 +2768,7 @@
             renderNormalsTable();
             renderFoodDatabaseScreen();
             renderFoodExchangeDatabase();
-            initNutriCustomSelects();
+            // Shared picker enhancement is initialized once after DOM parsing.
             generatePESStatement();
             renderSimCase();
             loadADIMENote();
@@ -3327,9 +3328,9 @@
 
         function computeBMRByEquation(eqKey, gender, weight, height, ageYears, options = {}) {
             const isMale = gender === 'male';
-            const bmi = weight / Math.pow(height / 100, 2);
             switch (eqKey) {
                 case 'mifflin':
+                    if (ageYears < 19 || ageYears > 78) throw new Error('معادلة Mifflin–St Jeor دُرست للبالغين بعمر 19–78 سنة؛ اختر معادلة مناسبة للعمر.');
                     return (10 * weight) + (6.25 * height) - (5 * ageYears) + (isMale ? 5 : -161);
                 case 'harris_orig':
                     return isMale
@@ -3351,7 +3352,9 @@
                     if (ageYears < 3) return isMale ? (0.167 * weight + 1517.4 * hM - 617.6) : (16.252 * weight + 1023.2 * hM - 413.5);
                     if (ageYears < 10) return isMale ? (19.59 * weight + 130.3 * hM + 414.9) : (16.969 * weight + 161.8 * hM + 371.2);
                     if (ageYears < 18) return isMale ? (16.25 * weight + 137.2 * hM + 515.5) : (8.365 * weight + 465 * hM + 200);
-                    return isMale ? (15.057 * weight + 10.04 * hM + 705.8) : (13.623 * weight + 283 * hM + 98.2);
+                    if (ageYears < 30) return isMale ? (15.057 * weight + 692.2) : (14.818 * weight + 486.6);
+                    if (ageYears < 60) return isMale ? (11.472 * weight + 873.1) : (8.126 * weight + 845.6);
+                    return isMale ? (11.711 * weight + 587.7) : (9.082 * weight + 658.5);
                 }
                 case 'owen':
                     return isMale ? (879 + 10.2 * weight) : (795 + 7.18 * weight);
@@ -3359,11 +3362,13 @@
                 case 'kcal_30': return weight * 30;
                 case 'kcal_35': return weight * 35;
                 case 'curreri':
-                    if (!Number.isFinite(options.tbsa)) throw new Error('أدخل نسبة مساحة الحروق TBSA الفعلية قبل الحساب.');
+                    if (ageYears < 16 || ageYears >= 60) throw new Error('معادلة Curreri التقليدية مخصصة للبالغين بعمر 16–59 سنة؛ استخدم معادلة مناسبة للعمر والحروق.');
+                    if (!Number.isFinite(options.tbsa) || options.tbsa <= 0 || options.tbsa > 100) throw new Error('أدخل نسبة مساحة الحروق TBSA بين 0 و100 قبل الحساب.');
                     return (25 * weight) + (40 * options.tbsa);
                 case 'ireton':
                     if (options.iretonMode === 'spont') {
-                        return 629 - (11 * ageYears) + (25 * weight) - (bmi > 27 ? 609 : 0);
+                        if (typeof options.obese !== 'boolean') throw new Error('حدد هل وزن المريض يزيد بأكثر من 30% عن وزنه المثالي لتطبيق عامل السمنة في معادلة Ireton–Jones.');
+                        return 629 - (11 * ageYears) + (25 * weight) - (options.obese ? 609 : 0);
                     }
                     return 1784 - (11 * ageYears) + (5 * weight) + (isMale ? 244 : 0)
                         + (options.trauma ? 239 : 0) + (options.burn ? 804 : 0);
@@ -3592,7 +3597,8 @@
                 tbsa: tbsaInput,
                 iretonMode: document.getElementById('f-ireton-mode')?.value || 'vent',
                 trauma: !!document.getElementById('f-ireton-trauma')?.checked,
-                burn: !!document.getElementById('f-ireton-burn')?.checked
+                burn: !!document.getElementById('f-ireton-burn')?.checked,
+                obese: !!document.getElementById('f-ireton-obese')?.checked
             };
             let rawBMR;
             try {
@@ -3856,7 +3862,7 @@
 
         // Food exchange database transcribed from the user's supplied tables.
         // Null means the supplied text did not provide a reliable value; do not infer it.
-        const FOOD_EXCHANGE_DB = [{"id":"starches","name":"النشويات","carbs":"15","protein":"3","fat":"0–1","cal":"80","items":[["خبز صغير","1/2 رغيف"],["خبز كبير","1/4 رغيف"],["الحبوب","1/2 كوب"],["دقيق جاف","3 ملاعق كبيرة"],["المكرونة / الأرز","1/3 كوب"],["الذرة","1/2 كوب"],["البطاطا","1/2 حبة متوسطة أو 1/2 كوب"],["القرع / اليقطين","1 كوب"],["بسكويت صغير","6 حبات"]]},{"id":"fruits","name":"الفواكه","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["تفاح صغير غير مقشر","حبة"],["موز","حبة"],["كيوي","حبة"],["برتقال","حبة"],["جريب فروت","1/2 حبة كبيرة"],["عنب صغير","17 حبة"],["تين طازج أو مجفف","1.5 حبة كبيرة"],["توت","3/4 كوب"],["بلح أو تمر","3 حبات"],["مانجا صغيرة","1/2 حبة"],["كرز","12 حبة"],["كمثرى كبيرة","1/2 حبة"],["أناناس طازج","3/4 كوب"],["برقوق","حبتان"],["فراولة","1 1/4 كوب"],["بطيخ","1 1/4 كوب"],["شمام","1 كوب مكعبات"],["بابايا","1 كوب"],["زبيب","2 ملعقة كبيرة"]]},{"id":"other_carbs","name":"الكربوهيدرات الأخرى","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["عسل","1 ملعقة كبيرة"],["سكر المائدة","1 ملعقة كبيرة"],["مربى","1 ملعقة كبيرة"],["محلول سكري","1 ملعقة كبيرة"],["بسكويت محشي بالكريما","حبتان"],["حليب بالشوكولاتة","1 كوب"],["مشروبات الطاقة","1 كوب"],["آيس كريم","1/2 كوب"],["جيلاتين","1/2 كوب"]]},{"id":"vegetables","name":"الخضروات غير النشوية","carbs":"5","protein":"2","fat":"—","cal":"25","items":[["خضروات مطبوخة","1/2 كوب"],["عصير خضروات","1/2 كوب"],["خضروات طازجة","1 كوب"]]},{"id":"milk_nonfat","name":"حليب خالي الدسم","carbs":"12","protein":"8","fat":"0–3","cal":"90","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_lowfat","name":"حليب منخفض الدسم","carbs":"12","protein":"8","fat":"5","cal":"120","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_whole","name":"حليب كامل الدسم","carbs":"12","protein":"8","fat":"8","cal":"150","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"meat_very_lean","name":"لحوم قليلة الدهون جداً","carbs":"—","protein":"7","fat":"0–1","cal":"35","items":[["صدر دجاج منزوع الجلد","30 جم"],["سمك السالمون / التونا","30 جم"],["جمبري","30 جم"],["جبن خالي الدسم","1/4 كوب"],["بياض البيض","بياض بيضتين"]]},{"id":"meat_lean","name":"لحوم قليلة الدهون","carbs":"—","protein":"7","fat":"3","cal":"55","items":[["لحم بقر بعد إزالة الدهن","30 جم"],["لحم خروف (فخذ أو ساق)","30 جم"],["دجاج (ساق بدون جلد أو صدر مع جلد)","30 جم"],["لحم إوز / أرنب","30 جم"],["تونا معلبة بالزيت","30 جم"]]},{"id":"meat_medium","name":"لحوم متوسطة الدهون","carbs":"—","protein":"7","fat":"5","cal":"75","items":[["باقي أجزاء لحم البقر","30 جم"],["لحم خروف (الأضلاع)","30 جم"],["دجاج مفروم","30 جم"],["سمك مقلي","30 جم"],["بيض","بيضة"],["جبنة بيضاء","30 جم"],["لبنة","1 ملعقة كبيرة"]]},{"id":"meat_high","name":"لحوم عالية الدهون","carbs":"—","protein":"7","fat":"8","cal":"100","items":[["جبن قابل للدهن","30 جم"],["نقانق دجاج أو لحم عالية الدهن","إصبع"]]},{"id":"fats","name":"الدهون","carbs":null,"protein":null,"fat":null,"cal":null,"items":[["أفوكادو متوسطة الحجم","2 ملعقة كبيرة"],["الزيوت","1 ملعقة صغيرة"],["زيتون أسود","8 حبات"],["زيتون أخضر","10 حبات"],["مكسرات (كاجو، لوز، فستق)","6 حبات"],["زبدة الفول السوداني","1/2 ملعقة كبيرة"],["حبوب السمسم / الكتان / الحبة السوداء","1 ملعقة كبيرة"],["طحينة","2 ملعقة صغيرة"],["زبدة","1 ملعقة صغيرة"],["جوز الهند","1 ملعقة كبيرة"],["قشطة","2 ملعقة كبيرة"]]}];
+        const FOOD_EXCHANGE_DB = [{"id":"starches","name":"النشويات","carbs":"15","protein":"3","fat":"0–1","cal":"80","items":[["خبز صغير","1/2 رغيف"],["خبز كبير","1/4 رغيف"],["الحبوب","1/2 كوب"],["دقيق جاف","3 ملاعق كبيرة"],["المكرونة / الأرز","1/3 كوب"],["الذرة","1/2 كوب"],["البطاطا","1/2 حبة متوسطة أو 1/2 كوب"],["القرع / اليقطين","1 كوب"],["بسكويت صغير","6 حبات"]]},{"id":"fruits","name":"الفواكه","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["تفاح صغير غير مقشر","حبة"],["موز","حبة"],["كيوي","حبة"],["برتقال","حبة"],["جريب فروت","1/2 حبة كبيرة"],["عنب صغير","17 حبة"],["تين طازج أو مجفف","1.5 حبة كبيرة"],["توت","3/4 كوب"],["بلح أو تمر","3 حبات"],["مانجا صغيرة","1/2 حبة"],["كرز","12 حبة"],["كمثرى كبيرة","1/2 حبة"],["أناناس طازج","3/4 كوب"],["برقوق","حبتان"],["فراولة","1 1/4 كوب"],["بطيخ","1 1/4 كوب"],["شمام","1 كوب مكعبات"],["بابايا","1 كوب"],["زبيب","2 ملعقة كبيرة"]]},{"id":"other_carbs","name":"الكربوهيدرات الأخرى","carbs":"15","protein":"—","fat":"—","cal":"60","items":[["عسل","1 ملعقة كبيرة"],["سكر المائدة","1 ملعقة كبيرة"],["مربى","1 ملعقة كبيرة"],["محلول سكري","1 ملعقة كبيرة"],["بسكويت محشي بالكريما","حبتان"],["حليب بالشوكولاتة","1 كوب"],["مشروبات الطاقة","1 كوب"],["آيس كريم","1/2 كوب"],["جيلاتين","1/2 كوب"]]},{"id":"vegetables","name":"الخضروات غير النشوية","carbs":"5","protein":"2","fat":"—","cal":"25","items":[["خضروات مطبوخة","1/2 كوب"],["عصير خضروات","1/2 كوب"],["خضروات طازجة","1 كوب"]]},{"id":"milk_nonfat","name":"حليب خالي الدسم","carbs":"12","protein":"8","fat":"0–3","cal":"90","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_lowfat","name":"حليب منخفض الدسم","carbs":"12","protein":"8","fat":"5","cal":"120","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"milk_whole","name":"حليب كامل الدسم","carbs":"12","protein":"8","fat":"8","cal":"150","items":[["حليب","1 كوب"],["حليب مركز","1/2 كوب"],["حليب جاف (بودرة)","1/3 كوب"],["لبن رائب / زبادي","1 كوب"],["حليب الصويا","1 كوب"]]},{"id":"meat_very_lean","name":"لحوم قليلة الدهون جداً","carbs":"—","protein":"7","fat":"0–1","cal":"35","items":[["صدر دجاج منزوع الجلد","30 جم"],["سمك السالمون / التونا","30 جم"],["جمبري","30 جم"],["جبن خالي الدسم","1/4 كوب"],["بياض البيض","بياض بيضتين"]]},{"id":"meat_lean","name":"لحوم قليلة الدهون","carbs":"—","protein":"7","fat":"3","cal":"55","items":[["لحم بقر بعد إزالة الدهن","30 جم"],["لحم خروف (فخذ أو ساق)","30 جم"],["دجاج (ساق بدون جلد أو صدر مع جلد)","30 جم"],["لحم إوز / أرنب","30 جم"],["تونا معلبة بالزيت","30 جم"]]},{"id":"meat_medium","name":"لحوم متوسطة الدهون","carbs":"—","protein":"7","fat":"5","cal":"75","items":[["باقي أجزاء لحم البقر","30 جم"],["لحم خروف (الأضلاع)","30 جم"],["دجاج مفروم","30 جم"],["سمك مقلي","30 جم"],["بيض","بيضة"],["جبنة بيضاء","30 جم"],["لبنة","1 ملعقة كبيرة"]]},{"id":"meat_high","name":"لحوم عالية الدهون","carbs":"—","protein":"7","fat":"8","cal":"100","items":[["جبن قابل للدهن","30 جم"],["نقانق دجاج أو لحم عالية الدهن","إصبع"]]},{"id":"fats","name":"الدهون","carbs":"—","protein":"—","fat":"5","cal":"45","items":[["أفوكادو متوسطة الحجم","2 ملعقة كبيرة"],["الزيوت","1 ملعقة صغيرة"],["زيتون أسود","8 حبات"],["زيتون أخضر","10 حبات"],["مكسرات (كاجو، لوز، فستق)","6 حبات"],["زبدة الفول السوداني","1/2 ملعقة كبيرة"],["حبوب السمسم / الكتان / الحبة السوداء","1 ملعقة كبيرة"],["طحينة","2 ملعقة صغيرة"],["زبدة","1 ملعقة صغيرة"],["جوز الهند","1 ملعقة كبيرة"],["قشطة","2 ملعقة كبيرة"]]}];
 
         function renderFoodExchangeDatabase() {
             const q = (document.getElementById('food-exchange-search')?.value || '').trim().toLowerCase();
@@ -3920,21 +3926,6 @@
             'iron|tea': 'الشاي والقهوة قد يقللان امتصاص الحديد غير الهيمي. يفضل الفصل قرابة ساعتين عن جرعة الحديد والوجبات الغنية به.',
             'levothyroxine|fiber': 'قد تؤثر كميات الألياف الكبيرة وتغيرها المفاجئ في امتصاص ليفوثيروكسين؛ حافظ على نمط ثابت وراجع الطبيب عند تغيير النظام.'
         };
-        function initNutriCustomSelects(){
-            ['new-food-category','interaction-drug','interaction-food'].forEach(id=>{
-                const select=document.getElementById(id);if(!select||select.dataset.naEnhanced==='1')return;
-                const shell=document.createElement('div');shell.className='na-select-shell';
-                const trigger=document.createElement('button');trigger.type='button';trigger.className='na-select-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
-                const label=document.createElement('span');const chevron=document.createElement('span');chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');trigger.append(label,chevron);
-                const menu=document.createElement('div');menu.className='na-select-menu';menu.setAttribute('role','listbox');
-                const sync=()=>{const option=select.options[select.selectedIndex];label.textContent=option?option.textContent:'اختر';menu.querySelectorAll('[role="option"]').forEach((b,i)=>{const selected=select.options[i]===option;b.setAttribute('aria-selected',String(selected));b.innerHTML='';const t=document.createElement('span');t.textContent=select.options[i].textContent;b.appendChild(t);if(selected){const tick=document.createElement('span');tick.textContent='✓';b.appendChild(tick);}});};
-                Array.from(select.options).forEach((option,index)=>{const item=document.createElement('button');item.type='button';item.className='na-select-option';item.setAttribute('role','option');item.setAttribute('aria-selected',String(index===select.selectedIndex));item.textContent=option.textContent;item.addEventListener('click',()=>{select.selectedIndex=index;select.dispatchEvent(new Event('change',{bubbles:true}));sync();shell.classList.remove('open');trigger.setAttribute('aria-expanded','false');});menu.appendChild(item);});
-                trigger.addEventListener('click',()=>{const open=!shell.classList.contains('open');document.querySelectorAll('.na-select-shell.open').forEach(x=>{x.classList.remove('open');x.querySelector('.na-select-trigger')?.setAttribute('aria-expanded','false');});shell.classList.toggle('open',open);trigger.setAttribute('aria-expanded',String(open));});
-                select.classList.add('na-native-select-source');select.dataset.naEnhanced='1';select.parentNode.insertBefore(shell,select);shell.append(trigger,menu);shell.appendChild(select);select.addEventListener('change',sync);sync();
-            });
-            if(!document.documentElement.dataset.naSelectOutside){document.addEventListener('click',e=>{if(!e.target.closest('.na-select-shell'))document.querySelectorAll('.na-select-shell.open').forEach(x=>{x.classList.remove('open');x.querySelector('.na-select-trigger')?.setAttribute('aria-expanded','false');});});document.documentElement.dataset.naSelectOutside='1';}
-        }
-
         function checkFoodDrugInteraction() {
             const drug=document.getElementById('interaction-drug').value, food=document.getElementById('interaction-food').value;
             const out=document.getElementById('interaction-result'), result=FOOD_DRUG_INTERACTIONS[drug+'|'+food];
@@ -3946,14 +3937,17 @@
             e.preventDefault();
             const title = document.getElementById('new-food-name').value.trim();
             const portion = document.getElementById('new-food-portion').value.trim();
-            const cal = parseFloat(document.getElementById('new-food-cal').value) || 0;
-            const p = parseFloat(document.getElementById('new-food-p').value) || 0;
-            const c = parseFloat(document.getElementById('new-food-c').value) || 0;
-            const f = parseFloat(document.getElementById('new-food-f').value) || 0;
+            const cal = Number(document.getElementById('new-food-cal').value);
+            const p = Number(document.getElementById('new-food-p').value);
+            const c = Number(document.getElementById('new-food-c').value);
+            const f = Number(document.getElementById('new-food-f').value);
             const notes = document.getElementById('new-food-notes').value.trim() || 'صنف غذائي مضاف';
             const category = document.getElementById('new-food-category')?.value || 'starches';
 
-            if (!title || cal <= 0) return;
+            if (!title || !portion || !Number.isFinite(cal) || cal <= 0 || ![p,c,f].every(v => Number.isFinite(v) && v >= 0)) {
+                showToast('أكمل السعرات والبروتين والكربوهيدرات والدهون بقيم صحيحة قبل الحفظ.','warning');
+                return;
+            }
 
             foodsDB.unshift({ id: 'cf_' + Date.now(), title, portion, cal, p, c, f, notes, category });
             localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB));
@@ -3991,7 +3985,8 @@
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
             const safeFoods = Array.isArray(foodsDB) ? foodsDB.filter(f => f && typeof f === 'object') : [];
-            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),cal:Number(f.cal)||0,p:Number(f.p)||0,c:Number(f.c)||0,f:Number(f.f)||0,category:getFoodCategory(f)}));
+            const nutrient = value => value == null || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
+            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),cal:nutrient(f.cal),p:nutrient(f.p),c:nutrient(f.c),f:nutrient(f.f),category:getFoodCategory(f)}));
             const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
             const tabs=document.getElementById('food-category-tabs');
             if(tabs) tabs.innerHTML = '<button type="button" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
@@ -4000,17 +3995,19 @@
             if(!cards){console.error('NutriAssist: food-db-cards container is missing');return;}
             cards.innerHTML = list.map(item => {
                 const category=FOOD_CATEGORIES.find(c=>c.id===item.category);
+                const complete=Number.isFinite(item.cal)&&[item.p,item.c,item.f].every(Number.isFinite);
+                const shown=value=>Number.isFinite(value)?value:'غير متوفر';
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${item.title}</h4><span class="text-[11px] text-slate-500">${item.portion}</span></div>
-                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${item.cal} سعرة</span></div>
-                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${item.p}جم</span><span class="text-sky-600">C: ${item.c}جم</span><span class="text-amber-600">F: ${item.f}جم</span></div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
+                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
                         <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes||''}</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
                         <input id="food-qty-${item.id}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" class="w-20 p-2 rounded-lg bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-center text-xs font-black">
-                        <button type="button" onclick="addFoodDirectlyToLunch('${item.id}', document.getElementById('food-qty-${item.id}').value)" class="flex-1 py-2 rounded-xl bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400 border border-brand-500/30 text-xs font-extrabold transition">+ إضافة للوجبة</button>
+                        <button type="button" ${complete?'':'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} onclick="addFoodDirectlyToLunch('${item.id}', document.getElementById('food-qty-${item.id}').value)" class="flex-1 py-2 rounded-xl ${complete?'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400':'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete?'+ إضافة للوجبة':'أكمل القيم أولاً'}</button>
                     </div>
                 </div>`;
             }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
@@ -4023,6 +4020,7 @@
             if (!item) return;
             const qty = Number(quantity);
             if (!Number.isFinite(qty) || qty < 0.25 || qty > 20) { showToast('أدخل عدد حصص بين 0.25 و20.','error'); return; }
+            if (![item.cal,item.p,item.c,item.f].every(v => Number.isFinite(Number(v)))) { showToast('لا يمكن إضافة هذا الصنف إلى حساب الوجبة قبل استكمال السعرات والماكروز.','warning'); return; }
             const round = n => Math.round((Number(n) * qty) * 10) / 10;
             consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${item.portion})`, cal: round(item.cal), p: round(item.p), c: round(item.c), f: round(item.f) });
             renderMealsList();
@@ -4868,7 +4866,7 @@
         window.addEventListener('DOMContentLoaded', initApp);
         window.addEventListener('DOMContentLoaded', initNutriAssistPickers);
         window.addEventListener('DOMContentLoaded', () => {
-            const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
+            const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn','f-ireton-obese'];
             ids.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
@@ -4889,7 +4887,7 @@
             <p class="text-xs leading-6 text-slate-500 dark:text-slate-400">هذه خيارات معاينة قديمة. حساب المطور يستخدم الآن مفاتيح الدخول الفعلية من إعدادات الحساب.</p>
             <button type="button" onclick="setRolePreview('student')" class="w-full text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">
                 <span class="block text-sm font-black text-slate-900 dark:text-white">واجهة الطالب</span>
-                <span class="block text-[11px] mt-1 text-slate-500">التعلم، المعادلات، الأغذية، البدائل والمراجع دون سجل المرضى.</span>
+                <span class="block text-[11px] mt-1 text-slate-500">التعلم، المعادلات، الأغذية والبدائل دون سجل المرضى.</span>
             </button>
             <button type="button" onclick="setRolePreview('specialist')" class="w-full text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">
                 <span class="block text-sm font-black text-slate-900 dark:text-white">واجهة الأخصائي</span>
