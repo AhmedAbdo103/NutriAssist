@@ -3702,7 +3702,12 @@ pt>
                 (['kcal_25','kcal_30','kcal_35'].includes(eqKey) ? '<br><strong>تنبيه:</strong> تقدير kcal/kg ليس حساباً لمعدل الأيض الأساسي ولا يثبت وحده أن السعرات تحقق إنقاص الوزن؛ قارن الهدف باحتياج الصيانة وحدد العجز بصورة فردية.' : '');
 
             const compareKeys = ageYears < 18 ? ['who_fao', 'schofield'] : ['mifflin', 'harris_rev', 'who_fao', 'schofield', 'owen'];
-            document.getElementById('equations-comparison-list').innerHTML = compareKeys.map(k => {
+            const safeCompareKeys = compareKeys.filter(k => {
+                if (k === 'mifflin' && (ageYears < 19 || ageYears > 78)) return false;
+                if (k === 'owen' && (ageYears < 18 || (consult.gender === 'male' ? ageYears > 82 : ageYears > 65))) return false;
+                return true;
+            });
+            document.getElementById('equations-comparison-list').innerHTML = safeCompareKeys.map(k => {
                 const val = Math.round(computeBMRByEquation(k, consult.gender, weight, height, ageYears, equationOptions));
                 return `<div class="p-2 rounded-xl bg-white dark:bg-darkbg-900 border border-slate-200/70 dark:border-slate-700 flex justify-between">
                     <span class="font-bold text-slate-500">${EQUATIONS_META[k].name.split(' ')[0]}</span>
