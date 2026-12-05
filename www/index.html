@@ -4545,13 +4545,22 @@ pt>
             showToast('تم حفظ توثيق ADIME','success');
         }
         function loadADIMENote() {
-            try {const note=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null');if(!note)return;
-                document.getElementById('adime-assessment').value=note.assessment||'';
-                document.getElementById('adime-diagnosis').value=note.diagnosis||'';
-                document.getElementById('adime-intervention').value=note.intervention||'';
-                document.getElementById('adime-monitoring').value=note.monitoring||'';
-                document.getElementById('adime-save-status').textContent='آخر حفظ: '+new Date(note.updatedAt).toLocaleString('ar');
-            } catch(_) {}
+            const fields={
+                assessment:document.getElementById('adime-assessment'),
+                diagnosis:document.getElementById('adime-diagnosis'),
+                intervention:document.getElementById('adime-intervention'),
+                monitoring:document.getElementById('adime-monitoring')
+            };
+            try {
+                const note=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null')||{};
+                Object.entries(fields).forEach(([key,el])=>{if(el)el.value=String(note[key]||'');});
+                const status=document.getElementById('adime-save-status');
+                if(status)status.textContent=note.updatedAt?'آخر حفظ: '+new Date(note.updatedAt).toLocaleString('ar'):'لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد.';
+            } catch(_) {
+                Object.values(fields).forEach(el=>{if(el)el.value='';});
+                const status=document.getElementById('adime-save-status');
+                if(status)status.textContent='تعذر قراءة التوثيق المحفوظ؛ تم إفراغ الحقول لمنع خلط بيانات المرضى.';
+            }
         }
         function exportADIMENotePDF() {
             const values=[['التقييم التغذوي',document.getElementById('adime-assessment').value],['التشخيص التغذوي',document.getElementById('adime-diagnosis').value],['التدخل التغذوي',document.getElementById('adime-intervention').value],['المتابعة والتقييم',document.getElementById('adime-monitoring').value]];
