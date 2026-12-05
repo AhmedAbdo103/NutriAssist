@@ -30,8 +30,9 @@ near(calc("schofield", "male", 70, 175, 65), 1407.47, "Schofield male over 60");
 near(calc("owen", "male", 70, 175, 30), 1593, "Owen male");
 near(calc("curreri", "male", 70, 175, 30, { tbsa: 20 }), 2550, "Curreri adult burn example");
 near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, burn: false }), 2227, "Ireton-Jones ventilated example");
-near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: false }), 2189, "Ireton-Jones spontaneous example");
-near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: true }), 1580, "Ireton-Jones spontaneous obesity factor");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont" }), 2189, "Ireton-Jones spontaneous BMI at or below 27");
+near(calc("ireton", "male", 90, 175, 40, { iretonMode: "spont" }), 1830, "Ireton-Jones spontaneous BMI above 27");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, burn: true }), 3067, "Ireton-Jones ventilated with burn");
 
 assert.throws(() => calc("mifflin", "male", 70, 175, 18), /19–78/);
 assert.throws(() => calc("curreri", "male", 70, 175, 60, { tbsa: 20 }), /16–59/);
@@ -64,8 +65,11 @@ assert(source.includes("const adime={},intake={}"), "Backup must include both AD
 assert(source.includes("hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0)"), "Backup must include the local Hijri adjustment");
 assert(source.includes("لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد."), "ADIME must clear when switching to a patient without a note");
 assert(source.includes("function prepareNutriAssistReportLayout") && source.includes("function printNutriAssistPDF"), "Branded report and print pipeline must exist");
+assert(source.includes("(bmi > 27 ? 609 : 0)"), "Ireton-Jones spontaneous BMI threshold must be 27");
+assert(source.includes("(options.burn ? 840 : 0)"), "Ireton-Jones burn coefficient must be 840");
+assert(!source.includes("f-ireton-obese"), "Manual obesity checkbox must not override the published BMI criterion");
 assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not remain");
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
 assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
 
-console.log("NutriAssist checks passed: 14 equation spot checks + guard checks + food exchange + offline/picker/role integrity.");
+console.log("NutriAssist checks passed: 15 equation spot checks + guard checks + food exchange + offline/picker/role integrity.");
