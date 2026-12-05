@@ -2672,6 +2672,7 @@
         function showOnboardingScreen() {
             document.getElementById('onboarding-screen').classList.remove('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
+            syncOnboardingDeveloperMode();
             selectOnboardingGender(userProfile?.gender || '');
             document.getElementById('ob-name').value = userProfile?.name || '';
 
@@ -2754,7 +2755,6 @@
 
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
-            syncOnboardingDeveloperMode();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
