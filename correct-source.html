@@ -3913,10 +3913,14 @@ pt>
             e.preventDefault();
             const title = document.getElementById('new-food-name').value.trim();
             const portion = document.getElementById('new-food-portion').value.trim();
-            const cal = Number(document.getElementById('new-food-cal').value);
-            const p = Number(document.getElementById('new-food-p').value);
-            const c = Number(document.getElementById('new-food-c').value);
-            const f = Number(document.getElementById('new-food-f').value);
+            const readRequiredNumber = id => {
+                const raw = document.getElementById(id).value.trim();
+                return raw === '' ? NaN : Number(raw);
+            };
+            const cal = readRequiredNumber('new-food-cal');
+            const p = readRequiredNumber('new-food-p');
+            const c = readRequiredNumber('new-food-c');
+            const f = readRequiredNumber('new-food-f');
             const notes = document.getElementById('new-food-notes').value.trim() || 'صنف غذائي مضاف';
             const category = document.getElementById('new-food-category')?.value || 'starches';
 
@@ -3927,7 +3931,9 @@ pt>
 
             foodsDB.unshift({ id: 'cf_' + Date.now(), title, portion, cal, p, c, f, notes, category });
             localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB));
+            saveAutomaticBackup();
             e.target.reset();
+            document.getElementById('new-food-category')?.dispatchEvent(new Event('change', {bubbles:true}));
             renderFoodDatabaseScreen();
             updateKPIs();
             showToast(`تمت إضافة "${title}" (${cal} سعرة)`);
