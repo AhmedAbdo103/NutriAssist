@@ -1024,12 +1024,11 @@ pt>
                             <option value="vent">معتمد على جهاز التنفس الصناعي</option>
                             <option value="spont">يتنفس تلقائياً</option>
                         </select>
-                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs font-bold text-violet-900 dark:text-violet-200">
+                        <div class="grid grid-cols-2 gap-2 text-xs font-bold text-violet-900 dark:text-violet-200">
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-trauma" class="accent-brand-600"> وجود إصابة/رضح</label>
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-burn" class="accent-brand-600"> وجود حروق</label>
-                            <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-obese" class="accent-brand-600"> الوزن أكثر من 130% من المثالي</label>
                         </div>
-                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في التنفس التلقائي حدد عامل السمنة فقط إذا كان الوزن يتجاوز 130% من الوزن المثالي. في التهوية الميكانيكية لا يُستخدم هذا العامل في الصيغة المعروضة.</p>
+                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في التنفس التلقائي يُطبق معامل 609 تلقائياً عندما يكون BMI أكبر من 27. وفي التهوية الميكانيكية يُستخدم معامل 840 عند وجود حروق.</p>
                     </div>
 
                     <div class="bg-slate-50 dark:bg-darkbg-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
@@ -3301,6 +3300,7 @@ pt>
 
         function computeBMRByEquation(eqKey, gender, weight, height, ageYears, options = {}) {
             const isMale = gender === 'male';
+            const bmi = weight / Math.pow(height / 100, 2);
             switch (eqKey) {
                 case 'mifflin':
                     if (ageYears < 19 || ageYears > 78) throw new Error('معادلة Mifflin–St Jeor دُرست للبالغين بعمر 19–78 سنة؛ اختر معادلة مناسبة للعمر.');
@@ -3340,11 +3340,10 @@ pt>
                     return (25 * weight) + (40 * options.tbsa);
                 case 'ireton':
                     if (options.iretonMode === 'spont') {
-                        if (typeof options.obese !== 'boolean') throw new Error('حدد هل وزن المريض يزيد بأكثر من 30% عن وزنه المثالي لتطبيق عامل السمنة في معادلة Ireton–Jones.');
-                        return 629 - (11 * ageYears) + (25 * weight) - (options.obese ? 609 : 0);
+                        return 629 - (11 * ageYears) + (25 * weight) - (bmi > 27 ? 609 : 0);
                     }
                     return 1784 - (11 * ageYears) + (5 * weight) + (isMale ? 244 : 0)
-                        + (options.trauma ? 239 : 0) + (options.burn ? 804 : 0);
+                        + (options.trauma ? 239 : 0) + (options.burn ? 840 : 0);
                 default:
                     return (10 * weight) + (6.25 * height) - (5 * ageYears) + (isMale ? 5 : -161);
             }
@@ -3570,8 +3569,7 @@ pt>
                 tbsa: tbsaInput,
                 iretonMode: document.getElementById('f-ireton-mode')?.value || 'vent',
                 trauma: !!document.getElementById('f-ireton-trauma')?.checked,
-                burn: !!document.getElementById('f-ireton-burn')?.checked,
-                obese: !!document.getElementById('f-ireton-obese')?.checked
+                burn: !!document.getElementById('f-ireton-burn')?.checked
             };
             let rawBMR;
             try {
@@ -4880,7 +4878,7 @@ pt>
         window.addEventListener('DOMContentLoaded', initApp);
         window.addEventListener('DOMContentLoaded', initNutriAssistPickers);
         window.addEventListener('DOMContentLoaded', () => {
-            const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn','f-ireton-obese'];
+            const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
             ids.forEach(id => {
                 const el = document.getElementById(id);
                 if (!el) return;
