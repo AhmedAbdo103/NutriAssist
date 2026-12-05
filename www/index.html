@@ -631,9 +631,9 @@
                     </div>
 
                     <!-- معاينة واجهات الاشتراك -->
-                    <button type="button" onclick="openRolePreviewModal()" title="معاينة واجهة الطالب والأخصائي" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-bold transition border border-brand-200/70 dark:border-brand-500/30">
+                    <button type="button" onclick="openProfileSettingsModal()" title="معاينة واجهة الطالب والأخصائي" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-bold transition border border-brand-200/70 dark:border-brand-500/30">
                         <i data-lucide="panels-top-left" class="w-4 h-4 shrink-0"></i>
-                        <span>معاينة الواجهات</span>
+                        <span>تبديل مساحة المطور</span>
                     </button>
 
                     <!-- الملف الشخصي -->
@@ -691,7 +691,7 @@
                 </button>
                 <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="book-marked" class="w-4 h-4"></i>
-                    <span>المكتبة العلمية</span>
+                    <span>عن التطبيق</span>
                 </button>
             </div>
         </nav>
@@ -1430,7 +1430,7 @@
 
                         <div class="col-span-2 sm:col-span-2">
                             <select id="new-food-category" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="starches">النشويات والحبوب</option><option value="proteins">اللحوم والبروتينات والبقول</option><option value="dairy">الألبان</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="fats">الدهون والزيوت</option>
+                                <option value="starches">النشويات والحبوب</option><option value="proteins">اللحوم والبروتينات والبقول</option><option value="dairy">الألبان</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="dishes">الأطباق المركبة والوصفات</option><option value="fats">الدهون الصحية والزيوت</option>
                             </select>
                         </div>
                         <div class="col-span-2 sm:col-span-2">
@@ -1597,7 +1597,7 @@
                 <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span>
             </button>
             <button type="button" onclick="switchScreen('about')" data-nav="about" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="book-marked" class="w-4 h-4"></i><span>المكتبة العلمية</span>
+                <i data-lucide="book-marked" class="w-4 h-4"></i><span>عن التطبيق</span>
             </button>
         </nav>
 
@@ -4821,7 +4821,7 @@
                 <div><p class="text-[10px] font-bold text-brand-600">NutriAssist</p><h2 id="na-role-preview-title" class="text-lg font-black text-slate-900 dark:text-white">معاينة واجهات الاشتراك</h2></div>
                 <button type="button" onclick="closeRolePreviewModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-darkbg-800" aria-label="إغلاق">×</button>
             </div>
-            <p class="text-xs leading-6 text-slate-500 dark:text-slate-400">اختر الواجهة التي تريد معاينتها. المعاينة مؤقتة ولا تغيّر كود اشتراكك أو نوع حسابك أو بيانات المرضى.</p>
+            <p class="text-xs leading-6 text-slate-500 dark:text-slate-400">هذه خيارات معاينة قديمة. حساب المطور يستخدم الآن مفاتيح الدخول الفعلية من إعدادات الحساب.</p>
             <button type="button" onclick="setRolePreview('student')" class="w-full text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">
                 <span class="block text-sm font-black text-slate-900 dark:text-white">واجهة الطالب</span>
                 <span class="block text-[11px] mt-1 text-slate-500">التعلم، المعادلات، الأغذية، البدائل والمراجع دون سجل المرضى.</span>
