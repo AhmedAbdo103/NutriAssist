@@ -554,7 +554,7 @@
       #main-app-shell main{padding:20px clamp(14px,2vw,28px) 28px!important;gap:20px!important}
       #screen-home{gap:18px!important}
       #hero-greeting-card{cursor:default!important;border-radius:22px!important;padding:clamp(18px,3vw,30px)!important;box-shadow:0 14px 34px rgba(10,45,51,.14)!important;background:linear-gradient(112deg,#102b36 0%,#15514e 58%,#1d665c 100%)!important}
-      #hero-greeting-card #birthday-confetti-layer,#hero-greeting-card #occasion-decor-layer,#hero-greeting-card>.orb-motion,#hero-greeting-card>svg{display:none!important}
+      #hero-greeting-card>.orb-motion,#hero-greeting-card>svg{display:none!important}
       #hero-greeting-card #occasion-badge-pill{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.18)!important}
       #hero-greeting-card h1{font-size:clamp(21px,2.5vw,30px)!important;letter-spacing:-.4px}
       #screen-home .grid.grid-cols-2.sm\:grid-cols-3.lg\:grid-cols-6{gap:10px!important}
@@ -3000,6 +3000,8 @@
             }
 
             document.getElementById('greeting-title').textContent = greet;
+            const greetingCard=document.getElementById('hero-greeting-card');
+            if(greetingCard){greetingCard.classList.remove('na-greeting-enter');void greetingCard.offsetWidth;greetingCard.classList.add('na-greeting-enter');}
             if (window.lucide) lucide.createIcons();
         }
 
