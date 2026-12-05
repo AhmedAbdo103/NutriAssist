@@ -30,7 +30,7 @@ near(calc("schofield", "male", 70, 175, 65), 1407.47, "Schofield male over 60");
 near(calc("owen", "male", 70, 175, 30), 1593, "Owen male");
 near(calc("curreri", "male", 70, 175, 30, { tbsa: 20 }), 2550, "Curreri adult burn example");
 near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, burn: false }), 2227, "Ireton-Jones ventilated example");
-near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: false }), 389, "Ireton-Jones spontaneous example");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: false }), 2189, "Ireton-Jones spontaneous example");
 near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: true }), 1580, "Ireton-Jones spontaneous obesity factor");
 
 assert.throws(() => calc("mifflin", "male", 70, 175, 18), /19–78/);
