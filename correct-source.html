@@ -499,20 +499,18 @@ pt>
         </div>
     </div>
 
-    <style id="na-role-preview-styles">
-        #na-role-preview-banner{display:none}
-        body.na-preview-student #na-role-preview-banner{display:flex}
-        body.na-preview-student [data-nav="profile"],
-        body.na-preview-student [data-nav="adime"],
-        body.na-preview-student #screen-adime,
-        body.na-preview-student #patients-grid,
-        body.na-preview-student #patient-search,
-        body.na-preview-student #btn-new-consultation,body.na-preview-student #btn-new-consultation-card,body.na-preview-student #kpi-patients{display:none!important}
-        body.na-preview-student #screen-profile,
-        body.na-preview-student #screen-wizard{display:none!important}
-        body.na-preview-student #print-area{display:none!important}
-        #na-role-preview-modal{display:none}
-        #na-role-preview-modal.open{display:flex}
+    <style id="na-workspace-styles">
+        #na-workspace-status-banner{display:none}
+        body.na-workspace-student #na-workspace-status-banner{display:flex}
+        body.na-workspace-student [data-nav="profile"],
+        body.na-workspace-student [data-nav="adime"],
+        body.na-workspace-student #screen-adime,
+        body.na-workspace-student #patients-grid,
+        body.na-workspace-student #patient-search,
+        body.na-workspace-student #btn-new-consultation,body.na-workspace-student #btn-new-consultation-card,body.na-workspace-student #kpi-patients{display:none!important}
+        body.na-workspace-student #screen-profile,
+        body.na-workspace-student #screen-wizard{display:none!important}
+        body.na-workspace-student #print-area{display:none!important}
         @media print{
           .na-print-report,.na-print-report *{text-align:center!important}
           .na-print-report th,.na-print-report td{vertical-align:middle!important}
@@ -573,7 +571,7 @@ pt>
       .mobile-nav-btn{min-height:48px;border-radius:13px!important;font-size:10px!important}
       .mobile-nav-btn i{width:19px!important;height:19px!important}
       .mobile-nav-btn.bg-brand-500\/10{background:rgba(16,145,124,.12)!important}
-      #na-role-preview-banner{margin-inline:14px}
+      #na-workspace-status-banner{margin-inline:14px}
       @media(max-width:767px){
         #main-app-shell{padding-bottom:calc(88px + env(safe-area-inset-bottom))!important}
         #main-app-shell>header{position:sticky;top:0}
@@ -597,9 +595,9 @@ pt>
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
     <!-- ===================================================================== -->
     <div id="main-app-shell" class="hidden max-w-6xl mx-auto min-h-screen flex flex-col pb-24 md:pb-10">
-        <div id="na-role-preview-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-amber-300 bg-amber-50 text-amber-900 dark:bg-amber-950/30 dark:text-amber-200 dark:border-amber-800 items-center justify-between gap-2 text-xs font-bold">
-            <span id="na-role-preview-label">وضع المعاينة — لا يؤثر على نوع اشتراكك أو صلاحيات الترخيص</span>
-            <button type="button" onclick="clearRolePreview()" class="px-3 py-1 rounded-lg bg-amber-200/70 dark:bg-amber-900/60">إنهاء المعاينة</button>
+        <div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
+            <span id="na-workspace-status-label">مساحة المطور المفعّلة</span>
+            <button type="button" onclick="openProfileSettingsModal()" class="px-3 py-1 rounded-lg bg-brand-200/70 dark:bg-brand-900/60">تغيير المساحة</button>
         </div>
 
         <!-- الشريط العلوي -->
@@ -3115,10 +3113,10 @@ pt>
         }
         function applyWorkspaceMode(mode) {
             const student=mode==='student';
-            document.body.classList.toggle('na-preview-student',student);
-            document.body.classList.toggle('na-preview-specialist',!student);
-            const banner=document.getElementById('na-role-preview-banner');
-            const label=document.getElementById('na-role-preview-label');
+            document.body.classList.toggle('na-workspace-student',student);
+            document.body.classList.toggle('na-workspace-specialist',!student);
+            const banner=document.getElementById('na-workspace-status-banner');
+            const label=document.getElementById('na-workspace-status-label');
             if(banner){banner.style.display='flex';}
             if(label)label.textContent=student?'مساحة المطور — تعمل الآن كطالب':'مساحة المطور — تعمل الآن كأخصائي';
             const aboutLabel=document.querySelector('[data-nav="about"]');
@@ -3131,37 +3129,7 @@ pt>
             if(developer)localStorage.setItem(DEVELOPER_ACCOUNT_KEY,'1');
             else {localStorage.removeItem(DEVELOPER_ACCOUNT_KEY);localStorage.removeItem(WORKSPACE_MODE_KEY);}
             if(developer)applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
-            else {document.body.classList.remove('na-preview-student','na-preview-specialist');const b=document.getElementById('na-role-preview-banner');if(b)b.style.display='none';}
-        }
-
-        function openRolePreviewModal() {
-            const modal = document.getElementById('na-role-preview-modal');
-            if (modal) modal.classList.add('open');
-        }
-        function closeRolePreviewModal() {
-            const modal = document.getElementById('na-role-preview-modal');
-            if (modal) modal.classList.remove('open');
-        }
-        function setRolePreview(role) {
-            closeRolePreviewModal();
-            const student = role === 'student';
-            document.body.classList.toggle('na-preview-student', student);
-            document.body.classList.toggle('na-preview-specialist', !student);
-            const banner = document.getElementById('na-role-preview-label');
-            if (banner) banner.textContent = student
-                ? 'معاينة واجهة الطالب — لا يؤثر ذلك على نوع اشتراكك أو صلاحيات الترخيص'
-                : 'معاينة واجهة الأخصائي — لا يؤثر ذلك على نوع اشتراكك أو صلاحيات الترخيص';
-            const bar = document.getElementById('na-role-preview-banner');
-            if (bar) bar.style.display = 'flex';
-            if (student && document.querySelector('#screen-profile:not(.hidden)')) switchScreen('home');
-            if (window.lucide) lucide.createIcons();
-        }
-        function clearRolePreview() {
-            document.body.classList.remove('na-preview-student','na-preview-specialist');
-            const bar = document.getElementById('na-role-preview-banner');
-            if (bar) bar.style.display = 'none';
-            closeRolePreviewModal();
-            if (window.lucide) lucide.createIcons();
+            else {document.body.classList.remove('na-workspace-student','na-workspace-specialist');const b=document.getElementById('na-workspace-status-banner');if(b)b.style.display='none';}
         }
 
         function switchScreen(screenId) {
@@ -4924,24 +4892,5 @@ pt>
             });
         });
     </script>
-    <div id="na-role-preview-modal" class="fixed inset-0 z-[9998] items-center justify-center bg-slate-950/70 backdrop-blur-sm p-4" role="dialog" aria-modal="true" aria-labelledby="na-role-preview-title">
-        <div class="w-full max-w-md rounded-3xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
-            <div class="flex items-center justify-between gap-3">
-                <div><p class="text-[10px] font-bold text-brand-600">NutriAssist</p><h2 id="na-role-preview-title" class="text-lg font-black text-slate-900 dark:text-white">معاينة واجهات الاشتراك</h2></div>
-                <button type="button" onclick="closeRolePreviewModal()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-darkbg-800" aria-label="إغلاق">×</button>
-            </div>
-            <p class="text-xs leading-6 text-slate-500 dark:text-slate-400">هذه خيارات معاينة قديمة. حساب المطور يستخدم الآن مفاتيح الدخول الفعلية من إعدادات الحساب.</p>
-            <button type="button" onclick="setRolePreview('student')" class="w-full text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">
-                <span class="block text-sm font-black text-slate-900 dark:text-white">واجهة الطالب</span>
-                <span class="block text-[11px] mt-1 text-slate-500">التعلم، المعادلات، الأغذية والبدائل دون سجل المرضى.</span>
-            </button>
-            <button type="button" onclick="setRolePreview('specialist')" class="w-full text-right p-4 rounded-2xl border border-slate-200 dark:border-slate-700 hover:border-brand-500 transition">
-                <span class="block text-sm font-black text-slate-900 dark:text-white">واجهة الأخصائي</span>
-                <span class="block text-[11px] mt-1 text-slate-500">كامل أقسام التقييم السريري والمرضى والتقارير.</span>
-            </button>
-            <button type="button" onclick="clearRolePreview()" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-xs font-bold">إلغاء المعاينة والعودة لواجهتي</button>
-        </div>
-    </div>
-
 </body>
 </html>
