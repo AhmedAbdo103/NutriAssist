@@ -21,8 +21,6 @@
     <!-- Lucide Icons -->
     <script defer src="lucide.js"></script>
 
-pt>
-
     <style>
         html,body{font-family:'NutriCairo',Tahoma,Arial,sans-serif!important}
         .na-equation-picker{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden}
@@ -364,7 +362,8 @@ pt>
 @media(prefers-reduced-motion:reduce){#hero-greeting-card.na-greeting-enter{animation:none}}
 </style>
 </head>
-<div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div><body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
+<body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
+<div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
 
 
     <div id="activation-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-brand-50/60 to-slate-200 dark:from-darkbg-950 dark:via-brand-950/35 dark:to-darkbg-900">
@@ -1472,7 +1471,7 @@ pt>
                         <div><label class="block text-xs font-bold mb-1">الغذاء أو المشروب</label><select id="interaction-food" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="vitk">الخضروات الورقية الغنية بفيتامين K</option><option value="calcium">الحليب ومكملات الكالسيوم</option><option value="grapefruit">الجريب فروت</option><option value="tyramine">الأطعمة المعتقة/عالية التيرامين</option><option value="potassium">بدائل الملح المحتوية على البوتاسيوم</option><option value="tea">الشاي والقهوة</option><option value="fiber">الألياف/النخالة بكميات كبيرة</option></select></div>
                     </div>
                     <button type="button" onclick="checkFoodDrugInteraction()" class="px-4 py-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">فحص التداخل</button>
-                    <div id="interaction-result" class="hidden rounded-xl p-3 text-xs leading-7 border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20"></div>
+                    <div id="interaction-result" role="status" aria-live="polite" class="hidden rounded-xl p-3 text-xs leading-7 border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20"></div>
                 </div>
                 </div>
             </section>
@@ -3979,20 +3978,28 @@ pt>
                 const category=FOOD_CATEGORIES.find(c=>c.id===item.category);
                 const complete=Number.isFinite(item.cal)&&[item.p,item.c,item.f].every(Number.isFinite);
                 const shown=value=>Number.isFinite(value)?value:'غير متوفر';
+                const safeId=escapeReportHtml(item.id);
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
-                        <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${item.title}</h4><span class="text-[11px] text-slate-500">${item.portion}</span></div>
+                        <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.portion)}</span></div>
                         <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
                         <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${item.notes||''}</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(item.notes||'')}</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
-                        <input id="food-qty-${item.id}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" class="w-20 p-2 rounded-lg bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-center text-xs font-black">
-                        <button type="button" ${complete?'':'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} onclick="addFoodDirectlyToLunch('${item.id}', document.getElementById('food-qty-${item.id}').value)" class="flex-1 py-2 rounded-xl ${complete?'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400':'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete?'+ إضافة للوجبة':'أكمل القيم أولاً'}</button>
+                        <input data-food-qty="${safeId}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" class="w-20 p-2 rounded-lg bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-center text-xs font-black">
+                        <button type="button" data-food-add="${safeId}" ${complete?'':'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} class="flex-1 py-2 rounded-xl ${complete?'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400':'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete?'+ إضافة للوجبة':'أكمل القيم أولاً'}</button>
                     </div>
                 </div>`;
             }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
+            cards.querySelectorAll('[data-food-add]').forEach(button => {
+                button.addEventListener('click', () => {
+                    const foodId=button.dataset.foodAdd;
+                    const quantity=cards.querySelector('[data-food-qty="'+CSS.escape(foodId)+'"]')?.value;
+                    addFoodDirectlyToLunch(foodId,quantity);
+                });
+            });
             if(window.lucide) lucide.createIcons();
         }
         function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
