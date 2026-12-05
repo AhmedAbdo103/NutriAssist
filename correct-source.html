@@ -548,6 +548,21 @@
         }
     </style>
 
+
+<style id="na-native-select-redesign">
+.na-native-select-source{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;clip-path:inset(50%)!important}
+.na-select-shell{position:relative;width:100%;min-width:0}
+.na-select-trigger{width:100%;min-height:46px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px 13px;border:1px solid var(--na-line,#dce6e8);border-radius:14px;background:var(--na-surface,#fff);color:var(--na-ink,#17343b);font:inherit;font-size:12px;font-weight:800;text-align:right;box-shadow:0 3px 12px rgba(20,52,60,.035);transition:border-color .18s,box-shadow .18s}
+.na-select-trigger:focus-visible{outline:3px solid rgba(16,185,129,.22);border-color:#10a37f}
+.na-select-menu{position:absolute;z-index:80;top:calc(100% + 7px);inset-inline:0;max-height:260px;overflow:auto;padding:6px;border:1px solid var(--na-line,#dce6e8);border-radius:16px;background:var(--na-surface,#fff);box-shadow:0 18px 42px rgba(10,35,40,.18);display:none}
+.na-select-shell.open .na-select-menu{display:block;animation:naSelectIn .16s ease-out}
+.na-select-option{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:11px 10px;border:0;border-radius:10px;background:transparent;color:var(--na-ink,#17343b);font:inherit;font-size:12px;font-weight:700;text-align:right}
+.na-select-option:hover,.na-select-option[aria-selected="true"]{background:rgba(16,163,127,.10);color:#087f6a}
+.dark .na-select-trigger,.dark .na-select-menu{background:#12242a;color:#e7f0f1;border-color:#294047}
+.dark .na-select-option{color:#e7f0f1}
+@keyframes naSelectIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){.na-select-menu{animation:none!important}}
+</style>
     <style id="na-redesign-v1">
       :root{--na-ink:#17343b;--na-muted:#647780;--na-line:#e3eaec;--na-surface:#fff;--na-shadow:0 10px 30px rgba(20,52,60,.06)}
       html.dark{--na-ink:#e7f0f1;--na-muted:#9aadb2;--na-line:#263c42;--na-surface:#12242a;--na-shadow:0 12px 34px rgba(0,0,0,.18)}
@@ -2752,6 +2767,7 @@
             renderNormalsTable();
             renderFoodDatabaseScreen();
             renderFoodExchangeDatabase();
+            initNutriCustomSelects();
             generatePESStatement();
             renderSimCase();
             loadADIMENote();
@@ -3904,6 +3920,21 @@
             'iron|tea': 'الشاي والقهوة قد يقللان امتصاص الحديد غير الهيمي. يفضل الفصل قرابة ساعتين عن جرعة الحديد والوجبات الغنية به.',
             'levothyroxine|fiber': 'قد تؤثر كميات الألياف الكبيرة وتغيرها المفاجئ في امتصاص ليفوثيروكسين؛ حافظ على نمط ثابت وراجع الطبيب عند تغيير النظام.'
         };
+        function initNutriCustomSelects(){
+            ['new-food-category','interaction-drug','interaction-food'].forEach(id=>{
+                const select=document.getElementById(id);if(!select||select.dataset.naEnhanced==='1')return;
+                const shell=document.createElement('div');shell.className='na-select-shell';
+                const trigger=document.createElement('button');trigger.type='button';trigger.className='na-select-trigger';trigger.setAttribute('aria-haspopup','listbox');trigger.setAttribute('aria-expanded','false');
+                const label=document.createElement('span');const chevron=document.createElement('span');chevron.textContent='⌄';chevron.setAttribute('aria-hidden','true');trigger.append(label,chevron);
+                const menu=document.createElement('div');menu.className='na-select-menu';menu.setAttribute('role','listbox');
+                const sync=()=>{const option=select.options[select.selectedIndex];label.textContent=option?option.textContent:'اختر';menu.querySelectorAll('[role="option"]').forEach((b,i)=>{const selected=select.options[i]===option;b.setAttribute('aria-selected',String(selected));b.innerHTML='';const t=document.createElement('span');t.textContent=select.options[i].textContent;b.appendChild(t);if(selected){const tick=document.createElement('span');tick.textContent='✓';b.appendChild(tick);}});};
+                Array.from(select.options).forEach((option,index)=>{const item=document.createElement('button');item.type='button';item.className='na-select-option';item.setAttribute('role','option');item.setAttribute('aria-selected',String(index===select.selectedIndex));item.textContent=option.textContent;item.addEventListener('click',()=>{select.selectedIndex=index;select.dispatchEvent(new Event('change',{bubbles:true}));sync();shell.classList.remove('open');trigger.setAttribute('aria-expanded','false');});menu.appendChild(item);});
+                trigger.addEventListener('click',()=>{const open=!shell.classList.contains('open');document.querySelectorAll('.na-select-shell.open').forEach(x=>{x.classList.remove('open');x.querySelector('.na-select-trigger')?.setAttribute('aria-expanded','false');});shell.classList.toggle('open',open);trigger.setAttribute('aria-expanded',String(open));});
+                select.classList.add('na-native-select-source');select.dataset.naEnhanced='1';select.parentNode.insertBefore(shell,select);shell.append(trigger,menu);shell.appendChild(select);select.addEventListener('change',sync);sync();
+            });
+            if(!document.documentElement.dataset.naSelectOutside){document.addEventListener('click',e=>{if(!e.target.closest('.na-select-shell'))document.querySelectorAll('.na-select-shell.open').forEach(x=>{x.classList.remove('open');x.querySelector('.na-select-trigger')?.setAttribute('aria-expanded','false');});});document.documentElement.dataset.naSelectOutside='1';}
+        }
+
         function checkFoodDrugInteraction() {
             const drug=document.getElementById('interaction-drug').value, food=document.getElementById('interaction-food').value;
             const out=document.getElementById('interaction-result'), result=FOOD_DRUG_INTERACTIONS[drug+'|'+food];
