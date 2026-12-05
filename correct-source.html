@@ -502,7 +502,8 @@ pt>
         body.na-preview-student #patients-grid,
         body.na-preview-student #patient-search,
         body.na-preview-student #btn-new-consultation,body.na-preview-student #btn-new-consultation-card,body.na-preview-student #kpi-patients{display:none!important}
-        body.na-preview-student #screen-profile{display:none!important}
+        body.na-preview-student #screen-profile,
+        body.na-preview-student #screen-wizard{display:none!important}
         body.na-preview-student #print-area{display:none!important}
         #na-role-preview-modal{display:none}
         #na-role-preview-modal.open{display:flex}
@@ -2918,6 +2919,7 @@ pt>
             const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7'];
 
             const spawnConfetti = (count) => {
+                if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
                 for (let i = 0; i < count; i++) {
                     const piece = document.createElement('span');
                     piece.className = 'confetti-piece';
@@ -3058,8 +3060,9 @@ pt>
 
         const DEVELOPER_ACCOUNT_KEY = 'nutriassist_verified_developer_v1';
         const WORKSPACE_MODE_KEY = 'nutriassist_workspace_mode_v1';
+        let verifiedDeveloperSession = false;
         function isVerifiedDeveloperAccount() {
-            return localStorage.getItem(DEVELOPER_ACCOUNT_KEY) === '1' && localStorage.getItem(LICENSE_STATE_KEY) === 'activated';
+            return verifiedDeveloperSession === true && localStorage.getItem(LICENSE_STATE_KEY) === 'activated';
         }
         function syncDeveloperWorkspaceButtons() {
             const mode=localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist';
@@ -3088,6 +3091,7 @@ pt>
         }
         function restoreVerifiedDeveloperWorkspace(payload) {
             const developer=!!(payload&&payload.accountType==='developer');
+            verifiedDeveloperSession = developer;
             if(developer)localStorage.setItem(DEVELOPER_ACCOUNT_KEY,'1');
             else {localStorage.removeItem(DEVELOPER_ACCOUNT_KEY);localStorage.removeItem(WORKSPACE_MODE_KEY);}
             if(developer)applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
@@ -3125,8 +3129,8 @@ pt>
         }
 
         function switchScreen(screenId) {
-            if(isVerifiedDeveloperAccount() && localStorage.getItem(WORKSPACE_MODE_KEY)==='student' && screenId==='profile'){
-                showToast('سجل المرضى متاح في مساحة الأخصائي فقط.','warning');
+            if(isVerifiedDeveloperAccount() && localStorage.getItem(WORKSPACE_MODE_KEY)==='student' && ['wizard','profile','adime'].includes(screenId)){
+                showToast('التقييم السريري وسجل المرضى والتوثيق متاحة في مساحة الأخصائي فقط.','warning');
                 screenId='home';
             }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
