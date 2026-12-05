@@ -4221,9 +4221,14 @@ pt>
             return new TextDecoder().decode(bytes);
         }
         function buildNutriAssistBackup() {
-            const adime={};Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')).forEach(k=>adime[k]=localStorage.getItem(k));
+            const adime={},intake={};
+            Object.keys(localStorage).forEach(key=>{
+                if(key.startsWith('nutriassist_adime_'))adime[key]=localStorage.getItem(key);
+                if(key.startsWith('nutriassist_intake_'))intake[key]=localStorage.getItem(key);
+            });
             return {app:'NutriAssist',format:'nutriassist-backup',version:1,createdAt:new Date().toISOString(),
-                patients:clinicDB,foods:foodsDB,profile:userProfile,adime,
+                patients:clinicDB,foods:foodsDB,profile:userProfile,adime,intake,
+                hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0),
                 theme:localStorage.getItem(THEME_KEY)||'light',accent:localStorage.getItem(ACCENT_KEY)||'emerald'};
         }
         async function saveAutomaticBackup() {
@@ -4244,10 +4249,15 @@ pt>
                 if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||backup.version!==1||!backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods))throw Error('النسخة الداخلية غير صالحة');
                 openConfirmDialog('استعادة النسخة الداخلية','ستُستبدل السجلات وقاعدة الأغذية الحالية بالنسخة الداخلية المحفوظة. هل تريد المتابعة؟',async()=>{
                     clinicDB=backup.patients;foodsDB=backup.foods;
+                    Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')||k.startsWith('nutriassist_intake_')).forEach(k=>localStorage.removeItem(k));
                     if(backup.adime&&typeof backup.adime==='object')Object.entries(backup.adime).forEach(([k,v])=>{if(k.startsWith('nutriassist_adime_')&&typeof v==='string')localStorage.setItem(k,v);});
+                    if(backup.intake&&typeof backup.intake==='object')Object.entries(backup.intake).forEach(([k,v])=>{if(k.startsWith('nutriassist_intake_')&&typeof v==='string')localStorage.setItem(k,v);});
                     if(backup.profile&&typeof backup.profile==='object')userProfile=backup.profile;
                     localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
                     if(userProfile)localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+                    if(backup.theme==='dark'||backup.theme==='light')localStorage.setItem(THEME_KEY,backup.theme);
+                    if(['emerald','blue','teal','indigo'].includes(backup.accent))localStorage.setItem(ACCENT_KEY,backup.accent);
+                    if([-1,0,1].includes(Number(backup.hijriDayOffset)))localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(Number(backup.hijriDayOffset)));
                     await saveAutomaticBackup();showToast('تمت استعادة النسخة الداخلية','success');setTimeout(()=>window.location.reload(),700);
                 });
             }catch(error){showToast(error.message||'تعذرت استعادة النسخة الداخلية');}
@@ -4273,13 +4283,16 @@ pt>
                     !backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods)) throw new Error('ملف النسخة الاحتياطية غير صالح أو غير مدعوم');
                 openConfirmDialog('استعادة النسخة الاحتياطية','ستُستبدل سجلات المرضى وقاعدة الأغذية الحالية بمحتويات النسخة الاحتياطية. هل تريد المتابعة؟',async()=>{
                     clinicDB=backup.patients; foodsDB=backup.foods;
+                    Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')||k.startsWith('nutriassist_intake_')).forEach(k=>localStorage.removeItem(k));
                     if(backup.adime&&typeof backup.adime==='object')Object.entries(backup.adime).forEach(([k,v])=>{if(k.startsWith('nutriassist_adime_')&&typeof v==='string')localStorage.setItem(k,v);});
+                    if(backup.intake&&typeof backup.intake==='object')Object.entries(backup.intake).forEach(([k,v])=>{if(k.startsWith('nutriassist_intake_')&&typeof v==='string')localStorage.setItem(k,v);});
                     if(backup.profile&&typeof backup.profile==='object') userProfile=backup.profile;
                     localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
                     localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
                     if(userProfile) localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
                     if(backup.theme==='dark'||backup.theme==='light') localStorage.setItem(THEME_KEY,backup.theme);
                     if(['emerald','blue','teal','indigo'].includes(backup.accent)) localStorage.setItem(ACCENT_KEY,backup.accent);
+                    if([-1,0,1].includes(Number(backup.hijriDayOffset)))localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(Number(backup.hijriDayOffset)));
                     await saveAutomaticBackup(); showToast('تمت استعادة النسخة الاحتياطية','success');
                     setTimeout(()=>window.location.reload(),700);
                 });
