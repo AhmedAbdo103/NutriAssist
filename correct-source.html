@@ -305,6 +305,12 @@ pt>
 .na-exchange-row b{font-size:10px;color:#61734e;white-space:nowrap}.dark .na-exchange-row b{color:#c3d5a8}
 .na-exchange-label{font-weight:900;font-size:10px;background:#e9eddf;border:0}.dark .na-exchange-label{background:#2b4130}
 @media print{.na-print-report{font-family:Cairo,Arial,sans-serif;color:#17251d;font-size:11px;line-height:1.7}.na-print-report .na-report-cover{border:2px solid #31552d;border-radius:20px;padding:20px 22px;margin-bottom:18px;background:linear-gradient(135deg,#f7f8ef,#edf3e5);position:relative}.na-print-report .na-report-brand{font-size:12px;color:#58734b;font-weight:900;letter-spacing:.2px}.na-print-report h1{font-size:24px;color:#243d24;margin:10px 0 12px;font-weight:900}.na-print-report h2{font-size:16px;color:#31552d;border-bottom:2px solid #dce5d1;padding-bottom:7px;margin:18px 0 8px}.na-print-report p{margin:4px 0}.na-print-report table{width:100%;border-collapse:separate;border-spacing:0;margin:10px 0 18px;border:1px solid #d6dece;border-radius:10px;overflow:hidden}.na-print-report th{background:#e9efdf;color:#263b24;font-weight:900}.na-print-report td,.na-print-report th{border-bottom:1px solid #d6dece;border-left:1px solid #d6dece;padding:7px 6px;text-align:center;font-size:9.5px;vertical-align:middle}.na-print-report tr:last-child td{border-bottom:0}.na-print-report .na-report-sign{margin-top:28px;border-top:1px solid #b7c5aa;padding-top:12px;text-align:center;font-weight:900;color:#31552d}.na-print-report .na-report-footer{font-size:9px;color:#66745e;margin-top:14px;padding:8px 10px;background:#f5f7f0;border-radius:8px}.na-print-patient{break-after:page;page-break-after:always}@page{size:A4;margin:13mm}}
+.na-food-tab{min-height:42px;padding:9px 8px;border-radius:13px;font-size:11px;font-weight:900;color:#64748b;transition:background .18s,color .18s,box-shadow .18s}
+.dark .na-food-tab{color:#a8b5c7}
+.na-food-tab.is-active{background:#fff;color:rgb(var(--brand-700));box-shadow:0 2px 8px rgba(15,23,42,.08)}
+.dark .na-food-tab.is-active{background:#263548;color:#6ee7b7}
+.na-food-tab:focus-visible{outline:3px solid rgb(var(--brand-500)/.25);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.na-food-tab{transition:none}}
 </style>
 <style id="na-native-picker-v2">
 /* NutriAssist native-select replacement: consistent Android/iOS/desktop picker */
@@ -1398,6 +1404,12 @@ pt>
 
             <!-- الشاشة 4: الغذاء والبدائل -->
             <section id="screen-foods" class="app-screen hidden screen-enter space-y-4">
+                <div id="foods-workspace-tabs" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700">
+                    <button type="button" data-food-tab="database" aria-pressed="true" onclick="setFoodWorkspaceTab('database')" class="na-food-tab is-active">قاعدة الأغذية</button>
+                    <button type="button" data-food-tab="exchanges" aria-pressed="false" onclick="setFoodWorkspaceTab('exchanges')" class="na-food-tab">البدائل</button>
+                    <button type="button" data-food-tab="interactions" aria-pressed="false" onclick="setFoodWorkspaceTab('interactions')" class="na-food-tab">التداخلات</button>
+                </div>
+                <div id="food-panel-database" data-food-panel="database" class="space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-3">
                     <h2 class="text-base font-black text-slate-900 dark:text-white">إضافة أكلة جديدة بسعراتها</h2>
                     <form onsubmit="handleAddCustomFoodToDB(event)" class="grid grid-cols-2 sm:grid-cols-6 gap-2.5">
@@ -1443,6 +1455,8 @@ pt>
                     <div id="food-category-tabs" class="flex flex-wrap gap-2"></div>
                     <div id="food-db-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
+                </div>
+                <div id="food-panel-exchanges" data-food-panel="exchanges" class="space-y-4 hidden">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <div><h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة البدائل الغذائية</h3>
@@ -1451,6 +1465,9 @@ pt>
                     </div>
                     <div id="food-exchange-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
                     <p class="text-[10px] text-slate-500 bg-slate-50 dark:bg-darkbg-800 rounded-xl p-3">قيم البدائل تقديرية للحصة القياسية؛ قد تختلف الأصناف والوصفات المحلية، ويجب وزن الحصة ومراجعة بياناتها عند التخطيط السريري.</p>
+                </div>
+                </div>
+                <div id="food-panel-interactions" data-food-panel="interactions" class="space-y-4 hidden">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-amber-500/30 space-y-3">
                     <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة. النتيجة تعتمد على المادة الفعالة والجرعة ووظائف الأعضاء؛ عدم ظهور نتيجة لا يعني عدم وجود تداخل.</p></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
@@ -3983,6 +4000,16 @@ pt>
             if(window.lucide) lucide.createIcons();
         }
         function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
+        function setFoodWorkspaceTab(tab) {
+            const allowed=['database','exchanges','interactions'];
+            if(!allowed.includes(tab))return;
+            document.querySelectorAll('[data-food-panel]').forEach(panel=>panel.classList.toggle('hidden',panel.dataset.foodPanel!==tab));
+            document.querySelectorAll('[data-food-tab]').forEach(button=>{
+                const active=button.dataset.foodTab===tab;
+                button.setAttribute('aria-pressed',String(active));
+                button.classList.toggle('is-active',active);
+            });
+        }
 
         function addFoodDirectlyToLunch(foodId, quantity = 1) {
             const item = foodsDB.find(f => f.id === foodId);
