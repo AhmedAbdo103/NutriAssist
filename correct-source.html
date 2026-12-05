@@ -3328,6 +3328,7 @@ pt>
                     if (ageYears <= 60) return isMale ? (11.472 * weight + 873.1) : (8.126 * weight + 845.6);
                     return isMale ? (11.711 * weight + 587.7) : (9.082 * weight + 658.5);
                 case 'owen':
+                    if (ageYears < 18 || (isMale && ageYears > 82) || (!isMale && ageYears > 65)) throw new Error('معادلة Owen دُرست للرجال 18–82 سنة والنساء 18–65 سنة؛ اختر معادلة مناسبة للعمر.');
                     return isMale ? (879 + 10.2 * weight) : (795 + 7.18 * weight);
                 case 'kcal_25': return weight * 25;
                 case 'kcal_30': return weight * 30;
@@ -3337,6 +3338,7 @@ pt>
                     if (!Number.isFinite(options.tbsa) || options.tbsa <= 0 || options.tbsa > 100) throw new Error('أدخل نسبة مساحة الحروق TBSA بين 0 و100 قبل الحساب.');
                     return (25 * weight) + (40 * options.tbsa);
                 case 'ireton':
+                    if (ageYears < 18) throw new Error('معادلة Ireton–Jones مخصصة للبالغين في العناية الحرجة، ولا تُستخدم للأطفال.');
                     if (options.iretonMode === 'spont') {
                         return 629 - (11 * ageYears) + (25 * weight) - (bmi > 27 ? 609 : 0);
                     }
