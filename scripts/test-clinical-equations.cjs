@@ -75,6 +75,7 @@ assert(source.includes("(bmi > 27 ? 609 : 0)"), "Ireton-Jones spontaneous BMI th
 assert(source.includes("(options.burn ? 840 : 0)"), "Ireton-Jones burn coefficient must be 840");
 assert(source.includes("معادلة Owen دُرست للرجال 18–82 سنة والنساء 18–65 سنة"), "Owen age ranges must be enforced");
 assert(source.includes("معادلة Ireton–Jones مخصصة للبالغين"), "Ireton-Jones must be adult-only");
+assert(source.includes("const safeCompareKeys = compareKeys.filter") && source.includes("ageYears > 78"), "Comparison list must respect equation age limits");
 assert(!source.includes("f-ireton-obese"), "Manual obesity checkbox must not override the published BMI criterion");
 assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not remain");
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
