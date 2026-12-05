@@ -508,6 +508,14 @@
                     </div>
                 </div>
 
+
+                <div id="na-onboarding-developer-mode" class="hidden rounded-2xl border border-brand-500/30 bg-brand-500/5 p-3 space-y-2">
+                    <div class="flex items-center justify-between"><div><p class="text-xs font-black text-brand-700 dark:text-brand-300">حساب المطور</p><p class="text-[10px] text-slate-500">اختر مساحة العمل التي تريد الدخول بها. يمكنك التبديل لاحقاً من تعديل الاسم.</p></div><i data-lucide="shield-check" class="w-5 h-5 text-brand-600"></i></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button type="button" id="na-onboard-mode-student" onclick="selectOnboardingDeveloperMode('student')" class="na-mode-choice"><span class="na-mode-dot"></span><span>دخول كطالب</span></button>
+                        <button type="button" id="na-onboard-mode-specialist" onclick="selectOnboardingDeveloperMode('specialist')" class="na-mode-choice"><span class="na-mode-dot"></span><span>دخول كأخصائي</span></button>
+                    </div>
+                </div>
                 <button type="submit" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
                     <span>دخول التطبيق</span>
                     <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -2696,6 +2704,20 @@
             });
         }
 
+        let onboardingDeveloperMode = 'specialist';
+        function selectOnboardingDeveloperMode(mode){
+            if(!isVerifiedDeveloperAccount() || !['student','specialist'].includes(mode))return;
+            onboardingDeveloperMode=mode;
+            ['student','specialist'].forEach(role=>{const b=document.getElementById('na-onboard-mode-'+role);if(b)b.setAttribute('aria-pressed',String(role===mode));});
+        }
+        function syncOnboardingDeveloperMode(){
+            const panel=document.getElementById('na-onboarding-developer-mode');
+            if(!panel)return;
+            const developer=isVerifiedDeveloperAccount();
+            panel.classList.toggle('hidden',!developer);
+            if(developer){onboardingDeveloperMode=localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist';selectOnboardingDeveloperMode(onboardingDeveloperMode);}
+        }
+
         function handleOnboardingSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('ob-name').value.trim();
@@ -2703,8 +2725,9 @@
             if (!obGender) { showToast('أدخل الجنس', 'success'); return; }
             const dob = getDobFromPrefix('ob');
             if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
-            if (userProfile && userProfile.name) { enterMainApp(); return; }
+            if (userProfile && userProfile.name) { if(isVerifiedDeveloperAccount())localStorage.setItem(WORKSPACE_MODE_KEY,onboardingDeveloperMode); enterMainApp(); return; }
             userProfile = { name, gender: obGender, dob, accent: currentAccent };
+            if(isVerifiedDeveloperAccount())localStorage.setItem(WORKSPACE_MODE_KEY,onboardingDeveloperMode);
             localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
             enterMainApp();
         }
@@ -2716,6 +2739,7 @@
 
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
+            syncOnboardingDeveloperMode();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
@@ -4446,8 +4470,12 @@
             localStorage.setItem(intakeStorageKey(),JSON.stringify(data));const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم الحفظ على هذا الجهاز';showToast('تم حفظ استبيان استقبال المريض','success');
         }
         function clearIntakeQuestionnaire(){
-            if(!confirm('هل تريد مسح إجابات الاستبيان لهذه الحالة؟'))return;
-            localStorage.removeItem(intakeStorageKey());document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>el.value='');const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم مسح الإجابات';
+            openConfirmDialog('مسح إجابات الاستبيان','سيتم حذف إجابات الاستبيان لهذه الحالة من هذا الجهاز. لا يمكن التراجع عن هذه الخطوة.',()=>{
+                localStorage.removeItem(intakeStorageKey());
+                document.querySelectorAll('#na-intake-questionnaire-fields [data-intake-question]').forEach(el=>{if(el.tagName==='SELECT')el.selectedIndex=0;else el.value='';});
+                const status=document.getElementById('na-intake-save-status');if(status)status.textContent='تم مسح الإجابات';
+                showToast('تم مسح إجابات الاستبيان','success');
+            });
         }
 
         function getADIMEStorageKey() { return 'nutriassist_adime_' + String(consult.patientId || 'general'); }
