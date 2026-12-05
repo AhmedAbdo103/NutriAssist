@@ -39,7 +39,7 @@ assert.throws(() => calc("curreri", "male", 70, 175, 60, { tbsa: 20 }), /16–59
 assert.throws(() => calc("curreri", "male", 70, 175, 30, { tbsa: 0 }), /TBSA/);
 
 // Ensure the exchange table's previously missing fat exchange is no longer null.
-const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\\[[\\s\\S]*?\\]);\\s*function renderFoodExchangeDatabase/);
+const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\[[\s\S]*?\]);\s*function renderFoodExchangeDatabase/);
 assert(exchangeMatch, "Could not locate FOOD_EXCHANGE_DB");
 const exchanges = JSON.parse(exchangeMatch[1]);
 const fatExchange = exchanges.find(item => item.id === "fats");
