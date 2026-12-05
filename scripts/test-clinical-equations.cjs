@@ -25,6 +25,9 @@ near(calc("harris_rev", "female", 60, 165, 30), 1383.683, "Harris-Benedict revis
 near(calc("who_fao", "male", 70, 175, 25), 1750, "WHO/FAO/UNU male 18-30");
 near(calc("who_fao", "female", 60, 165, 25), 1378, "WHO/FAO/UNU female 18-30");
 near(calc("schofield", "male", 70, 175, 25), 1746.19, "Schofield male 18-30");
+near(calc("schofield", "male", 12, 90, 2), 683.744, "Schofield male under 3");
+near(calc("schofield", "female", 20, 110, 5), 892.2, "Schofield female 3-10");
+near(calc("schofield", "male", 50, 165, 15), 1542.5, "Schofield male 10-18");
 near(calc("schofield", "female", 60, 165, 45), 1333.16, "Schofield female 30-60");
 near(calc("schofield", "male", 70, 175, 65), 1407.47, "Schofield male over 60");
 near(calc("owen", "male", 70, 175, 30), 1593, "Owen male");
@@ -72,4 +75,4 @@ assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not 
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
 assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
 
-console.log("NutriAssist checks passed: 15 equation spot checks + guard checks + food exchange + offline/picker/role integrity.");
+console.log("NutriAssist checks passed: 18 equation spot checks + guard checks + food exchange + offline/picker/role integrity.");
