@@ -3310,7 +3310,7 @@ pt>
                     if (ageYears < 10) return isMale ? (22.7 * weight + 495) : (22.5 * weight + 499);
                     if (ageYears < 18) return isMale ? (17.5 * weight + 651) : (12.2 * weight + 746);
                     if (ageYears < 30) return isMale ? (15.3 * weight + 679) : (14.7 * weight + 496);
-                    if (ageYears < 60) return isMale ? (11.6 * weight + 879) : (8.7 * weight + 829);
+                    if (ageYears <= 60) return isMale ? (11.6 * weight + 879) : (8.7 * weight + 829);
                     return isMale ? (13.5 * weight + 487) : (10.5 * weight + 596);
                 case 'schofield': {
                     const hM = height / 100;
@@ -3318,7 +3318,7 @@ pt>
                     if (ageYears < 10) return isMale ? (19.59 * weight + 130.3 * hM + 414.9) : (16.969 * weight + 161.8 * hM + 371.2);
                     if (ageYears < 18) return isMale ? (16.25 * weight + 137.2 * hM + 515.5) : (8.365 * weight + 465 * hM + 200);
                     if (ageYears < 30) return isMale ? (15.057 * weight + 692.2) : (14.818 * weight + 486.6);
-                    if (ageYears < 60) return isMale ? (11.472 * weight + 873.1) : (8.126 * weight + 845.6);
+                    if (ageYears <= 60) return isMale ? (11.472 * weight + 873.1) : (8.126 * weight + 845.6);
                     return isMale ? (11.711 * weight + 587.7) : (9.082 * weight + 658.5);
                 }
                 case 'owen':
@@ -3985,7 +3985,7 @@ pt>
             if (!item) return;
             const qty = Number(quantity);
             if (!Number.isFinite(qty) || qty < 0.25 || qty > 20) { showToast('أدخل عدد حصص بين 0.25 و20.','error'); return; }
-            if (![item.cal,item.p,item.c,item.f].every(v => Number.isFinite(Number(v)))) { showToast('لا يمكن إضافة هذا الصنف إلى حساب الوجبة قبل استكمال السعرات والماكروز.','warning'); return; }
+            if (![item.cal,item.p,item.c,item.f].every(v => Number.isFinite(v))) { showToast('لا يمكن إضافة هذا الصنف إلى حساب الوجبة قبل استكمال السعرات والماكروز.','warning'); return; }
             const round = n => Math.round((Number(n) * qty) * 10) / 10;
             consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${item.portion})`, cal: round(item.cal), p: round(item.p), c: round(item.c), f: round(item.f) });
             renderMealsList();
