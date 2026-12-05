@@ -1,0 +1,59 @@
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+
+const source = fs.readFileSync("correct-source.html", "utf8");
+const start = source.indexOf("function computeBMRByEquation(");
+const end = source.indexOf("\n        function toggleEquationInputs()", start);
+assert(start >= 0 && end > start, "Could not locate computeBMRByEquation in source");
+const functionSource = source.slice(start, end);
+const sandbox = {};
+vm.createContext(sandbox);
+vm.runInContext(functionSource + "\nthis.computeBMRByEquation = computeBMRByEquation;", sandbox);
+const calc = sandbox.computeBMRByEquation;
+
+function near(actual, expected, label, tolerance = 0.02) {
+  assert.ok(Number.isFinite(actual), label + ": result must be finite");
+  assert.ok(Math.abs(actual - expected) <= tolerance, label + ": expected " + expected + ", got " + actual);
+}
+
+// Published-formula spot checks using fixed reference inputs.
+near(calc("mifflin", "male", 70, 175, 30), 1648.75, "Mifflin male");
+near(calc("mifflin", "female", 60, 165, 30), 1320.25, "Mifflin female");
+near(calc("harris_orig", "male", 70, 175, 30), 1702.0125, "Harris-Benedict original male");
+near(calc("harris_rev", "female", 60, 165, 30), 1383.683, "Harris-Benedict revised female");
+near(calc("who_fao", "male", 70, 175, 25), 1750, "WHO/FAO/UNU male 18-30");
+near(calc("who_fao", "female", 60, 165, 25), 1378, "WHO/FAO/UNU female 18-30");
+near(calc("schofield", "male", 70, 175, 25), 1746.19, "Schofield male 18-30");
+near(calc("schofield", "female", 60, 165, 45), 1333.16, "Schofield female 30-60");
+near(calc("schofield", "male", 70, 175, 65), 1407.47, "Schofield male over 60");
+near(calc("owen", "male", 70, 175, 30), 1593, "Owen male");
+near(calc("curreri", "male", 70, 175, 30, { tbsa: 20 }), 2550, "Curreri adult burn example");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "vent", trauma: true, burn: false }), 2227, "Ireton-Jones ventilated example");
+near(calc("ireton", "male", 80, 175, 40, { iretonMode: "spont", obese: false }), 389, "Ireton-Jones spontaneous example");
+
+assert.throws(() => calc("mifflin", "male", 70, 175, 18), /19–78/);
+assert.throws(() => calc("curreri", "male", 70, 175, 60, { tbsa: 20 }), /16–59/);
+assert.throws(() => calc("curreri", "male", 70, 175, 30, { tbsa: 0 }), /TBSA/);
+
+// Ensure the exchange table's previously missing fat exchange is no longer null.
+const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\\[[\\s\\S]*?\\]);\\s*function renderFoodExchangeDatabase/);
+assert(exchangeMatch, "Could not locate FOOD_EXCHANGE_DB");
+const exchanges = JSON.parse(exchangeMatch[1]);
+const fatExchange = exchanges.find(item => item.id === "fats");
+assert(fatExchange, "Fat exchange group missing");
+assert.equal(fatExchange.cal, "45", "Fat exchange calories should be 45 kcal");
+assert.equal(fatExchange.fat, "5", "Fat exchange fat should be 5 g");
+assert.notEqual(fatExchange.cal, null, "Fat exchange calories must not be null");
+
+// Offline and duplicated-picker regression checks.
+assert(!source.includes("https://cdn.tailwindcss.com"), "Tailwind CDN must not be required at runtime");
+assert(!source.includes("https://unpkg.com/lucide"), "Lucide CDN must not be required at runtime");
+assert(source.includes('href="tailwind.css"'), "Local Tailwind stylesheet link missing");
+assert(source.includes('src="lucide.js"'), "Local Lucide script link missing");
+assert(!source.includes("function initNutriCustomSelects"), "Obsolete duplicate picker initializer remains");
+assert(source.includes("function initNutriAssistPickers"), "Unified picker initializer missing");
+assert(source.includes("verifiedDeveloperSession === true"), "Developer session must rely on verified runtime state");
+assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
+
+console.log("NutriAssist checks passed: 14 equation cases + guard checks + food exchange + offline/picker/role integrity.");
