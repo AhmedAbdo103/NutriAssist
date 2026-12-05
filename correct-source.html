@@ -1568,8 +1568,8 @@ pt>
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
                     <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">NutriAssist</h2><p class="text-xs text-slate-300">منصة التغذية العلاجية والسريرية</p></div></div>
-                    <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت لتكون مرجعاً عملياً للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
-                    <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالمراجع</span></div></div>
+                    <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت كأداة عملية للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
+                    <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالنطاقات المخبرية</span></div></div>
                     <p class="text-[10px] text-amber-200 leading-6">الأداة مساعدة تعليمية ومهنية، ولا تستبدل التقييم السريري أو الحكم المهني. يجب مراجعة كل نتيجة وفق حالة المريض والمصدر العلمي المستخدم.</p>
                 </div>
 
@@ -1649,6 +1649,13 @@ pt>
                     </div>
                 </div>
 
+                <div class="space-y-1.5">
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" for="set-hijri-day-offset">مطابقة التاريخ الهجري مع إعلان اليمن</label>
+                    <select id="set-hijri-day-offset" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <option value="0">بدون تعديل</option><option value="-1">اليوم السابق (-1)</option><option value="1">اليوم التالي (+1)</option>
+                    </select>
+                    <p class="text-[10px] leading-5 text-slate-500">لأن التطبيق يعمل دون اتصال، لا يستطيع جلب إعلان رؤية الهلال الرسمي تلقائياً. عدّل اليوم هنا عند صدور الإعلان اليمني إذا اختلف عن التقويم الحسابي.</p>
+                </div>
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">لون الواجهة</label>
                     <div class="grid grid-cols-4 gap-2">
@@ -1722,6 +1729,7 @@ pt>
         const FOODS_KEY = 'nutriassist_pro_foods_v1';
         const THEME_KEY = 'nutriassist_theme_v1';
         const ACCENT_KEY = 'nutriassist_accent_v1';
+        const HIJRI_DAY_OFFSET_KEY = 'nutriassist_hijri_day_offset_v1';
         const LICENSE_STATE_KEY = 'nutriassist_license_state_v1';
         const LICENSE_CODE_KEY = 'nutriassist_license_code_v1';
         const LICENSE_VENDOR_PUBLIC_KEY = 'MFkwEwYHKoZIzj0CAQYIKoZIzj0DAQcDQgAE19/UB+l08/hyihQ8jbSPGEUyRKilt58OV485zDU511A7SHts9bOGEEI9ZHmTTdU5KvrYQpXwTINkJLZ4fPPORw==';
@@ -2801,12 +2809,18 @@ pt>
             spawnBurstParticles(originX, originY);
         }
 
+        function getHijriReferenceDate(now = new Date()) {
+            const stored = Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY) || 0);
+            const offset = [-1,0,1].includes(stored) ? stored : 0;
+            return new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
+        }
+
         function detectAutomaticOccasion(now) {
             let hijriMonth = 0, hijriDay = 0;
 
             const extractHijri = (locale) => {
                 try {
-                    const hijriReferenceDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); // تصحيح فرق اليوم وفق التقويم المحلي المعتمد مبدئياً
+                    const hijriReferenceDate = getHijriReferenceDate(now);
                     const parts = new Intl.DateTimeFormat(locale, { month: 'numeric', day: 'numeric' }).formatToParts(hijriReferenceDate);
                     const m = Number(parts.find(p => p.type === 'month')?.value || 0);
                     const d = Number(parts.find(p => p.type === 'day')?.value || 0);
@@ -2901,7 +2915,7 @@ pt>
             document.getElementById('header-user-badge').textContent = title;
 
             try {
-                const hijriReferenceDate = new Date(now.getFullYear(), now.getMonth(), now.getDate() - 1); // تصحيح تقديم التاريخ الهجري يوماً
+                const hijriReferenceDate = getHijriReferenceDate(now);
                 const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(hijriReferenceDate);
                 document.getElementById('hijri-date-display').textContent = arHijri;
             } catch (_) {}
@@ -3036,6 +3050,8 @@ pt>
             selectModalGender(modalGender);
             setDobValues('set', userProfile?.dob || '');
             selectAccentColor(userProfile?.accent || currentAccent);
+            const hijriOffset=document.getElementById('set-hijri-day-offset');
+            if(hijriOffset)hijriOffset.value=String(Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0));
             const developerBox=document.getElementById('na-developer-mode-box');
             if(developerBox) developerBox.classList.toggle('hidden',!isVerifiedDeveloperAccount());
             syncDeveloperWorkspaceButtons();
@@ -3063,6 +3079,9 @@ pt>
                 return;
             }
             const dob = getDobFromPrefix('set');
+            const hijriOffset = Number(document.getElementById('set-hijri-day-offset')?.value || 0);
+            if(![-1,0,1].includes(hijriOffset)){showToast('قيمة تعديل التاريخ الهجري غير صحيحة.','warning');return;}
+            localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(hijriOffset));
             userProfile = {
                 ...userProfile,
                 name: val, gender: modalGender,
@@ -4775,7 +4794,7 @@ pt>
 
         // Unified picker for long native select menus that render inconsistently in Android WebView.
         function initNutriAssistPickers() {
-            const ids = ['height-source','height-est-method','f-age-unit','f-equation','new-food-category','interaction-drug','interaction-food'];
+            const ids = ['height-source','height-est-method','f-age-unit','f-equation','new-food-category','interaction-drug','interaction-food','set-hijri-day-offset'];
             ids.forEach(id => {
                 const select = document.getElementById(id);
                 if (!select || select.dataset.naPickerReady === '1' || !select.options.length) return;
