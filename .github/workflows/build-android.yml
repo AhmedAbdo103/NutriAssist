@@ -360,6 +360,9 @@ jobs:
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
           done
 
+      - name: Run clinical calculation and offline integrity tests
+        run: node scripts/test-clinical-equations.cjs
+
       - name: Bundle offline UI assets
         run: |
           npm run build:css
