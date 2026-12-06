@@ -132,3 +132,8 @@ assert(source.includes("na-report-signature-image") && source.includes("userProf
 
 
 console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
+
+assert(source.includes("const MACRO_KCAL_PER_GRAM = Object.freeze({ p: 4, c: 4, f: 9 })"), "Macro energy factors must be protein 4, carbohydrate 4, fat 9 kcal/g");
+assert(source.includes('id="macro-energy-total"') && source.includes('id="macro-energy-difference"'), "Macro-derived calories and target difference must be visible");
+assert(source.includes("const macroKcal = pG * MACRO_KCAL_PER_GRAM.p + cG * MACRO_KCAL_PER_GRAM.c + fG * MACRO_KCAL_PER_GRAM.f"), "Macro energy total must be calculated from rounded gram targets");
+assert(source.includes("const sum = pPct + cPct + fPct"), "Macro distribution total must be tracked");
