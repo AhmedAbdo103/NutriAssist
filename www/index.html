@@ -317,29 +317,29 @@
 .dark .na-picker-trigger{--na-field-bg:#111b2b;--na-field-text:#f1f5f9;border-color:#334155}
 .na-picker-trigger:focus-visible{outline:3px solid rgb(var(--brand-500)/.22);border-color:rgb(var(--brand-500));}
 .na-picker-trigger .na-picker-chevron{flex:none;color:rgb(var(--brand-600));transition:transform .2s}
-.na-picker-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(2,8,23,.58);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
-.na-picker-sheet{width:min(100%,520px);max-height:min(78dvh,680px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(148,163,184,.22);border-radius:24px;background:#fff;color:#172033;box-shadow:0 24px 80px rgba(0,0,0,.28);animation:naPickerIn .2s ease-out}
-.dark .na-picker-sheet{background:#101a2a;color:#f1f5f9;border-color:#334155}
-.na-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px;border-bottom:1px solid #e8edf3}
-.dark .na-picker-head{border-color:#263449}
-.na-picker-title{font-size:15px;font-weight:900}
-.na-picker-subtitle{margin-top:3px;font-size:11px;color:#64748b}
+.na-picker-overlay{position:fixed;inset:0;z-index:10050;display:flex;align-items:flex-end;justify-content:center;padding:16px;background:rgba(2,8,23,.62);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.na-picker-sheet{position:relative;width:min(100%,520px);max-height:min(78dvh,680px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgb(var(--brand-500)/.22);border-radius:26px;background:linear-gradient(180deg,rgb(var(--brand-50)/.72),var(--na-picker-bg,#fff) 92px);color:var(--na-picker-text,#172033);box-shadow:0 28px 90px rgba(0,0,0,.34);animation:naPickerIn .24s cubic-bezier(.2,.8,.2,1)}
+.na-picker-sheet:before{content:'';position:absolute;top:0;left:22%;right:22%;height:3px;border-radius:0 0 8px 8px;background:linear-gradient(90deg,transparent,rgb(var(--brand-500)),transparent)}
+.dark .na-picker-sheet{--na-picker-bg:#101a2a;--na-picker-text:#f1f5f9;background:linear-gradient(180deg,rgb(var(--brand-950)/.38),#101a2a 110px);border-color:rgb(var(--brand-400)/.24)}
+.na-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:20px 18px 14px;border-bottom:1px solid rgb(var(--brand-500)/.13)}
+.na-picker-title{font-size:15px;font-weight:900;color:rgb(var(--brand-800))}
+.dark .na-picker-title{color:rgb(var(--brand-200))}
+.na-picker-subtitle{margin-top:4px;font-size:11px;color:#64748b}
 .dark .na-picker-subtitle{color:#94a3b8}
-.na-picker-close{width:36px;height:36px;border:0;border-radius:12px;background:#f1f5f9;color:#334155;font-size:22px}
-.dark .na-picker-close{background:#1e293b;color:#e2e8f0}
-.na-picker-options{overflow:auto;padding:8px 12px max(14px,env(safe-area-inset-bottom))}
-.na-picker-option{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border:0;border-bottom:1px solid #edf1f5;background:transparent;color:inherit;text-align:right;font:700 13px/1.7 'NutriCairo',Tahoma,Arial,sans-serif}
-.na-picker-option-label{display:block;flex:1;min-width:0;color:#172033!important;text-align:right;unicode-bidi:plaintext}
-.dark .na-picker-option-label{color:#f1f5f9!important}
-.dark .na-picker-option{border-color:#263449}
-.na-picker-option:last-child{border-bottom:0}
-.na-picker-option:active{background:rgb(var(--brand-500)/.08)}
-.na-picker-radio{flex:none;width:21px;height:21px;border:2px solid #cbd5e1;border-radius:50%;display:grid;place-items:center}
+.na-picker-close{width:38px;height:38px;border:1px solid rgb(var(--brand-500)/.16);border-radius:13px;background:rgb(var(--brand-500)/.09);color:rgb(var(--brand-800));font-size:22px;transition:background .18s,transform .18s}
+.dark .na-picker-close{background:rgb(var(--brand-400)/.12);color:rgb(var(--brand-200));border-color:rgb(var(--brand-400)/.2)}
+.na-picker-close:active{transform:scale(.94)}
+.na-picker-options{overflow:auto;padding:10px 12px max(16px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.na-picker-option{display:flex;align-items:center;gap:12px;width:100%;padding:13px 12px;margin:3px 0;border:1px solid transparent;border-radius:14px;background:transparent;color:var(--na-picker-text,#172033);text-align:right;font:700 13px/1.7 'NutriCairo',Tahoma,Arial,sans-serif;transition:background .16s,border-color .16s,transform .16s}
+.na-picker-option-label{display:block;flex:1;min-width:0;color:inherit!important;text-align:right;unicode-bidi:plaintext}
+.dark .na-picker-option{color:#f1f5f9}
+.na-picker-option:active{background:rgb(var(--brand-500)/.12);transform:scale(.992)}
+.na-picker-radio{flex:none;width:21px;height:21px;border:2px solid #cbd5e1;border-radius:50%;display:grid;place-items:center;transition:border-color .16s,background .16s}
+.dark .na-picker-radio{border-color:#64748b}
 .na-picker-option[aria-selected="true"] .na-picker-radio{border-color:rgb(var(--brand-600))}
 .na-picker-option[aria-selected="true"] .na-picker-radio:after{content:'';width:10px;height:10px;border-radius:50%;background:rgb(var(--brand-600))}
-.na-picker-option[aria-selected="true"]{color:rgb(var(--brand-700))}
-.dark .na-picker-option[aria-selected="true"]{color:#6ee7b7}
-@keyframes naPickerIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+.na-picker-option[aria-selected="true"]{background:rgb(var(--brand-500)/.11);border-color:rgb(var(--brand-500)/.24);color:rgb(var(--brand-800))}
+.dark .na-picker-option[aria-selected="true"]{background:rgb(var(--brand-400)/.14);border-color:rgb(var(--brand-400)/.25);color:rgb(var(--brand-200))}
 @media(min-width:700px){.na-picker-overlay{align-items:center}.na-picker-sheet{max-height:75vh}}
 @media(prefers-reduced-motion:reduce){.na-picker-sheet{animation:none}}
 </style>
