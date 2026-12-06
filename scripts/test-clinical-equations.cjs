@@ -3,6 +3,16 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
 const source = fs.readFileSync("correct-source.html", "utf8");
+const inlineScripts = [...source.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)].filter(match => !/\\bsrc\\s*=/i.test(match[1]));
+assert(inlineScripts.length > 0, "Application inline JavaScript must exist");
+for (const [index, match] of inlineScripts.entries()) {
+  new vm.Script(match[2], { filename: "correct-source.html:inline-script-" + (index + 1) });
+}
+assert(source.includes("function showStartupError(error)"), "Startup failures must show a visible diagnostic instead of a blank screen");
+assert(source.includes("initApp().catch(showStartupError)"), "Async application initialization failures must be caught");
+assert(source.includes("addEventListener('unhandledrejection'"), "Unhandled startup promise failures must be reported");
+assert(source.includes(".hidden{display:none!important}"), "Initial hidden screens must not depend solely on generated CSS");
+
 const start = source.indexOf("function computeBMRByEquation(");
 const end = source.indexOf("\n        function toggleEquationInputs()", start);
 assert(start >= 0 && end > start, "Could not locate computeBMRByEquation in source");
