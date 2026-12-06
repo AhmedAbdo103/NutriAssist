@@ -4103,7 +4103,7 @@
                 .replace(/\s*\([^)]*(?:جم|غرام|جرام|كجم|كيلوجرام|\bg\b|\bkg\b)[^)]*\)\s*/gi, ' ')
                 .replace(/\b\d+(?:[.,]\d+)?\s*(?:جم|غرام|جرام|كجم|كيلوجرام|\bg\b|\bkg\b)\b/gi, ' ')
                 .replace(/[()]/g, ' ').replace(/\s{2,}/g, ' ').trim();
-            if (cleaned && /كوب|ملعقة|حبة|حبات|رغيف|طبق|قطعة|عبوة|شريحة|قبضة|راحة اليد|كف/.test(cleaned)) return cleaned;
+            if (cleaned && /كوب|ملعقة|حبة|حبتان|حبات|رغيف|طبق|قطعة|عبوة|شريحة|قبضة|راحة اليد|كف/.test(cleaned)) return cleaned;
             const title = String(food?.title || food?.name || '');
             const category = getFoodCategory(food || {});
             if (/بيض/.test(title)) return 'حبة متوسطة أو حبتان صغيرتان';
