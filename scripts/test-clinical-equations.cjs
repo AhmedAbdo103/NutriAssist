@@ -111,5 +111,11 @@ assert(source.indexOf('<body ') < source.indexOf('id="developer-welcome"'), "Dev
 assert(source.includes('${escapeReportHtml(item.title)}') && source.includes('${escapeReportHtml(item.portion)}') && source.includes('${escapeReportHtml(item.notes||\'\')}'), "Custom food text must be escaped before rendering");
 assert(source.includes('data-food-add=') && source.includes("button.addEventListener('click'"), "Food cards must use delegated-safe data attributes rather than inline JavaScript");
 assert(source.includes('role="status" aria-live="polite"'), "Interaction results must announce updates accessibly");
+assert(source.includes(".app-screen select") && source.includes("background-image:url("), "App pickers must use the themed modern control system");
+assert(source.includes('id="set-doctor-logo"') && source.includes('id="set-doctor-signature"'), "Optional clinician logo and signature controls must exist");
+assert(source.includes("function saveDoctorBrandAsset(kind)") && source.includes("function clearDoctorBrandAsset(kind)"), "Clinician branding assets must be saveable and removable");
+assert(source.includes("file.size > 1024 * 1024") && source.includes("image/png,image/jpeg,image/webp"), "Clinician branding uploads must validate type and size");
+assert(source.includes("doctorLogo") && source.includes("doctorSignature"), "Clinician branding must persist in the local profile");
 
-console.log("NutriAssist checks passed: 18 equation spot checks, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
+
+console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
