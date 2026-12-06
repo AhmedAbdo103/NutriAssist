@@ -130,6 +130,7 @@ assert.equal(portionSandbox.getFoodPatientPortion({title:"بيض مسلوق",por
 assert(source.includes("حصة منزلية (كوب / ملعقة / حبة / قطعة)"), "Custom food form must request a household serving");
 assert(source.includes("getFoodPatientPortion(item)") && source.includes("getFoodPatientPortion(f)"), "Meal builder and picker must display household serving labels");
 assert(source.includes("لا تستخدم الوزن بالجرام في وصف الحصة"), "Custom food form must reject gram-based serving descriptions");
+assert(source.includes("/\\\\b(?:جم|غرام|جرام|كجم|كيلوجرام|g|kg)\\\\b/i.test(portion)") === false, "Custom food gram validation must use real word boundaries");
 
 // HTML structure and untrusted custom-food rendering regressions.
 assert(!source.includes("\npt>\n"), "Stray malformed text must not remain in the document head");
