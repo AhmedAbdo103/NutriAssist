@@ -4054,7 +4054,7 @@
             const notes = document.getElementById('new-food-notes').value.trim() || 'صنف غذائي مضاف';
             const category = document.getElementById('new-food-category')?.value || 'starches';
 
-            if (!title || !portion || /\\b(?:جم|غرام|جرام|كجم|كيلوجرام|g|kg)\\b/i.test(portion) || !Number.isFinite(cal) || cal <= 0 || ![p,c,f].every(v => Number.isFinite(v) && v >= 0)) {
+            if (!title || !portion || /\b(?:جم|غرام|جرام|كجم|كيلوجرام|g|kg)\b/i.test(portion) || !Number.isFinite(cal) || cal <= 0 || ![p,c,f].every(v => Number.isFinite(v) && v >= 0)) {
                 showToast('أدخل حصة منزلية واضحة (مثل كوب أو ملعقة أو حبة)، ثم أكمل السعرات والماكروز لهذه الحصة. لا تستخدم الوزن بالجرام في وصف الحصة.','warning');
                 return;
             }
