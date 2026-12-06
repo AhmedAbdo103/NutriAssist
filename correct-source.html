@@ -1468,7 +1468,7 @@
                             <input type="text" id="new-food-name" required placeholder="اسم الأكلة (مثال: عصيدة بر) *" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div class="col-span-2 sm:col-span-1">
-                            <input type="text" id="new-food-portion" required placeholder="الحصة (100 جم) *" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="text" id="new-food-portion" required placeholder="حصة منزلية (كوب / ملعقة / حبة / قطعة) *" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div>
                             <input type="number" id="new-food-cal" required min="1" placeholder="السعرات *" class="w-full p-2.5 text-xs font-black bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
@@ -2688,6 +2688,7 @@
                     id: String(food.id || ('recovered-' + index)),
                     title: String(food.title || food.name || 'صنف غذائي'),
                     portion: String(food.portion || food.serving || 'الحصة غير محددة'),
+                    ...(food.patientPortion ? {patientPortion:String(food.patientPortion)} : {}),
                     cal: food.cal == null || food.cal === '' ? null : (Number.isFinite(Number(food.cal)) ? Number(food.cal) : null),
                     p: food.p == null || food.p === '' ? null : (Number.isFinite(Number(food.p)) ? Number(food.p) : null),
                     c: food.c == null || food.c === '' ? null : (Number.isFinite(Number(food.c)) ? Number(food.c) : null),
@@ -4053,8 +4054,8 @@
             const notes = document.getElementById('new-food-notes').value.trim() || 'صنف غذائي مضاف';
             const category = document.getElementById('new-food-category')?.value || 'starches';
 
-            if (!title || !portion || !Number.isFinite(cal) || cal <= 0 || ![p,c,f].every(v => Number.isFinite(v) && v >= 0)) {
-                showToast('أكمل السعرات والبروتين والكربوهيدرات والدهون بقيم صحيحة قبل الحفظ.','warning');
+            if (!title || !portion || /\\b(?:جم|غرام|جرام|كجم|كيلوجرام|g|kg)\\b/i.test(portion) || !Number.isFinite(cal) || cal <= 0 || ![p,c,f].every(v => Number.isFinite(v) && v >= 0)) {
+                showToast('أدخل حصة منزلية واضحة (مثل كوب أو ملعقة أو حبة)، ثم أكمل السعرات والماكروز لهذه الحصة. لا تستخدم الوزن بالجرام في وصف الحصة.','warning');
                 return;
             }
 
@@ -4093,11 +4094,36 @@
             if(FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
             return 'starches';
         }
+        // Display household portions to patients while keeping the original serving basis and nutrient values unchanged.
+        function getFoodPatientPortion(food) {
+            const custom = String(food?.patientPortion || '').trim();
+            if (custom) return custom;
+            const raw = String(food?.portion || '').trim();
+            const cleaned = raw
+                .replace(/\\s*\\([^)]*(?:جم|غرام|جرام|كجم|كيلوجرام|\\bg\\b|\\bkg\\b)[^)]*\\)\\s*/gi, ' ')
+                .replace(/\\b\\d+(?:[.,]\\d+)?\\s*(?:جم|غرام|جرام|كجم|كيلوجرام|\\bg\\b|\\bkg\\b)\\b/gi, ' ')
+                .replace(/[()]/g, ' ').replace(/\\s{2,}/g, ' ').trim();
+            if (cleaned && /كوب|ملعقة|حبة|حبات|رغيف|طبق|قطعة|عبوة|شريحة|قبضة|راحة اليد|كف/.test(cleaned)) return cleaned;
+            const title = String(food?.title || food?.name || '');
+            const category = getFoodCategory(food || {});
+            if (/بيض/.test(title)) return 'حبة متوسطة أو حبتان صغيرتان';
+            if (/دجاج|لحم|سمك|تونة|روبيان|جمبري/.test(title)) return 'قطعة بحجم راحة اليد تقريباً';
+            if (/زيت|سمن|طحينة|زبدة/.test(title)) return /(?:1[1-9]|[2-9]\\d)\\s*(?:جم|غرام|جرام)/.test(raw) ? 'ملعقة كبيرة تقريباً' : 'ملعقة صغيرة تقريباً';
+            if (/أرز|مكرونة|معكرونة|برغل|فريكة/.test(title)) return 'نصف كوب مطبوخ تقريباً';
+            if (/شوفان|دقيق|طحين|حبوب/.test(title)) return 'نصف كوب جاف تقريباً';
+            if (category === 'fruits') return 'حبة متوسطة أو كوب مقطع حسب الصنف';
+            if (category === 'vegetables') return 'كوب خضروات أو طبق صغير';
+            if (category === 'dairy') return 'كوب أو عبوة فردية حسب الصنف';
+            if (category === 'fats') return 'ملعقة صغيرة أو كبيرة حسب الصنف';
+            if (category === 'proteins') return 'قطعة بحجم راحة اليد تقريباً';
+            return 'حصة منزلية تقديرية؛ يحدد حجمها حسب الصنف والتحضير';
+        }
+
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
             const safeFoods = Array.isArray(foodsDB) ? foodsDB.filter(f => f && typeof f === 'object') : [];
             const nutrient = value => value == null || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
-            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),cal:nutrient(f.cal),p:nutrient(f.p),c:nutrient(f.c),f:nutrient(f.f),category:getFoodCategory(f)}));
+            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),patientPortion:getFoodPatientPortion(f),cal:nutrient(f.cal),p:nutrient(f.p),c:nutrient(f.c),f:nutrient(f.f),category:getFoodCategory(f)}));
             const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
             const tabs=document.getElementById('food-category-tabs');
             if(tabs) tabs.innerHTML = '<button type="button" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
@@ -4111,7 +4137,7 @@
                 const safeId=escapeReportHtml(item.id);
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
-                        <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.portion)}</span></div>
+                        <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
                         <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
                         <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
                         <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(item.notes||'')}</p>
@@ -4151,7 +4177,7 @@
             if (!Number.isFinite(qty) || qty < 0.25 || qty > 20) { showToast('أدخل عدد حصص بين 0.25 و20.','error'); return; }
             if (![item.cal,item.p,item.c,item.f].every(v => Number.isFinite(v))) { showToast('لا يمكن إضافة هذا الصنف إلى حساب الوجبة قبل استكمال السعرات والماكروز.','warning'); return; }
             const round = n => Math.round((Number(n) * qty) * 10) / 10;
-            consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${item.portion})`, cal: round(item.cal), p: round(item.p), c: round(item.c), f: round(item.f) });
+            consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${getFoodPatientPortion(item)})`, cal: round(item.cal), p: round(item.p), c: round(item.c), f: round(item.f) });
             renderMealsList();
             showToast(`أُضيف ${qty} حصة من "${item.title}" للغداء`);
         }
@@ -4225,7 +4251,7 @@
             document.getElementById('picker-meal-name').textContent = label;
             document.getElementById('food-presets-container').innerHTML = foodsDB.map((item, idx) => `
                 <button type="button" onclick="pickPresetFood(${idx})" class="w-full text-right p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 flex items-center justify-between text-xs">
-                    <span class="font-bold">${item.title} (${item.portion})</span>
+                    <span class="font-bold">${item.title} (${getFoodPatientPortion(item)})</span>
                     <span class="font-black text-brand-600">${item.cal} سعرة</span>
                 </button>
             `).join('');
@@ -4239,7 +4265,7 @@
 
         function pickPresetFood(idx) {
             const f = foodsDB[idx];
-            consult.meals[activeMealSlot].push({ title: `${f.title} (${f.portion})`, cal: f.cal, p: f.p, c: f.c, f: f.f });
+            consult.meals[activeMealSlot].push({ title: `${f.title} (${getFoodPatientPortion(f)})`, cal: f.cal, p: f.p, c: f.c, f: f.f });
             renderMealsList();
             closeFoodPicker();
         }
@@ -4291,7 +4317,7 @@
                 if(!foods.length){showToast('قاعدة الأغذية لا تحتوي تنوعاً كافياً لإكمال هذه الوجبة. أضف أصنافاً للمجموعة الناقصة أولاً.','error');return;}
                 const baseCalories=foods.reduce((sum,food)=>sum+Number(food.cal),0);
                 const scale=(targetCalories*config.share)/baseCalories;
-                nextMeals[slot]=foods.map(food=>({title:food.title+' — '+scale.toFixed(2)+' حصة من '+food.portion,cal:Math.round(Number(food.cal)*scale),p:Math.round(Number(food.p||0)*scale*10)/10,c:Math.round(Number(food.c||0)*scale*10)/10,f:Math.round(Number(food.f||0)*scale*10)/10}));
+                nextMeals[slot]=foods.map(food=>({title:food.title+' — '+scale.toFixed(2)+' حصة من '+getFoodPatientPortion(food),cal:Math.round(Number(food.cal)*scale),p:Math.round(Number(food.p||0)*scale*10)/10,c:Math.round(Number(food.c||0)*scale*10)/10,f:Math.round(Number(food.f||0)*scale*10)/10}));
             }
             consult.meals = nextMeals;
             renderMealsList();
