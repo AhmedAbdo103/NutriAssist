@@ -4100,15 +4100,15 @@
             if (custom) return custom;
             const raw = String(food?.portion || '').trim();
             const cleaned = raw
-                .replace(/\\s*\\([^)]*(?:جم|غرام|جرام|كجم|كيلوجرام|\\bg\\b|\\bkg\\b)[^)]*\\)\\s*/gi, ' ')
-                .replace(/\\b\\d+(?:[.,]\\d+)?\\s*(?:جم|غرام|جرام|كجم|كيلوجرام|\\bg\\b|\\bkg\\b)\\b/gi, ' ')
-                .replace(/[()]/g, ' ').replace(/\\s{2,}/g, ' ').trim();
+                .replace(/\s*\([^)]*(?:جم|غرام|جرام|كجم|كيلوجرام|\bg\b|\bkg\b)[^)]*\)\s*/gi, ' ')
+                .replace(/\b\d+(?:[.,]\d+)?\s*(?:جم|غرام|جرام|كجم|كيلوجرام|\bg\b|\bkg\b)\b/gi, ' ')
+                .replace(/[()]/g, ' ').replace(/\s{2,}/g, ' ').trim();
             if (cleaned && /كوب|ملعقة|حبة|حبات|رغيف|طبق|قطعة|عبوة|شريحة|قبضة|راحة اليد|كف/.test(cleaned)) return cleaned;
             const title = String(food?.title || food?.name || '');
             const category = getFoodCategory(food || {});
             if (/بيض/.test(title)) return 'حبة متوسطة أو حبتان صغيرتان';
             if (/دجاج|لحم|سمك|تونة|روبيان|جمبري/.test(title)) return 'قطعة بحجم راحة اليد تقريباً';
-            if (/زيت|سمن|طحينة|زبدة/.test(title)) return /(?:1[1-9]|[2-9]\\d)\\s*(?:جم|غرام|جرام)/.test(raw) ? 'ملعقة كبيرة تقريباً' : 'ملعقة صغيرة تقريباً';
+            if (/زيت|سمن|طحينة|زبدة/.test(title)) return /(?:1[1-9]|[2-9]\d)\s*(?:جم|غرام|جرام)/.test(raw) ? 'ملعقة كبيرة تقريباً' : 'ملعقة صغيرة تقريباً';
             if (/أرز|مكرونة|معكرونة|برغل|فريكة/.test(title)) return 'نصف كوب مطبوخ تقريباً';
             if (/شوفان|دقيق|طحين|حبوب/.test(title)) return 'نصف كوب جاف تقريباً';
             if (category === 'fruits') return 'حبة متوسطة أو كوب مقطع حسب الصنف';
