@@ -23,6 +23,50 @@
 
     <style>
         html,body{font-family:'NutriCairo',Tahoma,Arial,sans-serif!important}
+
+        /* واجهة موحدة للقوائم والحقول، تتبع لون التطبيق المختار */
+        .app-screen select,.app-screen input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        .app-screen textarea,#profile-settings-modal select,#profile-settings-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        #profile-settings-modal textarea{
+            border:1px solid rgb(var(--brand-200)/.9)!important;
+            border-radius:14px!important;
+            background-color:rgb(var(--brand-50)/.58)!important;
+            color:rgb(30 41 59)!important;
+            min-height:44px;
+            padding:11px 13px!important;
+            font:inherit;
+            font-size:13px!important;
+            line-height:1.65;
+            box-shadow:0 1px 2px rgb(15 23 42/.035);
+            transition:border-color .18s ease,box-shadow .18s ease,background-color .18s ease;
+        }
+        .dark .app-screen select,.dark .app-screen input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        .dark .app-screen textarea,.dark #profile-settings-modal select,.dark #profile-settings-modal input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        .dark #profile-settings-modal textarea{
+            color:#e2e8f0!important;background-color:rgb(15 23 42/.72)!important;border-color:rgb(var(--brand-800)/.8)!important;
+        }
+        .app-screen select:focus,.app-screen input:focus,.app-screen textarea:focus,
+        #profile-settings-modal select:focus,#profile-settings-modal input:focus{
+            outline:none!important;border-color:rgb(var(--brand-500))!important;
+            box-shadow:0 0 0 3px rgb(var(--brand-500)/.15)!important;
+        }
+        .app-screen select,#profile-settings-modal select{
+            appearance:none;-webkit-appearance:none;
+            padding-left:38px!important;
+            background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
+            background-repeat:no-repeat!important;background-position:left 12px center!important;background-size:16px!important;
+        }
+        .app-screen select option,#profile-settings-modal select option{background:#fff;color:#1e293b}
+        .app-screen input[type="date"]{color-scheme:light;min-height:48px!important}
+        .dark .app-screen input[type="date"]{color-scheme:dark}
+        .app-screen button:not(.accent-choice-btn):not(.mod-gender-btn){transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}
+        .app-screen button:active{transform:scale(.985)}
+        .na-branding-preview{width:64px;height:64px;object-fit:contain;border-radius:14px;border:1px solid rgb(var(--brand-200));background:rgb(var(--brand-50));padding:5px}
+        @media(max-width:520px){
+            .app-screen select,.app-screen input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),.app-screen textarea{font-size:12px!important;min-height:46px}
+            .app-screen input[type="date"]{font-size:12px!important}
+        }
+
         .na-equation-picker{display:block;width:100%;min-width:0;max-width:100%;overflow:hidden}
         .na-equation-picker select,.na-equation-select,#f-equation{display:block;width:100%;min-width:0;max-width:100%;box-sizing:border-box;white-space:normal;overflow-wrap:anywhere;line-height:1.65}
         #f-equation{min-height:54px;height:auto;padding:12px 14px}
@@ -1647,6 +1691,26 @@
                     </div>
                 </div>
 
+
+                <section class="rounded-2xl border border-brand-200/80 dark:border-brand-900/70 bg-brand-50/50 dark:bg-darkbg-800/50 p-3 space-y-3">
+                    <div><h4 class="text-sm font-black text-slate-800 dark:text-white">الهوية المهنية للتقارير</h4><p class="text-[10px] text-slate-500 mt-1">إضافة الشعار والتوقيع اختيارية، ويمكن تغييرهما أو حذفهما لاحقاً.</p></div>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="space-y-2">
+                            <label for="set-doctor-logo" class="block text-xs font-bold text-slate-700 dark:text-slate-200">شعار الطبيب / العيادة</label>
+                            <img id="set-doctor-logo-preview" class="na-branding-preview" alt="معاينة الشعار" hidden>
+                            <input id="set-doctor-logo" type="file" accept="image/png,image/jpeg,image/webp" class="w-full text-[10px]">
+                            <button type="button" onclick="clearDoctorBrandAsset('logo')" class="text-[10px] font-bold text-rose-600">إزالة الشعار</button>
+                        </div>
+                        <div class="space-y-2">
+                            <label for="set-doctor-signature" class="block text-xs font-bold text-slate-700 dark:text-slate-200">التوقيع الشخصي</label>
+                            <img id="set-doctor-signature-preview" class="na-branding-preview" alt="معاينة التوقيع" hidden>
+                            <input id="set-doctor-signature" type="file" accept="image/png,image/jpeg,image/webp" class="w-full text-[10px]">
+                            <button type="button" onclick="clearDoctorBrandAsset('signature')" class="text-[10px] font-bold text-rose-600">إزالة التوقيع</button>
+                        </div>
+                    </div>
+                    <p class="text-[10px] leading-5 text-slate-500">تُحفظ الصور على هذا الجهاز فقط. استخدم صورة واضحة بخلفية شفافة للشعار أو التوقيع للحصول على أفضل طباعة.</p>
+                </section>
+
                 <div class="space-y-1.5">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" for="set-hijri-day-offset">مطابقة التاريخ الهجري مع إعلان اليمن</label>
                     <select id="set-hijri-day-offset" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
@@ -2584,6 +2648,11 @@
             } finally { btn.disabled = false; btn.textContent = 'تحقق من كود التفعيل'; }
         }
 
+        document.addEventListener('change',event=>{
+            if(event.target?.id==='set-doctor-logo')saveDoctorBrandAsset('logo');
+            if(event.target?.id==='set-doctor-signature')saveDoctorBrandAsset('signature');
+        });
+
         async function initApp() {
 
             const savedTheme = localStorage.getItem(THEME_KEY);
@@ -3044,6 +3113,7 @@
 
         function openProfileSettingsModal() {
             document.getElementById('set-input-name').value = userProfile?.name || '';
+            ['logo','signature'].forEach(kind=>{const img=document.getElementById(kind==='logo'?'set-doctor-logo-preview':'set-doctor-signature-preview');const val=userProfile?.[kind==='logo'?'doctorLogo':'doctorSignature']||'';if(img){img.src=val;img.hidden=!val;}});
             modalGender = userProfile?.gender || 'female';
             selectModalGender(modalGender);
             setDobValues('set', userProfile?.dob || '');
@@ -3068,6 +3138,43 @@
                     ? 'mod-gender-btn p-2 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-extrabold transition'
                     : 'mod-gender-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 text-xs font-bold transition';
             });
+        }
+
+
+        async function readDoctorBrandAsset(file) {
+            if (!file) return '';
+            if (!/^image\\/(png|jpeg|webp)$/.test(file.type)) throw new Error('اختر صورة PNG أو JPG أو WEBP فقط.');
+            if (file.size > 1024 * 1024) throw new Error('حجم الصورة يتجاوز 1 ميجابايت. اختر صورة أصغر.');
+            return await new Promise((resolve,reject)=>{
+                const reader=new FileReader();
+                reader.onload=()=>resolve(String(reader.result||''));
+                reader.onerror=()=>reject(new Error('تعذر قراءة الصورة.'));
+                reader.readAsDataURL(file);
+            });
+        }
+        async function saveDoctorBrandAsset(kind) {
+            const isLogo=kind==='logo';
+            const input=document.getElementById(isLogo?'set-doctor-logo':'set-doctor-signature');
+            const preview=document.getElementById(isLogo?'set-doctor-logo-preview':'set-doctor-signature-preview');
+            const key=isLogo?'doctorLogo':'doctorSignature';
+            const file=input?.files?.[0];
+            if(!file)return;
+            try{
+                const data=await readDoctorBrandAsset(file);
+                userProfile={...(userProfile||{}),[key]:data};
+                localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+                if(preview){preview.src=data;preview.hidden=false;}
+                showToast(isLogo?'تم حفظ الشعار على هذا الجهاز':'تم حفظ التوقيع على هذا الجهاز','success');
+            }catch(err){showToast(err.message||'تعذر حفظ الصورة','error');if(input)input.value='';}
+        }
+        function clearDoctorBrandAsset(kind) {
+            const isLogo=kind==='logo',key=isLogo?'doctorLogo':'doctorSignature';
+            const input=document.getElementById(isLogo?'set-doctor-logo':'set-doctor-signature');
+            const preview=document.getElementById(isLogo?'set-doctor-logo-preview':'set-doctor-signature-preview');
+            userProfile={...(userProfile||{})};delete userProfile[key];
+            localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
+            if(input)input.value='';if(preview){preview.removeAttribute('src');preview.hidden=true;}
+            showToast(isLogo?'تمت إزالة الشعار':'تمت إزالة التوقيع');
         }
 
         function saveProfileSettings() {
