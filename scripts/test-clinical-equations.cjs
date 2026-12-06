@@ -115,6 +115,22 @@ assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not 
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
 assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
 
+// Household serving display must hide gram-based labels without changing stored nutrient values.
+const portionHelperStart = source.indexOf("function getFoodPatientPortion(food)");
+const portionHelperEnd = source.indexOf("\\n        function renderFoodDatabaseScreen()", portionHelperStart);
+assert(portionHelperStart >= 0 && portionHelperEnd > portionHelperStart, "Household serving formatter missing");
+const portionHelper = source.slice(portionHelperStart, portionHelperEnd);
+const portionSandbox = {};
+vm.createContext(portionSandbox);
+vm.runInContext("function getFoodCategory(food){return food.category||'starches';}\\n" + portionHelper + "\\nthis.getFoodPatientPortion=getFoodPatientPortion;", portionSandbox);
+assert.equal(portionSandbox.getFoodPatientPortion({title:"صدر دجاج مشوي",portion:"150 جم مطهو",category:"proteins"}),"قطعة بحجم راحة اليد تقريباً");
+assert.equal(portionSandbox.getFoodPatientPortion({title:"أرز مطهو",portion:"100 جم",category:"starches"}),"نصف كوب مطبوخ تقريباً");
+assert.equal(portionSandbox.getFoodPatientPortion({title:"زيت زيتون",portion:"14 جم",category:"fats"}),"ملعقة كبيرة تقريباً");
+assert.equal(portionSandbox.getFoodPatientPortion({title:"بيض مسلوق",portion:"100 جم (حبتان)",category:"proteins"}),"حبتان");
+assert(source.includes("حصة منزلية (كوب / ملعقة / حبة / قطعة)"), "Custom food form must request a household serving");
+assert(source.includes("getFoodPatientPortion(item)") && source.includes("getFoodPatientPortion(f)"), "Meal builder and picker must display household serving labels");
+assert(source.includes("لا تستخدم الوزن بالجرام في وصف الحصة"), "Custom food form must reject gram-based serving descriptions");
+
 // HTML structure and untrusted custom-food rendering regressions.
 assert(!source.includes("\npt>\n"), "Stray malformed text must not remain in the document head");
 assert(source.indexOf('<body ') < source.indexOf('id="developer-welcome"'), "Developer welcome overlay must be inside the body");
