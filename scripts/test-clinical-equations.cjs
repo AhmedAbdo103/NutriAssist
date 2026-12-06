@@ -3,7 +3,7 @@ const vm = require("node:vm");
 const assert = require("node:assert/strict");
 
 const source = fs.readFileSync("correct-source.html", "utf8");
-const inlineScripts = [...source.matchAll(/<script\\b([^>]*)>([\\s\\S]*?)<\\/script>/gi)].filter(match => !/\\bsrc\\s*=/i.test(match[1]));
+const inlineScripts = [...source.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)].filter(match => !/\bsrc\s*=/i.test(match[1]));
 assert(inlineScripts.length > 0, "Application inline JavaScript must exist");
 for (const [index, match] of inlineScripts.entries()) {
   new vm.Script(match[2], { filename: "correct-source.html:inline-script-" + (index + 1) });
