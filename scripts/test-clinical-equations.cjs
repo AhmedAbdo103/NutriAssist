@@ -116,6 +116,9 @@ assert(source.includes('id="set-doctor-logo"') && source.includes('id="set-docto
 assert(source.includes("function saveDoctorBrandAsset(kind)") && source.includes("function clearDoctorBrandAsset(kind)"), "Clinician branding assets must be saveable and removable");
 assert(source.includes("file.size > 1024 * 1024") && source.includes("image/png,image/jpeg,image/webp"), "Clinician branding uploads must validate type and size");
 assert(source.includes("doctorLogo") && source.includes("doctorSignature"), "Clinician branding must persist in the local profile");
+assert(source.includes("na-report-doctor-logo") && source.includes("userProfile.doctorLogo"), "Optional clinician logo must be embedded in report header");
+assert(source.includes("na-report-signature-image") && source.includes("userProfile.doctorSignature"), "Optional clinician signature must be embedded in report footer");
+
 
 
 console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
