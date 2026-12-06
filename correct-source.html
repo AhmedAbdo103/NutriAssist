@@ -329,6 +329,8 @@
 .dark .na-picker-close{background:#1e293b;color:#e2e8f0}
 .na-picker-options{overflow:auto;padding:8px 12px max(14px,env(safe-area-inset-bottom))}
 .na-picker-option{display:flex;align-items:center;gap:12px;width:100%;padding:13px 10px;border:0;border-bottom:1px solid #edf1f5;background:transparent;color:inherit;text-align:right;font:700 13px/1.7 'NutriCairo',Tahoma,Arial,sans-serif}
+.na-picker-option-label{display:block;flex:1;min-width:0;color:#172033!important;text-align:right;unicode-bidi:plaintext}
+.dark .na-picker-option-label{color:#f1f5f9!important}
 .dark .na-picker-option{border-color:#263449}
 .na-picker-option:last-child{border-bottom:0}
 .na-picker-option:active{background:rgb(var(--brand-500)/.08)}
@@ -4809,7 +4811,7 @@
 
         // Unified picker for long native select menus that render inconsistently in Android WebView.
         function initNutriAssistPickers() {
-            const ids = ['height-source','height-est-method','f-age-unit','f-equation','new-food-category','interaction-drug','interaction-food','set-hijri-day-offset'];
+            const ids = ['height-source','height-est-method','f-age-unit','f-equation','new-food-category','interaction-drug','interaction-food','set-hijri-day-offset','ob-dob-day','ob-dob-month','ob-dob-year','set-dob-day','set-dob-month','set-dob-year'];
             ids.forEach(id => {
                 const select = document.getElementById(id);
                 if (!select || select.dataset.naPickerReady === '1' || !select.options.length) return;
@@ -4869,6 +4871,7 @@
                         const radio = document.createElement('span');
                         radio.className = 'na-picker-radio';
                         const text = document.createElement('span');
+                        text.className = 'na-picker-option-label';
                         text.textContent = option.textContent.trim();
                         item.append(radio,text);
                         item.addEventListener('click',() => {
