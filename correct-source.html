@@ -5099,6 +5099,7 @@ function getFoodPatientPortion(food) {
                 select.addEventListener('change',sync);
                 new MutationObserver(sync).observe(select,{childList:true,subtree:true,attributes:true,attributeFilter:['selected','disabled']});
                 trigger.addEventListener('click',() => {
+                    sync();
                     document.querySelector('.na-picker-overlay')?.remove();
                     const overlay = document.createElement('div');
                     overlay.className = 'na-picker-overlay';
