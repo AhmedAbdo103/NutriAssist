@@ -398,7 +398,11 @@
 .na-mode-choice[aria-pressed="true"] .na-mode-dot{background:rgb(var(--brand-600));box-shadow:0 0 0 4px rgb(var(--brand-500)/.13)}
 #hero-greeting-card.na-greeting-enter{animation:naGreetingEnter .65s cubic-bezier(.2,.8,.2,1) both}
 @keyframes naGreetingEnter{0%{opacity:.4;transform:translateY(9px) scale(.99)}65%{opacity:1;transform:translateY(-2px) scale(1.005)}100%{transform:translateY(0) scale(1)}}
-#screen-foods #food-category-tabs{display:flex;flex-wrap:wrap;gap:7px;padding:4px 0 9px}
+#screen-foods #food-category-tabs{display:flex;flex-wrap:nowrap;gap:8px;padding:5px 2px 12px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;direction:rtl;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;touch-action:pan-x}
+#screen-foods #food-category-tabs::-webkit-scrollbar{display:none}
+#screen-foods #food-category-tabs button{flex:0 0 auto;scroll-snap-align:start}
+#screen-foods #food-db-category-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:3px 2px 8px}
+#screen-foods #food-db-category-heading h4{font-size:13px;font-weight:900;color:var(--na-ink)}
 #screen-foods #food-category-tabs button{border-radius:999px!important;padding:9px 13px!important;min-height:38px;border:1px solid var(--na-line);background:var(--na-surface);color:var(--na-ink)}
 #screen-foods #food-category-tabs button.bg-brand-600{background:rgb(var(--brand-600))!important;color:white!important;border-color:transparent!important}
 #screen-foods #food-db-cards{gap:12px!important}
@@ -1483,7 +1487,7 @@
 
                         <div class="col-span-2 sm:col-span-2">
                             <select id="new-food-category" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="starches">النشويات والحبوب</option><option value="proteins">اللحوم والبروتينات والبقول</option><option value="dairy">الألبان</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="dishes">الأطباق المركبة والوصفات</option><option value="fats">الدهون الصحية والزيوت</option>
+                                <option value="starches">الحبوب والنشويات</option><option value="proteins">اللحوم والأسماك والبيض</option><option value="legumes">البقوليات</option><option value="dairy">الحليب ومشتقاته</option><option value="fruits">الفواكه</option><option value="vegetables">الخضروات</option><option value="nuts">المكسرات والبذور</option><option value="fats">الزيوت والدهون</option><option value="beverages">المشروبات</option><option value="sweets">الحلويات</option><option value="dishes">الأطباق والوصفات</option>
                             </select>
                         </div>
                         <div class="col-span-2 sm:col-span-2">
@@ -1503,7 +1507,8 @@
                         <h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة الأغذية حسب المجموعات</h3>
                         <input type="text" id="food-db-search" oninput="renderFoodDatabaseScreen()" placeholder="بحث عن طعام..." class="w-full sm:w-56 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                     </div>
-                    <div id="food-category-tabs" class="flex flex-wrap gap-2"></div>
+                    <div id="food-category-tabs" class="flex flex-nowrap gap-2" aria-label="مجموعات الأغذية"></div>
+                    <div id="food-db-category-heading"><h4 id="food-db-selected-category">الأصناف</h4><span id="food-db-category-count" class="text-[10px] text-slate-500"></span></div>
                     <div id="food-db-cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3"></div>
                 </div>
                 </div>
@@ -2350,7 +2355,16 @@
             {"id":"jo_2009_foul","category":"jordanian","title":"فول مدمس أردني","portion":"نصف كوب (115 جم)","cal":170,"p":9.7,"c":13.8,"f":8.4,"notes":"Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"},
             {"id":"jo_2009_baba","category":"jordanian","title":"بابا غنوج","portion":"ثلث كوب (85 جم)","cal":79,"p":3.7,"c":5.7,"f":4.6,"notes":"Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"},
             {"id":"jo_2009_bread","category":"jordanian","title":"خبز أبيض أردني","portion":"قطعة (30 جم)","cal":74,"p":2.8,"c":15.4,"f":0.1,"notes":"Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"}
-        ];
+        ,
+            {"id":"usda_blueberries_raw","category":"fruits","title":"توت أزرق طازج","portion":"كوب (148 جم)","cal":84,"p":1.1,"c":21.4,"f":0.5,"notes":"توت أزرق نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_raspberries_raw","category":"fruits","title":"توت العليق الطازج","portion":"كوب (123 جم)","cal":64,"p":1.5,"c":14.6,"f":0.8,"notes":"توت عليق نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_edamame_cooked","category":"legumes","title":"إدامامي (فول صويا أخضر) مطبوخ","portion":"نصف كوب (78 جم)","cal":94,"p":9.3,"c":6.9,"f":4.1,"notes":"فول صويا أخضر مطبوخ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_tofu_firm","category":"legumes","title":"توفو صلب","portion":"نصف كوب (126 جم)","cal":181,"p":21.8,"c":3.5,"f":11,"notes":"USDA FoodData Central SR Legacy FDC 172475؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_kale_raw","category":"vegetables","title":"كرنب أجعد (كيل)","portion":"كوب مفروم (21 جم)","cal":10,"p":0.9,"c":1.8,"f":0.2,"notes":"كرنب أجعد نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_asparagus_cooked","category":"vegetables","title":"هليون مطبوخ","portion":"نصف كوب (90 جم)","cal":18,"p":2,"c":3.5,"f":0.2,"notes":"هليون مطبوخ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_chia_dried","category":"nuts","title":"بذور الشيا","portion":"ملعقة كبيرة (12 جم)","cal":58,"p":2,"c":5.1,"f":3.7,"notes":"بذور شيا مجففة؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_flaxseed","category":"nuts","title":"بذور الكتان","portion":"ملعقة كبيرة (10 جم)","cal":53,"p":1.8,"c":2.9,"f":4.2,"notes":"بذور كتان؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
+            {"id":"usda_coconut_water","category":"beverages","title":"ماء جوز الهند دون سكر","portion":"كوب (240 مل)","cal":46,"p":1.7,"c":8.9,"f":0.5,"notes":"ماء جوز الهند دون سكر مضاف؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"}];
 
 
 
@@ -4071,40 +4085,49 @@
 
         const FOOD_CATEGORIES = [
             {id:'starches',name:'الحبوب والنشويات',icon:'wheat'},
-            {id:'proteins',name:'مصادر البروتين',icon:'beef'},
+            {id:'proteins',name:'اللحوم والأسماك والبيض',icon:'beef'},
+            {id:'legumes',name:'البقوليات',icon:'bean'},
             {id:'dairy',name:'الحليب ومشتقاته',icon:'milk'},
             {id:'fruits',name:'الفواكه',icon:'apple'},
             {id:'vegetables',name:'الخضروات',icon:'carrot'},
-            {id:'fats',name:'الدهون الصحية والزيوت',icon:'droplet'},
-            {id:'dishes',name:'الأطباق المركبة والوصفات',icon:'cooking-pot'}
+            {id:'nuts',name:'المكسرات والبذور',icon:'nut'},
+            {id:'fats',name:'الزيوت والدهون',icon:'droplet'},
+            {id:'beverages',name:'المشروبات',icon:'cup-soda'},
+            {id:'sweets',name:'الحلويات',icon:'cake-slice'},
+            {id:'dishes',name:'الأطباق والوصفات',icon:'cooking-pot'}
         ];
         let activeFoodCategory = 'all';
         function getFoodCategory(food) {
             const title=String(food.title||food.name||'').trim().toLowerCase();
             const t=title+' '+String(food.notes||'').toLowerCase();
-            // Prioritize the actual ingredient name over stale category values saved by older versions.
-            if(/مندي|مظبي|حنيذ|فحسة|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط|منسف|مقلوبة|مجدرة|مسخن|رشوف|فتة|كبة|ورق عنب/.test(title)) return 'dishes';
-            if(/بيض|دجاج|صدر دجاج|لحم|سمك|تونة|روبيان|جمبري|ديك رومي|كبدة|عدس|فاصوليا|فول|حمص|بازلاء/.test(t)) return 'proteins';
-            if(/زيت|سمن|زبدة|طحينة|مايونيز|مكسرات|لوز|جوز|فستق|أفوكادو/.test(t)) return 'fats';
-            if(/حليب|لبن|زبادي|جبن|لبنة|قشطة|حليب رائب/.test(t)) return 'dairy';
-            if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه|أناناس|جوافة|بابايا|مشمش|برقوق/.test(t)) return 'fruits';
-            if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو|بصل|ثوم|فجل|لفت/.test(t)) return 'vegetables';
-            if(/خبز|أرز|رز|قمح|شوفان|ذرة|معكرونة|مكرونة|برغل|بطاطس|بطاطا|شعير|دقيق|حبوب|نشويات/.test(t)) return 'starches';
+            if(/كنافة|بقلاوة|بسبوسة|هريسة|نمورة|قطايف|غريبة|معمول|زلابية|عوامة|أصابع زينب|بنت الصحن|سبايا|حلوى|كيك|بسكويت|شوكولاتة|آيس كريم|مهلبية|رز بحليب|سحلب/.test(title)) return 'sweets';
+            if(/مندي|مظبي|حنيذ|فحسة|فحسه|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط|منسف|مقلوبة|مجدرة|مسخن|رشوف|كبة|ورق عنب|شاورما|فلافل|فتوش|تبولة|بابا غنوج|سمبوسك|فطيرة|عريكة|ملوح|ملوّح|لحوح|عصيدة|مرق لحم/.test(title)) return 'dishes';
+            if(/عدس|فاصوليا|فول|حمص|بازلاء|لوبيا|ترمس|صويا|إدامامي|ادامامي/.test(t)) return 'legumes';
+            if(/لوز|جوز|فستق|كاجو|بندق|فول سوداني|مكسرات|بذور|شيا|كتان|سمسم|لب دوار/.test(t)) return 'nuts';
+            if(/ماء جوز الهند|عصير|شاي|قهوة|قشر يمني|مشروب|شراب|ليمونادة/.test(title)) return 'beverages';
+            if(/بيض|دجاج|صدر دجاج|لحم|سمك|تونة|روبيان|جمبري|ديك رومي|كبدة|سردين|سلمون/.test(t)) return 'proteins';
+            if(/زيت|سمن|زبدة|طحينة|مايونيز|أفوكادو/.test(t)) return 'fats';
+            if(/حليب|لبن|زبادي|جبن|لبنة|قشطة|كفير|شنينة|عيران/.test(t)) return 'dairy';
+            if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه|أناناس|جوافة|بابايا|مشمش|برقوق|كرز|توت|بلوبيري/.test(t)) return 'fruits';
+            if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو|بصل|ثوم|فجل|لفت|كرنب|كيل|هليون|فطر|كرفس|شمندر|يقطين/.test(t)) return 'vegetables';
+            if(/خبز|أرز|رز|قمح|شوفان|ذرة|معكرونة|مكرونة|برغل|بطاطس|بطاطا|شعير|دقيق|حبوب|نشويات|كينوا|كسكس|كسكسي|شعيرية|قلقاس|كسافا/.test(t)) return 'starches';
             if(food.category==='yemeni'||food.category==='jordanian')return 'dishes';
             if(FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
             return 'starches';
         }
+
         // Display household portions to patients while keeping the original serving basis and nutrient values unchanged.
         function getFoodPatientPortion(food) {
             const custom = String(food?.patientPortion || '').trim();
             if (custom) return custom;
             const raw = String(food?.portion || '').trim();
+            const title = String(food?.title || food?.name || '');
+            if (/بيض/.test(title) && /حبتان|حبتين|بيضتين/.test(raw)) return 'حبتان';
             const cleaned = raw
                 .replace(/\s*\([^)]*(?:جم|غرام|جرام|كجم|كيلوجرام|\bg\b|\bkg\b)[^)]*\)\s*/gi, ' ')
                 .replace(/\b\d+(?:[.,]\d+)?\s*(?:جم|غرام|جرام|كجم|كيلوجرام|\bg\b|\bkg\b)\b/gi, ' ')
                 .replace(/[()]/g, ' ').replace(/\s{2,}/g, ' ').trim();
             if (cleaned && /كوب|ملعقة|حبة|حبتان|حبات|رغيف|طبق|قطعة|عبوة|شريحة|قبضة|راحة اليد|كف/.test(cleaned)) return cleaned;
-            const title = String(food?.title || food?.name || '');
             const category = getFoodCategory(food || {});
             if (/بيض/.test(title)) return 'حبة متوسطة أو حبتان صغيرتان';
             if (/دجاج|لحم|سمك|تونة|روبيان|جمبري/.test(title)) return 'قطعة بحجم راحة اليد تقريباً';
@@ -4126,7 +4149,12 @@
             const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),patientPortion:getFoodPatientPortion(f),cal:nutrient(f.cal),p:nutrient(f.p),c:nutrient(f.c),f:nutrient(f.f),category:getFoodCategory(f)}));
             const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
             const tabs=document.getElementById('food-category-tabs');
-            if(tabs) tabs.innerHTML = '<button type="button" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
+            if(tabs) tabs.innerHTML = '<button type="button" aria-pressed="'+(activeFoodCategory==='all')+'" onclick="setFoodCategory(\\'all\\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" aria-pressed="'+(activeFoodCategory===c.id)+'" onclick="setFoodCategory(\\''+c.id+'\\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
+            const selectedCategory=FOOD_CATEGORIES.find(c=>c.id===activeFoodCategory);
+            const heading=document.getElementById('food-db-selected-category');
+            const headingCount=document.getElementById('food-db-category-count');
+            if(heading) heading.textContent='الأصناف'+(selectedCategory?' • '+selectedCategory.name:'');
+            if(headingCount) headingCount.textContent=all.filter(f=>(activeFoodCategory==='all'||f.category===activeFoodCategory)&&(f.title.toLowerCase().includes(q)||String(f.notes||'').toLowerCase().includes(q))).length+' صنف';
             const list = all.filter(f => (activeFoodCategory==='all'||f.category===activeFoodCategory) && (f.title.toLowerCase().includes(q) || String(f.notes||'').toLowerCase().includes(q)));
             const cards=document.getElementById('food-db-cards');
             if(!cards){console.error('NutriAssist: food-db-cards container is missing');return;}
