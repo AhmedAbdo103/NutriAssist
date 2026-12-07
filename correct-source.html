@@ -22,7 +22,7 @@
 #main-app-shell #license-status{width:auto!important;max-width:90px;padding:0!important;margin-inline-start:auto;font-size:9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 #main-app-shell>header>div>div:last-child{flex-wrap:nowrap!important;gap:6px!important}
 #main-app-shell>header>div>div:last-child>button[title*="معاينة"],#main-app-shell>header>div>div:last-child>button[title*="تعديل الملف"]{display:none!important}
-#main-app-shell>header #btn-new-consultation{padding:8px!important}
+#main-app-shell>header #btn-new-consultation{display:none!important}
 #main-app-shell>header #btn-new-consultation span,#main-app-shell>header #header-logout-btn{display:none!important}
 #na-menu-trigger{display:inline-flex!important}
 #screen-home #hero-greeting-card{padding:13px 15px!important;border-radius:20px!important}
@@ -477,6 +477,14 @@
 #screen-home #hero-greeting-card{margin-bottom:20px!important;position:relative;z-index:0}
 #screen-home #btn-new-consultation-card{margin-top:14px!important;position:relative;z-index:1}
 #na-workspace-status-banner{margin-bottom:10px!important}
+
+/* Final spacing and logo refinements */
+#main-app-shell>header{min-width:0!important}
+#main-app-shell>header>div{min-width:0!important;flex-wrap:nowrap!important}
+#main-app-shell>header #na-menu-trigger{flex:0 0 38px}
+#screen-foods #food-category-tabs button{display:inline-flex;align-items:center;gap:7px}
+#screen-foods #food-category-tabs button i{width:16px;height:16px;flex:none}
+#screen-foods #food-db-cards .inline-flex i{flex:none}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -523,9 +531,7 @@
         <div class="w-full max-w-md bg-white/95 dark:bg-darkbg-900/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-4 relative z-10 screen-enter">
             <div class="flex items-center justify-between stagger-1">
                 <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/30 aura-pulse">
-                        <i data-lucide="activity" class="w-6 h-6 stroke-[2.4]"></i>
-                    </div>
+                    <img src="assets/nutriassist-logo.svg" alt="NutriAssist" class="w-11 h-11 rounded-2xl object-cover shadow-lg shadow-brand-500/25 aura-pulse">
                     <div>
                         <h1 class="text-xl font-black font-en text-slate-900 dark:text-white tracking-tight">NutriAssist</h1>
                         <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تسجيل الدخول — مساعدك الطبي التغذوي</p>
@@ -720,9 +726,7 @@
         <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkbg-900/95 glass-header border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2.5 transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <button id="na-menu-trigger" type="button" onclick="openNaDrawer()" aria-label="فتح القائمة" class="w-9 h-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><i data-lucide="menu" class="w-5 h-5"></i></button><button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
-                        <i data-lucide="activity" class="w-5 h-5 stroke-[2.4]"></i>
-                    </div>
+                    <img src="assets/nutriassist-logo.svg" alt="NutriAssist" class="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
                     <div>
                         <span class="text-base sm:text-lg font-black font-en tracking-tight text-slate-900 dark:text-white block leading-tight">NutriAssist</span>
                         <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">مساعدك الطبي التغذوي</span>
@@ -4219,7 +4223,7 @@ function getFoodPatientPortion(food) {
             const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),patientPortion:getFoodPatientPortion(f),cal:nutrient(f.cal),p:nutrient(f.p),c:nutrient(f.c),f:nutrient(f.f),category:getFoodCategory(f)}));
             const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
             const tabs=document.getElementById('food-category-tabs');
-            if(tabs) tabs.innerHTML = '<button type="button" aria-pressed="'+(activeFoodCategory==='all')+'" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">الكل ('+all.length+')</button>'+counts.map(c=>'<button type="button" aria-pressed="'+(activeFoodCategory===c.id)+'" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'">'+c.name+' ('+c.count+')</button>').join('');
+            if(tabs) tabs.innerHTML = '<button type="button" aria-pressed="'+(activeFoodCategory==='all')+'" onclick="setFoodCategory(\\'all\\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'"><i data-lucide="layers" class="w-4 h-4"></i><span>الكل ('+all.length+')</span></button>'+counts.map(c=>'<button type="button" aria-pressed="'+(activeFoodCategory===c.id)+'" onclick="setFoodCategory(\\''+c.id+'\\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'"><i data-lucide="'+c.icon+'" class="w-4 h-4"></i><span>'+c.name+' ('+c.count+')</span></button>').join('')
             const selectedCategory=FOOD_CATEGORIES.find(c=>c.id===activeFoodCategory);
             const heading=document.getElementById('food-db-selected-category');
             const headingCount=document.getElementById('food-db-category-count');
@@ -4235,7 +4239,7 @@ function getFoodPatientPortion(food) {
                 const safeId=escapeReportHtml(item.id);
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
-                        <div class="flex items-start justify-between gap-2"><div><span class="text-[10px] text-brand-600 font-bold">${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
+                        <div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="inline-flex items-center gap-1.5 text-[10px] text-brand-600 font-bold"><i data-lucide="${category?.icon||'utensils'}" class="w-3.5 h-3.5"></i>${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
                         <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
                         <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
                         <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(item.notes||'')}</p>
@@ -4321,6 +4325,7 @@ function getFoodPatientPortion(food) {
                     </div>
                 `;
             }).join('');
+            if (window.lucide) lucide.createIcons();
 
             document.getElementById('meal-sum-cal').textContent = Math.round(sumCal);
             document.getElementById('meal-tar-cal').textContent = consult.calories;
@@ -5128,7 +5133,8 @@ function getFoodPatientPortion(food) {
                     list.className = 'na-picker-options';
                     const options = Array.from(select.options).filter(o=>!o.disabled);
                     let search = null;
-                    if (options.length > 8) {
+                    const isBirthDatePart = /^(ob|set)-dob-(day|month|year)$/.test(id);
+                    if (options.length > 8 && !isBirthDatePart) {
                         search = document.createElement('input');
                         search.type = 'search';
                         search.className = 'na-picker-search';
