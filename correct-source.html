@@ -13,7 +13,37 @@
         @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-700-normal.woff2') format('woff2');font-weight:700;font-style:normal;font-display:swap}
         @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-800-normal.woff2') format('woff2');font-weight:800;font-style:normal;font-display:swap}
         @font-face{font-family:'NutriCairo';src:url('fonts/cairo-arabic-900-normal.woff2') format('woff2');font-weight:900;font-style:normal;font-display:swap}
-    </style>
+    
+#na-workspace-status-banner{display:none!important}
+#main-app-shell>header{padding:7px 12px!important;min-height:56px}
+#main-app-shell>header>div{flex-wrap:nowrap!important;gap:7px!important}
+#main-app-shell>header>div>button:first-child>div:first-child{width:34px!important;height:34px!important;border-radius:12px!important}
+#main-app-shell>header>div>button:first-child span:last-child{display:none!important}
+#main-app-shell #license-status{width:auto!important;max-width:90px;padding:0!important;margin-inline-start:auto;font-size:9px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#main-app-shell>header>div>div:last-child{flex-wrap:nowrap!important;gap:6px!important}
+#main-app-shell>header>div>div:last-child>button[title*="معاينة"],#main-app-shell>header>div>div:last-child>button[title*="تعديل الملف"]{display:none!important}
+#main-app-shell>header #btn-new-consultation{padding:8px!important}
+#main-app-shell>header #btn-new-consultation span,#main-app-shell>header #header-logout-btn{display:none!important}
+#na-menu-trigger{display:inline-flex!important}
+#screen-home #hero-greeting-card{padding:13px 15px!important;border-radius:20px!important}
+#screen-home #greeting-title{font-size:clamp(18px,4vw,23px)!important}
+#screen-home #greeting-subtitle{font-size:11px!important;line-height:1.6}
+#screen-foods #food-category-tabs button{display:inline-flex;align-items:center;gap:7px}
+#screen-foods #food-category-tabs button i{width:15px;height:15px}
+#screen-foods #food-db-cards>div{animation:naFoodCardIn .3s ease both}
+@keyframes naFoodCardIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+#na-side-drawer{position:fixed;inset:0;z-index:10050;visibility:hidden;pointer-events:none}
+#na-side-drawer.is-open{visibility:visible;pointer-events:auto}
+#na-side-drawer .na-drawer-backdrop{position:absolute;inset:0;background:rgba(2,8,23,.58);opacity:0;transition:opacity .24s ease}
+#na-side-drawer.is-open .na-drawer-backdrop{opacity:1}
+#na-side-drawer .na-drawer-panel{position:absolute;inset-block:0;inset-inline-end:0;width:min(86vw,340px);padding:22px 18px;background:#fff;color:#172033;box-shadow:0 20px 70px #0004;transform:translateX(105%);transition:transform .28s cubic-bezier(.2,.8,.2,1);overflow-y:auto}
+.dark #na-side-drawer .na-drawer-panel{background:#101a2a;color:#f1f5f9}
+#na-side-drawer.is-open .na-drawer-panel{transform:translateX(0)}
+#na-side-drawer button{width:100%;display:flex;align-items:center;gap:12px;padding:13px 12px;margin-top:8px;border-radius:14px;text-align:right;font-weight:800;font-size:13px;background:rgba(148,163,184,.11);border:1px solid rgba(148,163,184,.18)}
+#na-side-drawer button i{width:18px;height:18px;color:rgb(var(--brand-500))}
+@media(max-width:520px){#main-app-shell>header{padding:6px 9px!important}#main-app-shell main{padding-top:10px!important}#screen-home #hero-greeting-card{padding:12px!important}}
+@media(prefers-reduced-motion:reduce){#na-side-drawer *,#screen-foods #food-db-cards>div{transition:none!important;animation:none!important}}
+</style>
 
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="tailwind.css">
@@ -645,7 +675,7 @@
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
     <!-- ===================================================================== -->
     <div id="main-app-shell" class="hidden max-w-6xl mx-auto min-h-screen flex flex-col pb-24 md:pb-10">
-        <div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
+        <div id="na-side-drawer" aria-hidden="true"><button type="button" class="na-drawer-backdrop" aria-label="إغلاق القائمة" onclick="closeNaDrawer()" style="position:absolute;inset:0;background:transparent;border:0;padding:0;margin:0"></button><aside class="na-drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الجانبية"><div class="flex items-center justify-between gap-3 mb-5"><div><div class="font-black text-lg">NutriAssist</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> إعدادات الحساب والملف الشخصي</button><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="panels-top-left"></i> تبديل المساحة</button><button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تبديل المظهر</button><button type="button" onclick="closeNaDrawer();switchScreen('profile')"><i data-lucide="folder-heart"></i> سجل المرضى</button><button type="button" onclick="closeNaDrawer();switchScreen('foods')"><i data-lucide="salad"></i> الأغذية والبدائل</button><button type="button" onclick="closeNaDrawer();logoutUser()" style="color:#e11d48"><i data-lucide="log-out"></i> تسجيل الخروج</button></aside></div><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
             <span id="na-workspace-status-label">مساحة المطور المفعّلة</span>
             <button type="button" onclick="openProfileSettingsModal()" class="px-3 py-1 rounded-lg bg-brand-200/70 dark:bg-brand-900/60">تغيير المساحة</button>
         </div>
@@ -653,7 +683,7 @@
         <!-- الشريط العلوي -->
         <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkbg-900/95 glass-header border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2.5 transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
+                <button id="na-menu-trigger" type="button" onclick="openNaDrawer()" aria-label="فتح القائمة" class="w-9 h-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><i data-lucide="menu" class="w-5 h-5"></i></button><button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
                     <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
                         <i data-lucide="activity" class="w-5 h-5 stroke-[2.4]"></i>
                     </div>
@@ -4142,7 +4172,10 @@
             return 'حصة منزلية تقديرية؛ يحدد حجمها حسب الصنف والتحضير';
         }
 
-        function renderFoodDatabaseScreen() {
+        function openNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.add("is-open");d.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(window.lucide)lucide.createIcons();}
+function closeNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.remove("is-open");d.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNaDrawer();});
+function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
             const safeFoods = Array.isArray(foodsDB) ? foodsDB.filter(f => f && typeof f === 'object') : [];
             const nutrient = value => value == null || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
