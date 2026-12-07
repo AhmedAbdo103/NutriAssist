@@ -5171,7 +5171,6 @@ function getFoodPatientPortion(food) {
                     close.addEventListener('click',dismiss);
                     overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});
                     trigger.setAttribute('aria-expanded','true');
-                    sheet.appendChild(head.parentNode===sheet?document.createDocumentFragment():document.createDocumentFragment());
                     overlay.append(sheet);
                     document.body.append(overlay);
                     if(search) search.focus(); else close.focus();
