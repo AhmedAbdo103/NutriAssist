@@ -139,7 +139,7 @@ for (const id of ["usda_blueberries_raw","usda_raspberries_raw","usda_edamame_co
 // HTML structure and untrusted custom-food rendering regressions.
 assert(!source.includes("\npt>\n"), "Stray malformed text must not remain in the document head");
 assert(source.indexOf('<body ') < source.indexOf('id="developer-welcome"'), "Developer welcome overlay must be inside the body");
-assert(source.includes('${escapeReportHtml(item.title)}') && source.includes('${escapeReportHtml(item.portion)}') && source.includes('${escapeReportHtml(item.notes||\'\')}'), "Custom food text must be escaped before rendering");
+assert(source.includes('${escapeReportHtml(item.title)}') && source.includes('${escapeReportHtml(item.patientPortion)}') && source.includes('${escapeReportHtml(item.notes||\'\')}'), "Custom food text must be escaped before rendering");
 assert(source.includes('data-food-add=') && source.includes("button.addEventListener('click'"), "Food cards must use delegated-safe data attributes rather than inline JavaScript");
 assert(source.includes('role="status" aria-live="polite"'), "Interaction results must announce updates accessibly");
 assert(source.includes(".app-screen select") && source.includes("background-image:url("), "App pickers must use the themed modern control system");
