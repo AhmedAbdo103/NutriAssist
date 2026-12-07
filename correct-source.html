@@ -4147,7 +4147,10 @@
         }
 
         // Display household portions to patients while keeping the original serving basis and nutrient values unchanged.
-        function getFoodPatientPortion(food) {
+        function openNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.add("is-open");d.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(window.lucide)lucide.createIcons();}
+function closeNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.remove("is-open");d.setAttribute("aria-hidden","true");document.body.style.overflow="";}
+document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNaDrawer();});
+function getFoodPatientPortion(food) {
             const custom = String(food?.patientPortion || '').trim();
             if (custom) return custom;
             const raw = String(food?.portion || '').trim();
@@ -4172,10 +4175,7 @@
             return 'حصة منزلية تقديرية؛ يحدد حجمها حسب الصنف والتحضير';
         }
 
-        function openNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.add("is-open");d.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(window.lucide)lucide.createIcons();}
-function closeNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.remove("is-open");d.setAttribute("aria-hidden","true");document.body.style.overflow="";}
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNaDrawer();});
-function renderFoodDatabaseScreen() {
+        function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
             const safeFoods = Array.isArray(foodsDB) ? foodsDB.filter(f => f && typeof f === 'object') : [];
             const nutrient = value => value == null || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
