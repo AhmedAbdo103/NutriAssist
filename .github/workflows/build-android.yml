@@ -366,9 +366,12 @@ jobs:
       - name: Bundle offline UI assets
         run: |
           npm run build:css
+          mkdir -p www/assets
+          cp assets/nutriassist-logo.svg www/assets/nutriassist-logo.svg
           cp node_modules/lucide/dist/umd/lucide.js www/lucide.js
           test -s www/tailwind.css
           test -s www/lucide.js
+          test -s www/assets/nutriassist-logo.svg
 
       - name: Sync web app
         run: npx cap sync android
