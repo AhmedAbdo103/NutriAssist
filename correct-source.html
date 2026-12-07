@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriAssist | منصة التغذية العلاجية والسريرية</title>
+    <title>NutriAssist | مساعدك الطبي التغذوي</title>
 
     <!-- الخطوط العربية والإنجليزية الطبية -->
     <style>
@@ -442,6 +442,42 @@
 .dark .na-confirm-sheet{background:#101a2a;color:#f1f5f9}
 @media(prefers-reduced-motion:reduce){#hero-greeting-card.na-greeting-enter{animation:none}}
 </style>
+
+<style id="na-final-ui-fixes-v1">
+/* All native select popups are replaced by the same branded in-app picker */
+.na-picker-native{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important;opacity:0!important;pointer-events:none!important}
+.na-picker-trigger{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:46px;padding:10px 13px;border:1px solid rgb(var(--brand-500)/.28);border-radius:14px;background:var(--na-field-bg,#fff);color:var(--na-field-text,#172033);font:700 13px/1.6 'NutriCairo',Tahoma,Arial,sans-serif;text-align:right;box-shadow:0 1px 2px rgba(15,23,42,.04);transition:border-color .18s,box-shadow .18s}
+.dark .na-picker-trigger{--na-field-bg:#111b2b;--na-field-text:#f1f5f9;border-color:#334155}
+.na-picker-trigger:focus-visible{outline:3px solid rgb(var(--brand-500)/.22);border-color:rgb(var(--brand-500))}
+.na-picker-trigger:disabled{opacity:.5}
+.na-picker-overlay{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:flex-end;justify-content:center;padding:12px;background:rgba(2,8,23,.66);backdrop-filter:blur(9px);-webkit-backdrop-filter:blur(9px)}
+.na-picker-sheet{width:min(100%,520px);max-height:min(82dvh,720px);display:flex;flex-direction:column;overflow:hidden;border:1px solid rgb(var(--brand-500)/.24);border-radius:24px;background:#fff;color:#172033;box-shadow:0 28px 90px rgba(0,0,0,.38);animation:naPickerIn .22s cubic-bezier(.2,.8,.2,1)}
+.dark .na-picker-sheet{background:#101a2a;color:#f1f5f9}
+.na-picker-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 17px 12px;border-bottom:1px solid rgb(var(--brand-500)/.14)}
+.na-picker-title{font-size:15px;font-weight:900;color:rgb(var(--brand-700))}
+.dark .na-picker-title{color:rgb(var(--brand-200))}
+.na-picker-subtitle{margin-top:3px;font-size:11px;color:#64748b}
+.dark .na-picker-subtitle{color:#94a3b8}
+.na-picker-close{width:36px;height:36px;border:1px solid rgb(var(--brand-500)/.2);border-radius:12px;background:rgb(var(--brand-500)/.1);color:rgb(var(--brand-700));font-size:22px}
+.na-picker-search{margin:12px 14px 4px;padding:11px 13px;border:1px solid rgb(var(--brand-500)/.25);border-radius:12px;background:#f8fafc;color:#172033;font:600 13px 'NutriCairo',Tahoma,Arial,sans-serif;outline:none}
+.dark .na-picker-search{background:#0b1422;color:#f1f5f9}
+.na-picker-options{overflow:auto;padding:8px 12px max(14px,env(safe-area-inset-bottom));overscroll-behavior:contain}
+.na-picker-option{display:flex;align-items:center;gap:12px;width:100%;padding:12px;border:1px solid transparent;border-radius:13px;background:transparent;color:inherit;text-align:right;font:700 13px/1.65 'NutriCairo',Tahoma,Arial,sans-serif}
+.na-picker-option:active{background:rgb(var(--brand-500)/.12)}
+.na-picker-option-label{flex:1;min-width:0;text-align:right;unicode-bidi:plaintext}
+.na-picker-radio{flex:none;width:20px;height:20px;border:2px solid #94a3b8;border-radius:50%;display:grid;place-items:center}
+.na-picker-option[aria-selected="true"]{background:rgb(var(--brand-500)/.11);border-color:rgb(var(--brand-500)/.24);color:rgb(var(--brand-700))}
+.na-picker-option[aria-selected="true"] .na-picker-radio{border-color:rgb(var(--brand-600))}
+.na-picker-option[aria-selected="true"] .na-picker-radio:after{content:'';width:9px;height:9px;border-radius:50%;background:rgb(var(--brand-600))}
+.na-picker-empty{padding:18px;text-align:center;color:#94a3b8;font-size:12px}
+@media(min-width:700px){.na-picker-overlay{align-items:center}.na-picker-sheet{max-height:76vh}}
+@media(prefers-reduced-motion:reduce){.na-picker-sheet{animation:none}}
+#main-app-shell>header .font-en{white-space:nowrap}
+#main-app-shell>header .text-\[10px\],#main-app-shell>header .text-\[11px\]{font-size:10px}
+#screen-home #hero-greeting-card{margin-bottom:20px!important;position:relative;z-index:0}
+#screen-home #btn-new-consultation-card{margin-top:14px!important;position:relative;z-index:1}
+#na-workspace-status-banner{margin-bottom:10px!important}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -492,7 +528,7 @@
                     </div>
                     <div>
                         <h1 class="text-xl font-black font-en text-slate-900 dark:text-white tracking-tight">NutriAssist</h1>
-                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تسجيل الدخول — منصة التغذية العلاجية والسريرية</p>
+                        <p class="text-[11px] font-bold text-slate-500 dark:text-slate-400">تسجيل الدخول — مساعدك الطبي التغذوي</p>
                     </div>
                 </div>
 
@@ -689,7 +725,7 @@
                     </div>
                     <div>
                         <span class="text-base sm:text-lg font-black font-en tracking-tight text-slate-900 dark:text-white block leading-tight">NutriAssist</span>
-                        <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">منصة التغذية العلاجية والسريرية</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">مساعدك الطبي التغذوي</span>
                     </div>
                 </button>
 
@@ -1653,7 +1689,7 @@
             <!-- الشاشة 7: عن التطبيق -->
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
-                    <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">NutriAssist</h2><p class="text-xs text-slate-300">منصة التغذية العلاجية والسريرية</p></div></div>
+                    <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">NutriAssist</h2><p class="text-xs text-slate-300">مساعدك الطبي التغذوي</p></div></div>
                     <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت كأداة عملية للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
                     <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالنطاقات المخبرية</span></div></div>
                     <p class="text-[10px] text-amber-200 leading-6">الأداة مساعدة تعليمية ومهنية، ولا تستبدل التقييم السريري أو الحكم المهني. يجب مراجعة كل نتيجة وفق حالة المريض والمصدر العلمي المستخدم.</p>
@@ -5028,15 +5064,17 @@ function getFoodPatientPortion(food) {
         }
 
 
-        // Unified picker for long native select menus that render inconsistently in Android WebView.
+        // Unified in-app picker for every single-choice select, including dynamically populated lists.
         function initNutriAssistPickers() {
-            const ids = ['height-source','height-est-method','f-age-unit','f-equation','new-food-category','interaction-drug','interaction-food','set-hijri-day-offset','ob-dob-day','ob-dob-month','ob-dob-year','set-dob-day','set-dob-month','set-dob-year'];
-            ids.forEach(id => {
-                const select = document.getElementById(id);
-                if (!select || select.dataset.naPickerReady === '1' || !select.options.length) return;
+            const enhance = select => {
+                if (!select || select.multiple || select.dataset.naPickerReady === '1') return;
                 select.dataset.naPickerReady = '1';
                 select.classList.add('na-picker-native');
-                const label = select.labels?.[0]?.textContent?.trim() || select.closest('div')?.querySelector('label')?.textContent?.trim() || (id==='new-food-category'?'المجموعة الغذائية':id==='interaction-drug'?'الدواء أو الفئة الدوائية':id==='interaction-food'?'الغذاء أو المشروب':'اختر من القائمة');
+                const id = select.id || '';
+                const label = select.getAttribute('aria-label') ||
+                    select.labels?.[0]?.textContent?.trim() ||
+                    select.closest('div')?.querySelector('label')?.textContent?.trim() ||
+                    ({'norm-group':'الفئة','norm-analyte':'التحليل أو الفيتامين أو المعدن','pes-problem':'المشكلة','f-activity':'النشاط البدني','f-equation':'معادلة حساب الطاقة','ob-dob-day':'يوم الميلاد','ob-dob-month':'شهر الميلاد','ob-dob-year':'سنة الميلاد','set-dob-day':'يوم الميلاد','set-dob-month':'شهر الميلاد','set-dob-year':'سنة الميلاد'}[id] || 'اختر من القائمة');
                 const trigger = document.createElement('button');
                 trigger.type = 'button';
                 trigger.className = 'na-picker-trigger';
@@ -5050,14 +5088,18 @@ function getFoodPatientPortion(food) {
                 chevron.textContent = '⌄';
                 trigger.append(value,chevron);
                 select.insertAdjacentElement('afterend',trigger);
-                const sync = () => { value.textContent = select.selectedOptions[0]?.textContent?.trim() || 'اختر'; };
+                const sync = () => {
+                    value.textContent = select.selectedOptions[0]?.textContent?.trim() || select.options[0]?.textContent?.trim() || 'اختر';
+                    trigger.disabled = select.disabled;
+                    trigger.setAttribute('aria-expanded','false');
+                };
                 sync();
                 select.addEventListener('change',sync);
+                new MutationObserver(sync).observe(select,{childList:true,subtree:true,attributes:true,attributeFilter:['selected','disabled']});
                 trigger.addEventListener('click',() => {
                     document.querySelector('.na-picker-overlay')?.remove();
                     const overlay = document.createElement('div');
                     overlay.className = 'na-picker-overlay';
-                    overlay.setAttribute('role','presentation');
                     const sheet = document.createElement('section');
                     sheet.className = 'na-picker-sheet';
                     sheet.setAttribute('role','dialog');
@@ -5071,7 +5113,7 @@ function getFoodPatientPortion(food) {
                     title.textContent = label;
                     const subtitle = document.createElement('div');
                     subtitle.className = 'na-picker-subtitle';
-                    subtitle.textContent = 'اختر خياراً واحداً للمتابعة';
+                    subtitle.textContent = 'اختر خياراً للمتابعة';
                     heading.append(title,subtitle);
                     const close = document.createElement('button');
                     close.type = 'button';
@@ -5081,38 +5123,74 @@ function getFoodPatientPortion(food) {
                     head.append(heading,close);
                     const list = document.createElement('div');
                     list.className = 'na-picker-options';
-                    Array.from(select.options).forEach(option => {
-                        if (option.disabled) return;
-                        const item = document.createElement('button');
-                        item.type = 'button';
-                        item.className = 'na-picker-option';
-                        item.setAttribute('aria-selected',String(option.value === select.value));
-                        const radio = document.createElement('span');
-                        radio.className = 'na-picker-radio';
-                        const text = document.createElement('span');
-                        text.className = 'na-picker-option-label';
-                        text.textContent = option.textContent.trim();
-                        item.append(radio,text);
-                        item.addEventListener('click',() => {
-                            select.value = option.value;
-                            select.dispatchEvent(new Event('change',{bubbles:true}));
-                            overlay.remove();
-                            trigger.focus();
+                    const options = Array.from(select.options).filter(o=>!o.disabled);
+                    let search = null;
+                    if (options.length > 8) {
+                        search = document.createElement('input');
+                        search.type = 'search';
+                        search.className = 'na-picker-search';
+                        search.placeholder = 'ابحث في الخيارات...';
+                        search.setAttribute('aria-label','بحث في الخيارات');
+                        sheet.append(head,search,list);
+                    } else sheet.append(head,list);
+                    const renderOptions = query => {
+                        list.innerHTML = '';
+                        const normalized = String(query||'').trim().toLocaleLowerCase();
+                        const filtered = options.filter(option=>!normalized || option.textContent.trim().toLocaleLowerCase().includes(normalized));
+                        if (!filtered.length) {
+                            const empty = document.createElement('p');
+                            empty.className = 'na-picker-empty';
+                            empty.textContent = 'لا توجد نتائج مطابقة';
+                            list.append(empty);
+                        }
+                        filtered.forEach(option => {
+                            const item = document.createElement('button');
+                            item.type = 'button';
+                            item.className = 'na-picker-option';
+                            item.setAttribute('aria-selected',String(option.value === select.value));
+                            const radio = document.createElement('span');
+                            radio.className = 'na-picker-radio';
+                            const textNode = document.createElement('span');
+                            textNode.className = 'na-picker-option-label';
+                            textNode.textContent = option.textContent.trim();
+                            item.append(radio,textNode);
+                            item.addEventListener('click',() => {
+                                select.value = option.value;
+                                select.dispatchEvent(new Event('input',{bubbles:true}));
+                                select.dispatchEvent(new Event('change',{bubbles:true}));
+                                overlay.remove();
+                                trigger.setAttribute('aria-expanded','false');
+                                trigger.focus();
+                            });
+                            list.append(item);
                         });
-                        list.appendChild(item);
-                    });
-                    const dismiss = () => overlay.remove();
+                    };
+                    renderOptions('');
+                    if(search) search.addEventListener('input',()=>renderOptions(search.value));
+                    const dismiss = () => {overlay.remove();trigger.setAttribute('aria-expanded','false');};
                     close.addEventListener('click',dismiss);
-                    overlay.addEventListener('click',e => { if(e.target === overlay) dismiss(); });
-                    sheet.append(head,list);
-                    overlay.appendChild(sheet);
-                    document.body.appendChild(overlay);
-                    close.focus();
-                    const esc = e => { if(e.key === 'Escape'){dismiss();document.removeEventListener('keydown',esc);} };
+                    overlay.addEventListener('click',e=>{if(e.target===overlay)dismiss();});
+                    trigger.setAttribute('aria-expanded','true');
+                    sheet.appendChild(head.parentNode===sheet?document.createDocumentFragment():document.createDocumentFragment());
+                    overlay.append(sheet);
+                    document.body.append(overlay);
+                    if(search) search.focus(); else close.focus();
+                    const esc = e => {if(e.key==='Escape'){dismiss();document.removeEventListener('keydown',esc);}};
                     document.addEventListener('keydown',esc);
-                    close.addEventListener('click',() => document.removeEventListener('keydown',esc),{once:true});
+                    overlay.addEventListener('click',()=>document.removeEventListener('keydown',esc),{once:true});
                 });
-            });
+            };
+            document.querySelectorAll('select:not([multiple])').forEach(enhance);
+            if (!window.__naPickerObserver) {
+                window.__naPickerObserver = new MutationObserver(records => {
+                    records.forEach(record => record.addedNodes.forEach(node => {
+                        if (node.nodeType !== 1) return;
+                        if (node.matches?.('select:not([multiple])')) enhance(node);
+                        node.querySelectorAll?.('select:not([multiple])').forEach(enhance);
+                    }));
+                });
+                window.__naPickerObserver.observe(document.body,{childList:true,subtree:true});
+            }
         }
 
         function showStartupError(error) {
