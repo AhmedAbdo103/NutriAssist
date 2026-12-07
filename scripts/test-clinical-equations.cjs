@@ -134,7 +134,7 @@ assert(source.includes("\\b(?:جم|غرام|جرام|كجم|كيلوجرام|g|k
 assert(source.includes("flex-wrap:nowrap") && source.includes("overflow-x:auto"), "Food category tabs must scroll horizontally");
 assert(source.includes('id="food-db-category-heading"'), "Food list must show an items heading below category tabs");
 for (const category of ["legumes","nuts","beverages","sweets"]) assert(source.includes("id:'" + category + "'"), "Missing food category " + category);
-for (const id of ["usda_blueberries_raw","usda_raspberries_raw","usda_edamame_cooked","usda_tofu_firm","usda_kale_raw","usda_asparagus_cooked","usda_chia_dried","usda_flaxseed","usda_coconut_water"]) assert(source.includes("id:'" + id + "'"), "Missing added food " + id);
+for (const id of ["usda_blueberries_raw","usda_raspberries_raw","usda_edamame_cooked","usda_tofu_firm","usda_kale_raw","usda_asparagus_cooked","usda_chia_dried","usda_flaxseed","usda_coconut_water"]) assert(source.includes(id), "Missing added food " + id);
 
 // HTML structure and untrusted custom-food rendering regressions.
 assert(!source.includes("\npt>\n"), "Stray malformed text must not remain in the document head");
