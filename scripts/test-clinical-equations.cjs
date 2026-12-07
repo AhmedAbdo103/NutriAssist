@@ -129,13 +129,13 @@ assert.equal(portionSandbox.getFoodPatientPortion({title:"زيت زيتون",por
 assert.equal(portionSandbox.getFoodPatientPortion({title:"بيض مسلوق",portion:"100 جم (حبتان)",category:"proteins"}),"حبتان");
 assert.equal(portionSandbox.getFoodPatientPortion({title:"ملفوف أبيض",portion:"100 جم",category:"vegetables"}),"كوب خضروات أو طبق صغير");
 const categoryStart = source.indexOf("const FOOD_CATEGORIES = [");
-const categoryEnd = source.indexOf("\\n        ];", categoryStart) + "\\n        ];".length;
+const categoryEnd = source.indexOf("];", categoryStart) + 2;
 const categoryFnStart = source.indexOf("function getFoodCategory(food)");
 const categoryFnEnd = source.indexOf("// Display household portions", categoryFnStart);
 assert(categoryStart >= 0 && categoryEnd > categoryStart && categoryFnStart >= 0 && categoryFnEnd > categoryFnStart, "Food category rules must be present");
 const categorySandbox = {};
 vm.createContext(categorySandbox);
-vm.runInContext(source.slice(categoryStart, categoryEnd) + "\\n" + source.slice(categoryFnStart, categoryFnEnd) + "\\nthis.getFoodCategory=getFoodCategory;", categorySandbox);
+vm.runInContext(source.slice(categoryStart, categoryEnd) + "\n" + source.slice(categoryFnStart, categoryFnEnd) + "\nthis.getFoodCategory=getFoodCategory;", categorySandbox);
 assert.equal(categorySandbox.getFoodCategory({title:"ملفوف أبيض",category:"vegetables"}),"vegetables");
 assert.equal(categorySandbox.getFoodCategory({title:"ماء جوز الهند دون سكر",category:"beverages"}),"beverages");
 assert.equal(categorySandbox.getFoodCategory({title:"بيض مسلوق",category:"proteins"}),"proteins");
