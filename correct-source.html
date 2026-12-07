@@ -2542,6 +2542,7 @@
             if (yearSel) yearSel.value = y || '';
             if (monthSel) monthSel.value = m || '';
             if (daySel) daySel.value = d || '';
+            [yearSel,monthSel,daySel].forEach(sel=>{if(sel)sel.dispatchEvent(new Event('change',{bubbles:true}));});
         }
 
         function getDobFromPrefix(prefix) {
@@ -5078,6 +5079,7 @@ function getFoodPatientPortion(food) {
                 const trigger = document.createElement('button');
                 trigger.type = 'button';
                 trigger.className = 'na-picker-trigger';
+                if (select.classList.contains('w-20')) { trigger.style.width='5rem'; trigger.style.flex='0 0 5rem'; }
                 trigger.setAttribute('aria-haspopup','dialog');
                 trigger.setAttribute('aria-label',label);
                 const value = document.createElement('span');
