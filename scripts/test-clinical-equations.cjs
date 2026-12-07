@@ -127,6 +127,19 @@ assert.equal(portionSandbox.getFoodPatientPortion({title:"صدر دجاج مشو
 assert.equal(portionSandbox.getFoodPatientPortion({title:"أرز مطهو",portion:"100 جم",category:"starches"}),"نصف كوب مطبوخ تقريباً");
 assert.equal(portionSandbox.getFoodPatientPortion({title:"زيت زيتون",portion:"14 جم",category:"fats"}),"ملعقة كبيرة تقريباً");
 assert.equal(portionSandbox.getFoodPatientPortion({title:"بيض مسلوق",portion:"100 جم (حبتان)",category:"proteins"}),"حبتان");
+assert.equal(portionSandbox.getFoodPatientPortion({title:"ملفوف أبيض",portion:"100 جم",category:"vegetables"}),"كوب خضروات أو طبق صغير");
+const categoryStart = source.indexOf("const FOOD_CATEGORIES = [");
+const categoryEnd = source.indexOf("\\n        ];", categoryStart) + "\\n        ];".length;
+const categoryFnStart = source.indexOf("function getFoodCategory(food)");
+const categoryFnEnd = source.indexOf("// Display household portions", categoryFnStart);
+assert(categoryStart >= 0 && categoryEnd > categoryStart && categoryFnStart >= 0 && categoryFnEnd > categoryFnStart, "Food category rules must be present");
+const categorySandbox = {};
+vm.createContext(categorySandbox);
+vm.runInContext(source.slice(categoryStart, categoryEnd) + "\\n" + source.slice(categoryFnStart, categoryFnEnd) + "\\nthis.getFoodCategory=getFoodCategory;", categorySandbox);
+assert.equal(categorySandbox.getFoodCategory({title:"ملفوف أبيض",category:"vegetables"}),"vegetables");
+assert.equal(categorySandbox.getFoodCategory({title:"ماء جوز الهند دون سكر",category:"beverages"}),"beverages");
+assert.equal(categorySandbox.getFoodCategory({title:"بيض مسلوق",category:"proteins"}),"proteins");
+
 assert(source.includes("حصة منزلية (كوب / ملعقة / حبة / قطعة)"), "Custom food form must request a household serving");
 assert(source.includes("getFoodPatientPortion(item)") && source.includes("getFoodPatientPortion(f)"), "Meal builder and picker must display household serving labels");
 assert(source.includes("لا تستخدم الوزن بالجرام في وصف الحصة"), "Custom food form must reject gram-based serving descriptions");
