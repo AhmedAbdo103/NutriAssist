@@ -4763,7 +4763,7 @@ function getFoodPatientPortion(food) {
                 if(key.startsWith('nutriassist_intake_'))intake[key]=localStorage.getItem(key);
             });
             return {app:'NutriAssist',format:'nutriassist-backup',version:2,createdAt:new Date().toISOString(),
-                patients:clinicDB,foods:foodsDB,adime,intake};
+                patients:clinicDB,foods:foodsDB,adime,intake,hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0)};
         }
         function restorePatientNotesFromBackup(backup) {
             Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')||k.startsWith('nutriassist_intake_')).forEach(k=>localStorage.removeItem(k));
@@ -4789,6 +4789,7 @@ function getFoodPatientPortion(food) {
                 openConfirmDialog('استعادة بيانات المرضى والأغذية','ستُستبدل ملفات المرضى وقاعدة الأغذية الحالية بالبيانات الموجودة في النسخة. لن تتغير بيانات الطبيب أو الحساب أو المظهر. هل تريد المتابعة؟',async()=>{
                     clinicDB=backup.patients;foodsDB=backup.foods;
                     restorePatientNotesFromBackup(backup);
+                    if([-1,0,1].includes(Number(backup.hijriDayOffset)))localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(Number(backup.hijriDayOffset)));
                     localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
                     localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
                     await saveAutomaticBackup();
