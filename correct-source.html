@@ -520,6 +520,28 @@
   }
 }
 </style>
+<style id="nasaq-visual-refresh">
+:root{--na-line:#dce8e8;--na-surface:#fff;--na-canvas:#f3f7f6;--na-ink:#17343b;--na-muted:#647b80}
+html,body{background:var(--na-canvas)!important;color:var(--na-ink)}
+html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b191d;--na-ink:#e5f0ef;--na-muted:#9db3b4;background:var(--na-canvas)!important;color:var(--na-ink)}
+#main-app-shell{max-width:1180px!important;background:var(--na-canvas)}
+#main-app-shell>header{background:var(--na-surface)!important;border:1px solid var(--na-line)!important;border-radius:0 0 22px 22px;box-shadow:0 5px 24px rgba(22,55,59,.055)!important}
+.dark #main-app-shell>header{background:#102328!important}
+#main-app-shell>nav.hidden.md\\:flex>div{background:var(--na-surface)!important;border:1px solid var(--na-line)!important;border-radius:18px!important;padding:6px!important;box-shadow:0 5px 18px rgba(22,55,59,.05)!important}
+.nav-pill{border-radius:12px!important;padding:10px 13px!important;min-height:42px;font-size:12px!important}
+.nav-pill:not(.bg-brand-600):hover{background:rgba(16,145,124,.08)!important;color:#087f6a!important}
+.mobile-nav-btn{min-height:54px!important;border-radius:13px!important;color:var(--na-muted)!important}
+#main-app-shell>nav.md\\:hidden{background:rgba(255,255,255,.97)!important;border-top:1px solid var(--na-line)!important;box-shadow:0 -7px 24px rgba(22,55,59,.08)!important}
+.dark #main-app-shell>nav.md\\:hidden{background:rgba(13,31,35,.98)!important}
+#main-app-shell main{padding-top:18px!important}
+.app-screen .card-3d{border:1px solid var(--na-line)!important;border-radius:18px!important;box-shadow:0 4px 18px rgba(23,52,59,.045)}
+#screen-home #hero-greeting-card{border-radius:22px!important;box-shadow:0 14px 34px rgba(7,45,49,.15)!important}
+.app-screen input,.app-screen select,.app-screen textarea{border-radius:12px!important}
+#main-app-shell .screen-enter{animation:none!important}
+#main-app-shell .card-3d:hover{transform:none!important}
+@media(max-width:767px){#main-app-shell>header{border-radius:0 0 18px 18px}#main-app-shell main{padding-inline:12px!important;padding-top:13px!important}.mobile-nav-btn span{font-size:9px!important}}
+@media(prefers-reduced-motion:reduce){#main-app-shell *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -3479,16 +3501,15 @@
 
         // دليل تعريفي تفاعلي يُعرض مرة واحدة، ويمكن استدعاؤه لاحقاً من زر المساعدة.
         const NASAQ_TUTORIAL_STEPS = [
-            {icon:'sparkles',title:'مرحباً بك في نَسَق',text:'هذه جولة عملية. في كل خطوة سينقلك التطبيق إلى القسم المطلوب ويحدد الأداة التي نتحدث عنها بإطار مضيء، حتى تعرف مكانها بالضبط.',screen:'home',target:'#hero-greeting-card'},
-            {icon:'layout-dashboard',title:'التنقل بين الأقسام',text:'هذه أزرار الأقسام. اضغط على التقييم السريري للانتقال إلى الحسابات، أو الأغذية للوصول إلى قاعدة الطعام والبدائل.',screen:'home',target:'[data-nav="wizard"]'},
-            {icon:'scale',title:'أدخل الوزن والطول',text:'هنا تكتب الوزن الحالي بالكيلوغرام، وهنا الطول بالسنتيمتر. أدخل القياسات الفعلية بدقة ولا تضع قيمة تقديرية على أنها قياس مؤكد.',screen:'wizard',target:'#f-weight'},
-            {icon:'calculator',title:'بيانات الحساب',text:'أكمل العمر والجنس والنشاط والحالة الصحية. هذه المدخلات تؤثر في اختيار المعادلة والنتيجة؛ لذلك راجعها قبل اعتماد الحساب.',screen:'wizard',target:'#f-age'},
-            {icon:'salad',title:'قاعدة الأغذية والبدائل',text:'من هنا تنتقل بين قاعدة الأغذية وجدول البدائل وفاحص التداخلات. اختر الصنف لمراجعة حصته وقيمته الغذائية.',screen:'foods',target:'#foods-workspace-tabs'},
-            {icon:'utensils',title:'مجموع الوجبات',text:'بعد توزيع الطعام على الوجبات، راقب مجموع السعرات هنا وقارنه بالاحتياج المستهدف. أعد المراجعة بعد أي تعديل.',screen:'wizard',target:'#meal-sum-cal'},
-            {icon:'clipboard-list',title:'التشخيص والتوثيق',text:'في هذا القسم توثق التقييم والتشخيص الغذائي بصيغة PES وADIME. الحقول هنا أدوات مساعدة، ويجب أن تراجع التشخيص سريرياً قبل اعتماده.',screen:'adime',target:'#pes-problem'},
-            {icon:'folder-heart',title:'سجل المرضى',text:'من هنا تصل إلى ملفات المرضى والزيارات السابقة. افتح ملف المريض الصحيح قبل تعديل بياناته أو إضافة متابعة جديدة.',screen:'profile',target:'#prof-no-selection'},
-            {icon:'file-text',title:'حفظ التقرير وطباعته',text:'بعد إنهاء الخطة، استخدم زر الطباعة لإخراج التقرير أو زر واتساب لمشاركة ملخص الخطة بعد مراجعة بيانات المريض.',screen:'wizard',target:'button[onclick="exportPlanToPDF()"]'},
-            {icon:'shield-check',title:'الخصوصية والمسؤولية',text:'بيانات المرضى محفوظة محلياً على الجهاز في هذا الإصدار. احمِ جهازك واحتفظ بنسخة احتياطية، ولا تشارك بيانات المرضى دون إذن.',screen:'home',target:'#na-side-drawer'}
+            {icon:'layout-dashboard',title:'الرئيسية',text:'هذه واجهتك الرئيسية. منها تبدأ العمل وتصل إلى ملخصات التطبيق والاختصارات المهمة.',screen:'home',target:'[data-nav="home"]'},
+            {icon:'calculator',title:'التقييم السريري والمعادلات',text:'هنا تدخل بيانات الحالة وقياساتها، وتستخدم المعادلات لحساب الاحتياج الغذائي وتوزيع المغذيات.',screen:'wizard',target:'[data-nav="wizard"]'},
+            {icon:'flask-conical',title:'التحاليل المرجعية',text:'يعرض هذا القسم القيم المرجعية للتحاليل والمؤشرات المخبرية للمساعدة في قراءة النتائج.',screen:'normals',target:'[data-nav="normals"]'},
+            {icon:'salad',title:'الأغذية والبدائل',text:'هنا تجد قاعدة الأغذية وقيمها الغذائية، وجدول البدائل، وأدوات مراجعة التداخلات الغذائية.',screen:'foods',target:'[data-nav="foods"]'},
+            {icon:'clipboard-check',title:'التوثيق والتدريب',text:'هذا القسم لتنظيم التقييم والتشخيص والتدخل والمتابعة بصيغة التوثيق التغذوي ADIME.',screen:'adime',target:'[data-nav="adime"]'},
+            {icon:'folder-heart',title:'ملفات المرضى',text:'من هنا تفتح ملفات المرضى وتراجع الزيارات والقياسات والسجل المالي لكل مريض.',screen:'profile',target:'[data-nav="profile"]'},
+            {icon:'book-open',title:'عن التطبيق',text:'هنا تجد معلومات عامة عن نَسَق ومحتوى التطبيق.',screen:'about',target:'[data-nav="about"]'},
+            {icon:'user-round-cog',title:'تعديل بياناتك',text:'اضغط على اسم حسابك في الشريط العلوي لتعديل الاسم والبيانات الشخصية وإعدادات الحساب.',screen:'home',target:'#header-user-badge'},
+            {icon:'palette',title:'المظهر والألوان',text:'من زر الشمس والقمر تغيّر الوضع الليلي والنهاري، ومن أزرار الألوان تختار اللون الأساسي للتطبيق.',screen:'home',target:'button[onclick="toggleTheme()"]'}
         ];
         let nasaqTutorialIndex=0;
         let nasaqTutorialLayoutTimer=null;
@@ -3497,7 +3518,7 @@
             if(!shell||shell.classList.contains('hidden'))return;
             nasaqTutorialIndex=0;
             let modal=document.getElementById('nasaq-tutorial-modal');
-            if(!modal){modal=document.createElement('div');modal.id='nasaq-tutorial-modal';modal.className='fixed inset-0 z-[120]';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','nasaq-tutorial-title');document.body.appendChild(modal);}
+            if(!modal){modal=document.createElement('div');modal.id='nasaq-tutorial-modal';modal.className='fixed inset-0 z-[120] overflow-hidden';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','nasaq-tutorial-title');document.body.appendChild(modal);}
             renderNasaqTutorialStep();
         }
         function renderNasaqTutorialStep(){
@@ -3505,9 +3526,11 @@
             const step=NASAQ_TUTORIAL_STEPS[nasaqTutorialIndex],last=nasaqTutorialIndex===NASAQ_TUTORIAL_STEPS.length-1;
             if(step.screen)switchScreen(step.screen,{tutorial:true});
             modal.innerHTML='<div id="nasaq-tour-spotlight" class="fixed rounded-2xl border-[3px] border-brand-400 bg-white/15 shadow-[0_0_0_9999px_rgba(2,6,23,.72),0_0_0_5px_rgba(16,185,129,.28),0_0_28px_rgba(16,185,129,.75)] transition-all duration-200" style="pointer-events:none;display:none"></div><div id="nasaq-tour-tag" class="fixed z-[122] rounded-full bg-brand-500 text-white text-[11px] font-black px-3 py-1.5 shadow-lg" style="display:none;pointer-events:none">انظر هنا</div><div id="nasaq-tour-card" class="fixed z-[123] w-[min(390px,calc(100vw - 24px))] max-h-[42vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl p-4 sm:p-5" dir="rtl"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black text-brand-600 dark:text-brand-300">دليل نَسَق · '+(nasaqTutorialIndex+1)+' من '+NASAQ_TUTORIAL_STEPS.length+'</span><button type="button" onclick="finishNasaqTutorial()" aria-label="إغلاق الجولة" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500">×</button></div><div class="mt-3 flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center"><i data-lucide="'+step.icon+'" class="w-5 h-5"></i></span><h2 id="nasaq-tutorial-title" class="text-base font-black text-slate-900 dark:text-white">'+step.title+'</h2></div><p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">'+step.text+'</p><div class="mt-4 flex items-center gap-2"><button type="button" onclick="finishNasaqTutorial()" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800">تخطي</button><div class="flex-1"></div>'+(nasaqTutorialIndex>0?'<button type="button" onclick="previousNasaqTutorialStep()" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>':'')+'<button type="button" onclick="'+(last?'finishNasaqTutorial()':'nextNasaqTutorialStep()')+'" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-black">'+(last?'إنهاء الجولة':'التالي')+'</button></div></div>';
+            modal.insertAdjacentHTML('afterbegin','<div class="fixed inset-0 bg-slate-950/65" style="z-index:120;pointer-events:auto"></div>');
+            const tourSpot=document.getElementById('nasaq-tour-spotlight');if(tourSpot)tourSpot.style.zIndex='121';
             if(window.lucide)lucide.createIcons({nodes:[modal]});
             const placeTarget=()=>{
-                const target=document.querySelector(step.target);
+                const target=Array.from(document.querySelectorAll(step.target)).find(el=>el.getClientRects().length>0);
                 const spotlight=document.getElementById('nasaq-tour-spotlight');
                 const tag=document.getElementById('nasaq-tour-tag');
                 const card=document.getElementById('nasaq-tour-card');
@@ -4694,15 +4717,8 @@ function getFoodPatientPortion(food) {
             return new TextDecoder().decode(bytes);
         }
         function buildNutriAssistBackup() {
-            const adime={},intake={};
-            Object.keys(localStorage).forEach(key=>{
-                if(key.startsWith('nutriassist_adime_'))adime[key]=localStorage.getItem(key);
-                if(key.startsWith('nutriassist_intake_'))intake[key]=localStorage.getItem(key);
-            });
-            return {app:'NutriAssist',format:'nutriassist-backup',version:1,createdAt:new Date().toISOString(),
-                patients:clinicDB,foods:foodsDB,profile:userProfile,adime,intake,
-                hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0),
-                theme:localStorage.getItem(THEME_KEY)||'light',accent:localStorage.getItem(ACCENT_KEY)||'emerald'};
+            return {app:'NutriAssist',format:'nutriassist-backup',version:2,createdAt:new Date().toISOString(),
+                patients:clinicDB,foods:foodsDB};
         }
         async function saveAutomaticBackup() {
             try {
@@ -4719,19 +4735,14 @@ function getFoodPatientPortion(food) {
                 const result=await plugin.readAutoBackup();
                 if(!result||!result.found||!result.contentBase64){showToast('لا توجد نسخة تلقائية محفوظة على هذا الجهاز');return;}
                 const backup=JSON.parse(base64ToUtf8(result.contentBase64));
-                if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||backup.version!==1||!backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods))throw Error('النسخة الداخلية غير صالحة');
-                openConfirmDialog('استعادة النسخة الداخلية','ستُستبدل السجلات وقاعدة الأغذية الحالية بالنسخة الداخلية المحفوظة. هل تريد المتابعة؟',async()=>{
+                if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||![1,2].includes(Number(backup.version))||!backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods))throw Error('النسخة الاحتياطية غير صالحة');
+                openConfirmDialog('استعادة بيانات المرضى والأغذية','ستُستبدل ملفات المرضى وقاعدة الأغذية الحالية بالبيانات الموجودة في النسخة. لن تتغير بيانات الطبيب أو الحساب أو المظهر. هل تريد المتابعة؟',async()=>{
                     clinicDB=backup.patients;foodsDB=backup.foods;
-                    Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')||k.startsWith('nutriassist_intake_')).forEach(k=>localStorage.removeItem(k));
-                    if(backup.adime&&typeof backup.adime==='object')Object.entries(backup.adime).forEach(([k,v])=>{if(k.startsWith('nutriassist_adime_')&&typeof v==='string')localStorage.setItem(k,v);});
-                    if(backup.intake&&typeof backup.intake==='object')Object.entries(backup.intake).forEach(([k,v])=>{if(k.startsWith('nutriassist_intake_')&&typeof v==='string')localStorage.setItem(k,v);});
-                    if(backup.profile&&typeof backup.profile==='object')userProfile=backup.profile;
-                    localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
-                    if(userProfile)localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
-                    if(backup.theme==='dark'||backup.theme==='light')localStorage.setItem(THEME_KEY,backup.theme);
-                    if(['emerald','blue','teal','indigo'].includes(backup.accent))localStorage.setItem(ACCENT_KEY,backup.accent);
-                    if([-1,0,1].includes(Number(backup.hijriDayOffset)))localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(Number(backup.hijriDayOffset)));
-                    await saveAutomaticBackup();showToast('تمت استعادة النسخة الداخلية','success');setTimeout(()=>window.location.reload(),700);
+                    localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
+                    localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
+                    await saveAutomaticBackup();
+                    showToast('تمت استعادة بيانات المرضى والأغذية','success');
+                    setTimeout(()=>window.location.reload(),700);
                 });
             }catch(error){showToast(error.message||'تعذرت استعادة النسخة الداخلية');}
         }
