@@ -4854,7 +4854,7 @@ function getFoodPatientPortion(food) {
             const sign=document.createElement('div');sign.className='na-report-sign';
             const clinician=getUserDisplayTitle(userProfile)||'';
             const doctorSignature=userProfile?.doctorSignature?'<img class="na-report-signature-image" src="'+escapeReportHtml(userProfile.doctorSignature)+'" alt="توقيع الطبيب">':'<span class="na-report-signature-empty"></span>';
-            sign.innerHTML='<div class="na-report-sign-label">اعتماد الطبيب</div><div class="na-report-sign-content"><div><strong>'+escapeReportHtml(clinician)+'</strong><small>أخصائي التغذية العلاجية</small></div><div class="na-report-signature-box"><span>التوقيع</span>'+doctorSignature+'</div></div>';
+            sign.innerHTML='<div class="na-report-sign-label">اعتماد الطبيب</div><div class="na-report-sign-content"><div><strong>'+escapeReportHtml(clinician)+'</strong><small>معدّ التقرير</small></div><div class="na-report-signature-box"><span>التوقيع</span>'+doctorSignature+'</div></div>';
             if(clinician||userProfile?.doctorSignature)report.appendChild(sign);
         }
 
