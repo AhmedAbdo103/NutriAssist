@@ -113,7 +113,7 @@ assert(source.includes("const safeCompareKeys = compareKeys.filter") && source.i
 assert(!source.includes("f-ireton-obese"), "Manual obesity checkbox must not override the published BMI criterion");
 assert(!source.includes("confirm("), "Legacy browser confirm() dialogs must not remain");
 assert(source.includes("openConfirmDialog('مسح إجابات الاستبيان'"), "Questionnaire clearing must use the branded confirmation dialog");
-assert(source.includes("['wizard','profile','adime'].includes(screenId)"), "Student role clinical screen guard missing");
+assert(!source.includes("['wizard','profile','adime'].includes(screenId)") && !source.includes('body.na-workspace-student [data-nav="profile"]'), "Student must be able to access clinical workflows and patient files");
 
 // Household serving display must hide gram-based labels without changing stored nutrient values.
 const portionHelperStart = source.indexOf("function getFoodPatientPortion(food)");
