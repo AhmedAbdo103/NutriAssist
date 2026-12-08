@@ -2713,6 +2713,21 @@
             const period = await plugin.getLicensePeriod({licenseId:String(payload.licenseId || ''), durationDays:payload.durationDays});
             return {...period, remainingDays:Math.max(0,Math.ceil((period.expiresAt-Date.now())/86400000))};
         }
+        async function checkNasaqSubscriptionWarning() {
+            try {
+                if (localStorage.getItem(LICENSE_STATE_KEY) !== 'activated') return;
+                const identity = await getNativeDeviceIdentity();
+                const payload = await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY), identity);
+                if (!payload || payload.licenseType === 'lifetime') return;
+                const period = await getNutriAssistLicensePeriod(payload);
+                if (!period?.active || period.remainingDays !== 1 || !Number.isFinite(period.expiresAt)) return;
+                const noticeKey = 'nasaq_expiry_notice_' + String(payload.licenseId || payload.deviceId || 'subscription') + '_' + new Date(period.expiresAt).toISOString().slice(0,10);
+                if (localStorage.getItem(noticeKey) === 'shown') return;
+                localStorage.setItem(noticeKey, 'shown');
+                const expiry = new Date(period.expiresAt).toLocaleDateString('ar');
+                showToast('تنبيه: اشتراك نسق سينتهي غداً (' + expiry + '). جدّد اشتراكك لتجنب توقف الوصول.', 'warning');
+            } catch (error) { console.warn('Subscription reminder unavailable', error); }
+        }
         async function updateLicenseStatus() {
             const el = document.getElementById('license-status');
             if (!el) return;
@@ -5118,6 +5133,7 @@ function getFoodPatientPortion(food) {
                 <form class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-3" onsubmit="savePatientEditor(event,'${escapePatientText(id)}')">
                     <div class="flex items-center justify-between"><h3 class="font-black text-base">تعديل ملف المريض</h3><button type="button" onclick="document.getElementById('patient-editor-overlay')?.remove()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-darkbg-800"><i data-lucide="x"></i></button></div>
                     <label class="block text-xs font-bold">اسم المريض<input id="pe-name" required value="${escapePatientText(p.name)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                    <label class="block text-xs font-bold">رقم الهاتف (اختياري)<input id="pe-phone" type="tel" inputmode="tel" value="${escapePatientText(p.phone || "")}" placeholder="7XXXXXXXX" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
                     <div class="grid grid-cols-2 gap-2">
                         <label class="block text-xs font-bold">الجنس<select id="pe-gender" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><option value="female" ${p.gender==='female'?'selected':''}>أنثى</option><option value="male" ${p.gender==='male'?'selected':''}>ذكر</option></select></label>
                         <label class="block text-xs font-bold">العمر<input id="pe-age" type="number" min="0" step="0.1" required value="${escapePatientText(p.age)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
@@ -5140,7 +5156,10 @@ function getFoodPatientPortion(food) {
             if (!name || !Number.isFinite(age) || age <= 0 || !Number.isFinite(height) || height <= 0) {
                 showToast('راجع الاسم والعمر والطول قبل الحفظ.', 'warning'); return;
             }
-            p.name = name; p.gender = document.getElementById('pe-gender').value;
+            const phone = (document.getElementById('pe-phone')?.value || '').trim();
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phone && (phoneDigits.length < 7 || phoneDigits.length > 15)) { showToast('رقم الهاتف غير صحيح؛ أدخل 7 إلى 15 رقماً أو اتركه فارغاً.', 'warning'); return; }
+            p.name = name; p.phone = phone; p.gender = document.getElementById('pe-gender').value;
             p.age = age; p.ageUnit = document.getElementById('pe-age-unit').value; p.height = height;
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
             saveAutomaticBackup(); renderPatients(); renderProfileView();
