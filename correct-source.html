@@ -1712,6 +1712,11 @@
 
             <!-- الشاشة 6: سجل المرضى -->
             <section id="screen-profile" class="app-screen hidden screen-enter space-y-4">
+                <section class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+                    <div class="flex items-center justify-between gap-2"><div><h2 class="font-black text-sm">دليل المرضى</h2><p class="text-[10px] text-slate-500">ابحث عن المريض وافتح ملفه أو راجع ملخص حسابه</p></div><span id="profile-patient-count" class="text-xs font-black text-brand-600"></span></div>
+                    <input id="profile-patient-search" type="search" oninput="renderProfilePatientDirectory()" placeholder="ابحث باسم المريض..." class="w-full">
+                    <div id="profile-patient-directory" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </section>
                 <div id="prof-no-selection" class="bg-white dark:bg-darkbg-900 rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800 text-center space-y-3">
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">اختر مريضاً من الرئيسية لعرض ملفه</h3>
                     <button type="button" onclick="switchScreen('home')" class="bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl">العودة للرئيسية</button>
@@ -3462,7 +3467,7 @@
             });
 
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
-            if (screenId === 'profile') renderProfileView();
+            if (screenId === 'profile') { renderProfilePatientDirectory(); renderProfileView(); }
             if (screenId === 'foods') {
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
@@ -5276,6 +5281,23 @@ function getFoodPatientPortion(food) {
                 const latest=items[items.length-1],previous=items.length>1?items[items.length-2]:null;
                 const change=previous?(latest.value>previous.value?'ارتفاع عن السابق':latest.value<previous.value?'انخفاض عن السابق':'دون تغير'):'لا توجد نتيجة سابقة للمقارنة';
                 return '<div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"><div class="flex justify-between gap-2"><b class="text-xs">'+escapePatientText(name)+'</b><span class="text-xs font-black">'+escapePatientText(latest.value)+' '+escapePatientText(latest.unit)+'</span></div><p class="text-[10px] text-slate-500">التاريخ: '+escapePatientText(latest.date)+' | المجال المرجعي المدخل: '+escapePatientText(latest.reference||'غير محدد')+'</p><p class="text-[10px] text-brand-600">'+change+'</p><p class="text-[10px] text-slate-500">عدد القياسات: '+items.length+'</p></div>';
+            }).join('');
+        }
+
+        function renderProfilePatientDirectory(){
+            const host=document.getElementById('profile-patient-directory');if(!host)return;
+            const q=(document.getElementById('profile-patient-search')?.value||'').trim().toLocaleLowerCase();
+            const all=Array.isArray(clinicDB.patients)?clinicDB.patients:[];
+            const list=all.filter(p=>String(p.name||'').toLocaleLowerCase().includes(q));
+            const count=document.getElementById('profile-patient-count');if(count)count.textContent=all.length+' مريض';
+            if(!list.length){host.innerHTML='<p class="col-span-full text-xs text-slate-400 text-center py-4">'+(all.length?'لا توجد نتيجة مطابقة':'لا توجد ملفات مرضى مسجلة بعد')+'</p>';return;}
+            host.innerHTML=list.map(p=>{
+                const b=p.billing||{},due=Number(b.totalFee)||0,paid=Number(b.paidAmount)||0,bal=due-paid;
+                const currency=b.currency==='USD'?'USD':'ر.ي';
+                const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)+' '+currency;
+                const visits=Array.isArray(p.visits)?p.visits:[];
+                const last=visits[visits.length-1];
+                return '<article class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-2"><div class="flex items-start justify-between gap-2"><div class="min-w-0"><b class="block text-xs truncate">'+escapePatientText(p.name)+'</b><span class="text-[10px] text-slate-500">'+visits.length+' زيارة'+(last?' • آخر وزن '+escapePatientText(last.weight)+' كجم':'')+'</span></div><button type="button" onclick="viewPatientProfile(\''+escapePatientText(p.id)+'\')" class="shrink-0 rounded-lg bg-brand-600 text-white text-[10px] font-black px-3 py-2">فتح الملف</button></div><div class="grid grid-cols-3 gap-1 text-center text-[10px]"><div class="rounded-lg bg-slate-50 dark:bg-darkbg-800 p-2"><span class="block text-slate-500">المطلوب</span><b>'+money(due)+'</b></div><div class="rounded-lg bg-slate-50 dark:bg-darkbg-800 p-2"><span class="block text-slate-500">المدفوع</span><b>'+money(paid)+'</b></div><div class="rounded-lg bg-brand-500/10 p-2"><span class="block text-brand-700 dark:text-brand-300">المتبقي</span><b>'+money(bal)+'</b></div></div></article>';
             }).join('');
         }
 
