@@ -490,7 +490,9 @@
 /* Nasaq mobile header and drawer corrections */
 #na-side-drawer .na-drawer-backdrop{width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:rgba(2,8,23,.58)!important;box-shadow:none!important;transform:none!important}
 #na-side-drawer .na-drawer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
-#na-side-drawer .na-drawer-panel>.na-drawer-heading>.na-drawer-close{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:13px!important;background:rgba(148,163,184,.11)!important}
+#na-side-drawer .na-drawer-panel>.na-drawer-heading>.na-drawer-close{width:34px!important;height:34px!important;min-width:34px!important;max-width:34px!important;flex:0 0 34px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:11px!important;background:rgba(148,163,184,.10)!important;border:1px solid rgba(148,163,184,.16)!important;box-shadow:none!important}
+#na-side-drawer .na-drawer-panel>.na-drawer-heading>.na-drawer-close i{width:17px!important;height:17px!important;stroke-width:2.2!important;color:inherit!important}
+#na-side-drawer .na-drawer-panel>.na-drawer-heading>.na-drawer-close:hover{background:rgba(16,185,129,.14)!important;border-color:rgba(16,185,129,.35)!important}
 @media(max-width:520px){
 #main-app-shell>header{padding:9px 12px!important;min-height:unset!important}
 #main-app-shell>header>div{display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;grid-template-rows:auto auto;align-items:center!important;column-gap:10px!important;row-gap:7px!important}
@@ -2474,7 +2476,8 @@
             { id: 'snack1', label: 'وجبة خفيفة صباحية', icon: 'apple' },
             { id: 'lunch', label: 'وجبة الغداء', icon: 'utensils' },
             { id: 'snack2', label: 'وجبة خفيفة مسائية', icon: 'coffee' },
-            { id: 'dinner', label: 'وجبة العشاء', icon: 'moon' }
+            { id: 'dinner', label: 'وجبة العشاء', icon: 'moon' },
+            { id: 'snack3', label: 'وجبة خفيفة إضافية', icon: 'apple' }
         ];
 
         const SIMULATOR_CASES = [
@@ -2538,7 +2541,8 @@
             bmi: 0, bmiLabel: '', ibw: 0, abw: 0, bmr: 0,
             fluidsLiters: 2.5, calories: 1800, fiber: 28,
             macros: { pPct: 25, cPct: 45, fPct: 30, pG: 112, cG: 202, fG: 60 },
-            meals: { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [] }
+            meals: { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] },
+            mealSlotEnabled: { breakfast:true, snack1:true, lunch:true, snack2:true, dinner:true, snack3:true }
         };
 
         function getUserDisplayTitle(profile) {
@@ -3381,10 +3385,15 @@
             else {document.body.classList.remove('na-workspace-student','na-workspace-specialist');const b=document.getElementById('na-workspace-status-banner');if(b)b.style.display='none';}
         }
 
-        function switchScreen(screenId) {
+        let naScreenHistoryReady = false;
+        function switchScreen(screenId, navigationOptions = {}) {
             if(isVerifiedDeveloperAccount() && localStorage.getItem(WORKSPACE_MODE_KEY)==='student' && ['wizard','profile','adime'].includes(screenId)){
                 showToast('التقييم السريري وسجل المرضى والتوثيق متاحة في مساحة الأخصائي فقط.','warning');
                 screenId='home';
+            }
+            if (!navigationOptions.fromPopstate && naScreenHistoryReady) {
+                const current = document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','');
+                if (current && current !== screenId) history.pushState({nasaqScreen:screenId}, '', '#'+screenId);
             }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
@@ -3474,7 +3483,8 @@
         // =====================================================================
         function startNewConsultation() {
             consult.patientId = null;
-            consult.meals = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [] };
+            consult.meals = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] };
+            consult.mealSlotEnabled = { breakfast:true, snack1:true, lunch:true, snack2:true, dinner:true, snack3:true };
             document.querySelectorAll('#multi-disease-grid input[type="checkbox"]').forEach(cb => {
                 cb.checked = false;
                 toggleDiseaseCard(cb);
@@ -4334,11 +4344,23 @@ function getFoodPatientPortion(food) {
         // =====================================================================
         // 6. بناء الخطة الغذائية والتقارير
         // =====================================================================
+        function toggleMealSlot(slotId) {
+            if (!MEAL_SLOTS.some(slot=>slot.id===slotId)) return;
+            consult.mealSlotEnabled = consult.mealSlotEnabled || {};
+            const enabled = consult.mealSlotEnabled[slotId] !== false;
+            if (enabled && MEAL_SLOTS.filter(slot=>consult.mealSlotEnabled[slot.id] !== false).length <= 1) { showToast('يجب إبقاء وجبة أو سناك واحد على الأقل.','warning'); return; }
+            consult.mealSlotEnabled[slotId] = !enabled;
+            renderMealsList();
+        }
+
         function renderMealsList() {
             const container = document.getElementById('meals-accordion');
             let sumCal = 0, sumP = 0, sumC = 0, sumF = 0;
+            consult.mealSlotEnabled = consult.mealSlotEnabled || {};
+            const enabledSlots = MEAL_SLOTS.filter(slot=>consult.mealSlotEnabled[slot.id] !== false);
+            const toggles = '<div class="rounded-2xl border border-slate-200 dark:border-slate-800 p-3 space-y-2"><div class="text-[11px] font-black">تخصيص عدد الوجبات والسناكات</div><div class="flex flex-wrap gap-2">'+MEAL_SLOTS.map(slot=>'<button type="button" onclick="toggleMealSlot(\\''+slot.id+'\\')" class="px-3 py-2 rounded-xl text-[10px] font-bold border '+(consult.mealSlotEnabled[slot.id]===false?'opacity-50 border-slate-300 dark:border-slate-700':'border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300')+'">'+(consult.mealSlotEnabled[slot.id]===false?'＋ ':'✓ ')+slot.label+'</button>').join('')+'</div><p class="text-[10px] text-slate-500">يمكنك إظهار أو إخفاء أي وجبة أو سناك حسب حالة المريض.</p></div>';
 
-            container.innerHTML = MEAL_SLOTS.map(slot => {
+            container.innerHTML = toggles + enabledSlots.map(slot => {
                 const items = consult.meals[slot.id] || [];
                 const slotCal = items.reduce((s, i) => s + i.cal, 0);
                 sumCal += slotCal;
@@ -4400,10 +4422,11 @@ function getFoodPatientPortion(food) {
             activeMealSlot = slotId;
             document.getElementById('picker-meal-name').textContent = label;
             document.getElementById('food-presets-container').innerHTML = foodsDB.map((item, idx) => `
-                <button type="button" onclick="pickPresetFood(${idx})" class="w-full text-right p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-brand-500 flex items-center justify-between text-xs">
-                    <span class="font-bold">${item.title} (${getFoodPatientPortion(item)})</span>
-                    <span class="font-black text-brand-600">${item.cal} سعرة</span>
-                </button>
+                <div class="w-full text-right p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs">
+                    <div class="min-w-0 flex-1"><div class="font-bold">${escapePatientText(item.title)}</div><div class="text-[10px] text-slate-500">${escapePatientText(getFoodPatientPortion(item))} • ${item.cal} سعرة للحصة</div></div>
+                    <input id="meal-food-qty-${idx}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" aria-label="عدد الحصص" class="w-16 p-2 rounded-lg text-center bg-slate-50 dark:bg-darkbg-800 border border-slate-300 dark:border-slate-700">
+                    <button type="button" onclick="pickPresetFood(${idx},document.getElementById('meal-food-qty-${idx}').value)" class="px-3 py-2 rounded-lg bg-brand-600 text-white font-black">إضافة</button>
+                </div>
             `).join('');
             document.getElementById('food-picker-modal').classList.remove('hidden');
             if (window.lucide) lucide.createIcons();
@@ -4413,9 +4436,14 @@ function getFoodPatientPortion(food) {
             document.getElementById('food-picker-modal').classList.add('hidden');
         }
 
-        function pickPresetFood(idx) {
+        function pickPresetFood(idx, quantity = 1) {
             const f = foodsDB[idx];
-            consult.meals[activeMealSlot].push({ title: `${f.title} (${getFoodPatientPortion(f)})`, cal: f.cal, p: f.p, c: f.c, f: f.f });
+            if (!f) return;
+            const qty=Number(quantity);
+            if(!Number.isFinite(qty)||qty<0.25||qty>20){showToast('أدخل عدد حصص من 0.25 إلى 20.','warning');return;}
+            if(![f.cal,f.p,f.c,f.f].every(v=>Number.isFinite(Number(v)))){showToast('بيانات هذا الصنف غير مكتملة ولا يمكن حساب حصته.','warning');return;}
+            const scale=n=>Math.round(Number(n)*qty*10)/10;
+            consult.meals[activeMealSlot].push({title:`${f.title} — ${qty} × (${getFoodPatientPortion(f)})`,cal:scale(f.cal),p:scale(f.p),c:scale(f.c),f:scale(f.f)});
             renderMealsList();
             closeFoodPicker();
         }
@@ -4455,11 +4483,12 @@ function getFoodPatientPortion(food) {
                 return chosen;
             };
             const plan={
-                breakfast:{share:.25,foods:()=>[...choose(['starches']),...choose(['proteins','dairy']),...choose(['fruits'])]},
+                breakfast:{share:.23,foods:()=>[...choose(['starches']),...choose(['proteins','dairy']),...choose(['fruits'])]},
                 snack1:{share:.10,foods:()=>choose(['fruits','dairy'])},
-                lunch:{share:.35,foods:()=>[...choose(['proteins']),...choose(['starches']),...choose(['vegetables'])]},
-                snack2:{share:.10,foods:()=>choose(['fruits','dairy','fats'])},
-                dinner:{share:.20,foods:()=>[...choose(['proteins','dairy']),...choose(['starches']),...choose(['vegetables'])]}
+                lunch:{share:.33,foods:()=>[...choose(['proteins']),...choose(['starches']),...choose(['vegetables'])]},
+                snack2:{share:.08,foods:()=>choose(['fruits','dairy','fats'])},
+                dinner:{share:.18,foods:()=>[...choose(['proteins','dairy']),...choose(['starches']),...choose(['vegetables'])]},
+                snack3:{share:.08,foods:()=>choose(['fruits','dairy'])}
             };
             const nextMeals={};
             for(const [slot,config] of Object.entries(plan)){
@@ -5290,6 +5319,13 @@ function getFoodPatientPortion(food) {
         });
         window.addEventListener('DOMContentLoaded', () => {
             try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
+            history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
+            naScreenHistoryReady = true;
+            window.addEventListener('popstate', event => {
+                const drawer=document.getElementById('na-side-drawer');
+                if(drawer?.classList.contains('is-open')){closeNaDrawer();const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';history.pushState({nasaqScreen:active},'','#'+active);return;}
+                switchScreen(event.state?.nasaqScreen || 'home',{fromPopstate:true});
+            });
             initApp().catch(showStartupError);
         });
         window.addEventListener('DOMContentLoaded', () => {
