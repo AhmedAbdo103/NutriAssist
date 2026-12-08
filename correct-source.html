@@ -4845,9 +4845,9 @@ function getFoodPatientPortion(food) {
             const retained=oldCover?Array.from(oldCover.children).filter(el=>el.tagName!=='H1'&&!el.classList.contains('na-report-brand')&&!el.classList.contains('na-report-provider')&&!/^التاريخ[:：]/.test(el.textContent.trim())).map(el=>el.cloneNode(true)):[];
             if(oldCover)oldCover.remove();
             const header=document.createElement('header');header.className='na-report-modern-header';
-            const logo='<img class="na-report-app-logo" src="assets/nutriassist-logo.svg" alt="شعار نَسَق">'+(userProfile?.doctorLogo?'<img class="na-report-doctor-logo" src="'+escapeReportHtml(userProfile.doctorLogo)+'" alt="شعار العيادة">':'');
-            const reportNo='NSQ-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14);
-            header.innerHTML='<div class="na-report-topline">'+logo+'<div class="na-report-brand-wrap"><div class="na-report-brand">نَسَق</div><div class="na-report-clinic">المساعد الطبي التغذوي</div></div></div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+escapeReportHtml(new Date().toLocaleDateString('en-CA'))+'</span><span><b>إعداد:</b> '+escapeReportHtml(getUserDisplayTitle(userProfile)||'—')+'</span></div>';
+            const logo=userProfile?.doctorLogo?'<img class="na-report-doctor-logo" src="'+escapeReportHtml(userProfile.doctorLogo)+'" alt="شعار العيادة">':'';
+            const reportNo='MED-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14);
+            header.innerHTML='<div class="na-report-topline">'+logo+'<div class="na-report-brand-wrap"><div class="na-report-clinic-title">التغذية العلاجية</div><div class="na-report-clinic">تقرير طبي تغذوي</div></div></div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+escapeReportHtml(new Date().toLocaleDateString('en-CA'))+'</span><span><b>إعداد:</b> '+escapeReportHtml(getUserDisplayTitle(userProfile)||'—')+'</span></div>';
             report.insertBefore(header,report.firstChild);
             if(retained.length){const details=document.createElement('section');details.className='na-report-patient-details';retained.forEach(el=>details.appendChild(el));header.insertAdjacentElement('afterend',details);}
             report.querySelectorAll('.na-report-provider,.na-report-footer,.na-report-sources').forEach(el=>el.remove());
@@ -4879,9 +4879,9 @@ function getFoodPatientPortion(food) {
                 .na-print-report{width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#20343a;text-align:right}
                 .na-report-modern-header{border:1px solid #b9d4ca;border-radius:12px;overflow:hidden;margin:0 0 13px;break-inside:avoid;page-break-inside:avoid;background:#f2f8f5}
                 .na-report-topline{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 14px 7px;min-height:54px}
-                .na-report-app-logo{width:46px;height:42px;object-fit:contain}.na-report-doctor-logo{width:42px;height:38px;object-fit:contain}
+                .na-report-doctor-logo{width:46px;height:42px;object-fit:contain}.na-report-clinic-title{font-size:16pt;font-weight:900;color:#155743;line-height:1.2}
                 
-                .na-report-brand{font-size:17pt;font-weight:900;color:#087a5d;line-height:1.2}
+                
                 .na-report-clinic{font-size:8pt;color:#536b64;font-weight:700}
                 .na-report-ribbon{background:#087653;color:#fff;text-align:center;font-size:17pt;font-weight:900;padding:8px 14px;border-top:3px solid #d4bd57;border-bottom:3px solid #d4bd57}
                 .na-report-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 11px;background:#eef6f2;font-size:8pt;color:#314c45}
@@ -5537,24 +5537,37 @@ function getFoodPatientPortion(food) {
         window.addEventListener('unhandledrejection', event => {
             showStartupError(event && event.reason || 'Unhandled promise rejection');
         });
+        function handleNasaqBack() {
+            const drawer=document.getElementById('na-side-drawer');
+            if(drawer?.classList.contains('is-open')){closeNaDrawer();return true;}
+            const settings=document.getElementById('profile-settings-modal');
+            if(settings&&!settings.classList.contains('hidden')){closeProfileSettingsModal();return true;}
+            const patientEditor=document.getElementById('patient-editor-overlay');
+            if(patientEditor){patientEditor.remove();return true;}
+            const visitEditor=document.getElementById('visit-editor-overlay');
+            if(visitEditor){visitEditor.remove();return true;}
+            const billing=document.getElementById('patient-billing-overlay');
+            if(billing){billing.remove();return true;}
+            const foodPicker=document.getElementById('food-picker-modal');
+            if(foodPicker&&!foodPicker.classList.contains('hidden')){foodPicker.classList.add('hidden');return true;}
+            const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+            if(active==='wizard'&&consult?.patientId){switchScreen('profile',{fromPopstate:true});return true;}
+            if(active!=='home'){switchScreen('home',{fromPopstate:true});return true;}
+            showToast('أنت في الشاشة الرئيسية. استخدم تسجيل الخروج لإنهاء الجلسة.');
+            return true;
+        }
+
+        window.addEventListener('nasaqbackbutton',()=>{handleNasaqBack();});
+        window.addEventListener('keydown',event=>{if(event.key==='Escape')handleNasaqBack();});
+
         window.addEventListener('DOMContentLoaded', () => {
             try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
             history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
             naScreenHistoryReady = true;
             window.addEventListener('popstate', event => {
-                const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                const drawer=document.getElementById('na-side-drawer');
-                if(drawer?.classList.contains('is-open')){closeNaDrawer();history.pushState({nasaqScreen:active},'','#'+active);return;}
-                const overlay=document.querySelector('.na-picker-overlay, #food-picker-modal:not(.hidden), #profile-settings-modal:not(.hidden), #patient-editor-overlay, #visit-editor-overlay, #patient-billing-overlay');
-                if(overlay){const close=overlay.querySelector('.na-picker-close,button[aria-label="إغلاق"],button[onclick*="remove"],button[onclick*="close"]');if(close)close.click();else overlay.classList.add('hidden');history.pushState({nasaqScreen:active},'','#'+active);return;}
-                if(active==='home'){
-                    history.pushState({nasaqScreen:'home'},'','#home');
-                    showToast('أنت في الشاشة الرئيسية. استخدم تسجيل الخروج لإنهاء الجلسة.');
-                    return;
-                }
-                switchScreen(event.state?.nasaqScreen || 'home',{fromPopstate:true});
+                handleNasaqBack();
                 const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                history.pushState({nasaqScreen:shown},'','#'+shown);
+                history.pushState({nasaqScreen:shown,nasaqBackGuard:true},'','#'+shown);
             });
             initApp().catch(showStartupError);
         });
