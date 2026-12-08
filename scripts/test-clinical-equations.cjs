@@ -171,3 +171,15 @@ assert(source.includes("const MACRO_KCAL_PER_GRAM = Object.freeze({ p: 4, c: 4, 
 assert(source.includes('id="macro-energy-total"') && source.includes('id="macro-energy-difference"'), "Macro-derived calories and target difference must be visible");
 assert(source.includes("const macroKcal = pG * MACRO_KCAL_PER_GRAM.p + cG * MACRO_KCAL_PER_GRAM.c + fG * MACRO_KCAL_PER_GRAM.f"), "Macro energy total must be calculated from rounded gram targets");
 assert(source.includes("const sum = pPct + cPct + fPct"), "Macro distribution total must be tracked");
+
+
+assert(source.includes('id="nasaq-patient-continuity"') && source.includes("function saveNasaqPatientContinuity("), "Patient follow-up center must be present");
+assert(source.includes("function renderNasaqPatientContinuity(") && source.includes("function renderNasaqAppointmentDashboard("), "Patient progress and appointment rendering must be present");
+assert(source.includes("function nasaqAudit(") && source.includes("auditTrail"), "Patient audit trail must be available");
+assert(source.includes('id="nasaq-week-planner"') && source.includes('data-food-tab="planner"'), "Weekly meal planner must be integrated as a food workspace tab");
+assert(source.includes("function saveNasaqWeeklyPlan(") && source.includes("function buildNasaqShoppingList("), "Weekly planning and shopping list actions must exist");
+assert(source.includes('id="nasaq-learning-center"') && source.includes("function answerNasaqQuiz("), "Student learning and quiz center must exist");
+assert(source.includes("function reviewNasaqCurrentPlan(") && source.includes("لا تُعد تشخيصاً أو اعتماداً سريرياً"), "Plan review must be explicitly limited to arithmetic checks");
+assert(source.includes('id="nasaq-report-template"') && source.includes("function saveNasaqReportTemplate("), "Selectable report templates must exist");
+assert(source.includes("data-report-template") && source.includes('data-report-template="classic"'), "Report template preference must affect print styling");
+assert(source.includes("renderNasaqPatientContinuity(p)") && source.includes("renderNasaqWeeklyPlan()"), "New tools must be wired into their screens");
