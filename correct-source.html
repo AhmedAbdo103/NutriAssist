@@ -542,6 +542,37 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
 @media(max-width:767px){#main-app-shell>header{border-radius:0 0 18px 18px}#main-app-shell main{padding-inline:12px!important;padding-top:13px!important}.mobile-nav-btn span{font-size:9px!important}}
 @media(prefers-reduced-motion:reduce){#main-app-shell *{animation:none!important;transition:none!important}}
 </style>
+<style id="nasaq-clinical-refresh-v4">
+/* Nasaq Clinical UI refresh */
+:root{--na-canvas:#f3f7f6;--na-panel:#fff;--na-ink:#18353b;--na-muted:#687f82;--na-border:#dce9e6}
+html,body{background:var(--na-canvas)!important;color:var(--na-ink)}
+html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef;--na-muted:#a1b6b5;--na-border:#294248;background:var(--na-canvas)!important;color:var(--na-ink)}
+#main-app-shell{max-width:1240px!important;background:var(--na-canvas)!important}
+#main-app-shell>header{background:var(--na-panel)!important;border:1px solid var(--na-border)!important;border-radius:0 0 20px 20px;box-shadow:0 5px 22px rgba(17,54,57,.055)!important}
+#main-app-shell>nav[class~="md:flex"]>div{background:var(--na-panel)!important;border:1px solid var(--na-border)!important;border-radius:17px!important;padding:5px!important;box-shadow:0 5px 18px rgba(17,54,57,.04)!important}
+.nav-pill{border-radius:11px!important;min-height:42px;padding:9px 12px!important;font-size:11px!important}
+.nav-pill.bg-brand-600{background:#087f6a!important;box-shadow:0 4px 10px rgba(8,127,106,.18)!important}
+.mobile-nav-btn{min-height:54px!important;border-radius:12px!important;color:var(--na-muted)!important}
+#main-app-shell>nav[class~="md:hidden"]{background:rgba(255,255,255,.97)!important;border-top:1px solid var(--na-border)!important;box-shadow:0 -6px 22px rgba(17,54,57,.07)!important;backdrop-filter:blur(14px)}
+.dark #main-app-shell>nav[class~="md:hidden"]{background:rgba(13,31,35,.97)!important}
+#main-app-shell main{padding-top:16px!important}
+.app-screen .card-3d{border:1px solid var(--na-border)!important;border-radius:17px!important;box-shadow:0 4px 16px rgba(17,54,57,.045)!important}
+#screen-home #hero-greeting-card{border-radius:22px!important;background:linear-gradient(125deg,#0c3e39,#087f6a 60%,#0f766e)!important;box-shadow:0 13px 28px rgba(8,87,75,.18)!important}
+.app-screen input,.app-screen select,.app-screen textarea{border-radius:11px!important}
+#main-app-shell .screen-enter{animation:none!important}
+#main-app-shell .card-3d:hover{transform:none!important}
+#na-side-drawer .na-drawer-panel{background:var(--na-panel)!important;color:var(--na-ink)!important;border-radius:20px 0 0 20px}
+.na-drawer-heading{display:flex;align-items:center;justify-content:space-between;padding-bottom:16px;border-bottom:1px solid var(--na-border);margin-bottom:12px}
+.na-drawer-heading .na-drawer-close{width:36px!important;height:36px!important;justify-content:center!important;padding:0!important;margin:0!important}
+.na-drawer-section{font-size:10px;font-weight:900;color:var(--na-muted);padding:13px 5px 4px}
+#na-side-drawer .na-drawer-panel>button:not(.na-drawer-close){background:transparent;border:1px solid transparent;margin-top:3px;padding:11px 12px;border-radius:11px;font-size:12px;color:var(--na-ink)}
+#na-side-drawer .na-drawer-panel>button:not(.na-drawer-close):hover{background:rgba(8,127,106,.08);border-color:var(--na-border)}
+#na-side-drawer .na-drawer-panel>button i{color:#0a9078}
+#na-side-drawer .na-drawer-panel>.na-drawer-logout{margin-top:16px!important;border-color:#f1c9c9!important;color:#b42318!important;background:#fff7f6!important}
+.dark #na-side-drawer .na-drawer-panel>.na-drawer-logout{background:#321c20!important;border-color:#63333a!important;color:#ffb4aa!important}
+@media(max-width:767px){#main-app-shell>header{border-radius:0 0 16px 16px}#main-app-shell main{padding-inline:12px!important;padding-top:12px!important}.mobile-nav-btn span{font-size:9px!important;white-space:nowrap}}
+@media(prefers-reduced-motion:reduce){#main-app-shell *{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -692,15 +723,6 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
     <style id="na-workspace-styles">
         #na-workspace-status-banner{display:none}
         body.na-workspace-student #na-workspace-status-banner{display:flex}
-        body.na-workspace-student [data-nav="profile"],
-        body.na-workspace-student [data-nav="adime"],
-        body.na-workspace-student #screen-adime,
-        body.na-workspace-student #patients-grid,
-        body.na-workspace-student #patient-search,
-        body.na-workspace-student #btn-new-consultation,body.na-workspace-student #btn-new-consultation-card,body.na-workspace-student #kpi-patients{display:none!important}
-        body.na-workspace-student #screen-profile,
-        body.na-workspace-student #screen-wizard{display:none!important}
-        body.na-workspace-student #print-area{display:none!important}
         @media print{
            .na-print-report{text-align:right!important}.na-print-report p,.na-print-report td,.na-print-report th{text-align:right!important}.na-report-modern-header,.na-report-modern-header *,.na-report-sign{text-align:center!important}
           .na-print-report th,.na-print-report td{vertical-align:middle!important}
@@ -785,7 +807,22 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
     <!-- ===================================================================== -->
     <div id="main-app-shell" class="hidden max-w-6xl mx-auto min-h-screen flex flex-col pb-24 md:pb-10">
-        <div id="na-side-drawer" aria-hidden="true"><button type="button" class="na-drawer-backdrop" aria-label="إغلاق القائمة" onclick="closeNaDrawer()" style="position:absolute;inset:0;background:transparent;border:0;padding:0;margin:0"></button><aside class="na-drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الجانبية"><div class="na-drawer-heading"><div><div class="font-black text-lg">نَسَق</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" class="na-drawer-close" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> إعدادات الحساب والملف الشخصي</button><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="panels-top-left"></i> تبديل المساحة</button><button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تبديل المظهر</button><button type="button" onclick="closeNaDrawer();switchScreen('profile')"><i data-lucide="folder-heart"></i> سجل المرضى</button><button type="button" onclick="closeNaDrawer();switchScreen('foods')"><i data-lucide="salad"></i> الأغذية والبدائل</button><button type="button" onclick="closeNaDrawer();logoutUser()" style="color:#e11d48"><i data-lucide="log-out"></i> تسجيل الخروج</button></aside></div><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
+        <div id="na-side-drawer" aria-hidden="true"><button type="button" class="na-drawer-backdrop" aria-label="إغلاق القائمة" onclick="closeNaDrawer()" style="position:absolute;inset:0;background:transparent;border:0;padding:0;margin:0"></button><aside class="na-drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية">
+<div class="na-drawer-heading"><div><div class="font-black text-lg">نَسَق</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" class="na-drawer-close" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
+<div class="na-drawer-section">أقسام العمل</div>
+<button type="button" onclick="closeNaDrawer();switchScreen('home')"><i data-lucide="layout-dashboard"></i> الرئيسية</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('wizard')"><i data-lucide="calculator"></i> التقييم والحسابات</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('normals')"><i data-lucide="flask-conical"></i> التحاليل الطبية</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('foods')"><i data-lucide="salad"></i> الأغذية والبدائل</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('adime')"><i data-lucide="clipboard-check"></i> التوثيق التغذوي</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('profile')"><i data-lucide="folder-heart"></i> ملفات المرضى</button>
+<div class="na-drawer-section">التطبيق والحساب</div>
+<button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> بيانات الحساب</button>
+<button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تغيير المظهر</button>
+<button type="button" onclick="closeNaDrawer();startNasaqTutorial(true)"><i data-lucide="circle-help"></i> الدليل التعريفي</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('about')"><i data-lucide="info"></i> عن التطبيق</button>
+<button type="button" onclick="closeNaDrawer();requestLogout()" class="na-drawer-logout"><i data-lucide="log-out"></i> تسجيل الخروج</button>
+</aside></div>><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
             <span id="na-workspace-status-label">مساحة المطور المفعّلة</span>
             <button type="button" onclick="openProfileSettingsModal()" class="px-3 py-1 rounded-lg bg-brand-200/70 dark:bg-brand-900/60">تغيير المساحة</button>
         </div>
@@ -836,7 +873,7 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
                     </button>
 
                     <!-- تسجيل خروج -->
-                    <button type="button" id="header-logout-btn" onclick="logoutUser()" aria-label="تسجيل خروج" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-extrabold text-xs px-3 py-2 rounded-xl shadow-md shadow-rose-600/25 transition flex items-center gap-1.5 border border-rose-700 dark:border-rose-500 shrink-0">
+                    <button type="button" id="header-logout-btn" onclick="requestLogout()" aria-label="تسجيل خروج" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-extrabold text-xs px-3 py-2 rounded-xl shadow-md shadow-rose-600/25 transition flex items-center gap-1.5 border border-rose-700 dark:border-rose-500 shrink-0">
                         <i data-lucide="log-out" class="w-4 h-4 stroke-[2.4]"></i>
                         <span>تسجيل خروج</span>
                     </button>
@@ -853,23 +890,23 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
                 </button>
                 <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="calculator" class="w-4 h-4"></i>
-                    <span>التقييم السريري</span>
+                    <span>التقييم والحسابات</span>
                 </button>
                 <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="flask-conical" class="w-4 h-4"></i>
-                    <span>التحاليل المرجعية</span>
+                    <span>التحاليل الطبية</span>
                 </button>
                 <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="utensils" class="w-4 h-4"></i>
-                    <span>الغذاء والبدائل</span>
+                    <span>الأغذية والبدائل</span>
                 </button>
                 <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="clipboard-check" class="w-4 h-4"></i>
-                    <span>التوثيق والتدريب</span>
+                    <span>التوثيق التغذوي</span>
                 </button>
                 <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="folder-heart" class="w-4 h-4"></i>
-                    <span>سجل المرضى</span>
+                    <span>ملفات المرضى</span>
                 </button>
                 <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="book-marked" class="w-4 h-4"></i>
@@ -1799,21 +1836,24 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
         </main>
 
         <!-- شريط التنقل السفلي للجوال -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-6 py-1.5 px-1">
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-7 py-1.5 px-1">
             <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span>
             </button>
             <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="calculator" class="w-4 h-4"></i><span>المعادلات</span>
+                <i data-lucide="calculator" class="w-4 h-4"></i><span>التقييم</span>
             </button>
             <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="flask-conical" class="w-4 h-4"></i><span>النورملات</span>
+                <i data-lucide="flask-conical" class="w-4 h-4"></i><span>التحاليل</span>
             </button>
             <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="utensils" class="w-4 h-4"></i><span>الأغذية</span>
             </button>
             <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span>
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>التوثيق</span>
+            </button>
+            <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
+                <i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span>
             </button>
             <button type="button" onclick="switchScreen('about')" data-nav="about" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="book-marked" class="w-4 h-4"></i><span>عن التطبيق</span>
@@ -1926,7 +1966,7 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
                     <button type="button" onclick="saveProfileSettings()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 rounded-2xl shadow-md text-xs sm:text-sm transition">
                         حفظ التعديلات
                     </button>
-                    <button type="button" id="modal-logout-btn" onclick="logoutUser()" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 rounded-2xl border border-rose-700 dark:border-rose-500 shadow-md text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
+                    <button type="button" id="modal-logout-btn" onclick="requestLogout()" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 rounded-2xl border border-rose-700 dark:border-rose-500 shadow-md text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
                         <span>تسجيل خروج</span>
                     </button>
@@ -2947,6 +2987,10 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
             if (window.lucide) lucide.createIcons();
         }
 
+        function requestLogout() {
+            openConfirmDialog('تسجيل الخروج','هل تريد إنهاء جلسة الدخول والعودة إلى شاشة الدخول؟ ستبقى ملفات المرضى وبياناتك محفوظة على الجهاز.',()=>logoutUser());
+        }
+
         function logoutUser() {
             try { localStorage.removeItem(SESSION_KEY); } catch (_) {}
             // Preserve profile and patient records; end only the active session.
@@ -3464,10 +3508,6 @@ html.dark,html.dark body{--na-line:#263e43;--na-surface:#12262b;--na-canvas:#0b1
 
         let naScreenHistoryReady = false;
         function switchScreen(screenId, navigationOptions = {}) {
-            if(isVerifiedDeveloperAccount() && localStorage.getItem(WORKSPACE_MODE_KEY)==='student' && ['wizard','profile','adime'].includes(screenId)){
-                showToast('التقييم السريري وسجل المرضى والتوثيق متاحة في مساحة الأخصائي فقط.','warning');
-                screenId='home';
-            }
             if (!navigationOptions.fromPopstate && naScreenHistoryReady) {
                 const current = document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','');
                 if (current && current !== screenId) history.pushState({nasaqScreen:screenId}, '', '#'+screenId);
@@ -5530,7 +5570,14 @@ function getFoodPatientPortion(food) {
                 if(drawer?.classList.contains('is-open')){closeNaDrawer();history.pushState({nasaqScreen:active},'','#'+active);return;}
                 const overlay=document.querySelector('.na-picker-overlay, #food-picker-modal:not(.hidden), #profile-settings-modal:not(.hidden), #patient-editor-overlay, #visit-editor-overlay, #patient-billing-overlay');
                 if(overlay){const close=overlay.querySelector('.na-picker-close,button[aria-label="إغلاق"],button[onclick*="remove"],button[onclick*="close"]');if(close)close.click();else overlay.classList.add('hidden');history.pushState({nasaqScreen:active},'','#'+active);return;}
+                if(active==='home'){
+                    history.pushState({nasaqScreen:'home'},'','#home');
+                    showToast('أنت في الشاشة الرئيسية. استخدم تسجيل الخروج لإنهاء الجلسة.');
+                    return;
+                }
                 switchScreen(event.state?.nasaqScreen || 'home',{fromPopstate:true});
+                const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+                history.pushState({nasaqScreen:shown},'','#'+shown);
             });
             initApp().catch(showStartupError);
         });
