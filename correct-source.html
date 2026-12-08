@@ -4835,51 +4835,27 @@ function getFoodPatientPortion(food) {
             return '<div class="na-report-provider"><div><span class="na-report-provider-label">إعداد ومراجعة</span><strong>'+clinician+'</strong></div><div class="na-report-signature-line"><span>التوقيع</span><i></i></div></div>';
         }
         function prepareNutriAssistReportLayout(jobName) {
-            const area = document.getElementById('print-area');
-            if (!area) return;
-            const accent = (getComputedStyle(document.documentElement).getPropertyValue('--brand-700') || '4 120 87').trim();
-            const dateText = new Date().toLocaleDateString('ar');
-            let report = area.querySelector('.na-print-report');
-            if (!report) {
-                report = document.createElement('div');
-                report.className = 'na-print-report';
-                report.setAttribute('dir', 'rtl');
-                while (area.firstChild) report.appendChild(area.firstChild);
-                area.appendChild(report);
-            }
-            const oldCover = report.querySelector('.na-report-cover');
-            const titleNode = oldCover?.querySelector('h1') || report.querySelector('h1');
-            const titleText = (titleNode?.textContent || String(jobName || 'التقرير الغذائي').replace(/^NutriAssist[-_]?/i, '').replace(/^Nasaq[-_]?/i, '').replace(/[-_]/g, ' ')).trim();
-            const retainedCoverDetails = oldCover ? Array.from(oldCover.children).filter(el =>
-                el.tagName !== 'H1' && !el.classList.contains('na-report-brand') &&
-                !el.classList.contains('na-report-provider') && !/^التاريخ[:：]/.test(el.textContent.trim())
-            ).map(el => el.cloneNode(true)) : [];
-            if (oldCover) oldCover.remove();
-            const header = document.createElement('header');
-            header.className = 'na-report-modern-header';
-            const doctorLogo = userProfile?.doctorLogo ? '<img class="na-report-doctor-logo" src="' + escapeReportHtml(userProfile.doctorLogo) + '" alt="شعار الطبيب">' : '';
-            header.innerHTML = '<div class="na-report-date">التاريخ: ' + escapeReportHtml(dateText) + '</div>' + doctorLogo + '<div class="na-report-title">' + escapeReportHtml(titleText) + '</div>';
-            report.insertBefore(header, report.firstChild);
-            if (retainedCoverDetails.length) {
-                const details = document.createElement('section');
-                details.className = 'na-report-patient-details';
-                retainedCoverDetails.forEach(el => details.appendChild(el));
-                header.insertAdjacentElement('afterend', details);
-            }
-            report.querySelectorAll('.na-report-provider,.na-report-footer,.na-report-sources').forEach(el => el.remove());
-            report.querySelectorAll('h2').forEach(h => {
-                if (/^المصادر|^المراجع|^references/i.test(h.textContent.trim())) {
-                    let node = h.nextElementSibling;
-                    h.remove();
-                    while (node && !/^H[1-3]$/.test(node.tagName)) { const next = node.nextElementSibling; node.remove(); node = next; }
-                }
-            });
-            const sign = document.createElement('div');
-            sign.className = 'na-report-sign';
-            const clinician = getUserDisplayTitle(userProfile) || '';
-            const doctorSignature = userProfile?.doctorSignature ? '<div class="na-report-signature-line"><span>التوقيع</span><img class="na-report-signature-image" src="' + escapeReportHtml(userProfile.doctorSignature) + '" alt="توقيع الطبيب"></div>' : '';
-            sign.innerHTML = (clinician ? '<strong>' + escapeReportHtml(clinician) + '</strong>' : '') + doctorSignature;
-            if (clinician || doctorSignature) report.appendChild(sign);
+            const area=document.getElementById('print-area');if(!area)return;
+            let report=area.querySelector('.na-print-report');
+            if(!report){report=document.createElement('div');report.className='na-print-report';report.setAttribute('dir','rtl');while(area.firstChild)report.appendChild(area.firstChild);area.appendChild(report);}
+            const oldCover=report.querySelector('.na-report-cover');
+            const titleNode=oldCover?.querySelector('h1')||report.querySelector('h1');
+            const titleText=(titleNode?.textContent||String(jobName||'التقرير الطبي التغذوي').replace(/^NutriAssist[-_]?/i,'').replace(/^Nasaq[-_]?/i,'').replace(/[-_]/g,' ')).trim();
+            const retained=oldCover?Array.from(oldCover.children).filter(el=>el.tagName!=='H1'&&!el.classList.contains('na-report-brand')&&!el.classList.contains('na-report-provider')&&!/^التاريخ[:：]/.test(el.textContent.trim())).map(el=>el.cloneNode(true)):[];
+            if(oldCover)oldCover.remove();
+            const header=document.createElement('header');header.className='na-report-modern-header';
+            const logo=userProfile?.doctorLogo?'<img class="na-report-doctor-logo" src="'+escapeReportHtml(userProfile.doctorLogo)+'" alt="شعار العيادة">':'<div class="na-report-app-mark">N</div>';
+            const reportNo='NSQ-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14);
+            header.innerHTML='<div class="na-report-topline">'+logo+'<div class="na-report-brand-wrap"><div class="na-report-brand">نَسَق</div><div class="na-report-clinic">المساعد الطبي التغذوي</div></div></div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+escapeReportHtml(new Date().toLocaleDateString('en-CA'))+'</span><span><b>إعداد:</b> '+escapeReportHtml(getUserDisplayTitle(userProfile)||'—')+'</span></div>';
+            report.insertBefore(header,report.firstChild);
+            if(retained.length){const details=document.createElement('section');details.className='na-report-patient-details';retained.forEach(el=>details.appendChild(el));header.insertAdjacentElement('afterend',details);}
+            report.querySelectorAll('.na-report-provider,.na-report-footer,.na-report-sources').forEach(el=>el.remove());
+            report.querySelectorAll('h2').forEach(h=>{if(/^المصادر|^المراجع|^references/i.test(h.textContent.trim())){let node=h.nextElementSibling;h.remove();while(node&&!/^H[1-3]$/.test(node.tagName)){const next=node.nextElementSibling;node.remove();node=next;}}});
+            const sign=document.createElement('div');sign.className='na-report-sign';
+            const clinician=getUserDisplayTitle(userProfile)||'';
+            const doctorSignature=userProfile?.doctorSignature?'<img class="na-report-signature-image" src="'+escapeReportHtml(userProfile.doctorSignature)+'" alt="توقيع الطبيب">':'<span class="na-report-signature-empty"></span>';
+            sign.innerHTML='<div class="na-report-sign-label">اعتماد الطبيب</div><div class="na-report-sign-content"><div><strong>'+escapeReportHtml(clinician)+'</strong><small>أخصائي التغذية العلاجية</small></div><div class="na-report-signature-box"><span>التوقيع</span>'+doctorSignature+'</div></div>';
+            if(clinician||userProfile?.doctorSignature)report.appendChild(sign);
         }
 
         async function printNutriAssistPDF(jobName) {
@@ -4896,46 +4872,46 @@ function getFoodPatientPortion(food) {
             const reportStyles = `
                 @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
                 @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
-                @page{size:A4;margin:13mm 14mm}
+                @page{size:A4;margin:11mm 12mm}
                 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-                html,body{margin:0;padding:0;background:#fff;color:#24343d;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:10pt;line-height:1.65}
-                .na-print-report{width:100%;max-width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#24343d}
-                .na-report-cover{position:relative;border:1px solid #d7e5e1;border-right:5px solid #087f6a;border-radius:12px;padding:15px 18px;margin:0 0 15px;background:#f4f9f7;break-inside:avoid;page-break-inside:avoid}
-                .na-report-modern-header{position:relative;border:1.5px solid rgb(${reportAccent});border-radius:14px;padding:15px 18px 13px;margin:0 0 16px;background:rgba(0,0,0,.025);text-align:center;break-inside:avoid;page-break-inside:avoid}
-                .na-report-modern-header .na-report-date{position:absolute;left:14px;top:12px;font-size:8.5pt;color:#52616b;text-align:left}
-                
-                .na-report-modern-header .na-report-title{font-size:12pt;font-weight:800;color:#24343d;text-align:center;margin-top:2px}
-                .na-report-doctor-logo{display:block;width:auto;height:auto;max-width:76px;max-height:54px;object-fit:contain;margin:0 auto 5px}
-                 .na-report-signature-image{display:inline-block;max-width:125px;max-height:42px;object-fit:contain;vertical-align:middle}.na-report-signature-line{break-inside:avoid;page-break-inside:avoid}.na-report-sign{break-inside:avoid;page-break-inside:avoid}
-                .na-print-report,.na-print-report *{text-align:center!important}
-                 .na-print-report .na-report-sign{margin:12px auto 0;padding-top:8px;border-top:1px solid #b8c7c4;text-align:center;font-weight:900;max-width:340px;break-inside:avoid;page-break-inside:avoid;display:block}
-                .na-report-signature-line{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
-                .na-report-signature-line i{display:inline-block;width:130px;border-bottom:1px solid #53646a;height:15px}
-                .na-report-brand{color:#087f6a;font-family:Arial,sans-serif;font-size:16pt;font-weight:900;letter-spacing:.2px}
-                .na-report-cover h1,.na-print-report h1{font-size:17pt;line-height:1.35;color:#173c43;font-weight:900;margin:8px 0 9px}
-                .na-print-report h2{font-size:12pt;line-height:1.4;color:#087f6a;font-weight:900;margin:15px 0 7px;padding:0 0 5px;border-bottom:1px solid #d9e8e3;break-after:avoid;page-break-after:avoid}
-                .na-print-report h3{font-size:10.5pt;color:#155e57;font-weight:800;margin:10px 0 5px;break-after:avoid}
-                .na-print-report p{margin:3px 0}
-                .na-print-report table{width:100%;table-layout:fixed;border-collapse:collapse;margin:7px 0 13px;border:1px solid #d7e3e0;page-break-inside:auto}
+                html,body{margin:0;padding:0;background:#fff;color:#20343a;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:9.5pt;line-height:1.65}
+                .na-print-report{width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#20343a;text-align:right}
+                .na-report-modern-header{border:1px solid #b9d4ca;border-radius:12px;overflow:hidden;margin:0 0 13px;break-inside:avoid;page-break-inside:avoid;background:#f2f8f5}
+                .na-report-topline{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 14px 7px;min-height:54px}
+                .na-report-doctor-logo{width:48px;height:42px;object-fit:contain}
+                .na-report-app-mark{width:38px;height:38px;border-radius:11px;background:#087f61;color:#fff;display:grid;place-items:center;font-size:24px;font-weight:900}
+                .na-report-brand{font-size:17pt;font-weight:900;color:#087a5d;line-height:1.2}
+                .na-report-clinic{font-size:8pt;color:#536b64;font-weight:700}
+                .na-report-ribbon{background:#087653;color:#fff;text-align:center;font-size:17pt;font-weight:900;padding:8px 14px;border-top:3px solid #d4bd57;border-bottom:3px solid #d4bd57}
+                .na-report-meta{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;padding:7px 11px;background:#eef6f2;font-size:8pt;color:#314c45}
+                .na-report-meta span{white-space:nowrap}
+                .na-report-patient-details{border:1px solid #c8dcd4;border-radius:10px;padding:9px 12px;margin:0 0 11px;background:#fbfdfc;break-inside:avoid;page-break-inside:avoid}
+                .na-report-patient-details p{margin:2px 0;text-align:right}
+                .na-report-patient-details h2{margin-top:0}
+                .na-print-report h1{font-size:15pt;color:#087653;margin:9px 0}
+                .na-print-report h2{font-size:11pt;font-weight:900;color:#174d40;background:#e8f2ed;border:1px solid #c9ddd4;border-radius:8px;padding:6px 10px;margin:12px 0 6px;break-after:avoid;page-break-after:avoid}
+                .na-print-report h3{font-size:10pt;color:#087653;font-weight:900;margin:9px 0 5px;break-after:avoid}
+                .na-print-report p{margin:3px 0;text-align:right}
+                .na-print-report table{width:100%;table-layout:fixed;border-collapse:collapse;margin:6px 0 11px;border:1px solid #cbdcd5}
                 .na-print-report thead{display:table-header-group}
-                .na-print-report th{background:#e9f2ef;color:#16443e;font-weight:900}
-                .na-print-report th,.na-print-report td{border:1px solid #d7e3e0;padding:6px 7px;text-align:right;vertical-align:top;font-size:8.8pt;overflow-wrap:anywhere}
-                .na-print-report tbody tr:nth-child(even){background:#f7faf9}
+                .na-print-report th{background:#e5f0eb;color:#1b4b40;font-weight:900}
+                .na-print-report th,.na-print-report td{border:1px solid #cfddd7;padding:5px 6px;text-align:right;vertical-align:middle;font-size:8.3pt;overflow-wrap:anywhere}
+                .na-print-report tbody tr:nth-child(even){background:#f7faf8}
                 .na-print-report tr{break-inside:avoid;page-break-inside:avoid}
-                .na-report-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-                .na-report-meta span{display:inline-block;background:#eaf3f0;border:1px solid #dbe9e4;border-radius:7px;padding:4px 8px;color:#28524b;font-size:8.5pt}
-                .na-report-provider{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #d5e3df;color:#244b45}
-                .na-report-provider>div:first-child{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-                .na-report-provider-label{font-size:8pt;color:#647a75}
-                .na-report-provider strong{font-size:10pt;font-weight:900}
-                .na-report-signature-line{display:flex;align-items:center;gap:7px;font-size:8pt;white-space:nowrap}
-                .na-report-signature-line i{display:inline-block;width:92px;border-bottom:1px solid #78918a;height:12px}
-                .na-report-note{background:#f5f8f7;border-right:3px solid #83b8a9;padding:8px 10px;border-radius:7px;color:#455c59}
+                .na-report-sign{margin:11px 0 0;padding:8px 10px;border:1px solid #c6dcd2;border-radius:9px;background:#f4f9f6;break-inside:avoid;page-break-inside:avoid}
+                .na-report-sign-label{font-size:9pt;font-weight:900;color:#155743;margin-bottom:5px}
+                .na-report-sign-content{display:flex;align-items:center;justify-content:space-between;gap:12px}
+                .na-report-sign-content strong{display:block;font-size:9pt;color:#1c4338}
+                .na-report-sign-content small{display:block;font-size:7.5pt;color:#687d75}
+                .na-report-signature-box{display:flex;align-items:center;gap:7px;font-size:8pt;color:#536b62}
+                .na-report-signature-empty{display:inline-block;width:95px;height:20px;border-bottom:1px solid #82978e}
+                .na-report-signature-image{display:inline-block;max-width:105px;max-height:38px;object-fit:contain}
                 .na-print-report img{max-width:100%;height:auto}
                 .na-print-report button,.no-print{display:none!important}
                 .na-print-patient{break-after:page;page-break-after:always}
                 @media print{a{color:inherit;text-decoration:none}}
             `;
+
 
             const reportBody = area.innerHTML.trim();
             const reportContent = reportBody.startsWith('<div class="na-print-report"') && reportBody.endsWith('</div>')
