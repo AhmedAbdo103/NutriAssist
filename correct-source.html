@@ -1256,6 +1256,12 @@
                                 <span>فقر الدم (أنيميا)</span>
                             </label>
                         </div>
+                        <div class="mt-3 rounded-xl border border-dashed border-brand-300 dark:border-brand-800 p-3 space-y-2">
+                            <label for="f-custom-disease" class="text-xs font-bold">مرض آخر غير موجود بالقائمة</label>
+                            <div class="flex gap-2"><input id="f-custom-disease" type="text" maxlength="100" placeholder="اكتب اسم المرض أو الحالة" class="min-w-0 flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><button type="button" onclick="addCustomDisease()" class="px-4 rounded-xl bg-brand-600 text-white text-xs font-black">إضافة</button></div>
+                            <div id="custom-disease-list" class="flex flex-wrap gap-2"></div>
+                            <p class="text-[10px] text-amber-700 dark:text-amber-300">الأمراض المضافة يدوياً تُحفظ في ملف المريض وتظهر في التقرير، لكنها لا تغيّر المعادلات تلقائياً؛ يجب على الأخصائي إدخال التعديلات العلاجية المناسبة.</p>
+                        </div>
                     </div>
 
                     <button type="button" onclick="calculateAndNext()" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
@@ -1707,6 +1713,10 @@
                             <button type="button" onclick="deletePatient(consult.patientId)" class="bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold px-4 py-2.5 rounded-xl">حذف ملف المريض</button>
                         </div>
                     </div>
+                    <section id="p-billing-summary" class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-emerald-500/30 space-y-3">
+                        <div class="flex items-center justify-between gap-2"><h3 class="font-black text-sm">الحساب المالي للمريض</h3><button type="button" onclick="openPatientBillingEditor(consult.patientId)" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-black">تحديث الحساب</button></div>
+                        <div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المطلوب</div><strong id="p-billing-total">0</strong></div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المدفوع</div><strong id="p-billing-paid">0</strong></div><div class="rounded-xl bg-emerald-500/10 p-3"><div class="text-emerald-700 dark:text-emerald-300">المتبقي</div><strong id="p-billing-balance">0</strong></div></div>
+                    </section>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
                     <section class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-sky-500/30 space-y-3">
                         <div><h3 class="text-sm font-black">الملف المخبري والتحاليل</h3><p class="text-[10px] text-slate-500">سجّل النتيجة والوحدة والمجال المرجعي وتاريخ الفحص؛ تتم مقارنة آخر نتيجة بالسابقة المسجلة.</p></div>
@@ -2537,7 +2547,7 @@
             patientId: null, name: '', popGroup: 'adult', gender: 'female',
             age: 45, ageUnit: 'years', weight: 80, prevWeight: null, height: 168, heightSource: 'measured', measurements: {},
             waist: null, muac: null, maternalStage: 'preg2', prePregWeight: null,
-            activity: 1.375, equation: 'mifflin', diseases: [],
+            activity: 1.375, equation: 'mifflin', diseases: [], customDiseases: [],
             bmi: 0, bmiLabel: '', ibw: 0, abw: 0, bmr: 0,
             fluidsLiters: 2.5, calories: 1800, fiber: 28,
             macros: { pPct: 25, cPct: 45, fPct: 30, pG: 112, cG: 202, fG: 60 },
@@ -3484,6 +3494,8 @@
         function startNewConsultation() {
             consult.patientId = null;
             consult.meals = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] };
+            consult.customDiseases = [];
+            renderCustomDiseaseList();
             consult.mealSlotEnabled = { breakfast:true, snack1:true, lunch:true, snack2:true, dinner:true, snack3:true };
             document.querySelectorAll('#multi-disease-grid input[type="checkbox"]').forEach(cb => {
                 cb.checked = false;
@@ -3529,6 +3541,17 @@
                 ? 'disease-check cursor-pointer p-2.5 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-800 dark:text-brand-200 flex items-center gap-2 text-xs font-extrabold transition'
                 : 'disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition';
         }
+
+        function addCustomDisease() {
+            const input=document.getElementById('f-custom-disease');
+            const name=String(input?.value||'').trim().replace(/\\s+/g,' ');
+            if(!name){showToast('اكتب اسم المرض أولاً.','warning');return;}
+            consult.customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
+            if(consult.customDiseases.some(x=>x.toLowerCase()===name.toLowerCase())){showToast('هذا المرض مضاف بالفعل.','warning');return;}
+            consult.customDiseases.push(name);if(input)input.value='';renderCustomDiseaseList();
+        }
+        function removeCustomDisease(index){consult.customDiseases.splice(index,1);renderCustomDiseaseList();}
+        function renderCustomDiseaseList(){const el=document.getElementById('custom-disease-list');if(!el)return;el.innerHTML=(consult.customDiseases||[]).map((name,i)=>'<span class="inline-flex items-center gap-2 rounded-lg bg-brand-500/10 text-brand-700 dark:text-brand-300 px-3 py-1.5 text-[11px] font-bold">'+escapePatientText(name)+'<button type="button" onclick="removeCustomDisease('+i+')" aria-label="حذف '+escapePatientText(name)+'">×</button></span>').join('');}
 
         // Prevent old results from being mistaken for calculations using edited inputs.
         function invalidateCalculationResults() {
@@ -4509,7 +4532,8 @@ function getFoodPatientPortion(food) {
                 date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
                 bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                 calories: consult.calories, fluidsLiters: consult.fluidsLiters,
-                macros: { ...consult.macros }, diseases: [...consult.diseases]
+                macros: { ...consult.macros }, diseases: [...consult.diseases], customDiseases: [...(consult.customDiseases||[])],
+                meals: JSON.parse(JSON.stringify(consult.meals||{}))
             };
 
             let p = clinicDB.patients.find(item => item.id === consult.patientId);
@@ -5048,6 +5072,14 @@ function getFoodPatientPortion(food) {
             showToast('تم تحديث ملف المريض.', 'success');
         }
 
+        function openPatientBillingEditor(id){
+            const p=clinicDB.patients.find(x=>x.id===id);if(!p)return;const b=p.billing||{totalFee:0,paidAmount:0,currency:'YER'};
+            const overlay=document.createElement('div');overlay.id='patient-billing-overlay';overlay.className='fixed inset-0 z-[95] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4';
+            overlay.innerHTML='<form class="w-full max-w-md bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-3" onsubmit="savePatientBilling(event,\\''+escapePatientText(id)+'\\')"><div class="flex items-center justify-between"><h3 class="font-black">الحساب المالي — '+escapePatientText(p.name)+'</h3><button type="button" class="w-8 h-8 rounded-lg bg-slate-100 dark:bg-darkbg-800" onclick="document.getElementById(\\'patient-billing-overlay\\').remove()">×</button></div><label class="block text-xs font-bold">إجمالي أتعاب المتابعة<input id="pb-total" type="number" min="0" step="0.01" required value="'+(Number(b.totalFee)||0)+'" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border"></label><label class="block text-xs font-bold">المبلغ المدفوع<input id="pb-paid" type="number" min="0" step="0.01" required value="'+(Number(b.paidAmount)||0)+'" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border"></label><label class="block text-xs font-bold">العملة<select id="pb-currency" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border"><option value="YER" '+(b.currency!=='USD'?'selected':'')+'>ريال يمني</option><option value="USD" '+(b.currency==='USD'?'selected':'')+'>دولار أمريكي</option></select></label><div id="pb-balance-preview" class="rounded-xl bg-emerald-500/10 p-3 text-sm font-black"></div><div class="flex gap-2"><button type="submit" class="flex-1 bg-brand-600 text-white rounded-xl py-3 text-sm font-black">حفظ الحساب</button><button type="button" class="px-4 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-sm font-bold" onclick="document.getElementById(\\'patient-billing-overlay\\').remove()">إلغاء</button></div></form>';
+            document.body.appendChild(overlay);const update=()=>{const total=Number(document.getElementById('pb-total').value)||0,paid=Number(document.getElementById('pb-paid').value)||0;document.getElementById('pb-balance-preview').textContent='المتبقي: '+(total-paid).toLocaleString('en-US')+' '+(document.getElementById('pb-currency').value==='USD'?'USD':'ر.ي');};overlay.querySelectorAll('input,select').forEach(el=>el.addEventListener('input',update));update();
+        }
+        function savePatientBilling(event,id){event.preventDefault();const p=clinicDB.patients.find(x=>x.id===id);if(!p)return;const total=Number(document.getElementById('pb-total').value),paid=Number(document.getElementById('pb-paid').value);if(!Number.isFinite(total)||!Number.isFinite(paid)||total<0||paid<0){showToast('تحقق من المبالغ المدخلة.','warning');return;}p.billing={totalFee:total,paidAmount:paid,currency:document.getElementById('pb-currency').value,updatedAt:new Date().toISOString()};try{localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));saveAutomaticBackup();renderProfileView();document.getElementById('patient-billing-overlay')?.remove();showToast('تم تحديث الحساب المالي للمريض.','success');}catch(e){showToast('تعذر حفظ الحساب المالي.','error');}}
+
         function openVisitEditor(patientId, visitIndex) {
             const p = clinicDB.patients.find(item => item.id === patientId);
             const v = p?.visits?.[visitIndex];
@@ -5127,6 +5159,8 @@ function getFoodPatientPortion(food) {
             document.getElementById('prof-details').classList.remove('hidden');
             document.getElementById('p-view-name').textContent = p.name;
             document.getElementById('p-view-meta').textContent = `العمر: ${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الطول: ${p.height} سم • الجنس: ${p.gender === 'male' ? 'ذكر' : 'أنثى'}`;
+            const billing=p.billing||{totalFee:0,paidAmount:0,currency:'YER'};const due=Number(billing.totalFee)||0;const paid=Number(billing.paidAmount)||0;const balance=due-paid;const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)+' '+(billing.currency==='USD'?'USD':'ر.ي');
+            document.getElementById('p-billing-total').textContent=money(due);document.getElementById('p-billing-paid').textContent=money(paid);document.getElementById('p-billing-balance').textContent=balance>=0?money(balance):'رصيد زائد '+money(Math.abs(balance));
             const patientActions = document.getElementById('p-view-name').parentElement.parentElement.querySelector('.flex.flex-wrap');
             if (patientActions && !document.getElementById('p-edit-file-btn')) {
                 const editBtn = document.createElement('button');
