@@ -4478,7 +4478,7 @@ function getFoodPatientPortion(food) {
         }
 
         function applySmartMealPreset() {
-            if (consult.diseases && consult.diseases.length) {
+            if ((consult.diseases && consult.diseases.length) || (consult.customDiseases && consult.customDiseases.length)) {
                 showToast('التعبئة التلقائية العامة متوقفة للحالات المرضية؛ اختر الأغذية والحصص وفق الخطة العلاجية المعتمدة.', 'warning');
                 return;
             }
@@ -4534,7 +4534,7 @@ function getFoodPatientPortion(food) {
                 bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                 calories: consult.calories, fluidsLiters: consult.fluidsLiters,
                 macros: { ...consult.macros }, diseases: [...consult.diseases], customDiseases: [...(consult.customDiseases||[])],
-                meals: JSON.parse(JSON.stringify(consult.meals||{}))
+                meals: JSON.parse(JSON.stringify(consult.meals||{})), mealSlotEnabled: { ...(consult.mealSlotEnabled||{}) }
             };
 
             let p = clinicDB.patients.find(item => item.id === consult.patientId);
