@@ -3544,7 +3544,7 @@
 
         function addCustomDisease() {
             const input=document.getElementById('f-custom-disease');
-            const name=String(input?.value||'').trim().replace(/\\s+/g,' ');
+            const name=String(input?.value||'').trim().split(' ').filter(Boolean).join(' ');
             if(!name){showToast('اكتب اسم المرض أولاً.','warning');return;}
             consult.customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
             if(consult.customDiseases.some(x=>x.toLowerCase()===name.toLowerCase())){showToast('هذا المرض مضاف بالفعل.','warning');return;}
