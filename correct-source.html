@@ -1844,6 +1844,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">مراجعة المعادلات</b><p class="text-[10px] text-slate-500 mt-1">تذكير بالمدخلات وحدود الاستخدام، مع الرجوع للتفاصيل داخل قسم التقييم.</p><ul class="text-[10px] leading-6 mt-2 list-disc pr-4"><li>Mifflin–St Jeor: تقدير معدل الأيض للبالغين ضمن حدود المعادلة.</li><li>Schofield وWHO: معادلات تقدير تختلف حسب العمر والجنس.</li><li>Curreri وIreton–Jones: حالات استخدام متخصصة ولا تُعمم على الجميع.</li></ul></div>
   </div>
 </section>
+                <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-2"><b class="text-xs">قالب التقرير الطبي</b><p class="text-[10px] text-slate-500">اختر النمط الذي سيُستخدم عند إنشاء التقارير القادمة.</p><div class="flex flex-wrap gap-2"><select id="nasaq-report-template" class="flex-1 min-w-0 rounded-lg border bg-transparent p-2 text-xs"><option value="modern">طبي حديث</option><option value="classic">كلاسيكي رسمي</option><option value="minimal">بسيط وأنيق</option></select><button type="button" onclick="saveNasaqReportTemplate()" class="rounded-lg bg-brand-600 px-3 py-2 text-xs font-black text-white">حفظ القالب</button></div></div>
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
                     <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">نَسَق</h2><p class="text-xs text-slate-300">مساعدك الطبي التغذوي</p></div></div>
                     <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت كأداة عملية للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
@@ -3564,7 +3565,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
             }
-            if (screenId === 'about') renderNasaqQuiz();
+            if (screenId === 'about') { renderNasaqQuiz(); const rt=document.getElementById('nasaq-report-template'); if(rt)rt.value=localStorage.getItem('nasaq_report_template_v1')||'modern'; }
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'auto' });
         }
@@ -4879,6 +4880,7 @@ function getFoodPatientPortion(food) {
             const logo=userProfile?.doctorLogo?'<img class="na-report-doctor-logo" src="'+escapeReportHtml(userProfile.doctorLogo)+'" alt="شعار العيادة">':'';
             const reportNo='MED-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14);
             header.innerHTML='<div class="na-report-topline">'+logo+'<div class="na-report-brand-wrap"><div class="na-report-clinic-title">التغذية العلاجية</div><div class="na-report-clinic">تقرير طبي تغذوي</div></div></div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+escapeReportHtml(new Date().toLocaleDateString('en-CA'))+'</span><span><b>إعداد:</b> '+escapeReportHtml(getUserDisplayTitle(userProfile)||'—')+'</span></div>';
+            report.dataset.reportTemplate=localStorage.getItem('nasaq_report_template_v1')||'modern';
             report.insertBefore(header,report.firstChild);
             if(retained.length){const details=document.createElement('section');details.className='na-report-patient-details';retained.forEach(el=>details.appendChild(el));header.insertAdjacentElement('afterend',details);}
             report.querySelectorAll('.na-report-provider,.na-report-footer,.na-report-sources').forEach(el=>el.remove());
@@ -4909,6 +4911,11 @@ function getFoodPatientPortion(food) {
                 html,body{margin:0;padding:0;background:#fff;color:#20343a;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:9.5pt;line-height:1.65}
                 .na-print-report{width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#20343a;text-align:right}
                 .na-report-modern-header{border:1px solid #b9d4ca;border-radius:12px;overflow:hidden;margin:0 0 13px;break-inside:avoid;page-break-inside:avoid;background:#f2f8f5}
+                .na-print-report[data-report-template="classic"] .na-report-ribbon{background:#1f3b57;border-color:#b89b5e}
+                .na-print-report[data-report-template="minimal"] .na-report-modern-header{border-radius:4px;background:#fff;border-color:#d5dde2}
+                .na-print-report[data-report-template="minimal"] .na-report-ribbon{background:#eaf1f4;color:#20343a;border-color:#aabac2}
+                .na-print-report[data-report-template="classic"] .na-report-clinic-title{color:#1f3b57}
+
                 .na-report-topline{display:flex;align-items:center;justify-content:center;gap:12px;padding:9px 14px 7px;min-height:54px}
                 .na-report-doctor-logo{width:46px;height:42px;object-fit:contain}.na-report-clinic-title{font-size:16pt;font-weight:900;color:#155743;line-height:1.2}
                 
@@ -5702,6 +5709,8 @@ function getFoodPatientPortion(food) {
           const notes=[];if(!all.length)notes.push('لم تتم إضافة أغذية إلى الوجبات بعد.');if(all.some(x=>![x.cal,x.p,x.c,x.f].every(v=>Number.isFinite(Number(v)))))notes.push('توجد أصناف ينقصها بعض بيانات الطاقة أو المغذيات.');if(target>0&&Math.abs(sum-target)/target>.1)notes.push('مجموع سعرات الوجبات يختلف بأكثر من 10% عن الهدف المعروض.');if(all.length&&protein+carbs+fat===0)notes.push('لم تُسجل كميات المغذيات الكبرى.');
           const box=document.getElementById('nasaq-plan-review-result');if(box){box.classList.remove('hidden');box.innerHTML='<b>مراجعة حسابية أولية — لا تُعد تشخيصاً أو اعتماداً سريرياً</b><p class="mt-1">السعرات: '+Math.round(sum)+' • البروتين: '+protein.toFixed(1)+' جم • الكربوهيدرات: '+carbs.toFixed(1)+' جم • الدهون: '+fat.toFixed(1)+' جم</p>'+(notes.length?'<ul class="list-disc pr-5 mt-2">'+notes.map(n=>'<li>'+escapePatientText(n)+'</li>').join('')+'</ul>':'<p class="text-emerald-700 mt-2">لا توجد ملاحظات حسابية أساسية وفق البيانات المدخلة.</p>')+'<p class="mt-2 text-amber-700">يجب على الأخصائي مراجعة ملاءمة الأغذية والقيود المرضية والتداخلات بصورة مستقلة.</p>';}
         }
+
+        function saveNasaqReportTemplate(){const value=document.getElementById('nasaq-report-template')?.value||'modern';if(!['modern','classic','minimal'].includes(value))return;localStorage.setItem('nasaq_report_template_v1',value);showToast('تم حفظ قالب التقارير','success');}
 </script>
 <!-- Nasaq brand asset: assets/nutriassist-logo.svg -->
 </body>
