@@ -2867,11 +2867,11 @@
         const NASAQ_TOUR_KEY = 'nasaq_intro_completed_v1';
         const NASAQ_TOUR_STEPS = [
             {title:'مرحباً بك في نسق',body:'هذه جولة سريعة لتعريفك بأهم أجزاء التطبيق. يمكنك الانتقال بين الخطوات أو تخطي الجولة في أي وقت.',target:'#main-app-shell header'},
-            {title:'الواجهة الرئيسية',body:'من الصفحة الرئيسية تتابع ملخص العمل والحالات المسجلة، وتصل إلى الأقسام من شريط التنقل.',target:'#screen-home'},
-            {title:'ملف المريض',body:'أدخل اسم المريض ورقم هاتفه الاختياري وبياناته الأساسية. يمكنك حفظ الملف والعودة إليه لتسجيل زيارات جديدة.',target:'#screen-wizard'},
-            {title:'التقييم والحسابات',body:'أكمل الوزن والطول والعمر والنشاط والحالة الصحية، ثم راجع المعادلة والنتائج قبل اعتمادها سريرياً.',target:'#screen-wizard'},
-            {title:'الأغذية والبدائل',body:'استخدم قاعدة الأغذية والبدائل لتكوين الوجبات ومراجعة الحصص والقيم الغذائية.',target:'#screen-foods'},
-            {title:'التقارير والمساعدة',body:'يمكنك طباعة التقارير أو نسخ الخطة لواتساب. اضغط علامة الاستفهام أعلى التطبيق لإعادة هذه الجولة لاحقاً.',target:'#main-app-shell header'}
+            {title:'الواجهة الرئيسية',body:'من الصفحة الرئيسية تتابع ملخص العمل والحالات المسجلة، وتصل إلى الأقسام من شريط التنقل.',screen:'home',target:'#screen-home'},
+            {title:'ملف المريض',body:'أدخل اسم المريض ورقم هاتفه الاختياري وبياناته الأساسية. يمكنك حفظ الملف والعودة إليه لتسجيل زيارات جديدة.',screen:'wizard',target:'#f-name'},
+            {title:'التقييم والحسابات',body:'أكمل الوزن والطول والعمر والنشاط والحالة الصحية، ثم راجع المعادلة والنتائج قبل اعتمادها سريرياً.',screen:'wizard',target:'#f-weight'},
+            {title:'الأغذية والبدائل',body:'استخدم قاعدة الأغذية والبدائل لتكوين الوجبات ومراجعة الحصص والقيم الغذائية.',screen:'foods',target:'#screen-foods'},
+            {title:'التقارير والمساعدة',body:'يمكنك طباعة التقارير أو نسخ الخطة لواتساب. اضغط علامة الاستفهام أعلى التطبيق لإعادة هذه الجولة لاحقاً.',screen:'home',target:'#main-app-shell header'}
         ];
         let nasaqTourIndex = 0;
         function finishNasaqTour(skipped=false) {
@@ -2884,6 +2884,7 @@
             const overlay=document.getElementById('nasaq-tour-overlay');
             if(!overlay)return;
             const step=NASAQ_TOUR_STEPS[nasaqTourIndex];
+            if(step.screen) switchScreen(step.screen);
             document.querySelectorAll('.na-tour-highlight').forEach(el=>el.classList.remove('na-tour-highlight'));
             const target=document.querySelector(step.target);
             if(target)target.classList.add('na-tour-highlight');
@@ -3398,6 +3399,8 @@
         // =====================================================================
         function startNewConsultation() {
             consult.patientId = null;
+            consult.phone = '';
+            if (document.getElementById('f-phone')) document.getElementById('f-phone').value = '';
             consult.meals = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [] };
             document.querySelectorAll('#multi-disease-grid input[type="checkbox"]').forEach(cb => {
                 cb.checked = false;
