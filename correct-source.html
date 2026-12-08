@@ -486,6 +486,25 @@
 #screen-foods #food-category-tabs button i{width:16px;height:16px;flex:none}
 #screen-foods #food-db-cards .inline-flex i{flex:none}
 </style>
+<style>
+/* Nasaq mobile header and drawer corrections */
+#na-side-drawer .na-drawer-backdrop{width:100%!important;height:100%!important;display:block!important;margin:0!important;padding:0!important;border:0!important;border-radius:0!important;background:rgba(2,8,23,.58)!important;box-shadow:none!important;transform:none!important}
+#na-side-drawer .na-drawer-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:18px}
+#na-side-drawer .na-drawer-panel>.na-drawer-heading>.na-drawer-close{width:42px!important;height:42px!important;min-width:42px!important;padding:0!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;border-radius:13px!important;background:rgba(148,163,184,.11)!important}
+@media(max-width:520px){
+#main-app-shell>header{padding:9px 12px!important;min-height:unset!important}
+#main-app-shell>header>div{display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;grid-template-rows:auto auto;align-items:center!important;column-gap:10px!important;row-gap:7px!important}
+#main-app-shell>header>div>#na-menu-trigger{grid-column:3!important;grid-row:1!important;width:40px!important;height:40px!important;justify-self:end!important}
+#main-app-shell>header>div>button[onclick*="switchScreen('home')"]{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important}
+#main-app-shell>header>div>button[onclick*="switchScreen('home')"] img{width:42px!important;height:42px!important;flex:0 0 42px!important}
+#main-app-shell>header>div>button[onclick*="switchScreen('home')"]>div{min-width:0!important}
+#main-app-shell>header>div>button[onclick*="switchScreen('home')"] span:last-child{display:block!important;white-space:nowrap!important;overflow:visible!important;font-size:10px!important;line-height:1.45!important}
+#main-app-shell #license-status{grid-column:2!important;grid-row:2!important;width:100%!important;max-width:none!important;margin:0!important;padding:5px 8px!important;text-align:center!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.5!important;font-size:10px!important;border-radius:10px!important;background:rgba(16,185,129,.09)!important}
+#main-app-shell>header>div>div:last-child{display:contents!important}
+#main-app-shell>header>div>div:last-child>button[title*="الوضع الليلي/النهاري"]{grid-column:1!important;grid-row:1!important;justify-self:start!important;width:40px!important;height:40px!important;display:flex!important}
+#main-app-shell>header>div>div:last-child>button:not([title*="الوضع الليلي/النهاري"]){display:none!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -729,7 +748,7 @@
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
     <!-- ===================================================================== -->
     <div id="main-app-shell" class="hidden max-w-6xl mx-auto min-h-screen flex flex-col pb-24 md:pb-10">
-        <div id="na-side-drawer" aria-hidden="true"><button type="button" class="na-drawer-backdrop" aria-label="إغلاق القائمة" onclick="closeNaDrawer()" style="position:absolute;inset:0;background:transparent;border:0;padding:0;margin:0"></button><aside class="na-drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الجانبية"><div class="flex items-center justify-between gap-3 mb-5"><div><div class="font-black text-lg">نَسَق</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> إعدادات الحساب والملف الشخصي</button><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="panels-top-left"></i> تبديل المساحة</button><button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تبديل المظهر</button><button type="button" onclick="closeNaDrawer();switchScreen('profile')"><i data-lucide="folder-heart"></i> سجل المرضى</button><button type="button" onclick="closeNaDrawer();switchScreen('foods')"><i data-lucide="salad"></i> الأغذية والبدائل</button><button type="button" onclick="closeNaDrawer();logoutUser()" style="color:#e11d48"><i data-lucide="log-out"></i> تسجيل الخروج</button></aside></div><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
+        <div id="na-side-drawer" aria-hidden="true"><button type="button" class="na-drawer-backdrop" aria-label="إغلاق القائمة" onclick="closeNaDrawer()" style="position:absolute;inset:0;background:transparent;border:0;padding:0;margin:0"></button><aside class="na-drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الجانبية"><div class="na-drawer-heading"><div><div class="font-black text-lg">نَسَق</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" class="na-drawer-close" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> إعدادات الحساب والملف الشخصي</button><button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="panels-top-left"></i> تبديل المساحة</button><button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تبديل المظهر</button><button type="button" onclick="closeNaDrawer();switchScreen('profile')"><i data-lucide="folder-heart"></i> سجل المرضى</button><button type="button" onclick="closeNaDrawer();switchScreen('foods')"><i data-lucide="salad"></i> الأغذية والبدائل</button><button type="button" onclick="closeNaDrawer();logoutUser()" style="color:#e11d48"><i data-lucide="log-out"></i> تسجيل الخروج</button></aside></div><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
             <span id="na-workspace-status-label">مساحة المطور المفعّلة</span>
             <button type="button" onclick="openProfileSettingsModal()" class="px-3 py-1 rounded-lg bg-brand-200/70 dark:bg-brand-900/60">تغيير المساحة</button>
         </div>
@@ -3251,12 +3270,28 @@
         async function readDoctorBrandAsset(file) {
             if (!file) return '';
             if (!/^image\/(png|jpeg|webp)$/.test(file.type)) throw new Error('اختر صورة PNG أو JPG أو WEBP فقط.');
-            if (file.size > 1024 * 1024) throw new Error('حجم الصورة يتجاوز 1 ميجابايت. اختر صورة أصغر.');
+            if (file.size > 12 * 1024 * 1024) throw new Error('حجم الصورة أكبر من 12 ميجابايت. اختر صورة أصغر.');
+            let sourceFile=file;
+            if (file.size > 700 * 1024) {
+                try {
+                    const bitmap=await createImageBitmap(file);
+                    const scale=Math.min(1,1800/Math.max(bitmap.width,bitmap.height));
+                    const canvas=document.createElement('canvas');
+                    canvas.width=Math.max(1,Math.round(bitmap.width*scale));
+                    canvas.height=Math.max(1,Math.round(bitmap.height*scale));
+                    const ctx=canvas.getContext('2d');
+                    if(!ctx) throw new Error('تعذر تجهيز الصورة.');
+                    ctx.drawImage(bitmap,0,0,canvas.width,canvas.height);
+                    bitmap.close?.();
+                    const blob=await new Promise(resolve=>canvas.toBlob(resolve,'image/webp',0.86));
+                    if(blob && blob.size < file.size) sourceFile=blob;
+                } catch (_) { /* keep original when compression is unavailable */ }
+            }
             return await new Promise((resolve,reject)=>{
                 const reader=new FileReader();
                 reader.onload=()=>resolve(String(reader.result||''));
                 reader.onerror=()=>reject(new Error('تعذر قراءة الصورة.'));
-                reader.readAsDataURL(file);
+                reader.readAsDataURL(sourceFile);
             });
         }
         async function saveDoctorBrandAsset(kind) {
@@ -3272,7 +3307,7 @@
                 localStorage.setItem(USER_KEY,JSON.stringify(userProfile));
                 if(preview){preview.src=data;preview.hidden=false;}
                 showToast(isLogo?'تم حفظ الشعار على هذا الجهاز':'تم حفظ التوقيع على هذا الجهاز','success');
-            }catch(err){showToast(err.message||'تعذر حفظ الصورة','error');if(input)input.value='';}
+            }catch(err){showToast(err.name==='QuotaExceededError'?'مساحة التخزين ممتلئة. احذف صورة قديمة أو اختر صورة أصغر.':(err.message||'تعذر حفظ الصورة'),'error');if(input)input.value='';}
         }
         function clearDoctorBrandAsset(kind) {
             const isLogo=kind==='logo',key=isLogo?'doctorLogo':'doctorSignature';
