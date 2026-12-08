@@ -1645,10 +1645,11 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
 
             <!-- الشاشة 4: الغذاء والبدائل -->
             <section id="screen-foods" class="app-screen hidden screen-enter space-y-4">
-                <div id="foods-workspace-tabs" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700">
+                <div id="foods-workspace-tabs" class="grid grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700">
                     <button type="button" data-food-tab="database" aria-pressed="true" onclick="setFoodWorkspaceTab('database')" class="na-food-tab is-active">قاعدة الأغذية</button>
                     <button type="button" data-food-tab="exchanges" aria-pressed="false" onclick="setFoodWorkspaceTab('exchanges')" class="na-food-tab">البدائل</button>
                     <button type="button" data-food-tab="interactions" aria-pressed="false" onclick="setFoodWorkspaceTab('interactions')" class="na-food-tab">التداخلات</button>
+                    <button type="button" data-food-tab="planner" aria-pressed="false" onclick="setFoodWorkspaceTab('planner')" class="na-food-tab">خطة أسبوعية</button>
                 </div>
                 <div id="food-panel-database" data-food-panel="database" class="space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-3">
@@ -1719,7 +1720,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                     <button type="button" onclick="checkFoodDrugInteraction()" class="px-4 py-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">فحص التداخل</button>
                     <div id="interaction-result" role="status" aria-live="polite" class="hidden rounded-xl p-3 text-xs leading-7 border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20"></div>
                 </div>
-                <section id="nasaq-week-planner" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+                <section id="nasaq-week-planner" data-food-panel="planner" class="hidden rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
                   <div><h3 class="font-black text-sm">مخطط الوجبات الأسبوعي</h3><p class="text-[10px] text-slate-500">خطط الوجبات لكل يوم، ثم استخرج قائمة المشتريات من المكونات المكتوبة.</p></div>
                   <div id="nasaq-week-days" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                   <div class="flex flex-wrap gap-2"><button type="button" onclick="saveNasaqWeeklyPlan()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ الجدول</button><button type="button" onclick="buildNasaqShoppingList()" class="px-4 py-2 rounded-xl border border-brand-500 text-brand-700 dark:text-brand-300 text-xs font-black">استخراج قائمة المشتريات</button></div>
@@ -3556,7 +3557,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                     : 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition text-slate-500 dark:text-slate-400';
             });
 
-            if (screenId === 'home') { renderPatients(); updateKPIs(); }
+            if (screenId === 'home') { renderPatients(); updateKPIs(); renderNasaqAppointmentDashboard(); }
             if (screenId === 'profile') { renderProfilePatientDirectory(); renderProfileView(); renderNasaqAppointmentDashboard(); }
             if (screenId === 'foods') {
                 renderNasaqWeeklyPlan();
@@ -5263,6 +5264,7 @@ function getFoodPatientPortion(food) {
             const phone = (document.getElementById('pe-phone')?.value || '').trim();
             const phoneDigits = phone.replace(/\D/g, '');
             if (phone && (phoneDigits.length < 7 || phoneDigits.length > 15)) { showToast('رقم الهاتف غير صحيح؛ أدخل 7 إلى 15 رقماً أو اتركه فارغاً.', 'warning'); return; }
+            nasaqAudit(p,'تعديل بيانات المريض','تحديث البيانات الشخصية');
             p.name = name; p.phone = phone; p.gender = document.getElementById('pe-gender').value;
             p.age = age; p.ageUnit = document.getElementById('pe-age-unit').value; p.height = height;
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
@@ -5314,6 +5316,7 @@ function getFoodPatientPortion(food) {
             if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(calories) || calories < 0) {
                 showToast('راجع الوزن والسعرات قبل الحفظ.', 'warning'); return;
             }
+            nasaqAudit(p,'تعديل زيارة','تعديل بيانات زيارة بتاريخ '+String(v.date||''));
             v.date = document.getElementById('ve-date').value;
             v.weight = weight; v.bmi = val('ve-bmi'); v.calories = calories;
             v.fluidsLiters = val('ve-fluids');
@@ -5328,6 +5331,7 @@ function getFoodPatientPortion(food) {
             const patient=clinicDB.patients.find(p=>p.id===patientId);if(!patient)return;
             const value=Number(document.getElementById('lab-value').value),name=document.getElementById('lab-name').value;
             if(!Number.isFinite(value)||!document.getElementById('lab-value').value.trim()){showToast('أدخل نتيجة التحليل بشكل صحيح.','warning');return;}
+            nasaqAudit(patient,'إضافة تحليل','إضافة نتيجة '+name);
             patient.labs=Array.isArray(patient.labs)?patient.labs:[];
             patient.labs.push({name,value,unit:document.getElementById('lab-unit').value.trim(),date:document.getElementById('lab-date').value||new Date().toISOString().slice(0,10),reference:document.getElementById('lab-reference').value.trim()});
             patient.labs.sort((a,b)=>String(a.date).localeCompare(String(b.date)));
