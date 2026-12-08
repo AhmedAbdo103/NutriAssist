@@ -960,6 +960,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                     </div>
                 </div>
 
+<section id="nasaq-appointment-dashboard" class="rounded-2xl border border-sky-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-2"><div class="flex justify-between gap-2"><b class="text-xs">مواعيد مراجعة المرضى</b><span class="text-[10px] text-slate-500">متابعة المواعيد المسجلة</span></div><p class="text-[10px] text-slate-500">تظهر المواعيد التي تحفظها من ملفات المرضى هنا.</p></section>
                 <!-- الإحصائيات السريعة -->
                 <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
                     <div class="stagger-1 card-3d bg-white dark:bg-darkbg-900 rounded-2xl p-3.5 border border-slate-200/80 dark:border-slate-800 flex items-center justify-between">
@@ -1516,6 +1517,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                         </div>
                     </div>
 
+<div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
                     <div id="meals-accordion" class="space-y-2.5"></div>
                     <div id="type1-carb-panel" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-3">
                         <div class="flex items-center gap-2"><i data-lucide="syringe" class="w-5 h-5 text-sky-600"></i><h3 class="font-black text-sm">عدّ الكربوهيدرات — سكري النوع الأول</h3></div>
@@ -1717,6 +1719,12 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                     <button type="button" onclick="checkFoodDrugInteraction()" class="px-4 py-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">فحص التداخل</button>
                     <div id="interaction-result" role="status" aria-live="polite" class="hidden rounded-xl p-3 text-xs leading-7 border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20"></div>
                 </div>
+                <section id="nasaq-week-planner" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+                  <div><h3 class="font-black text-sm">مخطط الوجبات الأسبوعي</h3><p class="text-[10px] text-slate-500">خطط الوجبات لكل يوم، ثم استخرج قائمة المشتريات من المكونات المكتوبة.</p></div>
+                  <div id="nasaq-week-days" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                  <div class="flex flex-wrap gap-2"><button type="button" onclick="saveNasaqWeeklyPlan()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ الجدول</button><button type="button" onclick="buildNasaqShoppingList()" class="px-4 py-2 rounded-xl border border-brand-500 text-brand-700 dark:text-brand-300 text-xs font-black">استخراج قائمة المشتريات</button></div>
+                  <div id="nasaq-shopping-list" class="hidden rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-xs"></div>
+                </section>
                 </div>
             </section>
 
@@ -1798,6 +1806,19 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                         <div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المطلوب</div><strong id="p-billing-total">0</strong></div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المدفوع</div><strong id="p-billing-paid">0</strong></div><div class="rounded-xl bg-emerald-500/10 p-3"><div class="text-emerald-700 dark:text-emerald-300">المتبقي</div><strong id="p-billing-balance">0</strong></div></div>
                     </section>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
+<section id="nasaq-patient-continuity" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+  <div class="flex items-center justify-between gap-2"><div><h3 class="font-black text-sm">متابعة الحالة والتطور</h3><p class="text-[10px] text-slate-500">الالتزام، المراجعة القادمة، التقييم الغذائي ومقارنة الزيارات</p></div><span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">ملف مستمر</span></div>
+  <div id="nasaq-patient-trend" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"></div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <label class="text-xs font-bold">مدى الالتزام بالخطة<select id="nasaq-adherence" class="w-full mt-1 p-2.5 rounded-xl border bg-transparent"><option value="">لم يُقيّم بعد</option><option value="ممتاز">ممتاز</option><option value="جيد">جيد</option><option value="متوسط">متوسط</option><option value="ضعيف">ضعيف</option></select></label>
+    <label class="text-xs font-bold">موعد المراجعة القادمة<input id="nasaq-next-appointment" type="date" class="w-full mt-1 p-2.5 rounded-xl border bg-transparent"></label>
+  </div>
+  <label class="block text-xs font-bold">العوائق أو الصعوبات<textarea id="nasaq-adherence-barriers" rows="2" class="w-full mt-1 p-2.5 rounded-xl border bg-transparent" placeholder="مثلاً: صعوبة الالتزام بوجبة الإفطار..."></textarea></label>
+  <label class="block text-xs font-bold">التقييم الغذائي المختصر<textarea id="nasaq-intake-summary" rows="3" class="w-full mt-1 p-2.5 rounded-xl border bg-transparent" placeholder="الشهية، عدد الوجبات، الحساسية، التفضيلات، الأعراض الهضمية..."></textarea></label>
+  <button type="button" onclick="saveNasaqPatientContinuity(consult.patientId)" class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ متابعة الحالة</button>
+  <div id="nasaq-plan-comparison" class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"></div>
+  <div id="nasaq-audit-log" class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"></div>
+</section>
                     <section class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-sky-500/30 space-y-3">
                         <div><h3 class="text-sm font-black">الملف المخبري والتحاليل</h3><p class="text-[10px] text-slate-500">سجّل النتيجة والوحدة والمجال المرجعي وتاريخ الفحص؛ تتم مقارنة آخر نتيجة بالسابقة المسجلة.</p></div>
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -1815,6 +1836,13 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
 
             <!-- الشاشة 7: عن التطبيق -->
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
+<section id="nasaq-learning-center" class="rounded-2xl border border-sky-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+  <div><h3 class="font-black text-sm">مركز التعلم والتدريب</h3><p class="text-[10px] text-slate-500">تدريب ذاتي للطلاب على المبادئ الأساسية؛ لا يُستخدم بديلاً عن التدريب السريري.</p></div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+    <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">اختبار التغذية العلاجية</b><p class="text-[10px] text-slate-500 mt-1">أسئلة قصيرة مع تفسير الإجابة.</p><div id="nasaq-quiz-box" class="mt-2"></div></div>
+    <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">مراجعة المعادلات</b><p class="text-[10px] text-slate-500 mt-1">تذكير بالمدخلات وحدود الاستخدام، مع الرجوع للتفاصيل داخل قسم التقييم.</p><ul class="text-[10px] leading-6 mt-2 list-disc pr-4"><li>Mifflin–St Jeor: تقدير معدل الأيض للبالغين ضمن حدود المعادلة.</li><li>Schofield وWHO: معادلات تقدير تختلف حسب العمر والجنس.</li><li>Curreri وIreton–Jones: حالات استخدام متخصصة ولا تُعمم على الجميع.</li></ul></div>
+  </div>
+</section>
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
                     <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">نَسَق</h2><p class="text-xs text-slate-300">مساعدك الطبي التغذوي</p></div></div>
                     <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت كأداة عملية للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
@@ -3529,11 +3557,13 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
             });
 
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
-            if (screenId === 'profile') { renderProfilePatientDirectory(); renderProfileView(); }
+            if (screenId === 'profile') { renderProfilePatientDirectory(); renderProfileView(); renderNasaqAppointmentDashboard(); }
             if (screenId === 'foods') {
+                renderNasaqWeeklyPlan();
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
             }
+            if (screenId === 'about') renderNasaqQuiz();
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'auto' });
         }
@@ -4533,7 +4563,7 @@ function getFoodPatientPortion(food) {
         }
         function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
         function setFoodWorkspaceTab(tab) {
-            const allowed=['database','exchanges','interactions'];
+            const allowed=['database','exchanges','interactions','planner'];
             if(!allowed.includes(tab))return;
             document.querySelectorAll('[data-food-panel]').forEach(panel=>panel.classList.toggle('hidden',panel.dataset.foodPanel!==tab));
             document.querySelectorAll('[data-food-tab]').forEach(button=>{
@@ -5347,6 +5377,7 @@ function getFoodPatientPortion(food) {
             document.getElementById('p-view-meta').textContent = `العمر: ${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الطول: ${p.height} سم • الجنس: ${p.gender === 'male' ? 'ذكر' : 'أنثى'}`;
             const billing=p.billing||{totalFee:0,paidAmount:0,currency:'YER'};const due=Number(billing.totalFee)||0;const paid=Number(billing.paidAmount)||0;const balance=due-paid;const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)+' '+(billing.currency==='USD'?'USD':'ر.ي');
             document.getElementById('p-billing-total').textContent=money(due);document.getElementById('p-billing-paid').textContent=money(paid);document.getElementById('p-billing-balance').textContent=balance>=0?money(balance):'رصيد زائد '+money(Math.abs(balance));
+            renderNasaqPatientContinuity(p);
             const patientActions = document.getElementById('p-view-name').parentElement.parentElement.querySelector('.flex.flex-wrap');
             if (patientActions && !document.getElementById('p-edit-file-btn')) {
                 const editBtn = document.createElement('button');
@@ -5583,7 +5614,91 @@ function getFoodPatientPortion(food) {
                 el.addEventListener('change', invalidateCalculationResults);
             });
         });
-    </script>
+    
+        // Nasaq integrated patient continuity, weekly planning and education tools.
+        function nasaqPersistClinic(){localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));saveAutomaticBackup();}
+        function nasaqAudit(patient,action,detail){if(!patient)return;patient.auditTrail=Array.isArray(patient.auditTrail)?patient.auditTrail:[];patient.auditTrail.push({at:new Date().toISOString(),action:String(action),detail:String(detail||'')});if(patient.auditTrail.length>80)patient.auditTrail=patient.auditTrail.slice(-80);}
+        function saveNasaqPatientContinuity(id){
+          const p=clinicDB.patients.find(x=>x.id===id);if(!p)return;
+          p.followUp=p.followUp||{};
+          p.followUp.adherence=document.getElementById('nasaq-adherence')?.value||'';
+          p.followUp.nextAppointment=document.getElementById('nasaq-next-appointment')?.value||'';
+          p.followUp.barriers=document.getElementById('nasaq-adherence-barriers')?.value.trim()||'';
+          p.followUp.intakeSummary=document.getElementById('nasaq-intake-summary')?.value.trim()||'';
+          p.followUp.updatedAt=new Date().toISOString();
+          nasaqAudit(p,'تحديث المتابعة','تحديث الالتزام والتقييم الغذائي وموعد المراجعة');
+          try{nasaqPersistClinic();renderNasaqPatientContinuity(p);renderNasaqAppointmentDashboard();showToast('تم حفظ متابعة الحالة','success');}
+          catch(e){showToast('تعذر حفظ المتابعة؛ تحقق من مساحة التخزين','error');}
+        }
+        function renderNasaqPatientContinuity(p){
+          if(!p)return;const f=p.followUp||{};
+          const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||'';};
+          set('nasaq-adherence',f.adherence);set('nasaq-next-appointment',f.nextAppointment);set('nasaq-adherence-barriers',f.barriers);set('nasaq-intake-summary',f.intakeSummary);
+          const visits=(Array.isArray(p.visits)?p.visits:[]).filter(v=>Number.isFinite(Number(v.weight))&&Number(v.weight)>0);
+          const trend=document.getElementById('nasaq-patient-trend');
+          if(trend){
+            if(!visits.length)trend.innerHTML='<p class="text-xs text-slate-500">لا توجد قياسات وزن كافية لعرض التطور بعد.</p>';
+            else{
+              const vals=visits.map(v=>Number(v.weight)),min=Math.min(...vals),max=Math.max(...vals),span=Math.max(0.1,max-min);
+              const pts=vals.map((v,i)=>(8+i*(184/Math.max(1,vals.length-1))+','+(66-(v-min)/span*48))).join(' ');
+              const first=vals[0],last=vals[vals.length-1],delta=Math.round((last-first)*10)/10;
+              trend.innerHTML='<div class="flex justify-between gap-2 text-xs"><b>تطور الوزن</b><span>التغير: '+(delta>0?'+':'')+delta+' كجم</span></div><svg viewBox="0 0 200 76" role="img" aria-label="منحنى تغير الوزن" class="w-full h-24 mt-2"><polyline points="'+pts+'" fill="none" stroke="#0d9474" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>'+vals.map((v,i)=>'<circle cx="'+(8+i*(184/Math.max(1,vals.length-1)))+'" cy="'+(66-(v-min)/span*48)+'" r="3" fill="#0d9474"/>').join('')+'</svg><div class="flex justify-between text-[10px] text-slate-500"><span>أول زيارة: '+first+' كجم</span><span>آخر زيارة: '+last+' كجم</span></div>';
+            }
+          }
+          const cmp=document.getElementById('nasaq-plan-comparison');
+          if(cmp){
+            const ordered=[...visits].sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
+            const a=ordered.length>1?ordered[ordered.length-2]:null,b=ordered[ordered.length-1];
+            cmp.innerHTML='<b class="text-xs">مقارنة آخر زيارتين</b>'+(a&&b?'<div class="grid grid-cols-3 gap-2 mt-2 text-center text-[10px]"><div class="rounded-lg bg-slate-50 dark:bg-darkbg-800 p-2"><span class="block text-slate-500">الوزن السابق</span><b>'+Number(a.weight).toFixed(1)+' كجم</b></div><div class="rounded-lg bg-slate-50 dark:bg-darkbg-800 p-2"><span class="block text-slate-500">الوزن الحالي</span><b>'+Number(b.weight).toFixed(1)+' كجم</b></div><div class="rounded-lg bg-emerald-500/10 p-2"><span class="block text-slate-500">التغير</span><b>'+(Number(b.weight)-Number(a.weight)>0?'+':'')+(Number(b.weight)-Number(a.weight)).toFixed(1)+' كجم</b></div></div>':'<p class="text-[10px] text-slate-500 mt-1">تحتاج إلى زيارتين على الأقل لإظهار المقارنة.</p>');
+          }
+          const log=document.getElementById('nasaq-audit-log');
+          if(log){const items=(Array.isArray(p.auditTrail)?p.auditTrail:[]).slice(-6).reverse();log.innerHTML='<b class="text-xs">سجل الإجراءات الأخير</b>'+(items.length?'<ul class="mt-2 space-y-1">'+items.map(x=>'<li class="text-[10px] text-slate-500">'+escapePatientText(new Date(x.at).toLocaleString('ar'))+' — '+escapePatientText(x.action)+' '+escapePatientText(x.detail)+'</li>').join('')+'</ul>':'<p class="text-[10px] text-slate-500 mt-1">سيظهر هنا سجل التعديلات التي تتم من أدوات المتابعة الجديدة.</p>');}
+        }
+        function renderNasaqAppointmentDashboard(){
+          const host=document.getElementById('nasaq-appointment-dashboard');if(!host)return;
+          const today=new Date().toISOString().slice(0,10);
+          const rows=(clinicDB.patients||[]).filter(p=>p.followUp?.nextAppointment).sort((a,b)=>a.followUp.nextAppointment.localeCompare(b.followUp.nextAppointment));
+          const due=rows.filter(p=>p.followUp.nextAppointment<=today);
+          const upcoming=rows.filter(p=>p.followUp.nextAppointment>today);
+          host.innerHTML='<div class="flex justify-between gap-2"><b class="text-xs">مواعيد مراجعة المرضى</b><span class="text-[10px] text-slate-500">'+rows.length+' موعد</span></div>'+(rows.length?'<div class="space-y-2 mt-2">'+[...due,...upcoming].map(p=>'<button type="button" onclick="viewPatientProfile(\''+escapePatientText(p.id)+'\')" class="w-full text-right flex justify-between gap-2 rounded-xl p-2 bg-slate-50 dark:bg-darkbg-800 text-xs"><b>'+escapePatientText(p.name)+'</b><span class="'+(p.followUp.nextAppointment<=today?'text-rose-600':'text-slate-500')+'">'+escapePatientText(p.followUp.nextAppointment)+(p.followUp.nextAppointment<=today?' • مستحق':'')+'</span></button>').join('')+'</div>':'<p class="text-[10px] text-slate-500 mt-2">لا توجد مواعيد مسجلة. أضف موعداً من ملف المريض.</p>');
+        }
+        const NASAQ_WEEK_DAYS=[['sat','السبت'],['sun','الأحد'],['mon','الإثنين'],['tue','الثلاثاء'],['wed','الأربعاء'],['thu','الخميس'],['fri','الجمعة']];
+        function getNasaqWeeklyPlan(){try{return JSON.parse(localStorage.getItem('nasaq_weekly_meal_plan_v1')||'{}')}catch(e){return {};}}
+        function renderNasaqWeeklyPlan(){
+          const host=document.getElementById('nasaq-week-days');if(!host)return;const plan=getNasaqWeeklyPlan();
+          host.innerHTML=NASAQ_WEEK_DAYS.map(([id,label])=>'<label class="rounded-xl border border-slate-200 dark:border-slate-700 p-2 text-xs font-bold">'+label+'<textarea data-nasaq-day="'+id+'" rows="3" class="w-full mt-1 p-2 rounded-lg bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-[11px] font-medium" placeholder="الفطور، الغداء، العشاء، السناكات...">'+escapePatientText(plan[id]||'')+'</textarea></label>').join('');
+        }
+        function saveNasaqWeeklyPlan(){
+          const plan={};document.querySelectorAll('[data-nasaq-day]').forEach(el=>plan[el.dataset.nasaqDay]=el.value.trim());
+          try{localStorage.setItem('nasaq_weekly_meal_plan_v1',JSON.stringify(plan));showToast('تم حفظ مخطط الوجبات الأسبوعي','success');}
+          catch(e){showToast('تعذر حفظ المخطط؛ مساحة التخزين قد تكون ممتلئة','error');}
+        }
+        function buildNasaqShoppingList(){
+          const plan={};document.querySelectorAll('[data-nasaq-day]').forEach(el=>plan[el.dataset.nasaqDay]=el.value);
+          const lines=Object.values(plan).join('\n').split(/[\n،,؛;]+/).map(x=>x.trim()).filter(Boolean);
+          const unique=[...new Set(lines)];const box=document.getElementById('nasaq-shopping-list');if(!box)return;
+          box.classList.remove('hidden');box.innerHTML='<b>قائمة المشتريات المقترحة</b>'+(unique.length?'<ul class="list-disc pr-5 mt-2 space-y-1">'+unique.map(x=>'<li>'+escapePatientText(x)+'</li>').join('')+'</ul>':'<p class="mt-1 text-slate-500">اكتب مكونات الوجبات أولاً ثم استخرج القائمة.</p>');
+        }
+        const NASAQ_QUIZ=[
+          {q:'كم سعرة حرارية يوفرها 1 جم من البروتين؟',a:['4','7','9'],correct:0,why:'كل جرام بروتين يوفر تقريباً 4 كيلو سعرات.'},
+          {q:'ما أفضل تصرف عند وجود نتيجة مخبرية غير متوافقة مع حالة المريض؟',a:['تجاهلها','التحقق من الوحدة والسياق والمختبر','تعديل الخطة تلقائياً'],correct:1,why:'يجب التحقق من الوحدة والمجال المرجعي والسياق السريري قبل تفسير النتيجة.'},
+          {q:'هل تقدير الاحتياج بمعادلة واحدة مناسب لجميع الحالات الحرجة؟',a:['نعم','لا'],correct:1,why:'تختلف صلاحية المعادلات حسب الفئة والحالة السريرية، وقد يلزم قياس أو بروتوكول متخصص.'},
+          {q:'كم سعرة حرارية يوفرها 1 جم من الدهون؟',a:['4','9','12'],correct:1,why:'كل جرام دهون يوفر تقريباً 9 كيلو سعرات.'}
+        ];
+        function renderNasaqQuiz(){
+          const host=document.getElementById('nasaq-quiz-box');if(!host)return;const q=NASAQ_QUIZ[0];
+          host.innerHTML='<p class="text-xs font-bold">'+q.q+'</p><div class="grid grid-cols-3 gap-1 mt-2">'+q.a.map((a,i)=>'<button type="button" onclick="answerNasaqQuiz('+i+')" class="rounded-lg border p-2 text-[10px]">'+a+'</button>').join('')+'</div><div id="nasaq-quiz-feedback" class="text-[10px] mt-2" aria-live="polite"></div><button type="button" onclick="nextNasaqQuiz()" class="mt-2 text-[10px] font-black text-brand-600">السؤال التالي</button>';
+        }
+        let nasaqQuizIndex=0;
+        function answerNasaqQuiz(index){const q=NASAQ_QUIZ[nasaqQuizIndex],box=document.getElementById('nasaq-quiz-feedback');if(box)box.innerHTML=(index===q.correct?'<b class="text-emerald-600">إجابة صحيحة.</b> ':'<b class="text-rose-600">إجابة غير صحيحة.</b> ')+escapePatientText(q.why);}
+        function nextNasaqQuiz(){nasaqQuizIndex=(nasaqQuizIndex+1)%NASAQ_QUIZ.length;const q=NASAQ_QUIZ[nasaqQuizIndex],host=document.getElementById('nasaq-quiz-box');if(host){host.innerHTML='<p class="text-xs font-bold">'+q.q+'</p><div class="grid grid-cols-3 gap-1 mt-2">'+q.a.map((a,i)=>'<button type="button" onclick="answerNasaqQuiz('+i+')" class="rounded-lg border p-2 text-[10px]">'+a+'</button>').join('')+'</div><div id="nasaq-quiz-feedback" class="text-[10px] mt-2" aria-live="polite"></div><button type="button" onclick="nextNasaqQuiz()" class="mt-2 text-[10px] font-black text-brand-600">السؤال التالي</button>';}}
+        function reviewNasaqCurrentPlan(){
+          const p=consult.meals||{},all=Object.values(p).flat(),sum=all.reduce((n,x)=>n+(Number(x.cal)||0),0),protein=all.reduce((n,x)=>n+(Number(x.p)||0),0),carbs=all.reduce((n,x)=>n+(Number(x.c)||0),0),fat=all.reduce((n,x)=>n+(Number(x.f)||0),0);
+          const target=Number(document.getElementById('meal-tar-cal')?.textContent)||0;
+          const notes=[];if(!all.length)notes.push('لم تتم إضافة أغذية إلى الوجبات بعد.');if(all.some(x=>![x.cal,x.p,x.c,x.f].every(v=>Number.isFinite(Number(v)))))notes.push('توجد أصناف ينقصها بعض بيانات الطاقة أو المغذيات.');if(target>0&&Math.abs(sum-target)/target>.1)notes.push('مجموع سعرات الوجبات يختلف بأكثر من 10% عن الهدف المعروض.');if(all.length&&protein+carbs+fat===0)notes.push('لم تُسجل كميات المغذيات الكبرى.');
+          const box=document.getElementById('nasaq-plan-review-result');if(box){box.classList.remove('hidden');box.innerHTML='<b>مراجعة حسابية أولية — لا تُعد تشخيصاً أو اعتماداً سريرياً</b><p class="mt-1">السعرات: '+Math.round(sum)+' • البروتين: '+protein.toFixed(1)+' جم • الكربوهيدرات: '+carbs.toFixed(1)+' جم • الدهون: '+fat.toFixed(1)+' جم</p>'+(notes.length?'<ul class="list-disc pr-5 mt-2">'+notes.map(n=>'<li>'+escapePatientText(n)+'</li>').join('')+'</ul>':'<p class="text-emerald-700 mt-2">لا توجد ملاحظات حسابية أساسية وفق البيانات المدخلة.</p>')+'<p class="mt-2 text-amber-700">يجب على الأخصائي مراجعة ملاءمة الأغذية والقيود المرضية والتداخلات بصورة مستقلة.</p>';}
+        }
+</script>
 <!-- Nasaq brand asset: assets/nutriassist-logo.svg -->
 </body>
 </html>
