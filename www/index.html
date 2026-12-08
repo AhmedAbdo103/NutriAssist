@@ -4373,7 +4373,7 @@
                 clinicDB.patients.unshift(p);
                 consult.patientId = p.id;
             } else {
-                if (consult.phone) p.phone = consult.phone;
+                p.phone = consult.phone || '';
                 p.visits.push(visit);
             }
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
