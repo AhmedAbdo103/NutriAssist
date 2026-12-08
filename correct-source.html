@@ -543,7 +543,7 @@
           <p class="text-xs leading-6 text-slate-600 dark:text-slate-300">أرسل بيانات الجهاز للحصول على كود التفعيل، ثم أدخل الكود هنا. التحقق يتم على جهازك دون الحاجة إلى الإنترنت.</p>
         </header>
         <div class="grid grid-cols-2 gap-2">
-          <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20NutriAssist." target="_blank" rel="noopener" class="na-activation-action bg-[#20bd69] text-white shadow-md shadow-green-600/15"><i data-lucide="message-circle" class="w-5 h-5"></i> واتساب الدعم</a>
+          <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%B3%D9%82." target="_blank" rel="noopener" class="na-activation-action bg-[#20bd69] text-white shadow-md shadow-green-600/15"><i data-lucide="message-circle" class="w-5 h-5"></i> واتساب الدعم</a>
           <a href="tel:+967777076608" class="na-activation-action na-activation-soft"><i data-lucide="phone" class="w-5 h-5"></i> اتصال مباشر</a>
         </div>
         <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-3 space-y-3">
@@ -1083,6 +1083,8 @@
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">اسم المريض *</label>
                             <input type="text" id="f-name" placeholder="أدخل اسم المريض..." class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mt-3 mb-1">رقم هاتف المريض (اختياري)</label>
+                            <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel" placeholder="مثال: 7XXXXXXXX" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
                         <div>
@@ -2556,7 +2558,7 @@
         let currentSimIdx = 0;
 
         let consult = {
-            patientId: null, name: '', popGroup: 'adult', gender: 'female',
+            patientId: null, name: '', phone: '', popGroup: 'adult', gender: 'female',
             age: 45, ageUnit: 'years', weight: 80, prevWeight: null, height: 168, heightSource: 'measured', measurements: {},
             waist: null, muac: null, maternalStage: 'preg2', prePregWeight: null,
             activity: 1.375, equation: 'mifflin', diseases: [], customDiseases: [],
@@ -2969,6 +2971,7 @@
 
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
+            checkNasaqSubscriptionWarning();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
@@ -3557,6 +3560,8 @@
         // =====================================================================
         function startNewConsultation() {
             consult.patientId = null;
+            consult.phone = '';
+            if (document.getElementById('f-phone')) document.getElementById('f-phone').value = '';
             consult.meals = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] };
             consult.customDiseases = [];
             renderCustomDiseaseList();
@@ -3778,6 +3783,9 @@
 
         function calculateAndNext() {
             const name = document.getElementById('f-name').value.trim();
+            const phone = (document.getElementById('f-phone')?.value || '').trim();
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phone && (phoneDigits.length < 7 || phoneDigits.length > 15)) { showToast('رقم الهاتف غير صحيح؛ أدخل 7 إلى 15 رقماً أو اتركه فارغاً.', 'warning'); return; }
             const ageRaw = parseFloat(document.getElementById('f-age').value);
             const ageUnit = document.getElementById('f-age-unit').value;
             const weight = parseFloat(document.getElementById('f-weight').value);
@@ -3845,7 +3853,7 @@
 
             const selectedDiseases = Array.from(document.querySelectorAll('#multi-disease-grid input:checked')).map(cb => cb.value);
 
-            consult.name = name; consult.age = ageRaw; consult.ageUnit = ageUnit;
+            consult.name = name; consult.phone = phone; consult.age = ageRaw; consult.ageUnit = ageUnit;
             consult.weight = weight; consult.height = height; consult.heightSource = heightSource;
             consult.prevWeight = Number.isFinite(prevWeight) && prevWeight > 0 ? prevWeight : null;
             consult.waist = Number.isFinite(waist) && waist > 0 ? waist : null;
@@ -4603,10 +4611,11 @@ function getFoodPatientPortion(food) {
 
             let p = clinicDB.patients.find(item => item.id === consult.patientId);
             if (!p) {
-                p = { id: 'p_' + Date.now(), name: consult.name, gender: consult.gender, age: consult.age, ageUnit: consult.ageUnit, height: consult.height, visits: [visit] };
+                p = { id: 'p_' + Date.now(), name: consult.name, phone: consult.phone || '', gender: consult.gender, age: consult.age, ageUnit: consult.ageUnit, height: consult.height, visits: [visit] };
                 clinicDB.patients.unshift(p);
                 consult.patientId = p.id;
             } else {
+                p.phone = consult.phone || '';
                 p.visits.push(visit);
             }
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
@@ -4874,7 +4883,7 @@ function getFoodPatientPortion(food) {
 
         function copyPlanForWhatsApp() {
             const sup = getUserDisplayTitle(userProfile);
-            let txt = `*NutriAssist — التقرير الغذائي*\nإشراف: ${sup}\nالمريض: *${consult.name || '-'}*\nالسعرات: *${consult.calories} سعرة* | السوائل: *${consult.fluidsLiters} لتر*\nالماكروز: بروتين ${consult.macros.pG}جم | كارب ${consult.macros.cG}جم | دهون ${consult.macros.fG}جم\n------------------\n`;
+            let txt = `*نسق — التقرير الغذائي*\nإشراف: ${sup}\nالمريض: *${consult.name || '-'}*\nالهاتف: *${consult.phone || 'غير مضاف'}*\nالسعرات: *${consult.calories} سعرة* | السوائل: *${consult.fluidsLiters} لتر*\nالماكروز: بروتين ${consult.macros.pG}جم | كارب ${consult.macros.cG}جم | دهون ${consult.macros.fG}جم\n------------------\n`;
             MEAL_SLOTS.forEach(s => {
                 const items = consult.meals[s.id] || [];
                 txt += `*${s.label}:*\n` + (items.length ? items.map(i => `- ${i.title} (${i.cal} سعرة)`).join('\n') + '\n' : '- حسب الإرشادات\n');
@@ -5087,6 +5096,8 @@ function getFoodPatientPortion(food) {
             consult.patientId = p.id;
             loadADIMENote();
             document.getElementById('f-name').value = p.name;
+            if (document.getElementById('f-phone')) document.getElementById('f-phone').value = p.phone || '';
+            consult.phone = p.phone || '';
             document.getElementById('f-age').value = p.age;
             document.getElementById('f-height').value = p.height;
             switchScreen('wizard');
