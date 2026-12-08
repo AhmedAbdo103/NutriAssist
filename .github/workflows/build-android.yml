@@ -224,6 +224,13 @@ jobs:
                   registerPlugin(NutriAssistFilesPlugin.class);
                   super.onCreate(savedInstanceState);
               }
+              @Override public void onBackPressed() {
+                  if (getBridge() != null) {
+                      getBridge().triggerJSEvent("nasaqbackbutton", "window", "{}");
+                  } else {
+                      super.onBackPressed();
+                  }
+              }
           }
           JAVA
 
