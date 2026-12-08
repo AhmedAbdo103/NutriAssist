@@ -3468,36 +3468,66 @@
 
         // دليل تعريفي تفاعلي يُعرض مرة واحدة، ويمكن استدعاؤه لاحقاً من زر المساعدة.
         const NASAQ_TUTORIAL_STEPS = [
-            {icon:'sparkles',title:'مرحباً بك في نَسَق',text:'نَسَق مساحة عمل للتغذية السريرية: يساعدك في الحساب والتقييم والتشخيص والتخطيط الغذائي وتوثيق المتابعة. الجولة قصيرة، ويمكنك تخطيها أو الرجوع إليها من علامة الاستفهام أعلى الشاشة.'},
-            {icon:'layout-dashboard',title:'الرئيسية والتنقل',text:'الرئيسية هي نقطة البداية. استخدم شريط التنقل السفلي للوصول إلى الأقسام، وافتح القائمة الجانبية لإعدادات الحساب والمظهر وسجل المرضى. زر علامة الاستفهام يعيد هذا الشرح متى احتجت إليه.'},
-            {icon:'scale',title:'الوزن والميزان والقياسات',text:'عند إدخال الوزن استخدم قراءة ميزان موثوق وعلى أرضية ثابتة، ويفضل القياس في وقت وظروف متقاربة كل مرة. سجّل الوزن بالكيلوغرام والطول بالسنتيمتر، وحدد هل القياس فعلي أم تقديري. لا تخلط بين وزن المريض ووزن ما قبل الحمل أو الوزن السابق؛ لكل حقل استخدام مختلف.'},
-            {icon:'calculator',title:'المعادلات والحسابات',text:'أدخل العمر والجنس والطول والوزن والنشاط والحالة الصحية بدقة، ثم اختر المعادلة المناسبة للفئة والحالة. راجع الوحدات والنتائج وافتراضات المعادلة؛ لا تعتمد رقماً آلياً قبل التأكد من ملاءمته سريرياً.'},
-            {icon:'salad',title:'الأغذية والحصص والبدائل',text:'تصفح الأغذية حسب مجموعاتها، واختر الصنف ثم عدّل عدد الحصص حسب الخطة. راجع حجم الحصة وحالة الطعام نيئاً أو مطبوخاً؛ فالقيمة الغذائية تتغير باختلاف الوزن وطريقة التحضير. استخدم جدول البدائل للمقارنة ولا تعتبر البدائل متطابقة تماماً في كل العناصر.'},
-            {icon:'clipboard-list',title:'إنشاء حالة والتقييم الغذائي',text:'ابدأ حالة جديدة وأدخل بيانات المريض والقياسات والتاريخ المرضي والنتائج المتاحة. أدخل فقط ما تعرفه، واترك غير المعروف دون تخمين. راجع العمر والوحدات ومصدر القياس قبل الانتقال للحساب.'},
-            {icon:'activity',title:'التحاليل والقيم الطبيعية',text:'في قسم النورمالز راجع المجال المرجعي والوحدة والفئة المناسبة للعمر والجنس والحالة. المجال المرجعي إرشادي وقد يختلف بين المختبرات؛ قارن دائماً بمرجع نتيجة التحليل نفسها وبالسياق السريري.'},
-            {icon:'file-heart',title:'ADIME وتشخيص PES',text:'يوثق ADIME العمل إلى التقييم والتشخيص والتدخل والمتابعة. يساعدك مولّد PES في صياغة المشكلة والسبب والعلامات والأعراض، لكنه لا يختار التشخيص نيابة عنك؛ راجع الصياغة والأدلة قبل اعتمادها.'},
-            {icon:'calendar-check',title:'تخطيط الوجبات والمتابعة',text:'وزّع الاحتياج على الوجبات والسناكات المتاحة، ويمكنك إظهار أو إخفاء الوجبات حسب حالة المريض. راجع مجموع السعرات والماكروز بعد كل تعديل، ثم حدّث الخطة في الزيارة التالية وفق الاستجابة الفعلية.'},
-            {icon:'folder-heart',title:'سجل المرضى والحساب المالي',text:'احفظ ملف المريض وارجع إلى زياراته السابقة لمقارنة الوزن والقياسات والخطة. من ملف المريض يمكنك تسجيل إجمالي الأتعاب والمدفوع والمتبقي. تحقق من هوية المريض قبل التعديل أو الحذف.'},
-            {icon:'file-text',title:'التقارير والطباعة',text:'أنشئ التقرير وراجع معاينته قبل الطباعة. يمكنك إضافة شعار الطبيب وتوقيعه من إعدادات الملف الشخصي، وتأكد من صحة اسم المريض والتاريخ والقياسات والمرفقات قبل مشاركة التقرير.'},
-            {icon:'shield-check',title:'الخصوصية والمسؤولية',text:'بيانات المرضى في هذا الإصدار محفوظة محلياً على الجهاز؛ احمِ الجهاز وأنشئ نسخاً احتياطية دورية. لا تشارك بيانات المرضى دون إذن. نَسَق أداة مساعدة ولا يستبدل الحكم السريري أو البروتوكولات المعتمدة.'}
+            {icon:'sparkles',title:'مرحباً بك في نَسَق',text:'هذه جولة عملية. في كل خطوة سينقلك التطبيق إلى القسم المطلوب ويحدد الأداة التي نتحدث عنها بإطار مضيء، حتى تعرف مكانها بالضبط.',screen:'home',target:'#hero-greeting-card'},
+            {icon:'layout-dashboard',title:'التنقل بين الأقسام',text:'هذه أزرار الأقسام. اضغط على التقييم السريري للانتقال إلى الحسابات، أو الأغذية للوصول إلى قاعدة الطعام والبدائل.',screen:'home',target:'[data-nav="wizard"]'},
+            {icon:'scale',title:'أدخل الوزن والطول',text:'هنا تكتب الوزن الحالي بالكيلوغرام، وهنا الطول بالسنتيمتر. أدخل القياسات الفعلية بدقة ولا تضع قيمة تقديرية على أنها قياس مؤكد.',screen:'wizard',target:'#f-weight'},
+            {icon:'calculator',title:'بيانات الحساب',text:'أكمل العمر والجنس والنشاط والحالة الصحية. هذه المدخلات تؤثر في اختيار المعادلة والنتيجة؛ لذلك راجعها قبل اعتماد الحساب.',screen:'wizard',target:'#f-age'},
+            {icon:'salad',title:'قاعدة الأغذية والبدائل',text:'من هنا تنتقل بين قاعدة الأغذية وجدول البدائل وفاحص التداخلات. اختر الصنف لمراجعة حصته وقيمته الغذائية.',screen:'foods',target:'#foods-workspace-tabs'},
+            {icon:'utensils',title:'مجموع الوجبات',text:'بعد توزيع الطعام على الوجبات، راقب مجموع السعرات هنا وقارنه بالاحتياج المستهدف. أعد المراجعة بعد أي تعديل.',screen:'wizard',target:'#meal-sum-cal'},
+            {icon:'clipboard-list',title:'التشخيص والتوثيق',text:'في هذا القسم توثق التقييم والتشخيص الغذائي بصيغة PES وADIME. الحقول هنا أدوات مساعدة، ويجب أن تراجع التشخيص سريرياً قبل اعتماده.',screen:'adime',target:'#pes-problem'},
+            {icon:'folder-heart',title:'سجل المرضى',text:'من هنا تصل إلى ملفات المرضى والزيارات السابقة. افتح ملف المريض الصحيح قبل تعديل بياناته أو إضافة متابعة جديدة.',screen:'profile',target:'#prof-no-selection'},
+            {icon:'file-text',title:'حفظ التقرير وطباعته',text:'بعد إنهاء الخطة، استخدم زر الطباعة لإخراج التقرير أو زر واتساب لمشاركة ملخص الخطة بعد مراجعة بيانات المريض.',screen:'wizard',target:'button[onclick="exportPlanToPDF()"]'},
+            {icon:'shield-check',title:'الخصوصية والمسؤولية',text:'بيانات المرضى محفوظة محلياً على الجهاز في هذا الإصدار. احمِ جهازك واحتفظ بنسخة احتياطية، ولا تشارك بيانات المرضى دون إذن.',screen:'home',target:'#na-side-drawer'}
         ];
         let nasaqTutorialIndex=0;
+        let nasaqTutorialLayoutTimer=null;
         function startNasaqTutorial(replay=false){
-            if(!document.getElementById('main-app-shell')||document.getElementById('main-app-shell').classList.contains('hidden'))return;
+            const shell=document.getElementById('main-app-shell');
+            if(!shell||shell.classList.contains('hidden'))return;
             nasaqTutorialIndex=0;
             let modal=document.getElementById('nasaq-tutorial-modal');
-            if(!modal){modal=document.createElement('div');modal.id='nasaq-tutorial-modal';modal.className='fixed inset-0 z-[120] flex items-center justify-center p-3 sm:p-4 bg-slate-950/75 backdrop-blur-sm';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','nasaq-tutorial-title');document.body.appendChild(modal);}
+            if(!modal){modal=document.createElement('div');modal.id='nasaq-tutorial-modal';modal.className='fixed inset-0 z-[120]';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','nasaq-tutorial-title');document.body.appendChild(modal);}
             renderNasaqTutorialStep();
         }
         function renderNasaqTutorialStep(){
             const modal=document.getElementById('nasaq-tutorial-modal');if(!modal)return;
             const step=NASAQ_TUTORIAL_STEPS[nasaqTutorialIndex],last=nasaqTutorialIndex===NASAQ_TUTORIAL_STEPS.length-1;
-            modal.innerHTML='<div class="w-full max-w-md max-h-[90vh] overflow-y-auto overscroll-contain rounded-[26px] border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl" dir="rtl"><div class="h-1.5 bg-slate-100 dark:bg-darkbg-800"><div class="h-full bg-brand-500 transition-all duration-300" style="width:'+((nasaqTutorialIndex+1)/NASAQ_TUTORIAL_STEPS.length*100)+'%"></div></div><div class="p-5 sm:p-6"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black tracking-wide text-brand-600 dark:text-brand-300">دليل نَسَق • '+(nasaqTutorialIndex+1)+' من '+NASAQ_TUTORIAL_STEPS.length+'</span><button type="button" onclick="finishNasaqTutorial()" aria-label="إغلاق الدليل" class="w-8 h-8 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800 flex items-center justify-center"><i data-lucide="x" class="w-4 h-4"></i></button></div><div class="my-7 flex justify-center"><div class="w-[76px] h-[76px] rounded-[24px] bg-brand-500/10 border border-brand-500/20 text-brand-600 dark:text-brand-300 flex items-center justify-center shadow-inner"><i data-lucide="'+step.icon+'" class="w-9 h-9"></i></div></div><h2 id="nasaq-tutorial-title" class="text-xl font-black text-center text-slate-900 dark:text-white">'+step.title+'</h2><p class="mt-3 text-sm leading-8 text-center text-slate-600 dark:text-slate-300 min-h-[112px]">'+step.text+'</p><div class="mt-6 flex items-center gap-2"><button type="button" onclick="finishNasaqTutorial()" class="px-4 py-3 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800">تخطي الجولة</button><div class="flex-1"></div>'+(nasaqTutorialIndex>0?'<button type="button" onclick="previousNasaqTutorialStep()" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>':'')+'<button type="button" onclick="'+(last?'finishNasaqTutorial()':'nextNasaqTutorialStep()')+'" class="px-5 py-3 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-black shadow-lg shadow-brand-600/20">'+(last?'ابدأ الاستخدام':'التالي')+'</button></div></div></div>';
+            if(step.screen)switchScreen(step.screen);
+            modal.innerHTML='<div id="nasaq-tour-dim" class="fixed inset-0 bg-slate-950/65 backdrop-blur-[1px]" style="pointer-events:none"></div><div id="nasaq-tour-spotlight" class="fixed rounded-2xl border-[3px] border-brand-400 shadow-[0_0_0_9999px_rgba(2,6,23,.68),0_0_28px_rgba(16,185,129,.65)] transition-all duration-300" style="pointer-events:none;display:none"></div><div id="nasaq-tour-tag" class="fixed z-[122] rounded-full bg-brand-500 text-white text-[11px] font-black px-3 py-1.5 shadow-lg" style="display:none;pointer-events:none">انظر هنا</div><div id="nasaq-tour-card" class="fixed z-[123] w-[min(390px,calc(100vw - 24px))] max-h-[42vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl p-4 sm:p-5" dir="rtl"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black text-brand-600 dark:text-brand-300">دليل نَسَق · '+(nasaqTutorialIndex+1)+' من '+NASAQ_TUTORIAL_STEPS.length+'</span><button type="button" onclick="finishNasaqTutorial()" aria-label="إغلاق الجولة" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500">×</button></div><div class="mt-3 flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center"><i data-lucide="'+step.icon+'" class="w-5 h-5"></i></span><h2 id="nasaq-tutorial-title" class="text-base font-black text-slate-900 dark:text-white">'+step.title+'</h2></div><p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">'+step.text+'</p><div class="mt-4 flex items-center gap-2"><button type="button" onclick="finishNasaqTutorial()" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800">تخطي</button><div class="flex-1"></div>'+(nasaqTutorialIndex>0?'<button type="button" onclick="previousNasaqTutorialStep()" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>':'')+'<button type="button" onclick="'+(last?'finishNasaqTutorial()':'nextNasaqTutorialStep()')+'" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-black">'+(last?'إنهاء الجولة':'التالي')+'</button></div></div>';
             if(window.lucide)lucide.createIcons({nodes:[modal]});
+            const placeTarget=()=>{
+                const target=document.querySelector(step.target);
+                const spotlight=document.getElementById('nasaq-tour-spotlight');
+                const tag=document.getElementById('nasaq-tour-tag');
+                const card=document.getElementById('nasaq-tour-card');
+                if(target&&!target.closest('#nasaq-tutorial-modal')&&target.getClientRects().length){
+                    target.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
+                    const r=target.getBoundingClientRect(),pad=7;
+                    spotlight.style.display='block';
+                    spotlight.style.left=Math.max(6,r.left-pad)+'px';
+                    spotlight.style.top=Math.max(6,r.top-pad)+'px';
+                    spotlight.style.width=Math.min(window.innerWidth-12,r.width+pad*2)+'px';
+                    spotlight.style.height=Math.min(window.innerHeight-12,r.height+pad*2)+'px';
+                    tag.style.display='block';
+                    tag.style.left=Math.max(10,Math.min(window.innerWidth-110,r.left))+'px';
+                    tag.style.top=Math.max(8,r.top-34)+'px';
+                    const cardH=card.offsetHeight||210,cardW=Math.min(390,window.innerWidth-24);
+                    const below=window.innerHeight-r.bottom-18;
+                    const top=below>=cardH+12?Math.min(window.innerHeight-cardH-12,r.bottom+16):Math.max(12,r.top-cardH-16);
+                    card.style.left=Math.max(12,(window.innerWidth-cardW)/2)+'px';
+                    card.style.top=top+'px';
+                }else{
+                    spotlight.style.display='none';tag.style.display='none';
+                    card.style.left='12px';card.style.right='12px';card.style.width='auto';
+                    card.style.top='50%';card.style.transform='translateY(-50%)';
+                }
+            };
+            if(nasaqTutorialLayoutTimer)clearTimeout(nasaqTutorialLayoutTimer);
+            nasaqTutorialLayoutTimer=setTimeout(()=>{placeTarget();const card=document.getElementById('nasaq-tour-card');if(card)card.style.transform='none';},260);
         }
         function nextNasaqTutorialStep(){if(nasaqTutorialIndex<NASAQ_TUTORIAL_STEPS.length-1){nasaqTutorialIndex++;renderNasaqTutorialStep();}}
         function previousNasaqTutorialStep(){if(nasaqTutorialIndex>0){nasaqTutorialIndex--;renderNasaqTutorialStep();}}
-        function finishNasaqTutorial(){try{localStorage.setItem('nasaq_tutorial_v2_seen','1');}catch(_){}document.getElementById('nasaq-tutorial-modal')?.remove();}
+        function finishNasaqTutorial(){try{localStorage.setItem('nasaq_tutorial_v2_seen','1');}catch(_){}if(nasaqTutorialLayoutTimer)clearTimeout(nasaqTutorialLayoutTimer);document.getElementById('nasaq-tutorial-modal')?.remove();}
 
         let nasaqExpiryWarningShown=false;
         function showSubscriptionExpiryWarning(period){
