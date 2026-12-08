@@ -3492,7 +3492,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
             const banner=document.getElementById('na-workspace-status-banner');
             const label=document.getElementById('na-workspace-status-label');
             if(banner){banner.style.display='flex';}
-            if(label)label.textContent=student?'مساحة المطور — تعمل الآن كطالب':'مساحة المطور — تعمل الآن كأخصائي';
+            if(label)label.textContent=student?'مساحة الطالب — يمكنك تسجيل المرضى وإدارة ملفاتهم':'مساحة الأخصائي — إدارة الحالات والتوثيق السريري';
             const aboutLabel=document.querySelector('[data-nav="about"]');
             if(student && document.querySelector('#screen-profile:not(.hidden)'))switchScreen('home');
             if(window.lucide)lucide.createIcons();
