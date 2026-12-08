@@ -3501,7 +3501,7 @@
                 const tag=document.getElementById('nasaq-tour-tag');
                 const card=document.getElementById('nasaq-tour-card');
                 if(target&&!target.closest('#nasaq-tutorial-modal')&&target.getClientRects().length){
-                    target.scrollIntoView({behavior:'smooth',block:'center',inline:'nearest'});
+                    target.scrollIntoView({behavior:'auto',block:'center',inline:'nearest'});
                     const r=target.getBoundingClientRect(),pad=7;
                     spotlight.style.display='block';
                     spotlight.style.left=Math.max(6,r.left-pad)+'px';
