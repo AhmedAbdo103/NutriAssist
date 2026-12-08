@@ -421,7 +421,7 @@
             </div>
             <div class="rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
                 هذا الجهاز يحتاج إلى تفعيل مرة واحدة. أرسل معرّف جهازك ومفتاحه العام إلى م/ أحمد عبده لاستلام كود التفعيل الخاص بجهازك.
-                <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20NutriAssist.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D9%85%D8%B9%D8%B1%D9%91%D9%81%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D9%88%D8%A7%D9%84%D9%85%D9%81%D8%AA%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85." target="_blank" rel="noopener" class="mt-3 w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb85a] text-white font-black flex items-center justify-center gap-2 shadow-md">
+                <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%20%D9%85%D9%87%D9%86%D8%AF%D8%B3%20%D8%A3%D8%AD%D9%85%D8%AF%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%B3%D9%82.%20%D8%B3%D8%A3%D8%B1%D8%B3%D9%84%20%D9%85%D8%B9%D8%B1%D9%91%D9%81%20%D8%A7%D9%84%D8%AC%D9%87%D8%A7%D8%B2%20%D9%88%D8%A7%D9%84%D9%85%D9%81%D8%AA%D8%A7%D8%AD%20%D8%A7%D9%84%D8%B9%D8%A7%D9%85." target="_blank" rel="noopener" class="mt-3 w-full py-3 rounded-xl bg-[#25D366] hover:bg-[#1fb85a] text-white font-black flex items-center justify-center gap-2 shadow-md">
                     <i data-lucide="message-circle" class="w-5 h-5"></i>
                     تواصل عبر واتساب — 777076608
                 </a>
@@ -661,6 +661,7 @@
 
                 <div id="license-status" class="w-full text-[10px] font-bold text-brand-700 dark:text-brand-300 px-2 pt-1" aria-live="polite">حالة الترخيص</div>
                 <!-- أدوات الشريط العلوي -->
+                <button type="button" onclick="startNasaqTour(true)" title="شرح استخدام نسق" aria-label="شرح استخدام نسق" class="w-9 h-9 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 font-black text-lg flex items-center justify-center hover:scale-105 transition">؟</button>
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
                         <button type="button" onclick="selectAccentColor('emerald')" title="الزمردي" class="w-4 h-4 rounded-full bg-[#10b981] hover:scale-125 transition"></button>
@@ -964,6 +965,8 @@
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">اسم المريض *</label>
                             <input type="text" id="f-name" placeholder="أدخل اسم المريض..." class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mt-3 mb-1">رقم هاتف المريض (اختياري)</label>
+                            <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel" placeholder="مثال: 7XXXXXXXX" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
                         <div>
@@ -2416,7 +2419,7 @@
         let currentSimIdx = 0;
 
         let consult = {
-            patientId: null, name: '', popGroup: 'adult', gender: 'female',
+            patientId: null, name: '', phone: '', popGroup: 'adult', gender: 'female',
             age: 45, ageUnit: 'years', weight: 80, prevWeight: null, height: 168, heightSource: 'measured', measurements: {},
             waist: null, muac: null, maternalStage: 'preg2', prePregWeight: null,
             activity: 1.375, equation: 'mifflin', diseases: [],
@@ -2569,6 +2572,22 @@
             const period = await plugin.getLicensePeriod({licenseId:String(payload.licenseId || ''), durationDays:payload.durationDays});
             return {...period, remainingDays:Math.max(0,Math.ceil((period.expiresAt-Date.now())/86400000))};
         }
+        async function checkNasaqSubscriptionWarning() {
+            try {
+                if (localStorage.getItem(LICENSE_STATE_KEY) !== 'activated') return;
+                const identity = await getNativeDeviceIdentity();
+                const payload = await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY), identity);
+                if (!payload || payload.licenseType === 'lifetime') return;
+                const period = await getNutriAssistLicensePeriod(payload);
+                if (!period?.active || period.remainingDays !== 1 || !Number.isFinite(period.expiresAt)) return;
+                const noticeKey = 'nasaq_expiry_notice_' + String(payload.licenseId || payload.deviceId || 'subscription') + '_' + new Date(period.expiresAt).toISOString().slice(0,10);
+                if (localStorage.getItem(noticeKey) === 'shown') return;
+                localStorage.setItem(noticeKey, 'shown');
+                const expiry = new Date(period.expiresAt).toLocaleDateString('ar');
+                showToast('تنبيه: اشتراك نسق سينتهي غداً (' + expiry + '). جدّد اشتراكك لتجنب توقف الوصول.', 'warning');
+            } catch (error) { console.warn('Subscription reminder unavailable', error); }
+        }
+
         async function updateLicenseStatus() {
             const el = document.getElementById('license-status');
             if (!el) return;
@@ -2823,6 +2842,7 @@
 
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
+            checkNasaqSubscriptionWarning();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
@@ -2841,6 +2861,43 @@
             loadADIMENote();
             switchScreen('home');
             if (window.lucide) lucide.createIcons();
+            if (localStorage.getItem(NASAQ_TOUR_KEY) !== '1') setTimeout(() => startNasaqTour(false), 500);
+        }
+
+        const NASAQ_TOUR_KEY = 'nasaq_intro_completed_v1';
+        const NASAQ_TOUR_STEPS = [
+            {title:'مرحباً بك في نسق',body:'هذه جولة سريعة لتعريفك بأهم أجزاء التطبيق. يمكنك الانتقال بين الخطوات أو تخطي الجولة في أي وقت.',target:'#main-app-shell header'},
+            {title:'الواجهة الرئيسية',body:'من الصفحة الرئيسية تتابع ملخص العمل والحالات المسجلة، وتصل إلى الأقسام من شريط التنقل.',target:'#screen-home'},
+            {title:'ملف المريض',body:'أدخل اسم المريض ورقم هاتفه الاختياري وبياناته الأساسية. يمكنك حفظ الملف والعودة إليه لتسجيل زيارات جديدة.',target:'#screen-wizard'},
+            {title:'التقييم والحسابات',body:'أكمل الوزن والطول والعمر والنشاط والحالة الصحية، ثم راجع المعادلة والنتائج قبل اعتمادها سريرياً.',target:'#screen-wizard'},
+            {title:'الأغذية والبدائل',body:'استخدم قاعدة الأغذية والبدائل لتكوين الوجبات ومراجعة الحصص والقيم الغذائية.',target:'#screen-foods'},
+            {title:'التقارير والمساعدة',body:'يمكنك طباعة التقارير أو نسخ الخطة لواتساب. اضغط علامة الاستفهام أعلى التطبيق لإعادة هذه الجولة لاحقاً.',target:'#main-app-shell header'}
+        ];
+        let nasaqTourIndex = 0;
+        function finishNasaqTour(skipped=false) {
+            localStorage.setItem(NASAQ_TOUR_KEY, '1');
+            document.getElementById('nasaq-tour-overlay')?.remove();
+            document.querySelectorAll('.na-tour-highlight').forEach(el=>el.classList.remove('na-tour-highlight'));
+            if (skipped) showToast('يمكنك إعادة الجولة من علامة الاستفهام أعلى التطبيق.');
+        }
+        function renderNasaqTourStep() {
+            const overlay=document.getElementById('nasaq-tour-overlay');
+            if(!overlay)return;
+            const step=NASAQ_TOUR_STEPS[nasaqTourIndex];
+            document.querySelectorAll('.na-tour-highlight').forEach(el=>el.classList.remove('na-tour-highlight'));
+            const target=document.querySelector(step.target);
+            if(target)target.classList.add('na-tour-highlight');
+            overlay.innerHTML='<div class="fixed inset-0 bg-slate-950/65 backdrop-blur-sm flex items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="nasaq-tour-title"><div class="w-full max-w-md rounded-3xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4 screen-enter"><div class="flex items-center justify-between"><span class="text-[11px] font-black text-brand-600">الجولة التعريفية · '+(nasaqTourIndex+1)+' / '+NASAQ_TOUR_STEPS.length+'</span><button type="button" onclick="finishNasaqTour(true)" class="text-xs font-bold text-slate-500 hover:text-rose-500">تخطي الجولة</button></div><div class="h-1.5 rounded-full bg-slate-100 dark:bg-darkbg-800 overflow-hidden"><div class="h-full bg-brand-500 rounded-full" style="width:'+(((nasaqTourIndex+1)/NASAQ_TOUR_STEPS.length)*100)+'%"></div></div><div class="w-12 h-12 rounded-2xl bg-brand-50 dark:bg-brand-950/40 text-brand-600 flex items-center justify-center text-2xl font-black">؟</div><h2 id="nasaq-tour-title" class="text-lg font-black text-slate-900 dark:text-white">'+step.title+'</h2><p class="text-sm leading-7 text-slate-600 dark:text-slate-300">'+step.body+'</p><div class="flex items-center gap-2"><button type="button" onclick="finishNasaqTour(false)" class="px-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">إنهاء</button><button type="button" onclick="nasaqTourNext()" class="flex-1 py-3 rounded-xl bg-brand-600 text-white text-sm font-black">'+(nasaqTourIndex===NASAQ_TOUR_STEPS.length-1?'ابدأ استخدام نسق':'التالي')+'</button>'+(nasaqTourIndex>0?'<button type="button" onclick="nasaqTourPrevious()" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-xs font-bold">السابق</button>':'')+'</div></div></div>';
+        }
+        function nasaqTourNext() { if(nasaqTourIndex>=NASAQ_TOUR_STEPS.length-1){finishNasaqTour(false);return;} nasaqTourIndex++;renderNasaqTourStep(); }
+        function nasaqTourPrevious() { if(nasaqTourIndex>0){nasaqTourIndex--;renderNasaqTourStep();} }
+        function startNasaqTour(force=false) {
+            if(!force && localStorage.getItem(NASAQ_TOUR_KEY)==='1')return;
+            nasaqTourIndex=0;
+            if(!document.getElementById('nasaq-tour-style')){const st=document.createElement('style');st.id='nasaq-tour-style';st.textContent='.na-tour-highlight{position:relative!important;z-index:121!important;outline:3px solid rgb(var(--brand-500)/.85)!important;outline-offset:4px!important;border-radius:14px!important}';document.head.appendChild(st);}
+            let overlay=document.getElementById('nasaq-tour-overlay');
+            if(!overlay){overlay=document.createElement('div');overlay.id='nasaq-tour-overlay';overlay.className='fixed inset-0 z-[120]';document.body.appendChild(overlay);}
+            renderNasaqTourStep();
         }
 
         function toggleTheme() {
@@ -3548,6 +3605,9 @@
 
         function calculateAndNext() {
             const name = document.getElementById('f-name').value.trim();
+            const phone = (document.getElementById('f-phone')?.value || '').trim();
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phone && (phoneDigits.length < 7 || phoneDigits.length > 15)) { showToast('رقم الهاتف غير صحيح؛ أدخل 7 إلى 15 رقماً أو اتركه فارغاً.', 'warning'); return; }
             const ageRaw = parseFloat(document.getElementById('f-age').value);
             const ageUnit = document.getElementById('f-age-unit').value;
             const weight = parseFloat(document.getElementById('f-weight').value);
@@ -3615,7 +3675,7 @@
 
             const selectedDiseases = Array.from(document.querySelectorAll('#multi-disease-grid input:checked')).map(cb => cb.value);
 
-            consult.name = name; consult.age = ageRaw; consult.ageUnit = ageUnit;
+            consult.name = name; consult.phone = phone; consult.age = ageRaw; consult.ageUnit = ageUnit;
             consult.weight = weight; consult.height = height; consult.heightSource = heightSource;
             consult.prevWeight = Number.isFinite(prevWeight) && prevWeight > 0 ? prevWeight : null;
             consult.waist = Number.isFinite(waist) && waist > 0 ? waist : null;
@@ -4309,10 +4369,11 @@
 
             let p = clinicDB.patients.find(item => item.id === consult.patientId);
             if (!p) {
-                p = { id: 'p_' + Date.now(), name: consult.name, gender: consult.gender, age: consult.age, ageUnit: consult.ageUnit, height: consult.height, visits: [visit] };
+                p = { id: 'p_' + Date.now(), name: consult.name, phone: consult.phone || '', gender: consult.gender, age: consult.age, ageUnit: consult.ageUnit, height: consult.height, visits: [visit] };
                 clinicDB.patients.unshift(p);
                 consult.patientId = p.id;
             } else {
+                if (consult.phone) p.phone = consult.phone;
                 p.visits.push(visit);
             }
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
@@ -4580,7 +4641,7 @@
 
         function copyPlanForWhatsApp() {
             const sup = getUserDisplayTitle(userProfile);
-            let txt = `*NutriAssist — التقرير الغذائي*\nإشراف: ${sup}\nالمريض: *${consult.name || '-'}*\nالسعرات: *${consult.calories} سعرة* | السوائل: *${consult.fluidsLiters} لتر*\nالماكروز: بروتين ${consult.macros.pG}جم | كارب ${consult.macros.cG}جم | دهون ${consult.macros.fG}جم\n------------------\n`;
+            let txt = `*نسق — التقرير الغذائي*\nإشراف: ${sup}\nالمريض: *${consult.name || '-'}*\nالهاتف: *${consult.phone || 'غير مضاف'}*\nالسعرات: *${consult.calories} سعرة* | السوائل: *${consult.fluidsLiters} لتر*\nالماكروز: بروتين ${consult.macros.pG}جم | كارب ${consult.macros.cG}جم | دهون ${consult.macros.fG}جم\n------------------\n`;
             MEAL_SLOTS.forEach(s => {
                 const items = consult.meals[s.id] || [];
                 txt += `*${s.label}:*\n` + (items.length ? items.map(i => `- ${i.title} (${i.cal} سعرة)`).join('\n') + '\n' : '- حسب الإرشادات\n');
@@ -4793,6 +4854,8 @@
             consult.patientId = p.id;
             loadADIMENote();
             document.getElementById('f-name').value = p.name;
+            if (document.getElementById('f-phone')) document.getElementById('f-phone').value = p.phone || '';
+            consult.phone = p.phone || '';
             document.getElementById('f-age').value = p.age;
             document.getElementById('f-height').value = p.height;
             switchScreen('wizard');
@@ -4813,6 +4876,7 @@
                 <form class="w-full max-w-lg max-h-[90vh] overflow-y-auto bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200 dark:border-slate-700 shadow-2xl space-y-3" onsubmit="savePatientEditor(event,'${escapePatientText(id)}')">
                     <div class="flex items-center justify-between"><h3 class="font-black text-base">تعديل ملف المريض</h3><button type="button" onclick="document.getElementById('patient-editor-overlay')?.remove()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-darkbg-800"><i data-lucide="x"></i></button></div>
                     <label class="block text-xs font-bold">اسم المريض<input id="pe-name" required value="${escapePatientText(p.name)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
+                    <label class="block text-xs font-bold">رقم الهاتف (اختياري)<input id="pe-phone" type="tel" inputmode="tel" value="${escapePatientText(p.phone || '')}" placeholder="7XXXXXXXX" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
                     <div class="grid grid-cols-2 gap-2">
                         <label class="block text-xs font-bold">الجنس<select id="pe-gender" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><option value="female" ${p.gender==='female'?'selected':''}>أنثى</option><option value="male" ${p.gender==='male'?'selected':''}>ذكر</option></select></label>
                         <label class="block text-xs font-bold">العمر<input id="pe-age" type="number" min="0" step="0.1" required value="${escapePatientText(p.age)}" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"></label>
@@ -4835,7 +4899,10 @@
             if (!name || !Number.isFinite(age) || age <= 0 || !Number.isFinite(height) || height <= 0) {
                 showToast('راجع الاسم والعمر والطول قبل الحفظ.', 'warning'); return;
             }
-            p.name = name; p.gender = document.getElementById('pe-gender').value;
+            const phone = (document.getElementById('pe-phone')?.value || '').trim();
+            const phoneDigits = phone.replace(/\D/g, '');
+            if (phone && (phoneDigits.length < 7 || phoneDigits.length > 15)) { showToast('رقم الهاتف غير صحيح؛ أدخل 7 إلى 15 رقماً أو اتركه فارغاً.', 'warning'); return; }
+            p.name = name; p.phone = phone; p.gender = document.getElementById('pe-gender').value;
             p.age = age; p.ageUnit = document.getElementById('pe-age-unit').value; p.height = height;
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
             saveAutomaticBackup(); renderPatients(); renderProfileView();
