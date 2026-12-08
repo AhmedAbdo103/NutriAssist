@@ -4796,7 +4796,7 @@ function getFoodPatientPortion(food) {
                 const rows=visits.map(visit=>'<tr><td>'+escapeReportHtml(visit.date)+'</td><td>'+escapeReportHtml(visit.weight)+' كجم</td><td>'+
                     escapeReportHtml(visit.bmi)+'</td><td>'+escapeReportHtml(visit.calories)+'</td><td>'+escapeReportHtml(visit.fluidsLiters??'—')+
                     '</td><td>'+escapeReportHtml(visit.macros&&visit.macros.pG)+' / '+escapeReportHtml(visit.macros&&visit.macros.cG)+' / '+escapeReportHtml(visit.macros&&visit.macros.fG)+
-                    ' جم</td><td>'+escapeReportHtml((visit.diseases||[]).join('، '))+'</td></tr>').join('');
+                    ' جم</td><td>'+escapeReportHtml([...(visit.diseases||[]),...(visit.customDiseases||[])].join('، '))+'</td></tr>').join('');
                 return '<section class="na-print-patient"><h2>ملف الحالة: '+escapeReportHtml(patient.name)+'</h2><p>الجنس: '+
                     escapeReportHtml(patient.gender==='female'?'أنثى':'ذكر')+' | العمر: '+escapeReportHtml(patient.age)+' '+
                     escapeReportHtml(patient.ageUnit==='months'?'شهر':'سنة')+' | الطول: '+escapeReportHtml(patient.height)+' سم</p>'+
@@ -5357,8 +5357,11 @@ function getFoodPatientPortion(food) {
             history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
             naScreenHistoryReady = true;
             window.addEventListener('popstate', event => {
+                const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
                 const drawer=document.getElementById('na-side-drawer');
-                if(drawer?.classList.contains('is-open')){closeNaDrawer();const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';history.pushState({nasaqScreen:active},'','#'+active);return;}
+                if(drawer?.classList.contains('is-open')){closeNaDrawer();history.pushState({nasaqScreen:active},'','#'+active);return;}
+                const overlay=document.querySelector('.na-picker-overlay, #food-picker-modal:not(.hidden), #profile-settings-modal:not(.hidden), #patient-editor-overlay, #visit-editor-overlay, #patient-billing-overlay');
+                if(overlay){const close=overlay.querySelector('.na-picker-close,button[aria-label="إغلاق"],button[onclick*="remove"],button[onclick*="close"]');if(close)close.click();else overlay.classList.add('hidden');history.pushState({nasaqScreen:active},'','#'+active);return;}
                 switchScreen(event.state?.nasaqScreen || 'home',{fromPopstate:true});
             });
             initApp().catch(showStartupError);
