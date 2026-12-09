@@ -1906,6 +1906,16 @@ body{letter-spacing:0}
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
 <section id="nasaq-learning-center" class="rounded-2xl border border-sky-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
   <div><h3 class="font-black text-sm">مركز التعلم والتدريب</h3><p class="text-[10px] text-slate-500">تدريب ذاتي للطلاب على المبادئ الأساسية؛ لا يُستخدم بديلاً عن التدريب السريري.</p></div>
+  <div class="rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/50 dark:bg-brand-950/20 p-3 space-y-2">
+    <b class="text-xs">كيف أقرر تعديل السعرات وتوزيع المغذيات؟</b>
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-[11px] leading-6">
+      <p><b>زيادة الوزن:</b> قد يبدأ بعض البالغين بزيادة تدريجية مثل 300 سعرة، وقد تُدرس زيادة أكبر مثل 500 عند الحاجة وبعد تقييم الاستجابة.</p>
+      <p><b>خفض الوزن:</b> قد يستخدم عجز تدريجي مثل 300–500 سعرة في حالات مناسبة، لكنه ليس قاعدة لكل شخص لديه سمنة.</p>
+      <p><b>تعديل الكربوهيدرات:</b> يكون لسبب واضح مثل ضبط سكر الدم أو ملاءمة الخطة، مع موازنة بقية المغذيات؛ لا يعني حذفها.</p>
+      <p><b>المتابعة:</b> راقب اتجاه الوزن والمدخول والتحمل والنشاط والأعراض، وأعد التقييم قبل تغيير الفائض أو العجز.</p>
+    </div>
+    <p class="text-[10px] text-amber-700 dark:text-amber-300">هذه أمثلة تعليمية وليست قواعد ثابتة. الأطفال والحمل والأمراض المزمنة والحالات الحرجة تحتاج تقديراً خاصاً وتقييماً مختصاً.</p>
+  </div>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">اختبار التغذية العلاجية</b><p class="text-[10px] text-slate-500 mt-1">أسئلة قصيرة مع تفسير الإجابة.</p><div id="nasaq-quiz-box" class="mt-2"></div></div>
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">مراجعة المعادلات</b><p class="text-[10px] text-slate-500 mt-1">تذكير بالمدخلات وحدود الاستخدام، مع الرجوع للتفاصيل داخل قسم التقييم.</p><ul class="text-[10px] leading-6 mt-2 list-disc pr-4"><li>Mifflin–St Jeor: تقدير معدل الأيض للبالغين ضمن حدود المعادلة.</li><li>Schofield وWHO: معادلات تقدير تختلف حسب العمر والجنس.</li><li>Curreri وIreton–Jones: حالات استخدام متخصصة ولا تُعمم على الجميع.</li></ul></div>
@@ -5783,17 +5793,31 @@ function getFoodPatientPortion(food) {
         }
         const NASAQ_QUIZ=[
           {q:'كم سعرة حرارية يوفرها 1 جم من البروتين؟',a:['4','7','9'],correct:0,why:'كل جرام بروتين يوفر تقريباً 4 كيلو سعرات.'},
-          {q:'ما أفضل تصرف عند وجود نتيجة مخبرية غير متوافقة مع حالة المريض؟',a:['تجاهلها','التحقق من الوحدة والسياق والمختبر','تعديل الخطة تلقائياً'],correct:1,why:'يجب التحقق من الوحدة والمجال المرجعي والسياق السريري قبل تفسير النتيجة.'},
-          {q:'هل تقدير الاحتياج بمعادلة واحدة مناسب لجميع الحالات الحرجة؟',a:['نعم','لا'],correct:1,why:'تختلف صلاحية المعادلات حسب الفئة والحالة السريرية، وقد يلزم قياس أو بروتوكول متخصص.'},
-          {q:'كم سعرة حرارية يوفرها 1 جم من الدهون؟',a:['4','9','12'],correct:1,why:'كل جرام دهون يوفر تقريباً 9 كيلو سعرات.'}
+          {q:'كم سعرة حرارية يوفرها 1 جم من الكربوهيدرات؟',a:['2','4','9'],correct:1,why:'كل جرام كربوهيدرات يوفر تقريباً 4 كيلو سعرات.'},
+          {q:'كم سعرة حرارية يوفرها 1 جم من الدهون؟',a:['4','9','12'],correct:1,why:'كل جرام دهون يوفر تقريباً 9 كيلو سعرات.'},
+          {q:'إذا كان الهدف 2000 سعرة والبروتين 20%، فكم غرام بروتين تقريباً؟',a:['50 جم','100 جم','200 جم'],correct:1,why:'2000 × 20% = 400 سعرة، ثم 400 ÷ 4 = 100 جم بروتين.'},
+          {q:'ما المقصود بمعدل الأيض الأساسي BMR؟',a:['طاقة وظائف الجسم في الراحة','طاقة التمارين فقط','مجموع الطعام اليومي'],correct:0,why:'هو تقدير الطاقة اللازمة للوظائف الحيوية في الراحة، وليس الاحتياج اليومي النهائي.'},
+          {q:'ماذا يضيف عامل النشاط إلى تقدير BMR؟',a:['تقدير أثر الحركة والنشاط','حساب BMI','قياس الدهون مباشرة'],correct:0,why:'يساعد في تقدير إجمالي الإنفاق اليومي، لكنه لا يلغي ضرورة مراعاة الحالة السريرية.'},
+          {q:'هل Mifflin–St Jeor مناسبة لكل الأعمار؟',a:['نعم للجميع','لا، لها فئات وحدود استخدام','للأطفال فقط'],correct:1,why:'تستخدم أساساً للبالغين ضمن حدود المعادلة، ولا تعمم على الأطفال أو الحالات الحرجة.'},
+          {q:'ما أول خطوة إذا بدت نتيجة المعادلة غير منطقية؟',a:['اعتمادها فوراً','مراجعة المدخلات والوحدات والسياق','رفع السعرات عشوائياً'],correct:1,why:'راجع الوزن والطول والعمر والجنس والوحدات وعامل النشاط والتشخيص قبل تعديل الخطة.'},
+          {q:'متى نعيد تقييم الخطة الغذائية؟',a:['عند تغير الوزن أو الحالة أو الاستجابة','بعد سنة فقط','لا نعيد التقييم'],correct:0,why:'الخطة تتغير مع تغير القياسات والمدخول والتحمل والمؤشرات السريرية.'},
+          {q:'ما الفرق بين BMR والاحتياج اليومي؟',a:['لا فرق','الاحتياج اليومي يشمل النشاط وعوامل أخرى','BMR يشمل التمارين'],correct:1,why:'BMR طاقة الراحة، أما الاحتياج اليومي فيضيف أثر النشاط وعوامل أخرى.'},
+          {q:'هل زيادة 500 سعرة تناسب كل شخص نحيف؟',a:['نعم دائماً','لا، تُفصّل حسب الحالة والمتابعة','لا يمكن زيادة الطاقة'],correct:1,why:'قد تكون زيادة 300–500 سعرة نقطة بداية لبعض البالغين، لكنها ليست قاعدة ثابتة وتحتاج متابعة.'},
+          {q:'هل خفض 500 سعرة مناسب لكل شخص لديه سمنة؟',a:['نعم دائماً','لا، يعتمد على التقييم والهدف','يُمنع خفض الطاقة'],correct:1,why:'العجز الطاقي يحدد حسب الاحتياج والحالة والأدوية والنشاط والاستجابة، ولا يطبق آلياً.'},
+          {q:'لماذا قد نعدل كمية الكربوهيدرات في خطة علاجية؟',a:['لأنها ضارة للجميع','لمواءمة الخطة مع الحالة وضبط سكر الدم عند الحاجة','لإلغائها تماماً'],correct:1,why:'قد يتغير توزيع الكربوهيدرات لأسباب علاجية، لكن لا تخفض دون مبرر وموازنة بقية المغذيات.'},
+          {q:'ما التصرف الصحيح عند وجود مرض كلوي؟',a:['بروتين موحد للجميع','تحديد البروتين والسوائل حسب المرحلة والتقييم','إلغاء البروتين دائماً'],correct:1,why:'احتياجات الكلى تختلف حسب المرحلة والغسيل والحالة التغذوية؛ يلزم بروتوكول متخصص.'},
+          {q:'كيف نحكم على نجاح زيادة الوزن؟',a:['رقم يوم واحد','اتجاه الوزن مع المدخول والتحمل والمتابعة','زيادة الدهون فقط'],correct:1,why:'تراجع الاتجاهات عبر الزمن مع جودة المدخول والقياسات والحالة السريرية.'},
+          {q:'إذا لم يستجب الوزن للخطة، ماذا نفعل أولاً؟',a:['نضاعف السعرات فوراً','نراجع الالتزام والمدخول والقياسات والأسباب الطبية','نتجاهل التغير'],correct:1,why:'افحص دقة القياس والمدخول والالتزام والأعراض والأدوية والأسباب الطبية قبل التعديل.'}
         ];
-        function renderNasaqQuiz(){
-          const host=document.getElementById('nasaq-quiz-box');if(!host)return;const q=NASAQ_QUIZ[0];
-          host.innerHTML='<p class="text-xs font-bold">'+q.q+'</p><div class="grid grid-cols-3 gap-1 mt-2">'+q.a.map((a,i)=>'<button type="button" onclick="answerNasaqQuiz('+i+')" class="rounded-lg border p-2 text-[10px]">'+a+'</button>').join('')+'</div><div id="nasaq-quiz-feedback" class="text-[10px] mt-2" aria-live="polite"></div><button type="button" onclick="nextNasaqQuiz()" class="mt-2 text-[10px] font-black text-brand-600">السؤال التالي</button>';
-        }
+        function renderNasaqQuiz(){const host=document.getElementById('nasaq-quiz-box');if(host)renderNasaqQuizQuestion();}
         let nasaqQuizIndex=0;
+        function renderNasaqQuizQuestion(){
+          const host=document.getElementById('nasaq-quiz-box');if(!host)return;const q=NASAQ_QUIZ[nasaqQuizIndex];
+          host.innerHTML='<div class="flex justify-between gap-2 mb-3"><span class="text-[10px] font-black text-brand-600">السؤال '+(nasaqQuizIndex+1)+' من '+NASAQ_QUIZ.length+'</span><span class="text-[10px] text-slate-500">تعلم مع تفسير الإجابة</span></div><p class="text-sm leading-7 font-extrabold">'+q.q+'</p><div class="grid grid-cols-1 gap-2 mt-3">'+q.a.map((a,i)=>'<button type="button" onclick="answerNasaqQuiz('+i+')" class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 text-right text-xs font-bold">'+a+'</button>').join('')+'</div><div id="nasaq-quiz-feedback" class="text-xs leading-6 mt-3" aria-live="polite"></div><div class="flex justify-between mt-3"><button type="button" onclick="prevNasaqQuiz()" class="rounded-lg border px-3 py-2 text-xs font-bold">السابق</button><button type="button" onclick="nextNasaqQuiz()" class="rounded-lg bg-brand-600 text-white px-4 py-2 text-xs font-black">التالي</button></div>';
+        }
         function answerNasaqQuiz(index){const q=NASAQ_QUIZ[nasaqQuizIndex],box=document.getElementById('nasaq-quiz-feedback');if(box)box.innerHTML=(index===q.correct?'<b class="text-emerald-600">إجابة صحيحة.</b> ':'<b class="text-rose-600">إجابة غير صحيحة.</b> ')+escapePatientText(q.why);}
-        function nextNasaqQuiz(){nasaqQuizIndex=(nasaqQuizIndex+1)%NASAQ_QUIZ.length;const q=NASAQ_QUIZ[nasaqQuizIndex],host=document.getElementById('nasaq-quiz-box');if(host){host.innerHTML='<p class="text-xs font-bold">'+q.q+'</p><div class="grid grid-cols-3 gap-1 mt-2">'+q.a.map((a,i)=>'<button type="button" onclick="answerNasaqQuiz('+i+')" class="rounded-lg border p-2 text-[10px]">'+a+'</button>').join('')+'</div><div id="nasaq-quiz-feedback" class="text-[10px] mt-2" aria-live="polite"></div><button type="button" onclick="nextNasaqQuiz()" class="mt-2 text-[10px] font-black text-brand-600">السؤال التالي</button>';}}
+        function nextNasaqQuiz(){nasaqQuizIndex=(nasaqQuizIndex+1)%NASAQ_QUIZ.length;renderNasaqQuizQuestion();}
+        function prevNasaqQuiz(){nasaqQuizIndex=(nasaqQuizIndex-1+NASAQ_QUIZ.length)%NASAQ_QUIZ.length;renderNasaqQuizQuestion();}
         function reviewNasaqCurrentPlan(){
           const p=consult.meals||{},all=Object.values(p).flat(),sum=all.reduce((n,x)=>n+(Number(x.cal)||0),0),protein=all.reduce((n,x)=>n+(Number(x.p)||0),0),carbs=all.reduce((n,x)=>n+(Number(x.c)||0),0),fat=all.reduce((n,x)=>n+(Number(x.f)||0),0);
           const target=Number(document.getElementById('meal-tar-cal')?.textContent)||0;
