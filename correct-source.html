@@ -816,8 +816,16 @@ body{letter-spacing:0!important}
  padding:22px!important;box-shadow:0 12px 28px rgba(14,74,62,.13)!important;
 }
 .dark #screen-home #hero-greeting-card{background:linear-gradient(115deg,#142b28 0%,#17463d 100%)!important;border-color:#31594f!important}
-#screen-home #hero-greeting-card .orb-motion,#screen-home #hero-greeting-card svg,
-#screen-home #birthday-confetti-layer,#screen-home #occasion-decor-layer{display:none!important}
+#screen-home #hero-greeting-card .orb-motion{opacity:.45}
+#screen-home #birthday-confetti-layer,#screen-home #occasion-decor-layer{display:block!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{z-index:1}
+#screen-home #hero-greeting-card #birthday-confetti-layer{z-index:2}
+#screen-home #hero-greeting-card .relative.z-10{z-index:5!important}
+#screen-home #occasion-decor-layer>div{position:absolute!important;top:auto!important;bottom:8px!important;left:12px!important;right:auto!important;max-width:44%;pointer-events:none!important;opacity:.92}
+#screen-home #occasion-decor-layer svg{max-width:100%;height:auto}
+#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:104px!important}
+#screen-home #hero-greeting-card.nasaq-occasion-card #greeting-title,
+#screen-home #hero-greeting-card.nasaq-occasion-card #greeting-subtitle{position:relative;z-index:5}
 #screen-home #occasion-badge-pill{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.19)!important;box-shadow:none!important}
 #screen-home #greeting-title{font-size:clamp(22px,4vw,29px)!important;line-height:1.45!important}
 #screen-home #greeting-subtitle{font-size:13px!important;color:rgba(245,250,247,.84)!important}
@@ -905,9 +913,9 @@ body{letter-spacing:0!important}
         @media(max-width:420px){.na-celebration{padding:15px}.na-celebration-card{padding:30px 19px 21px;border-radius:25px}.na-toast-panel{min-height:60px;padding:10px 13px;font-size:12px}}
 </style>
 <style id="nasaq-for-you-and-greetings">
-.nasaq-for-you-home-icon{position:absolute;z-index:20;top:12px;left:12px;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.13);color:#fff;backdrop-filter:blur(8px);transition:transform .2s,background .2s}
-.nasaq-for-you-home-icon i{width:20px;height:20px;stroke-width:2}
-.nasaq-for-you-home-icon:active{transform:scale(.9)}
+#nasaq-for-you-header{position:relative;z-index:35;touch-action:manipulation}
+#nasaq-for-you-header i{width:20px;height:20px;stroke-width:2.1}
+#nasaq-for-you-header:focus-visible{outline:3px solid rgba(16,185,129,.45);outline-offset:2px}
 .nasaq-for-you-overlay{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,14,20,.68);backdrop-filter:blur(9px);animation:nasaqForYouFade .22s ease both}
 .nasaq-for-you-card{position:relative;width:min(100%,420px);padding:34px 25px 25px;border:1px solid rgba(16,145,124,.2);border-radius:27px;background:linear-gradient(145deg,#fff 0%,#f2faf7 100%);color:#18353b;text-align:center;box-shadow:0 25px 85px rgba(0,0,0,.28);animation:nasaqForYouPop .38s cubic-bezier(.2,.8,.2,1) both}
 .dark .nasaq-for-you-card{background:linear-gradient(145deg,#172b30,#102126);color:#e7f1ef;border-color:#31534f}
@@ -1307,7 +1315,10 @@ body{letter-spacing:0!important}
         <!-- الشريط العلوي -->
         <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkbg-900/95 glass-header border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2.5 transition-colors">
             <div class="flex flex-wrap items-center justify-between gap-2">
-                <button id="na-menu-trigger" type="button" onclick="openNaDrawer()" aria-label="فتح القائمة" class="w-9 h-9 shrink-0 items-center justify-center rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><i data-lucide="menu" class="w-5 h-5"></i></button><button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
+                <div class="flex items-center gap-2 shrink-0">
+                    <button id="na-menu-trigger" type="button" onclick="openNaDrawer()" aria-label="فتح القائمة" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><i data-lucide="menu" class="w-5 h-5"></i></button>
+                    <button id="nasaq-for-you-header" type="button" onclick="openNasaqForYou()" aria-label="من أجلك" title="من أجلك" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl border border-emerald-300/70 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 shadow-sm active:scale-95 transition"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
+                </div><button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
                     <img src="assets/nutriassist-logo.svg" alt="نَسَق" class="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
                     <div>
                         <span class="text-base sm:text-lg font-black tracking-tight text-slate-900 dark:text-white block leading-tight">نَسَق</span>
@@ -1401,7 +1412,6 @@ body{letter-spacing:0!important}
                 <div id="hero-greeting-card" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30 cursor-pointer select-none transition-all duration-500">
                     <div id="birthday-confetti-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
                     <div id="occasion-decor-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
-                    <button type="button" class="nasaq-for-you-home-icon" onclick="event.stopPropagation();openNasaqForYou()" aria-label="رسالة من أجلك" title="من أجلك"><i data-lucide="sparkles"></i></button>
                     <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-brand-400/20 blur-2xl orb-motion pointer-events-none"></div>
 
                     <svg class="absolute bottom-3 left-6 w-44 h-11 opacity-30 pointer-events-none hidden sm:block" viewBox="0 0 200 50" fill="none">
@@ -3949,6 +3959,7 @@ body{letter-spacing:0!important}
             const subtitleEl = document.getElementById('greeting-subtitle');
 
             heroCard.className = 'relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg border cursor-pointer select-none transition-all duration-500 ';
+            heroCard.classList.toggle('nasaq-occasion-card', !['morning','afternoon','evening'].includes(activeOcc));
 
             let greet = '';
             const colors = ['#f59e0b', '#10b981', '#38bdf8', '#f43f5e', '#a855f7'];
