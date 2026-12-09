@@ -9,10 +9,16 @@ h3{letter-spacing:-.2px}.intro{color:#b9cdd0}.stat{background:linear-gradient(14
 .btn{border-radius:14px;min-height:46px}.secondary{background:#203b43;color:#e4f2f1;border:1px solid #36545d}
 .na-record{border:1px solid #2b4a52;border-radius:15px;padding:13px;background:#0a1c23;line-height:1.8}.na-record small{color:#91aeb5}.na-record strong{color:#dff8ef}
 .na-record-actions{display:flex;gap:7px;flex-wrap:wrap;margin-top:8px}.na-record-actions button{width:auto;margin:0;padding:8px 12px;font-size:11px}
+.na-page{display:none}.na-page.active{display:block}
+.na-menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+.na-menu button{border:1px solid #2b4e57;background:#102832;color:#d8e9e9;border-radius:15px;padding:15px 10px;min-height:74px;text-align:right;font:700 13px Tahoma;cursor:pointer}
+.na-menu button span{display:block;color:#8eafb5;font-size:11px;font-weight:400;margin-top:6px}
+.na-menu button.active{border-color:#35c4a3;background:linear-gradient(145deg,#123b38,#12303a);box-shadow:0 0 0 2px rgba(53,196,163,.12)}
+@media(max-width:520px){.na-menu{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){body{padding:14px 10px}.card{padding:15px;border-radius:18px}.top{align-items:flex-start}.row{grid-template-columns:1fr}}
 </style></head><body><main class="wrap">
 <header class="top"><div class="logo">✣</div><div><div class="brand">NutriAssist <span style="color:#48d7b5">License Manager</span></div><div class="sub">إصدار التراخيص الفردية وأكواد العروض الجماعية — يعمل دون اتصال</div><span class="pill">OWNER TOOL · OFFLINE</span></div></header>
-<section class="card" id="nasaq-admin-dashboard">
+<section class="card na-page active" id="nasaq-admin-dashboard">
 <h3 style="margin:0 0 12px;font-size:17px">لوحة إدارة الاشتراكات والمبيعات</h3>
 <div class="row">
  <div class="stat"><small>إجمالي الاشتراكات</small><b id="na-stat-sales">0</b></div>
@@ -22,7 +28,16 @@ h3{letter-spacing:-.2px}.intro{color:#b9cdd0}.stat{background:linear-gradient(14
 </div>
 <p class="note">الحسابات تعتمد على الاشتراكات المسجلة في هذا المتصفح. احتفظ بنسخة احتياطية دورية من البيانات.</p>
 </section>
-<section class="card" id="na-plans-panel">
+<nav class="na-menu" aria-label="قوائم إدارة الاشتراكات">
+<button class="active" type="button" data-page="nasaq-admin-dashboard" onclick="naShowPage(this.dataset.page,this)">الرئيسية<span>ملخص الأداء والإحصاءات</span></button>
+<button type="button" data-page="na-plans-panel" onclick="naShowPage(this.dataset.page,this)">إنشاء الاشتراكات<span>الباقات والأسعار والمدد</span></button>
+<button type="button" data-page="na-promoters-panel" onclick="naShowPage(this.dataset.page,this)">إدارة المروجين<span>إضافة وتعديل ونسب العمولة</span></button>
+<button type="button" data-page="na-issue-panel" onclick="naShowPage(this.dataset.page,this)">إصدار كود<span>إنشاء ترخيص فردي أو جماعي</span></button>
+<button type="button" data-page="na-sales-report" onclick="naShowPage(this.dataset.page,this)">المبيعات والعمولات<span>التحصيل والتقارير</span></button>
+<button type="button" data-page="na-history-panel" onclick="naShowPage(this.dataset.page,this)">سجل الأكواد<span>التراخيص الصادرة</span></button>
+<button type="button" data-page="na-backup-panel" onclick="naShowPage(this.dataset.page,this)">النسخ الاحتياطي<span>حفظ البيانات واستعادتها</span></button>
+</nav>
+<section class="card na-page" id="na-plans-panel">
 <h3 style="margin:0 0 8px;font-size:17px">باقات وأسعار الاشتراك</h3>
 <p class="intro">حدد اسم كل باقة ومدتها وسعرها. سيُحسب إجمالي المبيعات والعمولة تلقائياً عند إصدار كود جديد.</p>
 <div class="row">
@@ -36,7 +51,7 @@ h3{letter-spacing:-.2px}.intro{color:#b9cdd0}.stat{background:linear-gradient(14
 <button class="btn" type="button" onclick="naSavePlan()">حفظ الباقة</button>
 <div id="na-plans-list" style="display:grid;gap:8px;margin-top:12px"></div>
 </section>
-<section class="card" id="na-promoters-panel">
+<section class="card na-page" id="na-promoters-panel">
 <h3 style="margin:0 0 8px;font-size:17px">إدارة المروجين</h3>
 <p class="intro">كل مروج يحصل على رقم تعريفي ورمز إحالة مستقل. لا يحتاج المروج إلى لوحة داخل التطبيق؛ الإدارة والعمولات من هنا فقط.</p>
 <div class="row">
@@ -50,7 +65,7 @@ h3{letter-spacing:-.2px}.intro{color:#b9cdd0}.stat{background:linear-gradient(14
 <button class="btn" type="button" onclick="naSavePromoter()">إضافة المروج</button>
 <div id="na-promoters-list" style="display:grid;gap:8px;margin-top:12px"></div>
 </section>
-<section class="card">
+<section class="card na-page" id="na-issue-panel">
 <p class="intro">أدخل المفتاح الخاص للمالك لإصدار ترخيص موقع رقمياً. المفتاح الخاص لا يُرسل للعملاء ولا ترفعه إلى GitHub.</p>
 <div class="field"><label>ملف المفتاح الخاص PKCS#8 Base64</label><input id="keyfile" type="file" accept=".txt,.b64,.key"></div>
 <div class="field"><label>أو الصق المفتاح الخاص</label><textarea id="privateKey" rows="3" placeholder="Private key Base64"></textarea></div>
@@ -82,21 +97,26 @@ h3{letter-spacing:-.2px}.intro{color:#b9cdd0}.stat{background:linear-gradient(14
 <button class="btn" id="generate" onclick="generateLicense()">إصدار كود التفعيل</button><div id="status" class="status"></div>
 <div class="result" id="result"><b>تم إنشاء الترخيص</b><textarea id="licenseCode" readonly></textarea><button class="btn" onclick="copyCode()">نسخ كود التفعيل</button><button class="btn secondary" onclick="downloadCode()">حفظ الترخيص في ملف</button></div>
 </section>
-<section class="card" id="na-sales-report">
+<section class="card na-page" id="na-sales-report">
 <h3 style="margin:0 0 10px;font-size:17px">تقرير المبيعات والعمولات</h3>
 <div class="row">
  <div class="field"><label>تصفية حسب المروج</label><select id="na-report-promoter" onchange="naRenderSales()"><option value="">كل المروجين</option></select></div>
  <div class="field"><label>حالة التحصيل</label><select id="na-report-paid" onchange="naRenderSales()"><option value="">الكل</option><option value="paid">مُحصّل</option><option value="unpaid">غير مُحصّل</option></select></div>
 </div>
 <div id="na-sales-list" style="display:grid;gap:8px"></div>
+
+</section>
+<section class="card na-page" id="na-backup-panel">
+<h3 style="margin:0 0 10px;font-size:17px">النسخ الاحتياطي واستعادة البيانات</h3>
+<p class="intro">احتفظ بنسخة من الباقات والمروجين والمبيعات وسجل الأكواد. البيانات محلية على هذا المتصفح ولا تتزامن تلقائياً بين الأجهزة.</p>
 <div class="row">
- <button class="btn secondary" type="button" onclick="naExportBackup()">تصدير نسخة احتياطية كاملة</button>
- <button class="btn secondary" type="button" onclick="naExportSales()">تصدير تقرير المبيعات CSV</button>
+<button class="btn secondary" type="button" onclick="naExportBackup()">تصدير نسخة احتياطية كاملة</button>
+<button class="btn secondary" type="button" onclick="naExportSales()">تصدير تقرير المبيعات CSV</button>
 </div>
 <div class="field"><label>استعادة نسخة احتياطية</label><input id="na-import-backup" type="file" accept=".json,application/json"></div>
 <button class="btn secondary" type="button" onclick="naImportBackup()">استعادة البيانات من ملف</button>
 </section>
-<section class="card"><h3 style="margin:0 0 12px;font-size:17px">سجل التراخيص الصادرة على هذا المتصفح</h3>
+<section class="card na-page" id="na-history-panel"><h3 style="margin:0 0 12px;font-size:17px">سجل التراخيص الصادرة على هذا المتصفح</h3>
 <div class="row"><div class="stat"><small>إجمالي الأكواد</small><b id="licenseCount">0</b></div><div class="stat"><small>أكواد العروض الجماعية</small><b id="promoCount">0</b></div></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary" style="width:auto;flex:1" onclick="exportHistory()">تصدير السجل CSV</button><button class="btn secondary" style="width:auto;flex:1" onclick="clearHistory()">مسح السجل المحلي</button></div><div id="history" style="margin-top:12px;display:grid;gap:8px"></div>
 <p class="note">السجل محفوظ محلياً في المتصفح فقط؛ صدّره واحتفظ بنسخة احتياطية. لا يتزامن مع أجهزة أخرى.</p></section>
@@ -158,6 +178,7 @@ const naRead=k=>{try{const v=JSON.parse(localStorage.getItem(k)||'[]');return Ar
 const naWrite=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 const naMoney=(n,c)=>new Intl.NumberFormat('ar',{maximumFractionDigits:2}).format(Number(n)||0)+' '+(c==='YER'?'ر.ي':c==='SAR'?'ر.س':');
 const naId=prefix=>prefix+'-'+Date.now().toString(36).toUpperCase()+'-'+Math.random().toString(36).slice(2,5).toUpperCase();
+function naShowPage(id,button){document.querySelectorAll(".na-page").forEach(el=>el.classList.toggle("active",el.id===id));document.querySelectorAll(".na-menu button").forEach(el=>el.classList.toggle("active",el===button));window.scrollTo({top:0,behavior:"smooth"});}
 function naInit(){
  let plans=naRead(NA_KEYS.plans);
  if(!plans.length){plans=[{id:'PLAN-30',name:'شهري',days:30,price:0,currency:'YER',active:true},{id:'PLAN-90',name:'3 أشهر',days:90,price:0,currency:'YER',active:true},{id:'PLAN-180',name:'6 أشهر',days:180,price:0,currency:'YER',active:true},{id:'PLAN-365',name:'سنوي',days:365,price:0,currency:'YER',active:true},{id:'PLAN-LIFE',name:'مدى الحياة',days:0,price:0,currency:'YER',active:true}];naWrite(NA_KEYS.plans,plans)}
