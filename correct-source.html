@@ -1211,7 +1211,11 @@ body{letter-spacing:0}
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">اسم المريض *</label>
                             <input type="text" id="f-name" placeholder="أدخل اسم المريض..." class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                             <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mt-3 mb-1">رقم هاتف المريض (اختياري)</label>
-                            <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel" placeholder="مثال: 7XXXXXXXX" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <div class="grid grid-cols-[minmax(130px,44%)_1fr] gap-2" dir="ltr">
+                              <select id="f-phone-country" aria-label="رمز الدولة" class="min-w-0 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" onchange="updatePhoneCountryCode()"></select>
+                              <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
+                            </div>
+                            <p class="text-[10px] text-slate-500 mt-1">اختر الدولة أو ابحث عنها من قائمة رموز الاتصال.</p>
                         </div>
 
                         <div>
@@ -3793,7 +3797,9 @@ body{letter-spacing:0}
         // =====================================================================
         function startNewConsultation() {
             consult.patientId = null;
+            consult.gender = '';
             consult.phone = '';
+            document.getElementById('f-gender-hint')?.classList.add('hidden');
             if (document.getElementById('f-phone')) document.getElementById('f-phone').value = '';
             consult.meals = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] };
             consult.customDiseases = [];
@@ -4018,8 +4024,10 @@ body{letter-spacing:0}
         function calculateAndNext() {
             const name = document.getElementById('f-name').value.trim();
             const phone = (document.getElementById('f-phone')?.value || '').trim();
+            const countryCode = document.getElementById('f-phone-country')?.value || '+967';
             const phoneDigits = phone.replace(/\D/g, '');
-            if (phone && (phoneDigits.length < 7 || phoneDigits.length > 15)) { showToast('رقم الهاتف غير صحيح؛ أدخل 7 إلى 15 رقماً أو اتركه فارغاً.', 'warning'); return; }
+            if (phone && (phoneDigits.length < 5 || phoneDigits.length > 14)) { showToast('رقم الهاتف غير صحيح؛ تحقق من الرقم ورمز الدولة.', 'warning'); return; }
+            consult.phone = phone ? countryCode + phoneDigits.replace(/^0+/, '') : '';
             const ageRaw = parseFloat(document.getElementById('f-age').value);
             const ageUnit = document.getElementById('f-age-unit').value;
             const weight = parseFloat(document.getElementById('f-weight').value);
@@ -5727,6 +5735,15 @@ function getFoodPatientPortion(food) {
             });
         });
     
+
+        const NASAQ_PHONE_COUNTRIES=[['YE','🇾🇪','اليمن','+967'],['SA','🇸🇦','السعودية','+966'],['AE','🇦🇪','الإمارات','+971'],['OM','🇴🇲','عُمان','+968'],['QA','🇶🇦','قطر','+974'],['KW','🇰🇼','الكويت','+965'],['BH','🇧🇭','البحرين','+973'],['EG','🇪🇬','مصر','+20'],['JO','🇯🇴','الأردن','+962'],['IQ','🇮🇶','العراق','+964'],['SY','🇸🇾','سوريا','+963'],['LB','🇱🇧','لبنان','+961'],['PS','🇵🇸','فلسطين','+970'],['SD','🇸🇩','السودان','+249'],['SO','🇸🇴','الصومال','+252'],['DJ','🇩🇯','جيبوتي','+253'],['TR','🇹🇷','تركيا','+90'],['GB','🇬🇧','بريطانيا','+44'],['US','🇺🇸','الولايات المتحدة','+1'],['CA','🇨🇦','كندا','+1'],['FR','🇫🇷','فرنسا','+33'],['DE','🇩🇪','ألمانيا','+49'],['IT','🇮🇹','إيطاليا','+39'],['ES','🇪🇸','إسبانيا','+34'],['NL','🇳🇱','هولندا','+31'],['CH','🇨🇭','سويسرا','+41'],['SE','🇸🇪','السويد','+46'],['NO','🇳🇴','النرويج','+47'],['RU','🇷🇺','روسيا','+7'],['IN','🇮🇳','الهند','+91'],['PK','🇵🇰','باكستان','+92'],['BD','🇧🇩','بنغلاديش','+880'],['CN','🇨🇳','الصين','+86'],['JP','🇯🇵','اليابان','+81'],['KR','🇰🇷','كوريا الجنوبية','+82'],['ID','🇮🇩','إندونيسيا','+62'],['MY','🇲🇾','ماليزيا','+60'],['PH','🇵🇭','الفلبين','+63'],['TH','🇹🇭','تايلاند','+66'],['AU','🇦🇺','أستراليا','+61'],['NZ','🇳🇿','نيوزيلندا','+64'],['NG','🇳🇬','نيجيريا','+234'],['KE','🇰🇪','كينيا','+254'],['ET','🇪🇹','إثيوبيا','+251'],['ZA','🇿🇦','جنوب أفريقيا','+27'],['GH','🇬🇭','غانا','+233'],['MA','🇲🇦','المغرب','+212'],['DZ','🇩🇿','الجزائر','+213'],['TN','🇹🇳','تونس','+216'],['BR','🇧🇷','البرازيل','+55'],['MX','🇲🇽','المكسيك','+52']];
+        function initNasaqPhonePicker(){
+          const select=document.getElementById('f-phone-country');if(!select||select.dataset.ready)return;
+          select.innerHTML=NASAQ_PHONE_COUNTRIES.map(c=>'<option value="'+c[3]+'" data-country="'+c[0]+'" '+(c[0]==='YE'?'selected':'')+'>'+c[1]+' '+c[2]+' '+c[3]+'</option>').join('');
+          select.dataset.ready='1';updatePhoneCountryCode();
+        }
+        function updatePhoneCountryCode(){const select=document.getElementById('f-phone-country');if(select)select.dataset.callingCode=select.value;}
+        document.addEventListener('DOMContentLoaded',initNasaqPhonePicker);
         // Nasaq integrated patient continuity, weekly planning and education tools.
         function nasaqPersistClinic(){localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));saveAutomaticBackup();}
         function nasaqAudit(patient,action,detail){if(!patient)return;patient.auditTrail=Array.isArray(patient.auditTrail)?patient.auditTrail:[];patient.auditTrail.push({at:new Date().toISOString(),action:String(action),detail:String(detail||'')});if(patient.auditTrail.length>80)patient.auditTrail=patient.auditTrail.slice(-80);}
