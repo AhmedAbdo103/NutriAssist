@@ -5703,10 +5703,9 @@ function getFoodPatientPortion(food) {
                 return true;
             }
             openConfirmDialog('الخروج من التطبيق','هل أنت متأكد من الخروج من تطبيق نسق؟ ستبقى جلستك وبياناتك محفوظة.',()=>{
-                const appPlugin=window.Capacitor?.Plugins?.App;
+                const appPlugin=window.Capacitor?.Plugins?.NutriAssistFiles;
                 if(appPlugin?.exitApp){appPlugin.exitApp();return;}
-                if(window.navigator?.app?.exitApp){window.navigator.app.exitApp();return;}
-                showToast('لم يتم تسجيل خروجك. يمكنك إغلاق التطبيق من جهازك.','success');
+                showToast('لم يتم إغلاق التطبيق تلقائياً في هذه البيئة. جلستك ما زالت محفوظة.','success');
             });
             return true;
         }
