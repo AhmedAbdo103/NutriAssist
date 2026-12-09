@@ -1548,6 +1548,21 @@ body{letter-spacing:0}
                         </div>
                     </div>
 
+                    <div id="nasaq-calorie-adjustment" class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/50 dark:bg-brand-950/20 p-4 space-y-2">
+                        <div class="font-black text-sm">تعديل الهدف بعد حساب الاحتياج</div>
+                        <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">الاحتياج الأساسي المحسوب هو نقطة البداية. يمكن للأخصائي اختيار تعديل تدريجي عند وجود هدف واضح، ثم متابعة الاستجابة.</p>
+                        <label for="nasaq-energy-adjustment" class="block text-xs font-bold">التعديل الإضافي (اختياري)</label>
+                        <select id="nasaq-energy-adjustment" onchange="applyNasaqEnergyAdjustment()" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
+                          <option value="0">بدون تعديل — الاحتياج الأساسي</option>
+                          <option value="300">+300 سعرة — فائض تدريجي</option>
+                          <option value="500">+500 سعرة — فائض أكبر</option>
+                          <option value="-300">−300 سعرة — عجز تدريجي</option>
+                          <option value="-500">−500 سعرة — عجز أكبر</option>
+                        </select>
+                        <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">لم يتم اختيار تعديل إضافي.</p>
+                        <p class="text-[10px] text-amber-700 dark:text-amber-300">هذه خيارات تعليمية يحددها المختص بعد التقييم، وليست توصية تلقائية. لا تستخدم بهذه الصورة للأطفال أو الحمل أو الحالات المرضية المعقدة أو خطر إعادة التغذية.</p>
+                    </div>
+
                     <div class="flex items-center gap-3">
                         <button type="button" onclick="goToWizardStep(1)" class="px-4 py-3 rounded-2xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-800 text-xs font-bold">السابق</button>
                         <button type="button" onclick="goToWizardStep(3)" class="btn-shimmer flex-1 bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-6 rounded-2xl shadow-lg shadow-brand-600/20 transition flex items-center justify-center gap-2 text-sm">
@@ -4202,6 +4217,8 @@ body{letter-spacing:0}
             animateNumberValue(bmrOutput, consult.bmr, 0, 650);
             if (bmrOutput) bmrOutput.dataset.calculatedValue = String(consult.bmr);
             let tee = isDirectKcal ? consult.bmr : Math.round(consult.bmr * activity);
+            consult.baseTee = tee;
+            consult.calorieAdjustment = 0;
 
             let maternalNote = '';
             if (consult.popGroup === 'maternal') {
@@ -4326,9 +4343,28 @@ body{letter-spacing:0}
             goToWizardStep(2);
         }
 
+        function applyNasaqEnergyAdjustment(){
+            const value=Number(document.getElementById('nasaq-energy-adjustment')?.value||0);
+            if(!Number.isFinite(value)||!Number.isFinite(consult.baseTee)||consult.baseTee<=0)return;
+            const restricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(consult.diseases||[]).length>0;
+            const reason=document.getElementById('nasaq-energy-adjustment-reason');
+            if(restricted&&value!==0){
+              document.getElementById('nasaq-energy-adjustment').value='0';
+              consult.calorieAdjustment=0;consult.calories=Math.round(consult.baseTee);
+              if(reason)reason.textContent='لم يُطبق التعديل؛ الفئة أو الحالة المحددة تحتاج تقديراً علاجياً مستقلاً ومراجعة مختص.';
+            }else{
+              consult.calorieAdjustment=value;consult.calories=Math.max(1,Math.round(consult.baseTee+value));
+              const label=value>0?'فائض طاقة مختار':value<0?'عجز طاقة مختار':'الاحتياج الأساسي دون تعديل';
+              if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم. راقب اتجاه الوزن والمدخول والتحمل ثم أعد التقييم.';
+            }
+            const input=document.getElementById('out-calories-input');if(input)input.value=consult.calories;
+            consult.fiber=Math.round((consult.calories/1000)*14);
+            const fiber=document.getElementById('out-fiber');if(fiber)fiber.textContent=consult.fiber;
+            recomputeMacrosUI();
+        }
         function onCaloriesManualEdit() {
             const v = parseInt(document.getElementById('out-calories-input').value) || 0;
-            if (v > 0) { consult.calories = v; recomputeMacrosUI(); }
+            if (v > 0) { consult.calories = v; consult.calorieAdjustment=null; recomputeMacrosUI(); }
         }
 
         function syncMacrosFromSlider(changedId) {
