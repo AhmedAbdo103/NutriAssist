@@ -612,6 +612,8 @@ body{letter-spacing:0}
 .dark #main-app-shell>header{background:rgba(17,31,28,.96)!important;border-color:#263a34!important}
 .dark #main-app-shell>header h1,.dark #main-app-shell>header .text-slate-900{color:#e7f1ec!important}
 .dark .app-screen .bg-white,.dark .app-screen [class*="bg-white/"]{background:#182824!important}
+.dark .app-screen [class*="dark:bg-darkbg-"]{background:#182824!important}
+.dark .app-screen [class*="dark:bg-slate-"]{background:#20332e!important}
 .dark .app-screen .bg-slate-50,.dark .app-screen [class*="bg-slate-50/"]{background:#20332e!important}
 .dark .app-screen .border-slate-200,.dark .app-screen [class*="border-slate-200/"]{border-color:#30463f!important}
 .dark .app-screen .text-slate-900,.dark .app-screen .text-slate-700{color:#e5eee9!important}
@@ -1467,6 +1469,7 @@ body{letter-spacing:0}
                                 <div class="flex justify-between text-xs font-extrabold">
                                     <span>بروتين <small class="font-bold text-slate-500">4 سعرات/جم</small></span>
                                     <span id="p-per-kg" class="text-[10px] text-slate-500">0.0 جم/كجم</span>
+                                    <span class="block text-[9px] text-slate-500 dark:text-slate-400 mt-1">المرجع العام للبالغين: 0.8 جم/كجم؛ ويُعدّل حسب التشخيص والحالة.</span>
                                 </div>
                                 <input type="range" id="range-p" min="8" max="55" value="20" oninput="syncMacrosFromSlider('range-p')" class="w-full h-1.5 rounded-lg cursor-pointer">
                                 <div class="flex justify-between text-xs font-black">
