@@ -1211,11 +1211,14 @@ body{letter-spacing:0}
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">اسم المريض *</label>
                             <input type="text" id="f-name" placeholder="أدخل اسم المريض..." class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                             <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mt-3 mb-1">رقم هاتف المريض (اختياري)</label>
-                            <div class="grid grid-cols-[minmax(130px,44%)_1fr] gap-2" dir="ltr">
-                              <select id="f-phone-country" aria-label="رمز الدولة" class="min-w-0 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" onchange="updatePhoneCountryCode()"></select>
-                              <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
+                            <div class="space-y-2">
+                              <input id="f-phone-country-search" type="search" placeholder="ابحث عن الدولة أو رمز الاتصال..." aria-label="البحث عن الدولة" oninput="filterPhoneCountries()" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                              <div class="grid grid-cols-[minmax(130px,44%)_1fr] gap-2" dir="ltr">
+                                <select id="f-phone-country" aria-label="رمز الدولة" class="min-w-0 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" onchange="updatePhoneCountryCode()"></select>
+                                <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
+                              </div>
                             </div>
-                            <p class="text-[10px] text-slate-500 mt-1">اختر الدولة أو ابحث عنها من قائمة رموز الاتصال.</p>
+                            <p class="text-[10px] text-slate-500 mt-1">رموز اتصال دولية مع الأعلام؛ اليمن محددة تلقائياً.</p>
                         </div>
 
                         <div>
@@ -5743,6 +5746,15 @@ function getFoodPatientPortion(food) {
           select.dataset.ready='1';updatePhoneCountryCode();
         }
         function updatePhoneCountryCode(){const select=document.getElementById('f-phone-country');if(select)select.dataset.callingCode=select.value;}
+        function filterPhoneCountries(){
+          const query=String(document.getElementById('f-phone-country-search')?.value||'').trim().toLocaleLowerCase('ar');
+          const select=document.getElementById('f-phone-country');if(!select)return;
+          const selected=select.value;
+          const matches=NASAQ_PHONE_COUNTRIES.filter(c=>!query||c[2].toLocaleLowerCase('ar').includes(query)||c[3].includes(query)||c[0].toLowerCase().includes(query));
+          select.innerHTML=matches.map(c=>'<option value="'+c[3]+'" '+(c[3]===selected?'selected':'')+'>'+c[1]+' '+c[2]+' '+c[3]+'</option>').join('');
+          if(!matches.some(c=>c[3]===selected)&&matches.length)select.value=matches[0][3];
+          updatePhoneCountryCode();
+        }
         document.addEventListener('DOMContentLoaded',initNasaqPhonePicker);
         // Nasaq integrated patient continuity, weekly planning and education tools.
         function nasaqPersistClinic(){localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));saveAutomaticBackup();}
