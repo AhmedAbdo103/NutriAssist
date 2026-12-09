@@ -144,8 +144,14 @@
         .screen-enter{animation:naScreenIn .42s cubic-bezier(.2,.8,.2,1) both}
         @keyframes naScreenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-        /* متغيرات الألوان للثيمات الأربعة */
-        :root, [data-accent="emerald"] {
+        /* ألوان الواجهة: دم الغزال هو لون التهيئة المؤقت فقط إلى أن يختار المستخدم. */
+        :root, [data-accent="ghazal"] {
+            --brand-50: 255 241 242; --brand-100: 255 228 230; --brand-200: 254 205 211;
+            --brand-300: 253 164 175; --brand-400: 251 113 133; --brand-500: 190 24 61;
+            --brand-600: 159 18 57; --brand-700: 136 19 55; --brand-800: 136 19 55;
+            --brand-900: 76 5 25; --brand-950: 45 4 17;
+        }
+        [data-accent="emerald"] {
             --brand-50: 236 253 245; --brand-100: 209 250 229; --brand-200: 167 243 208;
             --brand-300: 110 231 183; --brand-400: 52 211 153; --brand-500: 16 185 129;
             --brand-600: 5 150 105; --brand-700: 4 120 87; --brand-800: 6 95 70;
@@ -815,7 +821,11 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
                 <!-- 5. اللون المفضل -->
                 <div class="stagger-6">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">لون الواجهة</label>
-                    <div class="grid grid-cols-4 gap-2">
+                    <div class="grid grid-cols-5 gap-2">
+                        <button type="button" onclick="selectAccentColor('emerald')" data-accent-btn="emerald" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
+                            <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
+                            <span class="text-[10px] font-extrabold">الزمردي</span>
+                        </button>
                         <button type="button" onclick="selectAccentColor('blue')" data-accent-btn="blue" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#3b82f6]"></span>
                             <span class="text-[10px] font-extrabold">الأزرق</span>
@@ -2823,6 +2833,7 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
         let obGender = '';
         let modalGender = 'female';
         let currentAccent = 'ghazal';
+        let obAccentChosen = false;
         let clinicDB = { patients: [] };
         let foodsDB = [];
         let activeMealSlot = 'breakfast';
@@ -3103,8 +3114,15 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
 
             let savedAccent = null;
             try { savedAccent = localStorage.getItem(ACCENT_KEY); } catch (_) {}
-            // Use Ghazal red as the actual default; migrate the old green default.
-            selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'ghazal' : savedAccent);
+            const allowedAccents = ['emerald','blue','teal','indigo','ghazal'];
+            if (allowedAccents.includes(savedAccent)) {
+                selectAccentColor(savedAccent);
+            } else {
+                // Temporary visual fallback only; do not save a choice before the user makes it.
+                currentAccent = 'ghazal';
+                document.documentElement.setAttribute('data-accent', 'ghazal');
+                obAccentChosen = false;
+            }
 
             initDobDropdowns('ob');
             initDobDropdowns('set');
@@ -3182,10 +3200,21 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
 
             hideAuthError('ob-auth-error');
             setDobValues('ob', userProfile?.dob || '');
+            let savedAccent = userProfile?.accent || null;
+            try { savedAccent = savedAccent || localStorage.getItem(ACCENT_KEY); } catch (_) {}
+            if (['emerald','blue','teal','indigo','ghazal'].includes(savedAccent)) {
+                selectAccentColor(savedAccent);
+            } else {
+                obAccentChosen = false;
+                currentAccent = 'ghazal';
+                document.documentElement.setAttribute('data-accent', 'ghazal');
+                document.querySelectorAll('.accent-choice-btn').forEach(btn => {
+                    btn.className = 'accent-choice-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 flex flex-col items-center gap-1 transition';
+                });
+            }
             if (!userProfile) {
                 obGender = '';
                 document.getElementById('ob-name').value = '';
-
                 setDobValues('ob', '');
             }
             if (window.lucide) lucide.createIcons();
@@ -3209,9 +3238,10 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
         }
 
         function selectAccentColor(accentKey) {
-            const allowedAccents=['blue','teal','indigo','ghazal'];
+            const allowedAccents=['emerald','blue','teal','indigo','ghazal'];
             if(!allowedAccents.includes(accentKey))accentKey='ghazal';
             currentAccent = accentKey;
+            obAccentChosen = true;
             document.documentElement.setAttribute('data-accent', accentKey);
             try {
                 localStorage.setItem(ACCENT_KEY, accentKey);
@@ -3254,6 +3284,7 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
             if (!obGender) { showToast('أدخل الجنس', 'success'); return; }
             const dob = getDobFromPrefix('ob');
             if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
+            if (!userProfile && !obAccentChosen) { showToast('اختر لون الواجهة الذي يناسبك'); return; }
             if (userProfile && userProfile.name) { if(isVerifiedDeveloperAccount())localStorage.setItem(WORKSPACE_MODE_KEY,onboardingDeveloperMode); enterMainApp(); return; }
             userProfile = { name, gender: obGender, dob, accent: currentAccent };
             if(isVerifiedDeveloperAccount())localStorage.setItem(WORKSPACE_MODE_KEY,onboardingDeveloperMode);
@@ -3272,7 +3303,7 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             let preferredAccent='ghazal';
             try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'ghazal'; } catch (_) {}
-            if(!['blue','teal','indigo','ghazal'].includes(preferredAccent))preferredAccent='ghazal';
+            if(!['emerald','blue','teal','indigo','ghazal'].includes(preferredAccent))preferredAccent='ghazal';
             selectAccentColor(preferredAccent);
             renderSmartGreeting();
             selectPopulationGroup('adult');
