@@ -573,6 +573,59 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
 @media(max-width:767px){#main-app-shell>header{border-radius:0 0 16px 16px}#main-app-shell main{padding-inline:12px!important;padding-top:12px!important}.mobile-nav-btn span{font-size:9px!important;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){#main-app-shell *{animation:none!important;transition:none!important}}
 </style>
+
+<style id="nasaq-clinical-identity-v3">
+:root{
+ --brand-50: 237 248 246; --brand-100: 211 237 231; --brand-200: 171 220 209;
+ --brand-300: 123 196 180; --brand-400: 70 164 145; --brand-500: 28 125 108;
+ --brand-600: 20 101 87; --brand-700: 17 81 71; --brand-800: 16 65 58;
+ --brand-900: 15 52 47; --brand-950: 9 34 31;
+}
+[data-accent="teal"]{
+ --brand-50: 237 248 246; --brand-100: 211 237 231; --brand-200: 171 220 209;
+ --brand-300: 123 196 180; --brand-400: 70 164 145; --brand-500: 28 125 108;
+ --brand-600: 20 101 87; --brand-700: 17 81 71; --brand-800: 16 65 58;
+ --brand-900: 15 52 47; --brand-950: 9 34 31;
+}
+html,body{background:#f4f3ed!important;color:#202c2a}
+body{letter-spacing:0}
+#main-app-shell{background:#f4f3ed!important}
+#main-app-shell>header{background:rgba(250,250,246,.96)!important;border-bottom:1px solid #e5e3da!important;box-shadow:0 5px 24px rgba(25,45,39,.045)!important;backdrop-filter:blur(14px)}
+#main-app-shell>header h1,#main-app-shell>header .text-slate-900{color:#173d36!important}
+#main-app-shell main{background:transparent!important}
+.app-screen .bg-white,.app-screen [class*="bg-white/"]{background:#fffefa!important}
+.app-screen .border-slate-200,.app-screen [class*="border-slate-200/"]{border-color:#e7e5dc!important}
+.app-screen .rounded-3xl{border-radius:20px!important}
+.app-screen .rounded-2xl{border-radius:15px!important}
+.app-screen .shadow-lg,.app-screen .shadow-xl{box-shadow:0 8px 26px rgba(30,53,46,.055)!important}
+.app-screen .bg-slate-50,.app-screen [class*="bg-slate-50/"]{background:#f5f5ef!important}
+.app-screen .text-slate-900{color:#202e2a!important}
+.app-screen .text-slate-700{color:#45544e!important}
+.app-screen input[type="range"]{accent-color:#1c7d6c!important}
+.app-screen button{letter-spacing:0}
+.app-screen .bg-gradient-to-r,.app-screen .bg-gradient-to-br{background-image:none!important}
+.app-screen .from-brand-700,.app-screen .from-brand-800{background-color:#145d51!important}
+.app-screen .to-brand-900{background-color:#10483f!important}
+.mobile-nav-btn{border-radius:14px!important}
+.mobile-nav-btn.bg-brand-500\/10{background:#e3f1ed!important;color:#155d51!important}
+.dark, .dark body, .dark #main-app-shell{background:#101b19!important;color:#e8efeb}
+.dark #main-app-shell>header{background:rgba(17,31,28,.96)!important;border-color:#263a34!important}
+.dark #main-app-shell>header h1,.dark #main-app-shell>header .text-slate-900{color:#e7f1ec!important}
+.dark .app-screen .bg-white,.dark .app-screen [class*="bg-white/"]{background:#182824!important}
+.dark .app-screen .bg-slate-50,.dark .app-screen [class*="bg-slate-50/"]{background:#20332e!important}
+.dark .app-screen .border-slate-200,.dark .app-screen [class*="border-slate-200/"]{border-color:#30463f!important}
+.dark .app-screen .text-slate-900,.dark .app-screen .text-slate-700{color:#e5eee9!important}
+.dark .app-screen .text-slate-500{color:#a8bbb2!important}
+.dark .mobile-nav-btn.bg-brand-500\/10{background:#1c3b33!important;color:#9bd3c2!important}
+@media(max-width:520px){
+ #main-app-shell>header{min-height:64px!important;padding:9px 12px!important}
+ #main-app-shell main{padding-inline:12px!important}
+ .app-screen .rounded-3xl{border-radius:18px!important}
+ .app-screen .p-5{padding:14px!important}
+}
+@media(prefers-reduced-motion:reduce){#nasaq-clinical-identity-v3~*{animation:none!important;transition:none!important}}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -1396,7 +1449,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                     <!-- توزيع الماكروز -->
                     <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
-                            <h3 class="text-sm font-black text-slate-900 dark:text-white">توزيع المغذيات الكبرى والألياف</h3>
+                            <div><h3 class="text-sm font-black text-slate-900 dark:text-white">توزيع المغذيات الكبرى والألياف</h3><p class="text-[10px] text-slate-500 dark:text-slate-400 mt-1">النمط المرجعي الأولي: بروتين 20% · كربوهيدرات 50% · دهون 30%، ويُعدّل حسب الحالة والاحتياج الفعلي.</p></div>
                             <div class="flex items-center gap-2">
                                 <span class="text-xs font-bold px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-700 dark:text-emerald-300">الألياف: <strong id="out-fiber">28</strong> جم</span>
                                 <span id="macro-sum-badge" class="text-xs font-extrabold px-2.5 py-1 rounded-lg bg-brand-500/10 text-brand-600 dark:text-brand-400">100%</span>
@@ -1404,8 +1457,8 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                         </div>
 
                         <div class="w-full h-2.5 rounded-full overflow-hidden flex bg-slate-100 dark:bg-darkbg-800">
-                            <div id="vbar-p" class="bg-brand-500 transition-all duration-500" style="width:25%"></div>
-                            <div id="vbar-c" class="bg-sky-500 transition-all duration-500" style="width:45%"></div>
+                            <div id="vbar-p" class="bg-brand-500 transition-all duration-500" style="width:20%"></div>
+                            <div id="vbar-c" class="bg-sky-500 transition-all duration-500" style="width:50%"></div>
                             <div id="vbar-f" class="bg-amber-500 transition-all duration-500" style="width:30%"></div>
                         </div>
 
@@ -1415,10 +1468,10 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                                     <span>بروتين <small class="font-bold text-slate-500">4 سعرات/جم</small></span>
                                     <span id="p-per-kg" class="text-[10px] text-slate-500">0.0 جم/كجم</span>
                                 </div>
-                                <input type="range" id="range-p" min="8" max="55" value="25" oninput="syncMacrosFromSlider('range-p')" class="w-full h-1.5 rounded-lg cursor-pointer">
+                                <input type="range" id="range-p" min="8" max="55" value="20" oninput="syncMacrosFromSlider('range-p')" class="w-full h-1.5 rounded-lg cursor-pointer">
                                 <div class="flex justify-between text-xs font-black">
-                                    <span><span id="val-p-pct">25</span>%</span>
-                                    <span class="text-brand-600"><span id="val-p-g">100</span> جم</span>
+                                    <span><span id="val-p-pct">20</span>%</span>
+                                    <span class="text-brand-600"><span id="val-p-g">90</span> جم</span>
                                 </div>
                             </div>
 
@@ -1427,10 +1480,10 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
                                     <span>كربوهيدرات <small class="font-bold text-slate-500">4 سعرات/جم</small></span>
                                     <span id="c-per-kg" class="text-[10px] text-slate-500">0.0 جم/كجم</span>
                                 </div>
-                                <input type="range" id="range-c" min="10" max="70" value="45" oninput="syncMacrosFromSlider('range-c')" class="w-full h-1.5 rounded-lg cursor-pointer">
+                                <input type="range" id="range-c" min="10" max="70" value="50" oninput="syncMacrosFromSlider('range-c')" class="w-full h-1.5 rounded-lg cursor-pointer">
                                 <div class="flex justify-between text-xs font-black">
-                                    <span><span id="val-c-pct">45</span>%</span>
-                                    <span class="text-sky-600"><span id="val-c-g">180</span> جم</span>
+                                    <span><span id="val-c-pct">50</span>%</span>
+                                    <span class="text-sky-600"><span id="val-c-g">225</span> جم</span>
                                 </div>
                             </div>
 
@@ -2650,7 +2703,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
 
         let obGender = '';
         let modalGender = 'female';
-        let currentAccent = 'emerald';
+        let currentAccent = 'teal';
         let clinicDB = { patients: [] };
         let foodsDB = [];
         let activeMealSlot = 'breakfast';
@@ -2663,7 +2716,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
             activity: 1.375, equation: 'mifflin', diseases: [], customDiseases: [],
             bmi: 0, bmiLabel: '', ibw: 0, abw: 0, bmr: 0,
             fluidsLiters: 2.5, calories: 1800, fiber: 28,
-            macros: { pPct: 25, cPct: 45, fPct: 30, pG: 112, cG: 202, fG: 60 },
+            macros: { pPct: 20, cPct: 50, fPct: 30, pG: 90, cG: 225, fG: 60 },
             meals: { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] },
             mealSlotEnabled: { breakfast:true, snack1:true, lunch:true, snack2:true, dinner:true, snack3:true }
         };
@@ -2929,8 +2982,9 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
             if (savedTheme === 'dark') document.documentElement.classList.add('dark');
             updateThemeIcons();
 
-            const savedAccent = localStorage.getItem(ACCENT_KEY) || 'emerald';
-            selectAccentColor(savedAccent);
+            const savedAccent = localStorage.getItem(ACCENT_KEY);
+            // Migrate the former default green palette to the new Nasaq clinical teal identity.
+            selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'teal' : savedAccent);
 
             initDobDropdowns('ob');
             initDobDropdowns('set');
