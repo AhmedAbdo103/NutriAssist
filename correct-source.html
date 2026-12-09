@@ -1836,6 +1836,28 @@ body{letter-spacing:0!important}
                                 <span>فقر الدم (أنيميا)</span>
                             </label>
                         </div>
+                        <div id="renal-manual-inputs" class="hidden col-span-2 rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50/70 dark:bg-cyan-950/20 p-3 space-y-3">
+                            <div class="flex items-center gap-2 text-cyan-900 dark:text-cyan-200"><i data-lucide="activity" class="w-4 h-4"></i><strong class="text-xs">تفاصيل التغذية العلاجية للكلى — حسب مرحلة المرض والعلاج</strong></div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div><label class="text-[11px] font-bold">حالة الكلى</label><select id="renal-mode" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="aki">إصابة كلوية حادة AKI</option><option value="ckd" selected>مرض كلوي مزمن قبل الغسيل</option><option value="hemo">غسيل دموي</option><option value="peritoneal">غسيل بريتوني</option><option value="transplant">بعد زراعة الكلى</option></select></div>
+                                <div><label class="text-[11px] font-bold">مرحلة CKD</label><select id="renal-stage" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="3">المرحلة 3</option><option value="4">المرحلة 4</option><option value="5">المرحلة 5</option></select></div>
+                                <div><label class="text-[11px] font-bold">إدرار البول خلال 24 ساعة (مل)</label><input id="renal-urine" type="number" min="0" step="1" placeholder="مثال: 800" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                                <div><label class="text-[11px] font-bold">فوسفور الدم (mg/dL)</label><input id="renal-phos" type="number" min="0" step="0.1" placeholder="اختياري" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                                <div class="col-span-2"><label class="text-[11px] font-bold">PTH سليم (pg/mL)</label><input id="renal-pth" type="number" min="0" step="1" placeholder="اختياري" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                            </div>
+                            <p class="text-[10px] leading-5 text-cyan-900 dark:text-cyan-200">أدخل البيانات المتاحة فقط. إذا لم تتوفر نتائج التحاليل أو الإدرار، لن يفترض التطبيق قيماً بديلة.</p>
+                        </div>
+                        <div id="type1-insulin-inputs" class="hidden col-span-2 rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-3 space-y-3">
+                            <div class="flex items-center gap-2 text-sky-900 dark:text-sky-200"><i data-lucide="syringe" class="w-4 h-4"></i><strong class="text-xs">حساب تعليمي لجرعة الوجبة — أدخل النسب الموصوفة للمريض فقط</strong></div>
+                            <div class="grid grid-cols-2 gap-2">
+                                <div><label class="text-[11px] font-bold">كربوهيدرات الوجبة (جم)</label><input id="insulin-carbs" type="number" min="0" step="1" placeholder="45" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                                <div><label class="text-[11px] font-bold">نسبة الإنسولين للكربوهيدرات ICR (جم/وحدة)</label><input id="insulin-icr" type="number" min="0.1" step="0.1" placeholder="15" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                                <div><label class="text-[11px] font-bold">سكر الدم الحالي (mg/dL)</label><input id="insulin-current" type="number" min="0" step="1" placeholder="190" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                                <div><label class="text-[11px] font-bold">السكر المستهدف (mg/dL)</label><input id="insulin-target" type="number" min="1" step="1" placeholder="120" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                                <div class="col-span-2"><label class="text-[11px] font-bold">معامل التصحيح (mg/dL لكل وحدة)</label><input id="insulin-correction" type="number" min="0.1" step="0.1" placeholder="35" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"></div>
+                            </div>
+                            <p class="text-[10px] leading-5 text-sky-900 dark:text-sky-200">النسب ومعامل التصحيح والهدف يجب أن تكون موصوفة لهذا المريض من فريقه العلاجي. لا يصف التطبيق جرعة ولا يعوض تعليمات الطبيب؛ انتبه لهبوط السكر والإنسولين الفعال المتبقي.</p>
+                        </div>
                         <div class="mt-3 rounded-xl border border-dashed border-brand-300 dark:border-brand-800 p-3 space-y-2">
                             <label for="f-custom-disease" class="text-xs font-bold">مرض آخر غير موجود بالقائمة</label>
                             <div class="flex gap-2"><input id="f-custom-disease" type="text" maxlength="100" placeholder="اكتب اسم المرض أو الحالة" class="min-w-0 flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><button type="button" onclick="addCustomDisease()" class="px-4 rounded-xl bg-brand-600 text-white text-xs font-black">إضافة</button></div>
@@ -1853,6 +1875,16 @@ body{letter-spacing:0!important}
                 <!-- الخطوة 2 -->
                 <div id="wizard-step-2" class="wizard-pane hidden space-y-4 screen-enter">
                     <div id="combined-alerts-box" class="space-y-2"></div>
+                    <section id="renal-reference-results" class="hidden rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50/70 dark:bg-cyan-950/20 p-4 space-y-2" aria-live="polite">
+                        <div class="flex items-center gap-2 font-black text-sm text-cyan-950 dark:text-cyan-100"><i data-lucide="activity" class="w-4 h-4"></i>نتائج التغذية العلاجية للكلى — CLINICAL DIET MANUAL / Section N</div>
+                        <div id="renal-reference-output" class="text-xs leading-6 text-cyan-950 dark:text-cyan-100"></div>
+                        <p class="text-[10px] leading-5 text-cyan-900/80 dark:text-cyan-200/80">قيم مرجعية من الدليل وليست وصفة تلقائية. تُفرد حسب التحاليل والحالة السريرية والوزن المرجعي وخطة اختصاصي الكلى.</p>
+                    </section>
+                    <section id="insulin-reference-results" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-2" aria-live="polite">
+                        <div class="flex items-center gap-2 font-black text-sm text-sky-950 dark:text-sky-100"><i data-lucide="syringe" class="w-4 h-4"></i>حساب ICR ومعامل التصحيح — CLINICAL DIET MANUAL / Section D</div>
+                        <div id="insulin-reference-output" class="text-xs leading-6 text-sky-950 dark:text-sky-100"></div>
+                        <p class="text-[10px] leading-5 text-sky-900/80 dark:text-sky-200/80">حساب تعليمي وفق النسب التي أدخلها المختص للمريض فقط، وليس توصية بجرعة إنسولين. لا تستخدمه عند نقص البيانات أو انخفاض السكر.</p>
+                    </section>
 
                     <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
                         <div class="card-3d bg-white dark:bg-darkbg-900 p-4 rounded-3xl border border-slate-200/80 dark:border-slate-800 flex items-center gap-3">
@@ -4772,6 +4804,57 @@ body{letter-spacing:0!important}
             label.className = checkbox.checked
                 ? 'disease-check cursor-pointer p-2.5 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-800 dark:text-brand-200 flex items-center gap-2 text-xs font-extrabold transition'
                 : 'disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition';
+            const selected = [...document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')].map(x=>x.value);
+            document.getElementById('renal-manual-inputs')?.classList.toggle('hidden',!selected.includes('ckd'));
+            document.getElementById('type1-insulin-inputs')?.classList.toggle('hidden',!selected.includes('type1_diabetes'));
+        }
+
+        function updateClinicalReferenceResults(){
+            const selected=[...document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')].map(x=>x.value);
+            const renalBox=document.getElementById('renal-reference-results');
+            const renalOut=document.getElementById('renal-reference-output');
+            if(renalBox&&renalOut){
+                renalBox.classList.toggle('hidden',!selected.includes('ckd'));
+                if(selected.includes('ckd')){
+                    const mode=document.getElementById('renal-mode')?.value||'ckd';
+                    const stage=Number(document.getElementById('renal-stage')?.value||3);
+                    const w=Number(document.getElementById('f-weight')?.value||0);
+                    const urineRaw=document.getElementById('renal-urine')?.value;
+                    const urine=urineRaw===''?null:Number(urineRaw);
+                    const phosRaw=document.getElementById('renal-phos')?.value;
+                    const phos=phosRaw===''?null:Number(phosRaw);
+                    const pthRaw=document.getElementById('renal-pth')?.value;
+                    const pth=pthRaw===''?null:Number(pthRaw);
+                    let energy='يُحدد فردياً';
+                    let protein='يُحدد فردياً';
+                    if(mode==='aki'){energy='25–35 kcal/kg/day = '+(w>0?Math.round(w*25)+'–'+Math.round(w*35)+' سعرة/يوم':'أدخل الوزن');protein='1.5–1.8 g/kg/day = '+(w>0?(w*1.5).toFixed(1)+'–'+(w*1.8).toFixed(1)+' جم/يوم':'أدخل الوزن');}
+                    else if(mode==='ckd'){protein='0.6–0.8 g/kg/day = '+(w>0?(w*.6).toFixed(1)+'–'+(w*.8).toFixed(1)+' جم/يوم':'أدخل الوزن');}
+                    else if(mode==='hemo'||mode==='peritoneal'){energy='30–40 kcal/kg/day = '+(w>0?Math.round(w*30)+'–'+Math.round(w*40)+' سعرة/يوم':'أدخل الوزن');protein='1.2–1.5 g/kg/day = '+(w>0?(w*1.2).toFixed(1)+'–'+(w*1.5).toFixed(1)+' جم/يوم':'أدخل الوزن');}
+                    let fluid='لم يُحسب لعدم إدخال إدرار البول خلال 24 ساعة.';
+                    if(urine!==null&&Number.isFinite(urine)&&urine>=0)fluid=urine<75?'الدليل يذكر 1000 مل/يوم عند انعدام البول (<75 مل/يوم).':'إدرار البول + 500–750 مل = '+(urine+500)+'–'+(urine+750)+' مل/يوم.';
+                    let phosNote='لا توجد قيمة فوسفور/PTH مدخلة؛ لا يمكن تحديد الحاجة لتقييد الفوسفور.';
+                    if(phos!==null||pth!==null){
+                        const threshold=stage===3||stage===4?4.6:5.5;
+                        const pthThreshold=stage===3?70:stage===4?110:300;
+                        const highPhos=phos!==null&&phos>threshold;
+                        const highPth=pth!==null&&pth>pthThreshold;
+                        phosNote=(highPhos||highPth?'قد تنطبق إشارة الدليل لتقييد الفوسفور؛ ':'لا تتحقق عتبة الدليل المدخلة لتقييد الفوسفور؛ ')+'عتبة الفوسفور للمرحلة '+stage+': >'+threshold+' mg/dL، وعتبة PTH: >'+pthThreshold+' pg/mL. '+((highPhos||highPth)?'الدليل يذكر نمطاً يقارب 1000 mg فوسفور/يوم عند ارتفاع الفوسفور أو PTH، مع تقييم رابطات الفوسفات.':'تُتابع التحاليل ولا يُفرض تقييد تلقائي.');
+                    }
+                    renalOut.innerHTML='<div><b>حالة الكلى:</b> '+({aki:'إصابة كلوية حادة AKI',ckd:'مرض مزمن قبل الغسيل',hemo:'غسيل دموي',peritoneal:'غسيل بريتوني',transplant:'زراعة كلى'}[mode])+'</div><div><b>الطاقة:</b> '+energy+'</div><div><b>البروتين:</b> '+protein+'</div><div><b>الصوديوم:</b> عادةً نحو 2000 mg/day حسب ضغط الدم والوذمة والصوديوم.</div><div><b>البوتاسيوم:</b> عادةً نحو 2000 mg/day في الدليل، ويُعدّل بناءً على بوتاسيوم الدم.</div><div><b>السوائل:</b> '+fluid+'</div><div><b>الفوسفور:</b> '+phosNote+'</div>'+(mode==='hemo'?'<div><b>الغسيل الدموي:</b> يذكر الدليل تجنب زيادة الوزن بأكثر من 1 كجم خلال 24 ساعة بين الجلسات.</div>':'')+(mode==='transplant'?'<div><b>بعد الزراعة:</b> الدليل لا يقدم في النص المستخرج نطاقاً رقمياً كافياً هنا؛ تُحدد الاحتياجات فردياً.</div>':'');
+                }
+            }
+            const insulinBox=document.getElementById('insulin-reference-results');
+            const insulinOut=document.getElementById('insulin-reference-output');
+            if(insulinBox&&insulinOut){
+                insulinBox.classList.toggle('hidden',!selected.includes('type1_diabetes'));
+                if(selected.includes('type1_diabetes')){
+                    const carbs=Number(document.getElementById('insulin-carbs')?.value||0),icr=Number(document.getElementById('insulin-icr')?.value||0),current=Number(document.getElementById('insulin-current')?.value||0),target=Number(document.getElementById('insulin-target')?.value||0),factor=Number(document.getElementById('insulin-correction')?.value||0);
+                    if(!(carbs>0&&icr>0&&current>0&&target>0&&factor>0))insulinOut.textContent='أدخل كربوهيدرات الوجبة ونسبة ICR وسكر الدم الحالي والمستهدف ومعامل التصحيح الموصوف للمريض لعرض الحساب. لا توجد قيم افتراضية.';
+                    else if(current<target)insulinOut.textContent='سكر الدم الحالي أقل من الهدف؛ لم يُحسب تصحيح إيجابي. قيّم احتمال هبوط السكر واتبع خطة علاج الهبوط المقررة، ولا تستخدم الناتج لتقليل جرعة دون تعليمات الفريق المعالج.';
+                    else{const food=carbs/icr,correction=(current-target)/factor,total=food+correction;insulinOut.innerHTML='<div>جرعة تغطية الكربوهيدرات = '+carbs+' ÷ '+icr+' = <b>'+food.toFixed(2)+' وحدة</b>.</div><div>جرعة التصحيح = ('+current+' − '+target+') ÷ '+factor+' = <b>'+correction.toFixed(2)+' وحدة</b>.</div><div class="font-black">المجموع الحسابي قبل التقريب = '+total.toFixed(2)+' وحدة.</div><div>يُظهر الدليل مثالاً تعليمياً ولا يحدد قاعدة تقريب عامة؛ راجع خطة المريض والإنسولين الفعال المتبقي قبل أي قرار علاجي.</div>';}
+                }
+            }
+            if(window.lucide)lucide.createIcons();
         }
 
         function addCustomDisease() {
@@ -5248,6 +5331,7 @@ body{letter-spacing:0!important}
                 </div>`;
             }).join('');
 
+            updateClinicalReferenceResults();
             if (window.lucide) lucide.createIcons();
             goToWizardStep(2);
         }
