@@ -4108,7 +4108,8 @@ body{letter-spacing:0!important}
         }
 
         function nasaqPickDailyGreeting(key, items) {
-            const day = new Date().toISOString().slice(0,10);
+            const localNow = new Date();
+            const day = [localNow.getFullYear(), String(localNow.getMonth()+1).padStart(2,'0'), String(localNow.getDate()).padStart(2,'0')].join('-');
             const storageKey = 'nasaq_greeting_' + key + '_' + day;
             try {
                 const saved = localStorage.getItem(storageKey);
