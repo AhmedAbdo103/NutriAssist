@@ -205,7 +205,7 @@ assert(source.includes("let currentAccent = 'ghazal'") && source.includes("selec
 assert(source.includes('nasaq-theme-contrast-fix') && source.includes('html:not(.dark) .app-screen'), "Light theme must retain readable contrast");
 assert(source.includes('id="f-gender-hint" role="alert"') && source.includes('alert-circle'), "Missing gender must show a warning rather than a success check");
 assert(!source.includes('f-phone-country-search') && !source.includes('filterPhoneCountries'), "Country picker must not require a separate redundant search field");
-assert(source.includes("const target=event.state?.nasaqScreen") && source.includes("history.back()"), "Back navigation must follow the actual previous screen history");
+assert(source.includes("window.addEventListener('popstate', (event) => {") && source.includes("const target=event.state?.nasaqScreen") && source.includes("switchScreen(target,{fromPopstate:true,skipStack:true})"), "Back navigation must restore the actual previous screen from browser history");
 
 // Regression checks for the latest reported UI issues.
 
