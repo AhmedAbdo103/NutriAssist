@@ -170,6 +170,25 @@ function naSavePlan(){
  $('na-plan-name').value='';$('na-plan-price').value='';naRenderAll();$('status').textContent='تم حفظ الباقة.';
 }
 function naTogglePlan(id){const a=naRead(NA_KEYS.plans);const p=a.find(x=>x.id===id);if(p)p.active=!p.active;naWrite(NA_KEYS.plans,a);naRenderAll()}
+function naEditPlan(id){
+ const a=naRead(NA_KEYS.plans),p=a.find(x=>x.id===id);if(!p)return;
+ const n=prompt('اسم الباقة',p.name);if(n===null)return;
+ const d=prompt('المدة بالأيام (0 لمدى الحياة)',p.days);if(d===null)return;
+ const v=prompt('السعر',p.price);if(v===null)return;
+ const c=prompt('العملة: YER أو SAR أو USD',p.currency);if(c===null)return;
+ const days=Number(d),price=Number(v),currency=c.trim().toUpperCase();
+ if(!n.trim()||!Number.isInteger(days)||days<0||days>36500||!Number.isFinite(price)||price<0||!['YER','SAR','USD'].includes(currency)){alert('البيانات غير صالحة');return}
+ Object.assign(p,{name:n.trim(),days,price,currency});naWrite(NA_KEYS.plans,a);naRenderAll();
+}
+function naEditPromoter(id){
+ const a=naRead(NA_KEYS.promoters),p=a.find(x=>x.id===id);if(!p)return;
+ const n=prompt('اسم المروج',p.name);if(n===null)return;
+ const phone=prompt('رقم التواصل',p.phone||'');if(phone===null)return;
+ const rate=prompt('نسبة العمولة من 0 إلى 100',p.rate);if(rate===null)return;
+ const r=Number(rate);if(!n.trim()||!Number.isFinite(r)||r<0||r>100){alert('البيانات غير صالحة');return}
+ Object.assign(p,{name:n.trim(),phone:phone.trim(),rate:r});naWrite(NA_KEYS.promoters,a);naRenderAll();
+}
+
 function naSavePromoter(){
  const name=$('na-promoter-name').value.trim(),phone=$('na-promoter-phone').value.trim(),rate=Number($('na-promoter-rate').value);
  let ref=$('na-promoter-ref').value.trim().toUpperCase().replace(/[^A-Z0-9_-]/g,'');
@@ -182,8 +201,8 @@ function naSavePromoter(){
 function naTogglePromoter(id){const a=naRead(NA_KEYS.promoters),p=a.find(x=>x.id===id);if(p)p.active=!p.active;naWrite(NA_KEYS.promoters,a);naRenderAll()}
 function naRenderAll(){
  const plans=naRead(NA_KEYS.plans),promoters=naRead(NA_KEYS.promoters),sales=naRead(NA_KEYS.sales);
- $('na-plans-list').innerHTML=plans.map(p=>'<div class="na-record"><strong>'+esc(p.name)+'</strong> · '+(p.days===0?'مدى الحياة':p.days+' يوم')+' · '+naMoney(p.price,p.currency)+'<div class="na-record-actions"><button class="btn secondary" onclick="naTogglePlan(\''+esc(p.id)+'\')">'+(p.active?'إيقاف الباقة':'تفعيل الباقة')+'</button></div></div>').join('')||'<p class="note">لا توجد باقات.</p>';
- $('na-promoters-list').innerHTML=promoters.map(p=>'<div class="na-record"><strong>'+esc(p.name)+'</strong> <small>('+esc(p.id)+')</small><div class="note">رمز الإحالة: <b dir="ltr">'+esc(p.ref)+'</b> · العمولة: '+p.rate+'% · '+esc(p.phone||'بدون رقم')+' · '+(p.active?'نشط':'موقوف')+'</div><div class="na-record-actions"><button class="btn secondary" onclick="naTogglePromoter(\''+esc(p.id)+'\')">'+(p.active?'إيقاف المروج':'إعادة تفعيل')+'</button></div></div>').join('')||'<p class="note">لم تتم إضافة مروجين بعد.</p>';
+ $('na-plans-list').innerHTML=plans.map(p=>'<div class="na-record"><strong>'+esc(p.name)+'</strong> · '+(p.days===0?'مدى الحياة':p.days+' يوم')+' · '+naMoney(p.price,p.currency)+'<div class="na-record-actions"><button class="btn secondary" onclick="naEditPlan(this.dataset.id)" data-id="'+esc(p.id)+'">'+(p.active?'إيقاف الباقة':'تفعيل الباقة')+'</button></div></div>').join('')||'<p class="note">لا توجد باقات.</p>';
+ $('na-promoters-list').innerHTML=promoters.map(p=>'<div class="na-record"><strong>'+esc(p.name)+'</strong> <small>('+esc(p.id)+')</small><div class="note">رمز الإحالة: <b dir="ltr">'+esc(p.ref)+'</b> · العمولة: '+p.rate+'% · '+esc(p.phone||'بدون رقم')+' · '+(p.active?'نشط':'موقوف')+'</div><div class="na-record-actions"><button class="btn secondary" onclick="naEditPromoter(this.dataset.id)" data-id="'+esc(p.id)+'">'+(p.active?'إيقاف المروج':'إعادة تفعيل')+'</button></div></div>').join('')||'<p class="note">لم تتم إضافة مروجين بعد.</p>';
  const activePlans=plans.filter(p=>p.active);$('duration').innerHTML=activePlans.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' — '+(p.days===0?'مدى الحياة':p.days+' يوم')+' — '+naMoney(p.price,p.currency)+'</option>').join('')+'<option value="custom">مدة مخصصة</option>';
  const promoterOptions='<option value="">بدون مروج</option>'+promoters.filter(p=>p.active).map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+esc(p.ref)+' · '+p.rate+'%</option>').join('');
  $('na-sale-promoter').innerHTML=promoterOptions;
