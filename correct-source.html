@@ -103,6 +103,22 @@
             border-color:#cbd5e1!important;
         }
         #profile-settings-modal input::placeholder{color:#94a3b8!important;-webkit-text-fill-color:#94a3b8!important}
+        /* إصلاح شامل للنصوص البيضاء الموروثة داخل نافذة تعديل الحساب في الوضع النهاري */
+        html:not(.dark) #profile-settings-modal .modal-animate :is(
+            .text-white,.text-slate-50,.text-slate-100,.text-slate-200,.text-slate-300,
+            .text-gray-50,.text-gray-100,.text-gray-200,.text-gray-300,
+            .text-zinc-50,.text-zinc-100,.text-neutral-50,.text-neutral-100
+        ){color:#334155!important;-webkit-text-fill-color:#334155!important}
+        html:not(.dark) #profile-settings-modal .modal-animate :is(
+            h1,h2,h3,h4,h5,label,p,span,small,strong,b,em
+        ){ text-shadow:none }
+        html:not(.dark) #profile-settings-modal .modal-animate :is(
+            .text-slate-400,.text-gray-400,.text-zinc-400
+        ){color:#64748b!important;-webkit-text-fill-color:#64748b!important}
+        html:not(.dark) #profile-settings-modal .modal-animate button.text-white,
+        html:not(.dark) #profile-settings-modal .modal-animate button .text-white{
+            color:#334155!important;-webkit-text-fill-color:#334155!important
+        }
         .dark #profile-settings-modal{color:#e2e8f0!important}
         .dark #profile-settings-modal label,.dark #profile-settings-modal h3,
         .dark #profile-settings-modal h4,.dark #profile-settings-modal p{color:#cbd5e1}
