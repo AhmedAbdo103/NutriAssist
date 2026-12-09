@@ -187,3 +187,13 @@ assert(source.includes("function reviewNasaqCurrentPlan(") && source.includes("�
 assert(source.includes('id="nasaq-report-template"') && source.includes("function saveNasaqReportTemplate("), "Selectable report templates must exist");
 assert(source.includes("data-report-template") && source.includes('data-report-template="classic"'), "Report template preference must affect print styling");
 assert(source.includes("renderNasaqPatientContinuity(p)") && source.includes("renderNasaqWeeklyPlan()"), "New tools must be wired into their screens");
+
+// Nasaq UX and student-learning regression coverage.
+
+assert(source.includes('data-accent-btn="ghazal"') && source.includes('[data-accent="ghazal"]'), "Ghazal red accent must be selectable and themed");
+assert(source.includes("const NASAQ_PHONE_COUNTRIES=[") && source.includes("function filterPhoneCountries()") && source.includes("['YE','🇾🇪'"), "Searchable country calling-code picker must default to Yemen");
+assert(source.includes('id="f-gender-hint"') && source.includes("if (!consult.gender)"), "Patient gender must be required with inline validation");
+assert(source.includes("let naScreenStack = []") && source.includes("const previous=naScreenStack.pop()"), "Android back navigation must return to the previous screen");
+assert(source.includes("هل أنت متأكد من الخروج من تطبيق نسق؟") && source.includes("NutriAssistFiles"), "Home back action must confirm exit without logging out");
+assert(source.includes("function applyNasaqEnergyAdjustment()") && source.includes("consult.baseTee+value"), "Manual calorie adjustment must explain and update the target from base energy");
+assert(source.includes("const NASAQ_QUIZ=[") && source.includes("prevNasaqQuiz()") && source.includes("السؤال '+(nasaqQuizIndex+1)+' من '+NASAQ_QUIZ.length"), "Expanded learning quiz must show progress and previous/next navigation");
