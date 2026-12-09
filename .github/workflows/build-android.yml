@@ -408,6 +408,9 @@ jobs:
       - name: Run clinical calculation and offline integrity tests
         run: node scripts/test-clinical-equations.cjs
 
+      - name: Test celebration and notification UI behavior
+        run: node scripts/test-ui-feedback.cjs
+
       - name: Bundle offline UI assets
         run: |
           npm run build:css
