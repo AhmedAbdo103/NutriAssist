@@ -22,12 +22,10 @@ const checks = [
   ['Hijri new year occasion', 'hijri_new_year:'],
   ['occasion entry trigger', 'showOccasionCelebration(currentOccasion)']
 ];
-for (const [label, needle] of checks) {
-  assert(html.includes(needle), 'Missing: ' + label);
-}
+for (const [label, needle] of checks) assert(html.includes(needle), 'Missing: ' + label);
 
-// Compile every inline script to catch syntax errors in the actual source shipped to Android.
-const scripts = [...html.matchAll(/<script\\b[^>]*>([\\s\\S]*?)<\\/script>/gi)]
+// Compile the inline application script shipped to Android.
+const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
   .map(match => match[1]).filter(source => source.trim());
 assert(scripts.length > 0, 'No inline application script found');
 scripts.forEach((source, index) => {
@@ -35,7 +33,7 @@ scripts.forEach((source, index) => {
   catch (error) { throw new Error('Inline script ' + index + ' has syntax error: ' + error.message); }
 });
 
-// Exercise the actual toast function with a minimal DOM-shaped test double.
+// Execute the real toast function against a small DOM test double.
 const start = html.indexOf('function showToast(');
 const end = html.indexOf('function closeOccasionCelebration(', start);
 assert(start >= 0 && end > start, 'Toast function boundaries not found');
@@ -54,17 +52,17 @@ const context = {
   clearTimeout: () => {},
   setTimeout: () => 1
 };
-vm.runInNewContext(toastFunction + '\\nshowToast("تم الحفظ"); showToast("انتبه", "warning"); showToast("تعذر الحفظ", "error");', context);
-assert(classSet.has('is-error'), 'Error toast state was not applied');
-assert(message.textContent === 'تعذر الحفظ', 'Toast message was not updated');
-assert(icon.innerHTML.includes('m7 7'), 'Error toast SVG X was not rendered');
-classSet.clear();
-vm.runInNewContext(toastFunction + '\\nshowToast("تم الحفظ", "success");', context);
+vm.runInNewContext(toastFunction + '\nshowToast("تم الحفظ", "success");', context);
 assert(classSet.has('is-success'), 'Success toast state was not applied');
 assert(icon.innerHTML.includes('m5 12'), 'Success toast SVG check was not rendered');
 classSet.clear();
-vm.runInNewContext(toastFunction + '\\nshowToast("راجع البيانات", "warning");', context);
+vm.runInNewContext(toastFunction + '\nshowToast("راجع البيانات", "warning");', context);
 assert(classSet.has('is-warning'), 'Warning toast state was not applied');
 assert(icon.innerHTML.includes('M12 3.5'), 'Warning toast SVG icon was not rendered');
+classSet.clear();
+vm.runInNewContext(toastFunction + '\nshowToast("تعذر الحفظ", "error");', context);
+assert(classSet.has('is-error'), 'Error toast state was not applied');
+assert(message.textContent === 'تعذر الحفظ', 'Toast message was not updated');
+assert(icon.innerHTML.includes('m7 7'), 'Error toast SVG X was not rendered');
 
 console.log('UI feedback tests passed: ' + checks.length + ' source checks, inline JS syntax, and success/warning/error toast behavior.');
