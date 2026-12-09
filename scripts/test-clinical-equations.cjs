@@ -223,3 +223,7 @@ assert(source.startsWith('<!DOCTYPE html>\n<html lang="ar" dir="rtl" class="ligh
 assert(source.includes("if(!allowedAccents.includes(accentKey))accentKey='emerald'"), "Invalid saved accent values must safely fall back to emerald");
 assert(source.includes("Nasaq accent system") && source.includes("html[data-accent] .app-screen .bg-emerald-600") && source.includes("html[data-accent] .app-screen .text-emerald-600"), "Legacy emerald utility classes must follow the selected accent across app screens");
 assert(!source.includes(":root{\n --brand-50: 237 248 246"), "A later global root palette must not override the user selected accent");
+
+assert(source.includes("accent-color:rgb(var(--brand-600))!important"), "Range controls must use the selected accent");
+assert(!source.includes(".app-screen .from-brand-700,.app-screen .from-brand-800{background-color:#145d51") && !source.includes(".app-screen .to-brand-900{background-color:#10483f"), "Fixed teal backgrounds must not override selected brand gradients");
+assert(!source.includes(".app-screen .bg-gradient-to-r,.app-screen .bg-gradient-to-br{background-image:none!important}"), "Brand gradients must remain visible and respond to the selected palette");
