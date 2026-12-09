@@ -655,12 +655,16 @@ html[data-accent="ghazal"] .app-screen .mobile-nav-btn.bg-brand-500\/10,
 html[data-accent="ghazal"] .app-screen .nav-pill.bg-brand-500\/10{background:rgb(190 24 61 / .12)!important;color:#9f1239!important}
 html.dark[data-accent="ghazal"] .app-screen .mobile-nav-btn.bg-brand-500\/10,
 html.dark[data-accent="ghazal"] .app-screen .nav-pill.bg-brand-500\/10{background:rgb(251 113 133 / .16)!important;color:#fda4af!important}
-html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-100,
-html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-200,
-html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-300{color:#334155!important}
-html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-100,
-html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-200,
-html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-300{color:#374151!important}
+/* Only darken muted utility text when it sits on light cards. Keep pale text on dark hero/gradient panels. */
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-slate-100,
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-slate-200,
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-slate-300{color:#334155!important}
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-gray-100,
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-gray-200,
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-gray-300{color:#374151!important}
+/* Catch low-contrast text in legacy light panels, including buttons, list rows and table cells. */
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d) :is(a,button,li,td,th).text-slate-400,
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d) :is(a,button,li,td,th).text-gray-400{color:#64748b!important}
 html:not(.dark) .app-screen :is(input,select,textarea){color:#1f2937}
 html:not(.dark) .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8}
 html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-500,
@@ -717,6 +721,8 @@ html[data-accent] .app-screen [class~="border-emerald-500/25"]{border-color:rgb(
 html[data-accent] .app-screen [class~="border-emerald-500/30"]{border-color:rgb(var(--brand-500)/.30)!important}
 html.dark[data-accent] .app-screen .text-emerald-300{color:rgb(var(--brand-300))!important}
 html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))!important}
+html:not(.dark) .app-screen :is(a,button,li,td,th).text-slate-300,
+html:not(.dark) .app-screen :is(a,button,li,td,th).text-gray-300{color:#475569!important}
 </style>
 <style id="nasaq-ui-polish-v4">
 #confirm-dialog>div{border-color:rgb(var(--brand-300)/.42)!important;box-shadow:0 24px 70px rgb(var(--brand-900)/.16),0 8px 28px rgba(15,23,42,.12)}
@@ -3070,18 +3076,31 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
         async function pasteActivationCode() {
             const field=document.getElementById('activation-code');
             if(!field)return;
-            try {
-                if(!navigator.clipboard?.readText)throw new Error('clipboard-unavailable');
-                const value=await navigator.clipboard.readText();
-                if(!value.trim()){showToast('الحافظة فارغة؛ انسخ كود التفعيل أولاً','warning');field.focus();return;}
-                field.value=value.trim();
+            const applyValue=value=>{
+                const clean=String(value||'').trim();
+                if(!clean){showToast('الحافظة فارغة؛ انسخ كود التفعيل أولاً','warning');field.focus();return false;}
+                field.value=clean;
                 field.dispatchEvent(new Event('input',{bubbles:true}));
                 field.focus();
+                field.setSelectionRange(clean.length,clean.length);
                 showToast('تم لصق كود التفعيل','success');
-            } catch (_) {
-                field.focus();
-                showToast('اضغط مطولاً داخل الحقل ثم اختر لصق','warning');
-            }
+                return true;
+            };
+            try {
+                const nativeClipboard=window.Capacitor?.Plugins?.Clipboard;
+                if(nativeClipboard?.read){
+                    const result=await nativeClipboard.read();
+                    if(applyValue(result?.value))return;
+                }
+            } catch(error){console.warn('Native clipboard read failed:',error);}
+            try {
+                if(navigator.clipboard?.readText){
+                    const value=await navigator.clipboard.readText();
+                    if(applyValue(value))return;
+                }
+            } catch(error){console.warn('Web clipboard read failed:',error);}
+            field.focus();
+            showToast('تعذر الوصول للحافظة تلقائياً. اضغط مطولاً داخل الحقل واختر لصق.','warning');
         }
         async function showActivationScreen() {
             document.getElementById('activation-screen').classList.remove('hidden');
@@ -5892,11 +5911,11 @@ function getFoodPatientPortion(food) {
                 try{history.replaceState({nasaqScreen:destination,nasaqBackGuard:true},'','#'+destination);}catch(_){}
                 return true;
             }
-            openConfirmDialog('الخروج من التطبيق','هل أنت متأكد من الخروج من تطبيق نسق؟ ستبقى جلستك وبياناتك محفوظة.',()=>{
+            openConfirmDialog('تأكيد الخروج','هل أنت متأكد من الخروج من تطبيق نسق؟ ستبقى جلستك وبياناتك محفوظة.',()=>{
                 const appPlugin=window.Capacitor?.Plugins?.NutriAssistFiles;
                 if(appPlugin?.exitApp){appPlugin.exitApp();return;}
                 showToast('لم يتم إغلاق التطبيق تلقائياً في هذه البيئة. جلستك ما زالت محفوظة.','success');
-            });
+            },'نعم، الخروج');
             return true;
         }
 
