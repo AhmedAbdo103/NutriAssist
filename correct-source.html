@@ -634,6 +634,31 @@ body{letter-spacing:0}
 @media(prefers-reduced-motion:reduce){#nasaq-clinical-identity-v3~*{animation:none!important;transition:none!important}}
 </style>
 
+<style id="nasaq-theme-contrast-fix">
+:root[data-accent="ghazal"]{
+ --brand-50:255 241 242;--brand-100:255 228 230;--brand-200:254 205 211;
+ --brand-300:253 164 175;--brand-400:251 113 133;--brand-500:190 24 61;
+ --brand-600:159 18 57;--brand-700:136 19 55;--brand-800:112 16 49;
+ --brand-900:76 5 25;--brand-950:45 4 17;
+}
+html[data-accent="ghazal"] .app-screen .mobile-nav-btn.bg-brand-500\/10,
+html[data-accent="ghazal"] .app-screen .nav-pill.bg-brand-500\/10{background:rgb(190 24 61 / .12)!important;color:#9f1239!important}
+html.dark[data-accent="ghazal"] .app-screen .mobile-nav-btn.bg-brand-500\/10,
+html.dark[data-accent="ghazal"] .app-screen .nav-pill.bg-brand-500\/10{background:rgb(251 113 133 / .16)!important;color:#fda4af!important}
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-100,
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-200,
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-300{color:#334155!important}
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-100,
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-200,
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-300{color:#374151!important}
+html:not(.dark) .app-screen :is(input,select,textarea){color:#1f2937}
+html:not(.dark) .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8}
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-500,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-600,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-700{color:#cbd5e1!important}
+html.dark .app-screen :is(input,select,textarea){color:#f1f5f9}
+html.dark .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -741,7 +766,7 @@ body{letter-spacing:0}
                 <!-- 5. اللون المفضل -->
                 <div class="stagger-6">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">لون الواجهة</label>
-                    <div class="grid grid-cols-4 gap-2">
+                    <div class="grid grid-cols-5 gap-2">
                         <button type="button" onclick="selectAccentColor('emerald')" data-accent-btn="emerald" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
                             <span class="text-[10px] font-extrabold">الزمردي</span>
@@ -1212,13 +1237,12 @@ body{letter-spacing:0}
                             <input type="text" id="f-name" placeholder="أدخل اسم المريض..." class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                             <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mt-3 mb-1">رقم هاتف المريض (اختياري)</label>
                             <div class="space-y-2">
-                              <input id="f-phone-country-search" type="search" placeholder="ابحث عن الدولة أو رمز الاتصال..." aria-label="البحث عن الدولة" oninput="filterPhoneCountries()" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                               <div class="grid grid-cols-[minmax(130px,44%)_1fr] gap-2" dir="ltr">
                                 <select id="f-phone-country" aria-label="رمز الدولة" class="min-w-0 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" onchange="updatePhoneCountryCode()"></select>
                                 <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
                               </div>
                             </div>
-                            <p class="text-[10px] text-slate-500 mt-1">رموز اتصال دولية مع الأعلام؛ اليمن محددة تلقائياً.</p>
+                            <p class="text-[10px] text-slate-500 mt-1">اختر الدولة من القائمة؛ يمكنك البحث بكتابة أول حروف اسمها داخل القائمة. اليمن محددة تلقائياً.</p>
                         </div>
 
                         <div>
@@ -1227,7 +1251,7 @@ body{letter-spacing:0}
                                 <button type="button" onclick="selectConsultGender('female')" id="f-gender-female" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">أنثى</button>
                                 <button type="button" onclick="selectConsultGender('male')" id="f-gender-male" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">ذكر</button>
                             </div>
-                            <p id="f-gender-hint" class="hidden mt-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-300"><i data-lucide="check-circle-2" class="inline w-4 h-4 ml-1"></i>أدخل الجنس</p>
+                            <p id="f-gender-hint" role="alert" class="hidden mt-2 text-[11px] font-bold text-rose-700 dark:text-rose-300"><i data-lucide="alert-circle" class="inline w-4 h-4 ml-1"></i>يرجى تحديد الجنس للمتابعة</p>
                         </div>
 
                         <div>
@@ -2059,7 +2083,7 @@ body{letter-spacing:0}
                 </div>
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">لون الواجهة</label>
-                    <div class="grid grid-cols-4 gap-2">
+                    <div class="grid grid-cols-5 gap-2">
                         <button type="button" onclick="selectAccentColor('emerald')" data-accent-btn="emerald" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
                             <span class="text-[10px] font-extrabold">الزمردي</span>
@@ -2749,7 +2773,7 @@ body{letter-spacing:0}
 
         let obGender = '';
         let modalGender = 'female';
-        let currentAccent = 'teal';
+        let currentAccent = 'ghazal';
         let clinicDB = { patients: [] };
         let foodsDB = [];
         let activeMealSlot = 'breakfast';
@@ -3028,9 +3052,10 @@ body{letter-spacing:0}
             if (savedTheme === 'dark') document.documentElement.classList.add('dark');
             updateThemeIcons();
 
-            const savedAccent = localStorage.getItem(ACCENT_KEY);
-            // Migrate the former default green palette to the new Nasaq clinical teal identity.
-            selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'teal' : savedAccent);
+            let savedAccent = null;
+            try { savedAccent = localStorage.getItem(ACCENT_KEY); } catch (_) {}
+            // Use Ghazal red as the actual default; migrate the old green default.
+            selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'ghazal' : savedAccent);
 
             initDobDropdowns('ob');
             initDobDropdowns('set');
@@ -3135,9 +3160,11 @@ body{letter-spacing:0}
         }
 
         function selectAccentColor(accentKey) {
+            const allowedAccents=['emerald','blue','teal','indigo','ghazal'];
+            if(!allowedAccents.includes(accentKey))accentKey='ghazal';
             currentAccent = accentKey;
             document.documentElement.setAttribute('data-accent', accentKey);
-            localStorage.setItem(ACCENT_KEY, accentKey);
+            try { localStorage.setItem(ACCENT_KEY, accentKey); } catch (_) {}
             document.querySelectorAll('.accent-choice-btn').forEach(btn => {
                 btn.className = btn.dataset.accentBtn === accentKey
                     ? 'accent-choice-btn p-2 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 flex flex-col items-center gap-1 transition scale-105'
@@ -5736,8 +5763,12 @@ function getFoodPatientPortion(food) {
             const foodPicker=document.getElementById('food-picker-modal');
             if(foodPicker&&!foodPicker.classList.contains('hidden')){foodPicker.classList.add('hidden');return true;}
             const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-            if(active==='wizard'&&consult?.patientId){switchScreen('profile',{fromPopstate:true});return true;}
             if(active!=='home'){
+                const stateScreen=history.state?.nasaqScreen;
+                if(stateScreen && stateScreen!==active && history.length>1){
+                    history.back();
+                    return true;
+                }
                 const previous=naScreenStack.pop();
                 switchScreen(previous||'home',{fromPopstate:true,skipStack:true});
                 return true;
@@ -5758,9 +5789,19 @@ function getFoodPatientPortion(food) {
             history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
             naScreenHistoryReady = true;
             window.addEventListener('popstate', event => {
-                handleNasaqBack();
-                const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                history.pushState({nasaqScreen:shown,nasaqBackGuard:true},'','#'+shown);
+                const target=event.state?.nasaqScreen;
+                if(target && document.getElementById('screen-'+target)){
+                    const current=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','');
+                    if(current && current!==target){
+                        const idx=naScreenStack.lastIndexOf(target);
+                        if(idx>=0)naScreenStack=naScreenStack.slice(0,idx);
+                    }
+                    switchScreen(target,{fromPopstate:true,skipStack:true});
+                }else{
+                    const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+                    if(shown!=='home')switchScreen('home',{fromPopstate:true,skipStack:true});
+                    else handleNasaqBack();
+                }
             });
             initApp().catch(showStartupError);
         });
@@ -5785,15 +5826,6 @@ function getFoodPatientPortion(food) {
           select.dataset.ready='1';updatePhoneCountryCode();
         }
         function updatePhoneCountryCode(){const select=document.getElementById('f-phone-country');if(select)select.dataset.callingCode=select.value;}
-        function filterPhoneCountries(){
-          const query=String(document.getElementById('f-phone-country-search')?.value||'').trim().toLocaleLowerCase('ar');
-          const select=document.getElementById('f-phone-country');if(!select)return;
-          const selected=select.value;
-          const matches=NASAQ_PHONE_COUNTRIES.filter(c=>!query||c[2].toLocaleLowerCase('ar').includes(query)||c[3].includes(query)||c[0].toLowerCase().includes(query));
-          select.innerHTML=matches.map(c=>'<option value="'+c[3]+'" '+(c[3]===selected?'selected':'')+'>'+c[1]+' '+c[2]+' '+c[3]+'</option>').join('');
-          if(!matches.some(c=>c[3]===selected)&&matches.length)select.value=matches[0][3];
-          updatePhoneCountryCode();
-        }
         document.addEventListener('DOMContentLoaded',initNasaqPhonePicker);
         // Nasaq integrated patient continuity, weekly planning and education tools.
         function nasaqPersistClinic(){localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));saveAutomaticBackup();}
