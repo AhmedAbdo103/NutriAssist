@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="light" data-accent="ghazal">
+<html lang="ar" dir="rtl" class="light" data-accent="emerald">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -151,13 +151,7 @@
             --brand-600: 5 150 105; --brand-700: 4 120 87; --brand-800: 6 95 70;
             --brand-900: 6 78 59; --brand-950: 2 44 34;
         }
-        [data-accent="ghazal"] {
-            --brand-50: 236 253 245; --brand-100: 209 250 229; --brand-200: 167 243 208;
-            --brand-300: 110 231 183; --brand-400: 52 211 153; --brand-500: 16 185 129;
-            --brand-600: 5 150 105; --brand-700: 4 120 87; --brand-800: 6 95 70;
-            --brand-900: 6 78 59; --brand-950: 2 44 34;
-        }
-        [data-accent="blue"] {
+[data-accent="blue"] {
             --brand-50: 239 246 255; --brand-100: 219 234 254; --brand-200: 191 219 254;
             --brand-300: 147 197 253; --brand-400: 96 165 250; --brand-500: 59 130 246;
             --brand-600: 37 99 235; --brand-700: 29 78 216; --brand-800: 30 64 175;
@@ -611,18 +605,7 @@ html.dark,html.dark body{--na-canvas:#0c191d;--na-panel:#12252a;--na-ink:#e7f1ef
 </style>
 
 <style id="nasaq-clinical-identity-v3">
-:root{
- --brand-50: 237 248 246; --brand-100: 211 237 231; --brand-200: 171 220 209;
- --brand-300: 123 196 180; --brand-400: 70 164 145; --brand-500: 28 125 108;
- --brand-600: 20 101 87; --brand-700: 17 81 71; --brand-800: 16 65 58;
- --brand-900: 15 52 47; --brand-950: 9 34 31;
-}
-[data-accent="teal"]{
- --brand-50: 237 248 246; --brand-100: 211 237 231; --brand-200: 171 220 209;
- --brand-300: 123 196 180; --brand-400: 70 164 145; --brand-500: 28 125 108;
- --brand-600: 20 101 87; --brand-700: 17 81 71; --brand-800: 16 65 58;
- --brand-900: 15 52 47; --brand-950: 9 34 31;
-}
+
 html,body{background:#f4f3ed!important;color:#202c2a}
 body{letter-spacing:0}
 #main-app-shell{background:#f4f3ed!important}
@@ -713,6 +696,30 @@ html[data-accent="ghazal"] .app-screen .text-emerald-700{color:rgb(var(--brand-6
 html.dark[data-accent="ghazal"] .app-screen .text-emerald-300,
 html.dark[data-accent="ghazal"] .app-screen .text-emerald-400{color:#fda4af!important}
 html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(--brand-500))!important}
+
+/* Nasaq accent system: legacy emerald utility classes must follow the selected accent. */
+html[data-accent] .app-screen .bg-emerald-50{background-color:rgb(var(--brand-50))!important}
+html[data-accent] .app-screen .bg-emerald-100{background-color:rgb(var(--brand-100))!important}
+html[data-accent] .app-screen .bg-emerald-200{background-color:rgb(var(--brand-200))!important}
+html[data-accent] .app-screen .bg-emerald-300{background-color:rgb(var(--brand-300))!important}
+html[data-accent] .app-screen .bg-emerald-400{background-color:rgb(var(--brand-400))!important}
+html[data-accent] .app-screen .bg-emerald-500{background-color:rgb(var(--brand-500))!important}
+html[data-accent] .app-screen .bg-emerald-600{background-color:rgb(var(--brand-600))!important}
+html[data-accent] .app-screen .bg-emerald-700{background-color:rgb(var(--brand-700))!important}
+html[data-accent] .app-screen .text-emerald-500{color:rgb(var(--brand-500))!important}
+html[data-accent] .app-screen .text-emerald-600{color:rgb(var(--brand-600))!important}
+html[data-accent] .app-screen .text-emerald-700{color:rgb(var(--brand-700))!important}
+html[data-accent] .app-screen .border-emerald-300{border-color:rgb(var(--brand-300))!important}
+html[data-accent] .app-screen .border-emerald-400{border-color:rgb(var(--brand-400))!important}
+html[data-accent] .app-screen .border-emerald-500{border-color:rgb(var(--brand-500))!important}
+html[data-accent] .app-screen .border-emerald-600{border-color:rgb(var(--brand-600))!important}
+html[data-accent] .app-screen [class~="bg-emerald-500/10"]{background-color:rgb(var(--brand-500)/.10)!important}
+html[data-accent] .app-screen [class~="bg-emerald-500/15"]{background-color:rgb(var(--brand-500)/.15)!important}
+html[data-accent] .app-screen [class~="bg-emerald-500/20"]{background-color:rgb(var(--brand-500)/.20)!important}
+html[data-accent] .app-screen [class~="border-emerald-500/25"]{border-color:rgb(var(--brand-500)/.25)!important}
+html[data-accent] .app-screen [class~="border-emerald-500/30"]{border-color:rgb(var(--brand-500)/.30)!important}
+html.dark[data-accent] .app-screen .text-emerald-300{color:rgb(var(--brand-300))!important}
+html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))!important}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
