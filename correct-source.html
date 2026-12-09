@@ -1289,7 +1289,7 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
                                 <button type="button" onclick="selectConsultGender('female')" id="f-gender-female" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">أنثى</button>
                                 <button type="button" onclick="selectConsultGender('male')" id="f-gender-male" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">ذكر</button>
                             </div>
-                            <p id="f-gender-hint" role="status" class="hidden mt-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-300"><i data-lucide="check-circle-2" class="inline w-4 h-4 ml-1"></i>أدخل الجنس للمتابعة</p>
+                            <p id="f-gender-hint" role="alert" class="hidden mt-2 text-[11px] font-bold text-rose-600 dark:text-rose-300"><i data-lucide="alert-circle" class="inline w-4 h-4 ml-1"></i>اختر الجنس للمتابعة</p>
                         </div>
 
                         <div>
@@ -3893,6 +3893,10 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
             consult.gender = '';
             consult.phone = '';
             document.getElementById('f-gender-hint')?.classList.add('hidden');
+            ['female','male'].forEach(g=>{
+                const button=document.getElementById('f-gender-'+g);
+                if(button)button.className='p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 dark:text-slate-300 text-xs font-bold transition';
+            });
             if (document.getElementById('f-phone')) document.getElementById('f-phone').value = '';
             consult.meals = { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] };
             consult.customDiseases = [];
@@ -4140,7 +4144,7 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
 
             if (!consult.gender) {
                 const hint=document.getElementById('f-gender-hint');
-                if(hint){hint.classList.remove('hidden');hint.innerHTML='<i data-lucide="check-circle-2" class="inline w-4 h-4 ml-1"></i>أدخل الجنس للمتابعة';if(window.lucide)lucide.createIcons();}
+                if(hint){hint.classList.remove('hidden');hint.innerHTML='<i data-lucide="alert-circle" class="inline w-4 h-4 ml-1"></i>اختر الجنس للمتابعة';if(window.lucide)lucide.createIcons();}
                 document.getElementById('f-gender-female')?.scrollIntoView({behavior:'smooth',block:'center'});
                 return;
             }
