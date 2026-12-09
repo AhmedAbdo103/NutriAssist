@@ -789,6 +789,78 @@ html[data-accent] .app-screen :is(.border-teal-300,.border-teal-400,.border-teal
 html[data-accent] .app-screen :is(.from-teal-500,.from-emerald-500){--tw-gradient-from:rgb(var(--brand-500)) var(--tw-gradient-from-position)!important;--tw-gradient-to:rgb(var(--brand-500)/0) var(--tw-gradient-to-position)!important}
 html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--tw-gradient-to:rgb(var(--brand-600)) var(--tw-gradient-to-position)!important}
 </style>
+
+<style id="nasaq-professional-redesign">
+:root{--na-ink:#172b2a;--na-muted:#667875;--na-surface:#fff;--na-canvas:#f4f7f5;--na-line:#dce7e2;--na-shadow:0 8px 24px rgba(22,48,43,.055)}
+html,body{background:var(--na-canvas)!important;color:var(--na-ink)}
+body{letter-spacing:0!important}
+.dark,html.dark body{--na-ink:#e6efeb;--na-muted:#a6b8b1;--na-surface:#172321;--na-canvas:#101917;--na-line:#2a3c37;--na-shadow:0 10px 28px rgba(0,0,0,.16);background:var(--na-canvas)!important;color:var(--na-ink)}
+#main-app-shell{max-width:1180px!important;background:transparent}
+#main-app-shell>header{background:var(--na-surface)!important;border:1px solid var(--na-line)!important;border-radius:0 0 22px 22px!important;box-shadow:var(--na-shadow)!important;margin-bottom:8px}
+#main-app-shell>header :is(h1,h2,p,span){letter-spacing:0!important}
+#main-app-shell nav>div{background:var(--na-surface)!important;border:1px solid var(--na-line)!important;border-radius:15px!important;box-shadow:none!important}
+.nav-pill{border-radius:10px!important}
+#main-app-shell main{padding-top:18px!important}
+.app-screen{gap:18px!important}
+.app-screen :is(.rounded-3xl,.rounded-2xl){box-shadow:var(--na-shadow)}
+.app-screen [class*="bg-white"]:not(#hero-greeting-card){background-color:var(--na-surface)!important}
+.app-screen [class*="border-slate-200"],.app-screen [class*="border-slate-800"]{border-color:var(--na-line)!important}
+.app-screen [class*="shadow-xl"],.app-screen [class*="shadow-lg"]{box-shadow:var(--na-shadow)!important}
+.app-screen h1,.app-screen h2,.app-screen h3{letter-spacing:-.025em!important;color:var(--na-ink)}
+.app-screen p{line-height:1.75}
+.app-screen button:not(#hero-greeting-card button){transition:background-color .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease}
+.app-screen button:active{transform:scale(.985)}
+#screen-home #hero-greeting-card{
+ background:linear-gradient(115deg,#123f39 0%,#176b5b 100%)!important;
+ border:1px solid rgba(62,153,130,.42)!important;border-radius:23px!important;
+ padding:22px!important;box-shadow:0 12px 28px rgba(14,74,62,.13)!important;
+}
+.dark #screen-home #hero-greeting-card{background:linear-gradient(115deg,#142b28 0%,#17463d 100%)!important;border-color:#31594f!important}
+#screen-home #hero-greeting-card .orb-motion,#screen-home #hero-greeting-card svg,
+#screen-home #birthday-confetti-layer,#screen-home #occasion-decor-layer{display:none!important}
+#screen-home #occasion-badge-pill{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.19)!important;box-shadow:none!important}
+#screen-home #greeting-title{font-size:clamp(22px,4vw,29px)!important;line-height:1.45!important}
+#screen-home #greeting-subtitle{font-size:13px!important;color:rgba(245,250,247,.84)!important}
+#screen-home #hijri-date-display{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important}
+#screen-home #nasaq-appointment-dashboard{background:var(--na-surface)!important;border:1px solid var(--na-line)!important;border-radius:18px!important;padding:17px!important}
+#screen-home .grid>div.card-3d,#screen-home button.card-3d{
+ border:1px solid var(--na-line)!important;border-radius:18px!important;background:var(--na-surface)!important;
+ box-shadow:0 3px 14px rgba(20,45,39,.035)!important;
+}
+#screen-home .card-3d{transform:none!important}
+#screen-home .card-3d:hover{border-color:rgb(var(--brand-400)/.65)!important}
+#screen-home button.card-3d{padding:17px!important}
+#screen-home .grid.grid-cols-2>div{min-height:88px}
+.app-screen .nav-pill.bg-brand-600,.mobile-nav-btn.bg-brand-500\/10{box-shadow:none!important}
+.mobile-nav-btn{min-height:58px!important;border-radius:13px!important;font-size:10px!important}
+#main-app-shell>div.fixed.bottom-0{background:var(--na-surface)!important;border-color:var(--na-line)!important;box-shadow:0 -5px 22px rgba(20,45,39,.055)!important;backdrop-filter:blur(16px)}
+.app-screen input:not([type=checkbox]):not([type=radio]):not([type=file]),
+.app-screen select,.app-screen textarea{border-radius:12px!important;min-height:46px!important}
+.app-screen :is(.rounded-2xl.border,.rounded-3xl.border){border-color:var(--na-line)!important}
+#toast{top:calc(env(safe-area-inset-top,0px) + 16px)!important;width:min(92vw,430px)!important}
+#toast>div{background:var(--na-surface)!important;color:var(--na-ink)!important;border:1px solid var(--na-line)!important;border-inline-start:4px solid rgb(var(--brand-500))!important;border-radius:15px!important;padding:13px 16px!important;box-shadow:0 16px 42px rgba(10,30,25,.16)!important;font-size:13px!important}
+#toast [data-toast-icon]{color:rgb(var(--brand-600))!important}
+.dark #toast>div{background:#1b2925!important;color:#edf5f0!important;border-color:#354b43!important}
+#confirm-dialog>div{border-radius:20px!important;border-color:var(--na-line)!important;box-shadow:0 24px 70px rgba(0,0,0,.22)!important}
+#confirm-dialog button{border-radius:12px!important}
+#nasaq-field-alert{position:fixed;z-index:10080;display:flex;align-items:flex-start;gap:10px;max-width:min(340px,calc(100vw - 28px));padding:12px 14px;border:1px solid #f2c7c9;border-radius:15px;background:#fffafa;color:#842c36;box-shadow:0 14px 36px rgba(50,20,24,.16);font:600 12px/1.7 'NutriCairo',Tahoma,sans-serif;opacity:0;transform:translateY(5px) scale(.985);pointer-events:none;transition:opacity .16s ease,transform .16s ease}
+#nasaq-field-alert.is-visible{opacity:1;transform:translateY(0) scale(1)}
+#nasaq-field-alert .na-alert-icon{width:27px;height:27px;flex:0 0 27px;display:grid;place-items:center;border-radius:9px;background:#fff0f0;color:#c04450}
+#nasaq-field-alert .na-alert-title{font-weight:900;color:#7d2731}
+#nasaq-field-alert .na-alert-message{color:#76545a;font-weight:500}
+.dark #nasaq-field-alert{background:#2b2021;border-color:#704047;color:#ffe8e8}
+.dark #nasaq-field-alert .na-alert-title{color:#ffd5d8}
+.dark #nasaq-field-alert .na-alert-message{color:#e5bfc2}
+.na-invalid-field{border-color:#d65a66!important;box-shadow:0 0 0 3px rgba(214,90,102,.12)!important}
+@media(max-width:640px){
+ #main-app-shell main{padding-inline:13px!important}
+ #screen-home #hero-greeting-card{padding:17px!important;border-radius:19px!important}
+ #screen-home .grid.grid-cols-2{gap:10px!important}
+ #screen-home .card-3d{border-radius:16px!important}
+ #main-app-shell>div.fixed.bottom-0{padding-bottom:env(safe-area-inset-bottom,0px)!important}
+}
+@media(prefers-reduced-motion:reduce){#nasaq-field-alert,*{scroll-behavior:auto!important;transition-duration:.01ms!important;animation-duration:.01ms!important}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -1268,7 +1340,7 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span id="occasion-badge-pill" class="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-0.5 rounded-full bg-white/15 border border-white/20 text-white shadow-xs">
                                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
-                                        <span id="occasion-badge-text">شاشة تفاعلية ذكية</span>
+                                        <span id="occasion-badge-text">مساحة العمل التغذوي</span>
                                     </span>
                                     <button type="button" onclick="event.stopPropagation(); openProfileSettingsModal()" class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-0.5 rounded-full bg-white/10 hover:bg-white/20 border border-white/15 text-white transition">
                                         <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-300"></i>
@@ -2390,6 +2462,73 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
     </div>
 
     <script>
+
+        /* Nasaq native form feedback: replace browser validation bubbles with a themed inline popover */
+        (function(){
+          let alertNode=null,activeField=null,hideTimer=null;
+          const messages={
+            name:'اكتب الاسم أولاً حتى نتمكن من حفظ بياناتك.',
+            email:'تحقق من كتابة البريد الإلكتروني بشكل صحيح.',
+            number:'أدخل رقماً صحيحاً في هذا الحقل.',
+            date:'اختر تاريخاً صحيحاً للمتابعة.',
+            select:'اختر أحد الخيارات للمتابعة.',
+            generic:'أكمل هذا الحقل للمتابعة.'
+          };
+          function build(){
+            if(alertNode)return alertNode;
+            alertNode=document.createElement('div');alertNode.id='nasaq-field-alert';alertNode.setAttribute('role','alert');alertNode.setAttribute('aria-live','polite');
+            alertNode.innerHTML='<span class="na-alert-icon" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="9"></circle><path d="M12 8v4m0 4h.01"></path></svg></span><span><span class="na-alert-title">تنبيه بسيط</span><br><span class="na-alert-message"></span></span>';
+            document.body.appendChild(alertNode);return alertNode;
+          }
+          function labelFor(el){
+            const id=el.id;
+            if(id){const l=document.querySelector('label[for="'+CSS.escape(id)+'"]');if(l&&l.textContent.trim())return l.textContent.trim().replace(/[*:：]+$/,'')}
+            const wrap=el.closest('label,.field,div');
+            const label=wrap?.querySelector('label');
+            if(label&&label!==el)return label.textContent.trim().replace(/[*:：]+$/,'');
+            return '';
+          }
+          function messageFor(el){
+            const label=labelFor(el),type=(el.type||'').toLowerCase();
+            if(el.validity.valueMissing){
+              if(el.tagName==='SELECT')return messages.select;
+              if(/name|اسم/i.test((el.id||'')+' '+label))return 'اكتب الاسم أولاً حتى نتمكن من حفظ بياناتك.';
+              return label?'أكمل حقل «'+label+'» للمتابعة.':messages.generic;
+            }
+            if(el.validity.typeMismatch&&type==='email')return messages.email;
+            if(el.validity.rangeUnderflow||el.validity.rangeOverflow||el.validity.badInput)return messages.number;
+            if(el.validity.patternMismatch)return 'تحقق من صيغة البيانات المدخلة.';
+            return 'تحقق من قيمة هذا الحقل ثم حاول مرة أخرى.';
+          }
+          function place(el){
+            const node=build(),r=el.getBoundingClientRect(),w=Math.min(340,window.innerWidth-28);
+            node.style.width='max-content';node.style.maxWidth=w+'px';
+            const h=node.offsetHeight||64;let top=r.bottom+9,left;
+            if(top+h>window.innerHeight-12)top=Math.max(12,r.top-h-9);
+            left=Math.max(14,Math.min(window.innerWidth-w-14,r.left+(r.width-w)/2));
+            node.style.top=top+'px';node.style.left=left+'px';
+            node.querySelector('.na-alert-message').textContent=messageFor(el);
+            requestAnimationFrame(()=>node.classList.add('is-visible'));
+            activeField=el;el.classList.add('na-invalid-field');el.setAttribute('aria-invalid','true');
+            clearTimeout(hideTimer);hideTimer=setTimeout(()=>dismiss(false),5200);
+          }
+          function dismiss(clearField=true){
+            if(alertNode)alertNode.classList.remove('is-visible');
+            if(clearField&&activeField){activeField.classList.remove('na-invalid-field');activeField.removeAttribute('aria-invalid')}
+            if(clearField)activeField=null;clearTimeout(hideTimer);
+          }
+          document.addEventListener('invalid',e=>{
+            const el=e.target;if(!(el instanceof HTMLElement)||!el.willValidate)return;
+            e.preventDefault();place(el);
+            try{el.scrollIntoView({behavior:'smooth',block:'center'})}catch(_){}
+          },true);
+          document.addEventListener('input',e=>{if(e.target===activeField&&e.target.checkValidity())dismiss()},true);
+          document.addEventListener('change',e=>{if(e.target===activeField&&e.target.checkValidity())dismiss()},true);
+          document.addEventListener('focusin',e=>{if(activeField&&e.target!==activeField&&e.target.closest('form'))dismiss()},true);
+          window.addEventListener('scroll',()=>{if(alertNode?.classList.contains('is-visible'))dismiss()},true);
+          window.addEventListener('resize',()=>{if(alertNode?.classList.contains('is-visible'))dismiss()});
+        })();
+
         // =====================================================================
         // 1. قواعد البيانات وإعدادات الحماية SHA-256 (Web Crypto + Pure JS)
         // =====================================================================
