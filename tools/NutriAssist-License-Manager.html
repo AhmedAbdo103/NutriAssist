@@ -138,6 +138,7 @@ async function generateLicense(){
   const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText)));
   const token='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);
   $('licenseCode').value=token;$('result').style.display='block';
+  if(pendingSale){const sales=naRead(NA_KEYS.sales);sales.push(pendingSale);naWrite(NA_KEYS.sales,sales);}
   const history=readHistory();history.unshift({licenseId:payload.licenseId,kind:payload.activationMode==='multi-device'?'عرض جماعي':'فردي',campaign:payload.campaign||payload.customer||'—',accountType:payload.accountType||'specialist',accountName:payload.accountName||payload.customer||'—',period:payload.validFrom?new Date(payload.validFrom).toLocaleDateString('ar')+' إلى '+new Date(payload.validUntil).toLocaleDateString('ar'):payload.durationLabel||'—',issuedAt:payload.issuedAt});localStorage.setItem('nutriassist_license_issue_history_v2',JSON.stringify(history.slice(0,1000)));renderHistory();
   status.textContent=payload.activationMode==='multi-device'?'تم إصدار كود العرض الجماعي. انسخه وانشره.':'تم إصدار الترخيص الفردي بنجاح.';
  }catch(e){status.textContent=e.message||'تعذر إصدار الترخيص.'}finally{btn.disabled=false}
@@ -189,9 +190,8 @@ function naRenderAll(){
  $('na-report-promoter').innerHTML='<option value="">كل المروجين</option>'+promoters.map(p=>'<option value="'+esc(p.id)+'">'+esc(p.name)+' · '+esc(p.id)+'</option>').join('');
  $('na-stat-sales').textContent=sales.length;
  const paid=sales.filter(x=>x.paymentStatus==='paid');
- const rev=paid.reduce((n,x)=>n+x.price,0),comm=paid.reduce((n,x)=>n+x.commission,0);
- const curr=sales[0]?.currency||'YER';
- $('na-stat-revenue').textContent=naMoney(rev,curr);$('na-stat-commission').textContent=naMoney(comm,curr);$('na-stat-promoters').textContent=promoters.filter(p=>p.active).length;
+ const byCurrency=(rows,key)=>{const sums={};rows.forEach(x=>{const c=x.currency||'YER';sums[c]=(sums[c]||0)+(Number(x[key])||0)});return Object.entries(sums).map(([c,v])=>naMoney(v,c)).join(' · ')||naMoney(0,'YER')};
+ $('na-stat-revenue').textContent=byCurrency(paid,'price');$('na-stat-commission').textContent=byCurrency(paid,'commission');$('na-stat-promoters').textContent=promoters.filter(p=>p.active).length;
  naRenderSales();naPreviewCommission();
 }
 function naPreviewCommission(){
@@ -230,7 +230,7 @@ generateLicense=async function(){
  const selected=$('duration').value,plan=naRead(NA_KEYS.plans).find(p=>p.id===selected);
  if($('mode').value==='single'&&!plan&&selected!=='custom'){ $('status').textContent='اختر باقة اشتراك صالحة.';return}
  const promoter=naRead(NA_KEYS.promoters).find(p=>p.id===$('na-sale-promoter').value);
- const customer=$('customer').value.trim(),paid=$('na-sale-paid').value;
+ const customer=$('customer').value.trim(),paid=$('na-sale-paid').value;let pendingSale=null;
  const pk=cleanKey($('privateKey').value);if(!pk){$('status').textContent='أدخل المفتاح الخاص للمالك.';return}
  const btn=$('generate');btn.disabled=true;$('status').textContent='';
  try{
@@ -247,7 +247,7 @@ generateLicense=async function(){
    if(!Number.isInteger(durationDays)||durationDays<0||durationDays>36500)throw Error('مدة الاشتراك غير صالحة.');
    const price=plan?Number(plan.price):0,currency=plan?plan.currency:'YER',commission=promoter?price*Number(promoter.rate)/100:0;
    payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',accountType,accountName,maxDevices:1,customer:customer||accountName,issuedAt:now.toISOString(),planId:plan?.id||'CUSTOM',planName:plan?.name||(durationDays+' يوم'),price,currency,promoterId:promoter?.id||'',promoterName:promoter?.name||'',promoterRef:promoter?.ref||'',commissionRate:promoter?Number(promoter.rate):0,commissionAmount:commission};
-   const sales=naRead(NA_KEYS.sales);sales.push({licenseId:payload.licenseId,customer:customer||accountName,accountName,planId:payload.planId,planName:payload.planName,durationDays,price,currency,promoterId:payload.promoterId,promoterName:payload.promoterName,promoterRef:payload.promoterRef,commissionRate:payload.commissionRate,commission,paymentStatus:paid,issuedAt:now.toISOString()});naWrite(NA_KEYS.sales,sales);
+   pendingSale={licenseId:payload.licenseId,customer:customer||accountName,accountName,planId:payload.planId,planName:payload.planName,durationDays,price,currency,promoterId:payload.promoterId,promoterName:payload.promoterName,promoterRef:payload.promoterRef,commissionRate:payload.commissionRate,commission,paymentStatus:paid,issuedAt:now.toISOString()};
   }
   const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText))),token='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);
   $('licenseCode').value=token;$('result').style.display='block';
