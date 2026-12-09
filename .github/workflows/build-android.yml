@@ -333,6 +333,13 @@ jobs:
                       JSObject r=new JSObject();r.put("contentBase64",Base64.encodeToString(buf.toByteArray(),Base64.NO_WRAP));call.resolve(r);
                   }catch(Exception e){call.reject("تعذرت قراءة ملف النسخة",e);}
               }
+              @PluginMethod public void exitApp(PluginCall call) {
+                  try {
+                      Activity activity=getActivity();
+                      call.resolve();
+                      activity.runOnUiThread(()->activity.finishAndRemoveTask());
+                  } catch(Exception e) { call.reject("تعذر إغلاق التطبيق",e); }
+              }
               @PluginMethod public void printReport(PluginCall call) {
                   final String name=call.getString("jobName")==null?"NutriAssist":call.getString("jobName");
                   final String report=call.getString("html");
