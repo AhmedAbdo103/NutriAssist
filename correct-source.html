@@ -3229,7 +3229,7 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
 
         function selectAccentColor(accentKey) {
             const allowedAccents=['emerald','blue','teal','indigo','ghazal'];
-            if(!allowedAccents.includes(accentKey))accentKey='ghazal';
+            if(!allowedAccents.includes(accentKey))accentKey='emerald';
             currentAccent = accentKey;
             document.documentElement.setAttribute('data-accent', accentKey);
             try {
