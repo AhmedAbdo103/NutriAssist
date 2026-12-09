@@ -904,6 +904,35 @@ body{letter-spacing:0!important}
         @media(prefers-reduced-motion:reduce){.na-toast,.na-celebration-card,.na-celebration-art,.na-celebration-card:before,.na-celebration-particle{animation:none!important;transition:none!important}}
         @media(max-width:420px){.na-celebration{padding:15px}.na-celebration-card{padding:30px 19px 21px;border-radius:25px}.na-toast-panel{min-height:60px;padding:10px 13px;font-size:12px}}
 </style>
+<style id="nasaq-for-you-and-greetings">
+.nasaq-for-you-home-icon{position:absolute;z-index:20;top:12px;left:12px;width:40px;height:40px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.3);border-radius:14px;background:rgba(255,255,255,.13);color:#fff;backdrop-filter:blur(8px);transition:transform .2s,background .2s}
+.nasaq-for-you-home-icon i{width:20px;height:20px;stroke-width:2}
+.nasaq-for-you-home-icon:active{transform:scale(.9)}
+.nasaq-for-you-overlay{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,14,20,.68);backdrop-filter:blur(9px);animation:nasaqForYouFade .22s ease both}
+.nasaq-for-you-card{position:relative;width:min(100%,420px);padding:34px 25px 25px;border:1px solid rgba(16,145,124,.2);border-radius:27px;background:linear-gradient(145deg,#fff 0%,#f2faf7 100%);color:#18353b;text-align:center;box-shadow:0 25px 85px rgba(0,0,0,.28);animation:nasaqForYouPop .38s cubic-bezier(.2,.8,.2,1) both}
+.dark .nasaq-for-you-card{background:linear-gradient(145deg,#172b30,#102126);color:#e7f1ef;border-color:#31534f}
+.nasaq-for-you-close{position:absolute;top:12px;left:12px;width:35px;height:35px;display:grid;place-items:center;border:1px solid #dce9e6;border-radius:11px;background:rgba(148,163,184,.1);color:inherit}
+.dark .nasaq-for-you-close{border-color:#35504f}
+.nasaq-for-you-close i{width:18px;height:18px}
+.nasaq-for-you-icon{width:62px;height:62px;margin:0 auto 13px;display:grid;place-items:center;border-radius:21px;background:linear-gradient(145deg,#0d9278,#075d57);color:#fff;box-shadow:0 9px 22px rgba(8,127,106,.22);animation:nasaqForYouGlow 2.8s ease-in-out infinite}
+.nasaq-for-you-icon i{width:29px;height:29px;stroke-width:1.8}
+.nasaq-for-you-kicker{font-size:11px;font-weight:800;letter-spacing:.04em;color:#0b8a72}
+.dark .nasaq-for-you-kicker{color:#75d7c2}
+.nasaq-for-you-card h2{margin:7px 0 13px;font-size:21px;font-weight:900}
+.nasaq-for-you-message{margin:0;font-size:16px;font-weight:800;line-height:2;color:inherit}
+.nasaq-for-you-foot{margin-top:20px;padding-top:14px;border-top:1px solid rgba(100,130,125,.2);font-size:11px;color:#718783}
+.dark .nasaq-for-you-foot{color:#a5bcb6;border-color:#35504f}
+.nasaq-birthday-cake{animation:nasaqCakeFloat 3s ease-in-out infinite;transform-origin:bottom center}
+.nasaq-cake-flame{transform-origin:43px 17px;animation:nasaqFlame 1.15s ease-in-out infinite alternate}
+.nasaq-birthday-balloon{animation:nasaqBalloonFloat 3.6s ease-in-out infinite}
+@keyframes nasaqForYouFade{from{opacity:0}to{opacity:1}}
+@keyframes nasaqForYouPop{from{opacity:0;transform:translateY(18px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes nasaqForYouGlow{0%,100%{box-shadow:0 9px 22px rgba(8,127,106,.2)}50%{box-shadow:0 9px 30px rgba(8,127,106,.42)}}
+@keyframes nasaqCakeFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+@keyframes nasaqFlame{from{opacity:.72;transform:scale(.9)}to{opacity:1;transform:scale(1.12)}}
+@keyframes nasaqBalloonFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+@media(prefers-reduced-motion:reduce){.nasaq-for-you-overlay,.nasaq-for-you-card,.nasaq-for-you-icon,.nasaq-birthday-cake,.nasaq-birthday-balloon,.nasaq-cake-flame{animation:none!important;transition:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -1258,6 +1287,7 @@ body{letter-spacing:0!important}
 <div class="na-drawer-heading"><div><div class="font-black text-lg">نَسَق</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" class="na-drawer-close" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
 <div class="na-drawer-section">أقسام العمل</div>
 <button type="button" onclick="closeNaDrawer();switchScreen('home')"><i data-lucide="layout-dashboard"></i> الرئيسية</button>
+<button type="button" onclick="closeNaDrawer();openNasaqForYou()"><i data-lucide="sparkles"></i> من أجلك</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('wizard')"><i data-lucide="calculator"></i> التقييم والحسابات</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('normals')"><i data-lucide="flask-conical"></i> التحاليل الطبية</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('foods')"><i data-lucide="salad"></i> الأغذية والبدائل</button>
@@ -1371,6 +1401,7 @@ body{letter-spacing:0!important}
                 <div id="hero-greeting-card" class="relative overflow-hidden rounded-3xl p-5 sm:p-6 text-white shadow-xl hero-animated-bg bg-gradient-to-bl from-slate-900 via-brand-900 to-slate-950 border border-brand-500/30 cursor-pointer select-none transition-all duration-500">
                     <div id="birthday-confetti-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
                     <div id="occasion-decor-layer" class="absolute inset-0 overflow-hidden pointer-events-none"></div>
+                    <button type="button" class="nasaq-for-you-home-icon" onclick="event.stopPropagation();openNasaqForYou()" aria-label="رسالة من أجلك" title="من أجلك"><i data-lucide="sparkles"></i></button>
                     <div class="absolute -left-12 -bottom-12 w-56 h-56 rounded-full bg-brand-400/20 blur-2xl orb-motion pointer-events-none"></div>
 
                     <svg class="absolute bottom-3 left-6 w-44 h-11 opacity-30 pointer-events-none hidden sm:block" viewBox="0 0 200 50" fill="none">
@@ -3811,10 +3842,11 @@ body{letter-spacing:0!important}
                 const [, m, d] = userProfile.dob.split('-').map(Number);
                 if ((now.getMonth() + 1) === m && now.getDate() === d) return 'birthday';
             }
-            if (hijriMonth === 1 && hijriDay >= 1 && hijriDay <= 10) return 'hijri_new_year';
-            if (hijriMonth === 9) return 'ramadan';
             if (hijriMonth === 10 && hijriDay >= 1 && hijriDay <= 3) return 'eid_fitr';
             if (hijriMonth === 12 && hijriDay >= 10 && hijriDay <= 13) return 'eid_adha';
+            if (hijriMonth === 9 && now.getDay() === 5) return 'ramadan_friday';
+            if (hijriMonth === 9) return 'ramadan';
+            if (hijriMonth === 1 && hijriDay === 1) return 'hijri_new_year';
             if (now.getDay() === 5) return 'friday';
 
             const hour = now.getHours();
@@ -3933,87 +3965,301 @@ body{letter-spacing:0!important}
                 }
             };
 
+            const pick = (key, items) => nasaqPickDailyGreeting(key, items);
+            const person = title ? ' ' + title : '';
             switch (activeOcc) {
                 case 'morning':
                     heroCard.className += 'bg-gradient-to-bl from-amber-600 via-brand-700 to-sky-900 border-amber-300/40';
                     badgeTextEl.textContent = 'صباح الخير';
-                    greet = `صباح الخير، ${title}`;
-                    subtitleEl.textContent = 'صباح النشاط والحيوية — جاهزون لتقييم الحالات وبناء الخطط الغذائية بدقة.';
-                    decorLayer.innerHTML = `<div class="w-40 h-40 rounded-full bg-amber-300/25 blur-2xl ray-pulse absolute -top-8 left-12"></div>`;
+                    greet = pick('morning', ['صباح الخير','صباح الإنجاز','صباح الهمة والتفاؤل','صباح يبدأ بالأمل']) + person;
+                    subtitleEl.textContent = pick('morning-sub', [
+                        'ابدأ يومك بخطوة صغيرة، فالثبات يصنع نتائج كبيرة.',
+                        'اجعل هدفك واضحاً، وامنح يومك فرصة ليكون أفضل.',
+                        'كل صباح فرصة جديدة لتقترب مما تطمح إليه.',
+                        'لا تنتظر الظروف المثالية؛ ابدأ بما تستطيع اليوم.'
+                    ]);
+                    decorLayer.innerHTML = '<div class="w-40 h-40 rounded-full bg-amber-300/25 blur-2xl absolute -top-8 left-12"></div>';
                     break;
                 case 'afternoon':
                     heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
-                    badgeTextEl.textContent = isFemale ? 'طاب يومكِ' : 'طاب يومك';
-                    greet = isFemale ? `طاب يومكِ، ${title}` : `طاب يومك، ${title}`;
-                    subtitleEl.textContent = 'متابعة موفقة للحالات السريرية والمعادلات والنورملات الغذائية.';
-                    decorLayer.innerHTML = `<div class="w-36 h-36 rounded-full bg-sky-300/20 blur-2xl ray-pulse absolute -top-6 left-12"></div>`;
+                    badgeTextEl.textContent = 'وقت التميز';
+                    greet = pick('afternoon', ['مساء التميز','طاب مساؤك','مساء الطموح','مساء الإنجاز']) + person;
+                    subtitleEl.textContent = pick('afternoon-sub', [
+                        'واصل التقدم؛ ما تفعله اليوم يبني نجاح الغد.',
+                        'لا تستهن بخطواتك الصغيرة، فهي تصنع الفرق.',
+                        'امنح ما تبقى من يومك أفضل ما لديك.',
+                        'الإنجاز لا يحتاج قفزات كبيرة، بل استمراراً صادقاً.'
+                    ]);
+                    decorLayer.innerHTML = '<div class="w-36 h-36 rounded-full bg-sky-300/20 blur-2xl absolute -top-6 left-12"></div>';
                     break;
                 case 'evening':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-indigo-950 to-brand-950 border-indigo-400/30';
-                    badgeTextEl.textContent = 'مساء الخير';
-                    greet = `مساء الخير، ${title}`;
-                    subtitleEl.textContent = 'مساء الطمأنينة والتميّز السريري — متابعة دقيقة للنورملات والحالات.';
-                    decorLayer.innerHTML = `<div class="w-36 h-36 rounded-full bg-indigo-400/20 blur-2xl orb-motion absolute top-2 left-10"></div>`;
+                    badgeTextEl.textContent = 'مساء التميز';
+                    greet = pick('evening', ['مساء التميز','مساء الطموح','مساء يليق بأحلامك','مساء الإصرار']) + person;
+                    subtitleEl.textContent = pick('evening-sub', [
+                        'قدّر ما أنجزته اليوم، واستعد لغدٍ أفضل.',
+                        'كل محاولة صادقة تقرّبك من هدفك.',
+                        'لا تجعل تعب اليوم ينسيك المسافة التي قطعتها.',
+                        'اختم يومك بفخر، فالتقدم يستحق التقدير.'
+                    ]);
+                    decorLayer.innerHTML = '<div class="w-36 h-36 rounded-full bg-indigo-400/20 blur-2xl orb-motion absolute top-2 left-10"></div>';
                     break;
                 case 'friday':
                     heroCard.className += 'bg-gradient-to-bl from-emerald-950 via-brand-900 to-amber-950 border-amber-400/40';
                     badgeTextEl.textContent = 'جمعة مباركة';
-                    greet = `جمعة مباركة، ${title}`;
-                    subtitleEl.textContent = 'اللهم اجعلها جمعة نور وبركة وراحة بال لك ولمن تحب.';
-                    decorLayer.innerHTML = `<div class="lantern-swing absolute top-0 left-10 text-amber-300/80"><svg width="34" height="58" viewBox="0 0 36 60" fill="none"><line x1="18" y1="0" x2="18" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="10,12 26,12 31,26 5,26" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="26" width="20" height="22" rx="4" fill="#fde047" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/><polygon points="5,48 31,48 18,58" fill="currentColor" fill-opacity="0.45"/></svg></div>`;
-                    spawnConfetti(10);
+                    greet = pick('friday', ['جمعة مباركة','جمعة طيبة مباركة','جعل الله جمعتكم نوراً وطمأنينة']) + person;
+                    subtitleEl.textContent = pick('friday-sub', [
+                        'أسأل الله أن يملأ يومك بالسكينة والبركة والقبول.',
+                        'جمعة خير ورحمة، وراحة لقلبك وتوفيق في أمرك.',
+                        'اللهم اجعلها جمعة فرج وخير واستجابة دعاء.',
+                        'بارك الله يومك، وكتب لك فيه الخير حيث كان.'
+                    ]);
+                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300/80">' + nasaqLanternSvg(34,58) + '</div>';
+                    break;
+                case 'ramadan_friday':
+                    heroCard.className += 'bg-gradient-to-bl from-slate-950 via-emerald-950 to-amber-950 border-amber-400/45';
+                    badgeTextEl.textContent = 'رمضان كريم • جمعة مباركة';
+                    greet = pick('ramadan-friday', ['رمضان كريم وجمعة مباركة','جمعة مباركة في شهر رمضان','رمضان كريم، وجمعتكم مباركة']) + person;
+                    subtitleEl.textContent = pick('ramadan-friday-sub', [
+                        'نسأل الله أن يجمع لك في هذا اليوم بركة الجمعة ونفحات رمضان.',
+                        'جمعة مباركة في شهر الرحمة؛ تقبل الله صيامكم وقيامكم.',
+                        'اللهم اجعلها جمعة خير، وبارك لكم في أيام رمضان ولياليه.'
+                    ]);
+                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-8 text-amber-300">' + nasaqLanternSvg(38,66) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    spawnConfetti(12);
                     break;
                 case 'ramadan':
                     heroCard.className += 'bg-gradient-to-bl from-slate-950 via-emerald-950 to-amber-950 border-amber-400/45';
                     badgeTextEl.textContent = 'رمضان كريم';
-                    greet = `رمضان كريم، ${title}`;
-                    subtitleEl.textContent = 'شهر الرحمة والبركة — إرشادات غذائية متوازنة للصيام والسحور والإفطار.';
-                    decorLayer.innerHTML = `
-                        <div class="lantern-swing absolute top-0 left-8 text-amber-300"><svg width="38" height="66" viewBox="0 0 36 60" fill="none"><line x1="18" y1="0" x2="18" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="10,12 26,12 31,26 5,26" fill="currentColor" fill-opacity="0.4" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="26" width="20" height="22" rx="4" fill="#fde047" fill-opacity="0.5" stroke="currentColor" stroke-width="1.5"/><polygon points="5,48 31,48 18,58" fill="currentColor" fill-opacity="0.5"/></svg></div>
-                        <div class="lantern-swing absolute top-0 left-24 text-amber-200/80" style="animation-delay:-1.4s"><svg width="28" height="48" viewBox="0 0 36 60" fill="none"><line x1="18" y1="0" x2="18" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="10,12 26,12 31,26 5,26" fill="currentColor" fill-opacity="0.35" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="26" width="20" height="22" rx="4" fill="#fde047" fill-opacity="0.4" stroke="currentColor" stroke-width="1.5"/><polygon points="5,48 31,48 18,58" fill="currentColor" fill-opacity="0.45"/></svg></div>
-                        <div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75 hidden sm:block"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>
-                    `;
+                    greet = pick('ramadan', ['رمضان كريم','مبارك عليك الشهر','أهلاً بشهر الرحمة','كل عام وأنتم بخير في رمضان']) + person;
+                    subtitleEl.textContent = pick('ramadan-sub', [
+                        'نسأل الله أن يملأ أيامك بالرحمة والطمأنينة والقبول.',
+                        'شهر مبارك، جعله الله بداية خير وبركة عليك وعلى أحبابك.',
+                        'تقبل الله صيامكم وقيامكم، وكتب لكم الأجر والمغفرة.',
+                        'أيام رمضان فرصة للتجدد والقرب من الله وصناعة الخير.'
+                    ]);
+                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-8 text-amber-300">' + nasaqLanternSvg(38,66) + '</div><div class="lantern-swing absolute top-0 left-24 text-amber-200/80" style="animation-delay:-1.4s">' + nasaqLanternSvg(28,48) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
                     break;
                 case 'eid_fitr':
                     heroCard.className += 'bg-gradient-to-bl from-brand-800 via-emerald-900 to-rose-900 border-amber-300/50';
                     badgeTextEl.textContent = 'عيد الفطر المبارك';
-                    greet = `عيد الفطر المبارك، ${title}`;
-                    subtitleEl.textContent = 'كل عام وأنتم بخير وعساكم من عواده — فرحة العيد وسعادة لا تزول.';
-                    decorLayer.innerHTML = `<div class="ribbon-float absolute top-3 left-12 text-3xl">🎉</div><div class="ribbon-float absolute bottom-3 left-28 text-2xl" style="animation-delay:-1.2s">✨</div>`;
-                    spawnConfetti(26);
+                    greet = pick('eid-fitr', ['عيد فطر مبارك','كل عام وأنتم بخير','تقبل الله طاعاتكم، وعيدكم مبارك','أعاده الله عليكم بالخير والفرح']) + person;
+                    subtitleEl.textContent = pick('eid-fitr-sub', [
+                        'ثلاثة أيام فرح ومودة؛ جعل الله عيدكم سعادة لا تنقطع.',
+                        'تقبل الله صيامكم وقيامكم، وأدام عليكم نعمة الأهل والأحباب.',
+                        'عيدكم فرح وطمأنينة، وأيامكم عامرة بالمحبة والخير.',
+                        'كل عام وأنتم إلى الله أقرب، وبالخير أسعد.'
+                    ]);
+                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300">' + nasaqLanternSvg(36,60) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-200"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    spawnConfetti(22);
                     break;
                 case 'eid_adha':
                     heroCard.className += 'bg-gradient-to-bl from-amber-800 via-brand-900 to-slate-950 border-amber-300/50';
                     badgeTextEl.textContent = 'عيد الأضحى المبارك';
-                    greet = `عيد الأضحى المبارك، ${title}`;
-                    subtitleEl.textContent = 'أيام مباركة وأفراح عامرة — تقبل الله طاعاتكم وأدام مسراتكم.';
-                    decorLayer.innerHTML = `${getSheepSvgHtml()}<div class="crescent-orbit absolute top-3 left-32 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>`;
-                    spawnConfetti(22);
+                    greet = pick('eid-adha', ['عيد أضحى مبارك','كل عام وأنتم بخير','أضحى مبارك، تقبل الله طاعاتكم','أعاده الله عليكم بالخير والبركات']) + person;
+                    subtitleEl.textContent = pick('eid-adha-sub', [
+                        'تقبل الله أضحيتكم وطاعاتكم، وجعل أيامكم فرحاً وبركة.',
+                        'عيد مبارك، أعاده الله عليكم وعلى أحبابكم بالصحة والخير.',
+                        'أيام مباركة تجمع الأهل بالمحبة والفرح، وكل عام وأنتم بخير.',
+                        'نسأل الله أن يكتب لكم القبول والسكينة وسعة الرزق.'
+                    ]);
+                    decorLayer.innerHTML = getSheepSvgHtml() + '<div class="crescent-orbit absolute top-3 left-32 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    spawnConfetti(18);
                     break;
                 case 'hijri_new_year':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-teal-950 to-amber-950 border-teal-300/40';
-                    badgeTextEl.textContent = 'سنة هجرية مباركة';
-                    greet = `سنة هجرية مباركة، ${title}`;
-                    subtitleEl.textContent = 'عام هجري جديد مليء بالخير والسلام والنجاح والتوفيق.';
-                    decorLayer.innerHTML = `${getCamelsSvgHtml()}<div class="crescent-orbit absolute top-3 left-16 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>`;
-                    spawnConfetti(14);
+                    badgeTextEl.textContent = 'عام هجري جديد';
+                    greet = pick('hijri-year', ['عام هجري مبارك','كل عام وأنتم بخير','عام جديد يحمل الخير بإذن الله']) + person;
+                    subtitleEl.textContent = pick('hijri-year-sub', [
+                        'نسأل الله أن يجعله عاماً مليئاً بالخير والسلام والتوفيق.',
+                        'عام جديد، نسأل الله أن يكتب لكم فيه راحة البال وصلاح الحال.',
+                        'اللهم اجعله عام خير وبركة وأمن وأمان.',
+                        'بداية جديدة للأمل والعمل، جعل الله أيامكم مباركة.'
+                    ]);
+                    decorLayer.innerHTML = getCamelsSvgHtml() + '<div class="crescent-orbit absolute top-3 left-16 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    spawnConfetti(10);
                     break;
                 case 'birthday':
-                    heroCard.className += 'bg-gradient-to-bl from-fuchsia-900 via-brand-900 to-amber-900 border-amber-300/50';
+                    heroCard.className += 'bg-gradient-to-bl from-rose-900 via-brand-900 to-amber-900 border-amber-300/50';
                     badgeTextEl.textContent = 'يوم ميلاد سعيد';
-                    greet = isFemale ? `كل عام وأنتِ بألف خير، ${title}` : `كل عام وأنت بألف خير، ${title}`;
-                    subtitleEl.textContent = 'نتمنى لك عاماً مليئاً بالصحة والتوفيق والنجاح.';
-                    decorLayer.innerHTML = `<div class="ribbon-float absolute top-3 left-12 text-3xl">🎂</div><div class="ribbon-float absolute bottom-3 left-28 text-2xl" style="animation-delay:-1s">🎈</div>`;
-                    spawnConfetti(28);
+                    greet = pick('birthday', ['كل عام وأنت بخير','يوم ميلاد سعيد','عام جديد من العمر والإنجاز']) + person;
+                    subtitleEl.textContent = pick('birthday-sub', [
+                        'نتمنى لك عاماً مليئاً بالصحة والرضا والنجاحات التي تستحقها.',
+                        'عام جديد من عمرك، جعله الله أجمل مما تتمنى.',
+                        'كل سنة وأنت أقرب لأحلامك وأكثر فخراً بما تحقق.',
+                        'أيامك القادمة أجمل، وخطواتك القادمة أكثر نجاحاً بإذن الله.'
+                    ]);
+                    decorLayer.innerHTML = nasaqBirthdayCakeSvg() + nasaqBirthdayBalloonSvg();
+                    spawnConfetti(26);
                     break;
                 default:
-                    greet = `أهلاً بك، ${title}`;
+                    greet = title ? 'أهلاً بك ' + title : 'أهلاً بك';
+                    subtitleEl.textContent = pick('default-sub', [
+                        'كل يوم فرصة جديدة لتتعلم وتتقدم وتحقق ما تطمح إليه.',
+                        'ابدأ من حيث أنت، واستمر بثقة نحو هدفك.',
+                        'خطواتك الصغيرة اليوم تصنع إنجازاتك غداً.'
+                    ]);
             }
 
             document.getElementById('greeting-title').textContent = greet;
             const greetingCard=document.getElementById('hero-greeting-card');
             if(greetingCard){greetingCard.classList.remove('na-greeting-enter');void greetingCard.offsetWidth;greetingCard.classList.add('na-greeting-enter');}
             if (window.lucide) lucide.createIcons();
+        }
+
+        function nasaqPickDailyGreeting(key, items) {
+            const day = new Date().toISOString().slice(0,10);
+            const storageKey = 'nasaq_greeting_' + key + '_' + day;
+            try {
+                const saved = localStorage.getItem(storageKey);
+                if (saved && items.includes(saved)) return saved;
+                const chosen = items[Math.floor(Math.random() * items.length)];
+                localStorage.setItem(storageKey, chosen);
+                return chosen;
+            } catch (_) { return items[Math.floor(Math.random() * items.length)]; }
+        }
+
+        function nasaqLanternSvg(width,height) {
+            return '<svg width="' + width + '" height="' + height + '" viewBox="0 0 36 60" fill="none" aria-hidden="true"><line x1="18" y1="0" x2="18" y2="12" stroke="currentColor" stroke-width="2"/><polygon points="10,12 26,12 31,26 5,26" fill="currentColor" fill-opacity=".35" stroke="currentColor" stroke-width="1.5"/><rect x="8" y="26" width="20" height="22" rx="4" fill="#fde047" fill-opacity=".45" stroke="currentColor" stroke-width="1.5"/><polygon points="5,48 31,48 18,58" fill="currentColor" fill-opacity=".45"/></svg>';
+        }
+
+        function nasaqBirthdayCakeSvg() {
+            return '<div class="nasaq-birthday-cake absolute bottom-2 left-8 pointer-events-none" aria-hidden="true"><svg width="118" height="100" viewBox="0 0 118 100" fill="none"><g class="nasaq-cake-flame"><path d="M39 17C32 8 42 3 43 0C51 9 50 15 43 20Z" fill="#FBBF24"/><path d="M42 16C39 11 43 8 44 6C48 12 47 15 43 17Z" fill="#FFF7AE"/></g><g class="nasaq-cake-flame" style="transform-origin:72px 20px;animation-delay:-.4s"><path d="M68 17C61 8 71 3 72 0C80 9 79 15 72 20Z" fill="#FBBF24"/><path d="M71 16C68 11 72 8 73 6C77 12 76 15 72 17Z" fill="#FFF7AE"/></g><path d="M43 18V35M72 18V35" stroke="#FFF7AE" stroke-width="3" stroke-linecap="round"/><rect x="18" y="36" width="80" height="48" rx="12" fill="#F9A8D4"/><path d="M18 49C28 58 37 42 48 50C59 58 68 42 79 50C88 56 93 49 98 47V61H18Z" fill="#FDE68A"/><path d="M18 65H98V73C98 79 93 84 87 84H29C23 84 18 79 18 73Z" fill="#FB7185"/><ellipse cx="58" cy="36" rx="40" ry="9" fill="#FBCFE8"/><path d="M25 91H91" stroke="#FFF" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg></div>';
+        }
+
+        function nasaqBirthdayBalloonSvg() {
+            return '<div class="nasaq-birthday-balloon absolute top-4 left-32 pointer-events-none" aria-hidden="true"><svg width="72" height="90" viewBox="0 0 72 90" fill="none"><path d="M34 57C34 57 31 67 39 73" stroke="#FDE68A" stroke-width="1.5" fill="none"/><path d="M20 39C20 18 53 18 53 39C53 56 36 64 36 64C36 64 20 56 20 39Z" fill="#F472B6"/><path d="M28 28C31 23 37 22 41 24" stroke="#fff" stroke-opacity=".65" stroke-width="3" stroke-linecap="round"/></svg></div>';
+        }
+
+        function openNasaqForYou() {
+            const messages = [
+                'لا تنتظر الظروف المثالية؛ ابدأ بما تملك، ومن حيث أنت.',
+                'النجاح لا يأتي دفعة واحدة، بل يتكوّن من خطوات صغيرة لا تتوقف.',
+                'لا تقارن بدايتك بمنتصف طريق شخص آخر؛ لكل رحلة وقتها.',
+                'ما تتعلمه اليوم قد يكون سبباً في فرصة كبيرة غداً.',
+                'التقدم البطيء أفضل من الوقوف في المكان نفسه.',
+                'امنح نفسك فرصة جديدة، ولا تجعل خطأ الأمس يحدد يومك.',
+                'الثقة تُبنى بالفعل؛ نفّذ خطوة واحدة وستشعر بالفرق.',
+                'لا تقلل من إنجاز صغير؛ الاستمرار هو ما يصنع الإنجاز الكبير.',
+                'رتّب أولوياتك، وابدأ بالأهم، ثم أكمل بهدوء.',
+                'ليس مطلوباً أن تكون مثالياً، المطلوب أن تكون مستمراً.',
+                'كل مهارة تتقنها اليوم توسّع خياراتك في المستقبل.',
+                'تعبك لا يضيع عندما تتعلم منه وتواصل الطريق.',
+                'لا تجعل الخوف من البداية يحرمك متعة الوصول.',
+                'أحياناً أفضل إنجاز اليوم هو ألا تستسلم.',
+                'ابدأ بخمس دقائق؛ البداية غالباً أصعب من الاستمرار.',
+                'لا تنتظر الحماس دائماً؛ الانضباط يحملُك عندما يغيب.',
+                'تقدّمك مسؤوليتك، وخطوتك القادمة أهم من أعذارك السابقة.',
+                'اختر هدفاً واضحاً، وامنحه وقتاً وجهداً حقيقيين.',
+                'التركيز على خطوة واحدة أفضل من القلق بشأن الطريق كله.',
+                'تعامل مع نفسك بصبر، لكن لا تتنازل عن أهدافك.',
+                'لا يوجد وقت ضائع إذا خرجت من التجربة بفهم جديد.',
+                'كل مرة تعود فيها بعد التعثر تثبت أنك أقوى من التوقف.',
+                'اجعل أفعالك اليومية دليلاً على أحلامك.',
+                'لا تنتظر التصفيق؛ اعمل لأن مستقبلك يستحق.',
+                'التغيير يبدأ بقرار صغير تلتزم به اليوم.',
+                'إذا تعبت فاسترح، لكن لا تخلط بين الراحة والاستسلام.',
+                'الفرص لا تصنع النجاح وحدها؛ الاستعداد هو ما يستثمرها.',
+                'تعلم أن تقول لا لما يسرق وقتك من هدفك.',
+                'لا تستهلك يومك في التفكير؛ حوّل فكرة واحدة إلى فعل.',
+                'كل يوم تلتزم فيه بوعدك لنفسك يقوي ثقتك بها.',
+                'التميز نتيجة عادات جيدة تتكرر، لا لحظة حماس عابرة.',
+                'لا تخف من السؤال؛ الفهم يبدأ بالاعتراف بما لا تعرفه.',
+                'اجعل أخطاءك ملاحظات للتطوير، لا أحكاماً على قيمتك.',
+                'من حقك أن تبدأ من جديد مهما تأخرت.',
+                'الطريق الطويل يصبح ممكناً عندما تقسمه إلى مراحل.',
+                'لا تجعل رأي الآخرين أعلى من صوت هدفك الواضح.',
+                'استثمر في علمك؛ ما تتقنه يبقى معك.',
+                'النجاح يحتاج صبراً وخطة ومراجعة مستمرة.',
+                'لا تنتظر نتيجة مختلفة وأنت تكرر العادات نفسها.',
+                'ابدأ بالأصعب عندما تكون طاقتك أعلى، وستخف بقية المهام.',
+                'كل إنجاز كبير كان يوماً ما خطوة بسيطة.',
+                'لا بأس أن تتقدم ببطء؛ المهم أن تعرف إلى أين تتجه.',
+                'اجعل يومك منظماً، وستجد مساحة أكبر لما تحب.',
+                'تعلّم من الناجحين دون أن تنسخ طريقهم؛ اصنع طريقك.',
+                'أنت لا تحتاج إلى خطة مثالية، بل إلى خطة قابلة للتنفيذ.',
+                'لا تهدر طاقتك في لوم نفسك؛ استخدمها في إصلاح ما تستطيع.',
+                'عندما تتعثر، راجع الطريقة قبل أن تتخلى عن الهدف.',
+                'الاستمرارية الهادئة أقوى من اندفاع ينتهي سريعاً.',
+                'امنح أهدافك موعداً وخطوة عملية، لا مجرد أمنية.',
+                'لا تؤجل مستقبلك بسبب راحة مؤقتة.',
+                'كل قراءة واعية تضيف لك زاوية جديدة للفهم.',
+                'اسأل نفسك: ما الشيء المفيد الذي أستطيع إنجازه الآن؟',
+                'لا تسمح للتشتت أن يقرر شكل يومك.',
+                'الالتزام يبدأ عندما تنفذ حتى في الأيام العادية.',
+                'احتفل بتقدمك، ثم عد للعمل بثبات.',
+                'لا تجعل كثرة المهام تمنعك من إنجاز المهمة الأهم.',
+                'قوتك تظهر في قدرتك على المحاولة بعد خيبة الأمل.',
+                'أحسن إلى نفسك بالراحة، وأحسن إلى مستقبلك بالعمل.',
+                'لا تبحث عن طريق بلا صعوبات؛ ابنِ قدرة على تجاوزها.',
+                'الوقت الذي تستثمره في تطوير نفسك لن يذهب سدى.',
+                'كل قرار جيد اليوم يخفف عبء الغد.',
+                'ضع حدوداً لما يشتتك، واحمِ وقتك كما تحمي أهدافك.',
+                'الخبرة لا تأتي من المشاهدة فقط؛ جرّب وطبّق وراجع.',
+                'كن واضحاً مع نفسك بشأن ما تريد وما يلزمك لتحقيقه.',
+                'لا تجعل الخوف من الخطأ يمنعك من التعلم.',
+                'ابدأ بما تستطيع، ثم حسّن عملك مع كل محاولة.',
+                'أنت أقرب مما تظن عندما تتوقف عن تأجيل الخطوة الأولى.',
+                'لا تقِس قيمتك بيوم سيئ؛ قيّم مسارك على المدى الطويل.',
+                'الإنجاز الحقيقي أن تصبح أفضل من نسختك السابقة.',
+                'لا تملأ جدولك؛ املأ يومك بما يخدم أولوياتك.',
+                'حين تضيق الخيارات، ابدأ بما تملكه من معرفة ووقت.',
+                'التواضع في التعلم يفتح لك أبواباً لا يفتحها الادعاء.',
+                'لا تتوقف عند ما فشل؛ افهم السبب وغيّر الأسلوب.',
+                'العادات الصغيرة تصنع نتائج لا تصنعها النوايا وحدها.',
+                'خصص وقتاً للتعلم ووقتاً للتطبيق ووقتاً للمراجعة.',
+                'لا تنتظر أن يلاحظ أحد تقدمك؛ يكفي أنك تراه في عملك.',
+                'الطموح يحتاج خطة واقعية، لا ضغطاً بلا اتجاه.',
+                'كن صبوراً مع النتائج وحازماً مع عاداتك.',
+                'إذا لم تستطع إنجاز كل شيء، أنجز أهم شيء.',
+                'كل مهارة جديدة تمنحك ثقة وخيارات أوسع.',
+                'لا تقارن سرعتك بسرعة غيرك؛ ركّز على ثباتك.',
+                'الفراغ الذي لا تخطط له غالباً يملؤه التشتت.',
+                'أعطِ نفسك فرصة للتعلم قبل أن تحكم على قدرتك.',
+                'التغيير المستدام يبدأ بخطوات صغيرة قابلة للتكرار.',
+                'لا تخلط بين الانشغال والإنتاج؛ اسأل عن النتيجة.',
+                'حين تنجز ما وعدت به نفسك، تكبر ثقتك بنفسك.',
+                'اجعل لكل يوم أولوية واحدة لا تسمح للتأجيل بسرقتها.',
+                'الفشل معلومة عن الطريقة، وليس نهاية الطريق.',
+                'لا تترك هدفك غامضاً؛ حوّله إلى مهمة واضحة.',
+                'تقدم اليوم ولو قليلاً، ولا تنتظر بداية مثالية.',
+                'تعلم أن تبدأ من جديد دون أن تحمل معك قسوة الأمس.',
+                'احمِ صحتك ووقتك؛ فهما أساس قدرتك على الإنجاز.',
+                'لا تستسلم لضغط المقارنة؛ لكل شخص ظروفه ومساره.',
+                'استمر في بناء نفسك حتى عندما لا تظهر النتائج سريعاً.',
+                'كل يوم تمنح فيه هدفك وقتاً حقيقياً هو يوم محسوب لك.',
+                'اجعل قراراتك أقرب إلى أهدافك، لا إلى مزاج اللحظة.',
+                'لا تنتظر أن تختفي الصعوبات؛ تعلّم كيف تتعامل معها.',
+                'الوضوح يختصر نصف الطريق؛ حدّد ما تريد بدقة.',
+                'ابدأ الآن بخطوة يمكن قياسها، ثم كررها غداً.',
+                'لا تستهِن بقوة عادة واحدة جيدة تحافظ عليها.',
+                'أنت مسؤول عن خطوتك القادمة، وهذا مصدر قوة لا عبء.',
+                'راجع تقدمك بصدق، وعدّل خطتك دون أن تتخلى عن هدفك.',
+                'الراحة جزء من الخطة، وليست بديلاً عن العمل.',
+                'اجعل فضولك أقوى من خوفك من التجربة.',
+                'ما تبنيه بصبر يدوم أكثر مما تحققه بالاندفاع.',
+                'كل صباح فرصة لتصحيح المسار والبدء بوعي أكبر.',
+                'لا تترك يومك ينتهي دون خطوة تخدم مستقبلك.',
+                'كن ثابتاً في هدفك ومرناً في الطريقة التي تصل بها.'
+            ];
+            let last = '';
+            try { last = localStorage.getItem('nasaq_for_you_last') || ''; } catch (_) {}
+            const choices = messages.filter(message => message !== last);
+            const message = choices[Math.floor(Math.random() * choices.length)];
+            try { localStorage.setItem('nasaq_for_you_last', message); } catch (_) {}
+            document.getElementById('nasaq-for-you-modal')?.remove();
+            const overlay = document.createElement('div');
+            overlay.id = 'nasaq-for-you-modal';
+            overlay.className = 'nasaq-for-you-overlay';
+            overlay.setAttribute('role','presentation');
+            overlay.innerHTML = '<section class="nasaq-for-you-card" role="dialog" aria-modal="true" aria-labelledby="nasaq-for-you-title"><button type="button" class="nasaq-for-you-close" aria-label="إغلاق"><i data-lucide="x"></i></button><div class="nasaq-for-you-icon"><i data-lucide="sparkles"></i></div><div class="nasaq-for-you-kicker">رسالة لك اليوم</div><h2 id="nasaq-for-you-title">تذكير لطيف</h2><p class="nasaq-for-you-message"></p><div class="nasaq-for-you-foot">خطوة صغيرة اليوم تصنع فرقاً غداً</div></section>';
+            overlay.querySelector('.nasaq-for-you-message').textContent = message;
+            const close = () => overlay.remove();
+            overlay.addEventListener('click', event => { if (event.target === overlay) close(); });
+            overlay.querySelector('.nasaq-for-you-close').addEventListener('click', close);
+            document.body.appendChild(overlay);
+            if (window.lucide) lucide.createIcons();
+            overlay.querySelector('.nasaq-for-you-close').focus();
         }
 
         function openProfileSettingsModal() {
