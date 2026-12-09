@@ -176,6 +176,23 @@
             --brand-900: 76 5 25; --brand-950: 45 4 17;
         }
 
+
+        /* Dark-mode contrast repair: keep readable text where legacy screens lack dark: utilities. */
+        .dark .app-screen .text-slate-950,.dark .app-screen .text-slate-900,.dark .app-screen .text-slate-800,
+        .dark .app-screen .text-gray-950,.dark .app-screen .text-gray-900,.dark .app-screen .text-gray-800,
+        .dark .app-screen .text-zinc-950,.dark .app-screen .text-zinc-900,.dark .app-screen .text-zinc-800,
+        .dark .app-screen .text-neutral-950,.dark .app-screen .text-neutral-900,.dark .app-screen .text-neutral-800,
+        .dark .app-screen .text-black{color:#f1f5f9!important}
+        .dark .app-screen .text-slate-700,.dark .app-screen .text-slate-600,
+        .dark .app-screen .text-gray-700,.dark .app-screen .text-gray-600,
+        .dark .app-screen .text-zinc-700,.dark .app-screen .text-zinc-600,
+        .dark .app-screen .text-neutral-700,.dark .app-screen .text-neutral-600{color:#cbd5e1!important}
+        .dark .app-screen label,.dark .app-screen th{color:#cbd5e1}
+        .dark .app-screen input::placeholder,.dark .app-screen textarea::placeholder{color:#94a3b8!important;opacity:1}
+        .dark .app-screen .bg-white:not(.keep-white),.dark .app-screen .bg-slate-50:not(.keep-light),
+        .dark .app-screen .bg-gray-50:not(.keep-light){color:#e2e8f0}
+        .dark .app-screen .border-slate-200,.dark .app-screen .border-gray-200{border-color:#334155!important}
+
         /* الحركات والتأثيرات البصرية */
         @keyframes gradientMesh {
             0% { background-position: 0% 50%; }
@@ -3189,7 +3206,10 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
             if(!allowedAccents.includes(accentKey))accentKey='ghazal';
             currentAccent = accentKey;
             document.documentElement.setAttribute('data-accent', accentKey);
-            try { localStorage.setItem(ACCENT_KEY, accentKey); } catch (_) {}
+            try {
+                localStorage.setItem(ACCENT_KEY, accentKey);
+                if(userProfile){userProfile.accent=accentKey;localStorage.setItem(USER_KEY,JSON.stringify(userProfile));}
+            } catch (_) {}
             document.querySelectorAll('.accent-choice-btn').forEach(btn => {
                 btn.className = btn.dataset.accentBtn === accentKey
                     ? 'accent-choice-btn p-2 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 flex flex-col items-center gap-1 transition scale-105'
@@ -3243,7 +3263,10 @@ html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(
             updateLicenseStatus();
             checkNasaqSubscriptionWarning();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
-            selectAccentColor(userProfile?.accent || currentAccent);
+            let preferredAccent='ghazal';
+            try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'ghazal'; } catch (_) {}
+            if(!['blue','teal','indigo','ghazal'].includes(preferredAccent))preferredAccent='ghazal';
+            selectAccentColor(preferredAccent);
             renderSmartGreeting();
             selectPopulationGroup('adult');
             selectConsultGender('female');
@@ -5810,14 +5833,10 @@ function getFoodPatientPortion(food) {
             try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
             history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
             naScreenHistoryReady = true;
-            window.addEventListener('popstate', event => {
-                const target=event.state?.nasaqScreen;
-                const current=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                if(target && target!==current && document.getElementById('screen-'+target)){
-                    const idx=naScreenStack.lastIndexOf(target);
-                    if(idx>=0)naScreenStack=naScreenStack.slice(0,idx);
-                    switchScreen(target,{fromPopstate:true,skipStack:true});
-                }else handleNasaqBack();
+            window.addEventListener('popstate', () => {
+                handleNasaqBack();
+                const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+                history.pushState({nasaqScreen:shown,nasaqBackGuard:true},'','#'+shown);
             });
             try{
                 const nativeApp=window.Capacitor?.Plugins?.App;
