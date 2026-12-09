@@ -1024,6 +1024,55 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
       @media(prefers-reduced-motion:reduce){.app-screen{animation:none!important}#main-app-shell button{transition:none!important}}
     </style>
 
+    <style id="nasaq-theme-cohesion-v1">
+      /* التاريخ الهجري والميلادي: تباين صريح في الوضعين */
+      #hijri-date-display{
+        display:inline-flex;align-items:center;justify-content:center;
+        color:#183b36!important;background:rgb(var(--brand-100)/.82)!important;
+        border:1px solid rgb(var(--brand-300)/.72)!important;
+        -webkit-text-fill-color:#183b36!important;
+      }
+      #gregorian-date-display{color:#52635f!important}
+      html.dark #hijri-date-display{
+        color:#f1f5f4!important;background:rgb(var(--brand-900)/.30)!important;
+        border-color:rgb(var(--brand-400)/.24)!important;
+        -webkit-text-fill-color:#f1f5f4!important;
+      }
+      html.dark #gregorian-date-display{color:#b8c8c4!important}
+
+      /* لوحة ليلية فحمية، ممزوجة بلون الواجهة الذي اختاره المستخدم */
+      html.dark{
+        --na-night-canvas:color-mix(in srgb,#101416 91%,rgb(var(--brand-950)));
+        --na-night-panel:color-mix(in srgb,#202628 91%,rgb(var(--brand-900)));
+        --na-night-border:color-mix(in srgb,#41494a 78%,rgb(var(--brand-500)));
+        background:var(--na-night-canvas)!important;color:#edf3f1!important;
+      }
+      html.dark body,html.dark #main-app-shell{
+        background:var(--na-night-canvas)!important;color:#edf3f1!important;
+      }
+      html.dark #main-app-shell>header,
+      html.dark #main-app-shell>nav[class~="md:flex"]>div,
+      html.dark #main-app-shell>nav.md\\:hidden{
+        background:color-mix(in srgb,var(--na-night-panel) 94%,transparent)!important;
+        border-color:var(--na-night-border)!important;
+      }
+      html.dark #main-app-shell .app-screen .bg-white:not(.keep-white),
+      html.dark #main-app-shell .app-screen [class*="dark\\:bg-darkbg-"],
+      html.dark #main-app-shell .app-screen [class*="dark\\:bg-slate-"],
+      html.dark #main-app-shell .app-screen .bg-slate-50,
+      html.dark #main-app-shell .app-screen .bg-gray-50{
+        background:var(--na-night-panel)!important;color:#edf3f1!important;
+      }
+      html.dark #main-app-shell .app-screen .border-slate-200,
+      html.dark #main-app-shell .app-screen .border-gray-200,
+      html.dark #main-app-shell .app-screen [class*="border-slate-700"]{
+        border-color:var(--na-night-border)!important;
+      }
+      html.dark #main-app-shell>nav.md\\:hidden{
+        border-top-color:var(--na-night-border)!important;
+      }
+    </style>
+
     <!-- ===================================================================== -->
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
     <!-- ===================================================================== -->
