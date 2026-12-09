@@ -5844,10 +5844,19 @@ function getFoodPatientPortion(food) {
             try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
             history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
             naScreenHistoryReady = true;
-            window.addEventListener('popstate', () => {
-                handleNasaqBack();
+            window.addEventListener('popstate', (event) => {
+                const target=event.state?.nasaqScreen;
                 const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                history.pushState({nasaqScreen:shown,nasaqBackGuard:true},'','#'+shown);
+                if(target && document.getElementById('screen-'+target) && target!==shown){
+                    if(naScreenStack.length && naScreenStack[naScreenStack.length-1]===target)naScreenStack.pop();
+                    switchScreen(target,{fromPopstate:true,skipStack:true});
+                }else if(shown!=='home'){
+                    handleNasaqBack();
+                }else{
+                    handleNasaqBack();
+                }
+                const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+                history.pushState({nasaqScreen:active,nasaqBackGuard:true},'','#'+active);
             });
             try{
                 const nativeApp=window.Capacitor?.Plugins?.App;
