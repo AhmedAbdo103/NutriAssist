@@ -3433,7 +3433,8 @@
             };
             const config = configs[occasion];
             if (!config) return;
-            const dayKey = new Date().toISOString().slice(0,10);
+            const localNow = new Date();
+            const dayKey = [localNow.getFullYear(),String(localNow.getMonth()+1).padStart(2,'0'),String(localNow.getDate()).padStart(2,'0')].join('-');
             const storageKey = 'nutriassist_celebration_seen_' + occasion + '_' + dayKey;
             if (localStorage.getItem(storageKey) === '1') return;
             localStorage.setItem(storageKey,'1');
