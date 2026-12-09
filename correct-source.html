@@ -89,6 +89,28 @@
             background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23059669' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")!important;
             background-repeat:no-repeat!important;background-position:left 12px center!important;background-size:16px!important;
         }
+        /* وضوح نافذة تعديل الملف في النهاري والليلي، مع حماية قيمة الحقول من أنماط Tailwind القديمة */
+        #profile-settings-modal{color:#1e293b!important}
+        #profile-settings-modal label,#profile-settings-modal h3,#profile-settings-modal h4,
+        #profile-settings-modal p{color:#334155}
+        #profile-settings-modal input:not([type="file"]),#profile-settings-modal select,
+        #profile-settings-modal textarea{
+            color:#1e293b!important;
+            -webkit-text-fill-color:#1e293b!important;
+            opacity:1!important;
+            visibility:visible!important;
+            background-color:#f8fafc!important;
+            border-color:#cbd5e1!important;
+        }
+        #profile-settings-modal input::placeholder{color:#94a3b8!important;-webkit-text-fill-color:#94a3b8!important}
+        .dark #profile-settings-modal{color:#e2e8f0!important}
+        .dark #profile-settings-modal label,.dark #profile-settings-modal h3,
+        .dark #profile-settings-modal h4,.dark #profile-settings-modal p{color:#cbd5e1}
+        .dark #profile-settings-modal input:not([type="file"]),.dark #profile-settings-modal select,
+        .dark #profile-settings-modal textarea{
+            color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;
+            background-color:#172033!important;border-color:#475569!important;
+        }
         .app-screen select option,#profile-settings-modal select option{background:#fff;color:#1e293b}
         .app-screen input[type="date"]{color-scheme:light;min-height:48px!important}
         .dark .app-screen input[type="date"]{color-scheme:dark}
@@ -3665,7 +3687,16 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
             const developerBox=document.getElementById('na-developer-mode-box');
             if(developerBox) developerBox.classList.toggle('hidden',!isVerifiedDeveloperAccount());
             syncDeveloperWorkspaceButtons();
-            document.getElementById('profile-settings-modal').classList.remove('hidden');
+            const profileModal=document.getElementById('profile-settings-modal');
+            profileModal.classList.remove('hidden');
+            // Re-apply stored profile values after the modal is visible to avoid stale/blank form rendering.
+            const nameField=document.getElementById('set-input-name');
+            if(nameField){nameField.value=String(userProfile?.name||'');nameField.defaultValue=nameField.value;}
+            requestAnimationFrame(()=>{
+                if(nameField){nameField.value=String(userProfile?.name||'');nameField.dispatchEvent(new Event('input',{bubbles:true}));}
+                const dob=userProfile?.dob||'';
+                if(dob)setDobValues('set',dob);
+            });
             if (window.lucide) lucide.createIcons();
         }
 
@@ -5903,6 +5934,35 @@ function getFoodPatientPortion(food) {
             if(billing){billing.remove();return true;}
             const foodPicker=document.getElementById('food-picker-modal');
             if(foodPicker&&!foodPicker.classList.contains('hidden')){foodPicker.classList.add('hidden');return true;}
+
+            // Close the topmost visible in-app dialog/overlay before navigating between screens.
+            // This covers option sheets and dialogs added later without hard-coding each feature.
+            const overlayCandidates=[...document.querySelectorAll(
+                '[role="dialog"]:not(.hidden),[aria-modal="true"]:not(.hidden),.modal-overlay:not(.hidden),[data-modal-root]:not(.hidden),.fixed.inset-0:not(.hidden)'
+            )].filter(el=>{
+                if(!el.isConnected || el.id==='toast' || el.id==='nasaq-tour-spotlight' ||
+                   el.id==='nasaq-tour-tag' || el.id==='nasaq-tour-card' ||
+                   el.id==='confirm-dialog' || el.id==='profile-settings-modal' ||
+                   el.id==='food-picker-modal') return false;
+                const style=getComputedStyle(el);
+                return style.display!=='none' && style.visibility!=='hidden' &&
+                       Number(style.opacity||1)>0 && el.getBoundingClientRect().width>0;
+            }).sort((a,b)=>{
+                const za=Number.parseInt(getComputedStyle(a).zIndex,10)||0;
+                const zb=Number.parseInt(getComputedStyle(b).zIndex,10)||0;
+                return zb-za;
+            });
+            if(overlayCandidates.length){
+                const top=overlayCandidates[0];
+                const closeButton=top.querySelector(
+                    'button[aria-label*="إغلاق"],button[title*="إغلاق"],button[aria-label*="Close"],button[title*="Close"],button[data-close-modal],button[onclick*="close"],button[onclick*="hide"],button[onclick*="cancel"]'
+                );
+                if(closeButton){closeButton.click();return true;}
+                if(top.classList.contains('is-open'))top.classList.remove('is-open');
+                top.classList.add('hidden');
+                top.setAttribute('aria-hidden','true');
+                return true;
+            }
             const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
             if(active!=='home'){
                 const previous=naScreenStack.pop();
