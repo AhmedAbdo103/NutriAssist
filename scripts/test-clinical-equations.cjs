@@ -217,3 +217,9 @@ assert(source.includes("localStorage.getItem(ACCENT_KEY)||'emerald'") && source.
 assert(source.includes(".dark .app-screen .text-slate-900") && source.includes("color:#f1f5f9!important"), "Dark mode must restore contrast for legacy text utility classes");
 assert(source.includes("اختر الجنس للمتابعة") && source.includes("alert-circle") && source.includes("['female','male'].forEach"), "New patient form must clear stale gender selection and show an error until selected");
 assert(source.includes("window.addEventListener('popstate', (event) => {") && source.includes("const target=event.state?.nasaqScreen") && source.includes("switchScreen(target,{fromPopstate:true,skipStack:true})"), "System back must restore the actual previous screen from browser history");
+
+// Accent rendering regression: verify the selected palette reaches legacy UI classes.
+assert(source.startsWith('<!DOCTYPE html>\n<html lang="ar" dir="rtl" class="light" data-accent="emerald">'), "The first rendered theme must be emerald before JavaScript initializes");
+assert(source.includes("if(!allowedAccents.includes(accentKey))accentKey='emerald'"), "Invalid saved accent values must safely fall back to emerald");
+assert(source.includes("Nasaq accent system") && source.includes("html[data-accent] .app-screen .bg-emerald-600") && source.includes("html[data-accent] .app-screen .text-emerald-600"), "Legacy emerald utility classes must follow the selected accent across app screens");
+assert(!source.includes(":root{\n --brand-50: 237 248 246"), "A later global root palette must not override the user selected accent");
