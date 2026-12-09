@@ -197,3 +197,12 @@ assert(source.includes("let naScreenStack = []") && source.includes("const previ
 assert(source.includes("هل أنت متأكد من الخروج من تطبيق نسق؟") && source.includes("NutriAssistFiles"), "Home back action must confirm exit without logging out");
 assert(source.includes("function applyNasaqEnergyAdjustment()") && source.includes("consult.baseTee+value"), "Manual calorie adjustment must explain and update the target from base energy");
 assert(source.includes("const NASAQ_QUIZ=[") && source.includes("prevNasaqQuiz()") && source.includes("السؤال '+(nasaqQuizIndex+1)+' من '+NASAQ_QUIZ.length"), "Expanded learning quiz must show progress and previous/next navigation");
+
+// Regression checks for reported theme and navigation issues.
+
+assert((source.match(/data-accent-btn="ghazal"/g)||[]).length >= 2, "Ghazal red accent must be available in both onboarding and account settings");
+assert(source.includes("let currentAccent = 'ghazal'") && source.includes("selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'ghazal'"), "Ghazal red must be the real default and migrate old emerald default");
+assert(source.includes('nasaq-theme-contrast-fix') && source.includes('html:not(.dark) .app-screen'), "Light theme must retain readable contrast");
+assert(source.includes('id="f-gender-hint" role="alert"') && source.includes('alert-circle'), "Missing gender must show a warning rather than a success check");
+assert(!source.includes('f-phone-country-search') && !source.includes('filterPhoneCountries'), "Country picker must not require a separate redundant search field");
+assert(source.includes("const target=event.state?.nasaqScreen") && source.includes("history.back()"), "Back navigation must follow the actual previous screen history");
