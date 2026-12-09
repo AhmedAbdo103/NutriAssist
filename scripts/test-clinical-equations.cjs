@@ -191,7 +191,7 @@ assert(source.includes("renderNasaqPatientContinuity(p)") && source.includes("re
 // Nasaq UX and student-learning regression coverage.
 
 assert(source.includes('data-accent-btn="ghazal"') && source.includes('[data-accent="ghazal"]'), "Ghazal red accent must be selectable and themed");
-assert(source.includes("const NASAQ_PHONE_COUNTRIES=[") && source.includes("function filterPhoneCountries()") && source.includes("['YE','🇾🇪'"), "Searchable country calling-code picker must default to Yemen");
+assert(source.includes("const NASAQ_PHONE_COUNTRIES=[") && source.includes("['YE','🇾🇪'") && source.includes("c[0]==='YE'?'selected':''") && !source.includes('f-phone-country-search'), "Country calling-code picker must show flags and default to Yemen without a separate search field");
 assert(source.includes('id="f-gender-hint"') && source.includes("if (!consult.gender)"), "Patient gender must be required with inline validation");
 assert(source.includes("let naScreenStack = []") && source.includes("const previous=naScreenStack.pop()"), "Android back navigation must return to the previous screen");
 assert(source.includes("هل أنت متأكد من الخروج من تطبيق نسق؟") && source.includes("NutriAssistFiles"), "Home back action must confirm exit without logging out");
