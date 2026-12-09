@@ -718,6 +718,33 @@ html[data-accent] .app-screen [class~="border-emerald-500/30"]{border-color:rgb(
 html.dark[data-accent] .app-screen .text-emerald-300{color:rgb(var(--brand-300))!important}
 html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))!important}
 </style>
+<style id="nasaq-ui-polish-v4">
+#confirm-dialog>div{border-color:rgb(var(--brand-300)/.42)!important;box-shadow:0 24px 70px rgb(var(--brand-900)/.16),0 8px 28px rgba(15,23,42,.12)}
+#confirm-dialog .bg-amber-100{background:rgb(var(--brand-100))!important;color:rgb(var(--brand-800))!important}
+#confirm-dialog #confirm-accept-btn.bg-brand-600{background:rgb(var(--brand-600))!important;box-shadow:0 8px 20px rgb(var(--brand-600)/.22)}
+#confirm-dialog #confirm-accept-btn.bg-brand-600:hover{background:rgb(var(--brand-700))!important}
+#activation-screen .na-activation-card{border-color:rgb(var(--brand-200)/.75)}
+#activation-screen .na-activation-field{border:1px solid #dbe5e8!important;border-radius:16px!important;background:#f8fafc!important;box-shadow:inset 0 1px 2px rgba(15,23,42,.025);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+#activation-screen .na-activation-field:focus{outline:none!important;border-color:rgb(var(--brand-500))!important;box-shadow:0 0 0 4px rgb(var(--brand-500)/.13)!important;background:#fff!important}
+html.dark #activation-screen .na-activation-field{background:#101d2b!important;border-color:#334155!important;color:#f1f5f9!important}
+html.dark #activation-screen .na-activation-field:focus{background:#142235!important;border-color:rgb(var(--brand-400))!important;box-shadow:0 0 0 4px rgb(var(--brand-400)/.16)!important}
+#onboarding-screen input:not([type=checkbox]),#onboarding-screen select,#onboarding-screen textarea{border:1px solid #dce5e9!important;border-radius:16px!important;background:#f9fbfc!important;box-shadow:0 1px 2px rgba(15,23,42,.025);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+#onboarding-screen input:not([type=checkbox]):focus,#onboarding-screen select:focus,#onboarding-screen textarea:focus{outline:none!important;border-color:rgb(var(--brand-500))!important;box-shadow:0 0 0 4px rgb(var(--brand-500)/.12)!important;background:#fff!important}
+html.dark #onboarding-screen input:not([type=checkbox]),html.dark #onboarding-screen select,html.dark #onboarding-screen textarea{background:#111c2e!important;border-color:#34445b!important;color:#f1f5f9!important}
+html.dark #onboarding-screen input:not([type=checkbox]):focus,html.dark #onboarding-screen select:focus,html.dark #onboarding-screen textarea:focus{border-color:rgb(var(--brand-400))!important;box-shadow:0 0 0 4px rgb(var(--brand-400)/.15)!important;background:#152238!important}
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50) :is(.text-white,.text-slate-100,.text-slate-200,.text-slate-300,.text-gray-100,.text-gray-200,.text-gray-300){color:#334155!important}
+html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50) :is(p,span,label,small,h1,h2,h3,h4,strong).text-white{color:#334155!important}
+html[data-accent] .app-screen :is(.bg-teal-50,.bg-emerald-50){background-color:rgb(var(--brand-50))!important}
+html[data-accent] .app-screen :is(.bg-teal-100,.bg-emerald-100){background-color:rgb(var(--brand-100))!important}
+html[data-accent] .app-screen :is(.bg-teal-200,.bg-emerald-200){background-color:rgb(var(--brand-200))!important}
+html[data-accent] .app-screen :is(.bg-teal-500,.bg-emerald-500){background-color:rgb(var(--brand-500))!important}
+html[data-accent] .app-screen :is(.bg-teal-600,.bg-emerald-600){background-color:rgb(var(--brand-600))!important}
+html[data-accent] .app-screen :is(.text-teal-500,.text-teal-600,.text-teal-700,.text-emerald-500,.text-emerald-600,.text-emerald-700){color:rgb(var(--brand-600))!important}
+html.dark[data-accent] .app-screen :is(.text-teal-300,.text-teal-400,.text-emerald-300,.text-emerald-400){color:rgb(var(--brand-300))!important}
+html[data-accent] .app-screen :is(.border-teal-300,.border-teal-400,.border-teal-500,.border-emerald-300,.border-emerald-400,.border-emerald-500){border-color:rgb(var(--brand-300))!important}
+html[data-accent] .app-screen :is(.from-teal-500,.from-emerald-500){--tw-gradient-from:rgb(var(--brand-500)) var(--tw-gradient-from-position)!important;--tw-gradient-to:rgb(var(--brand-500)/0) var(--tw-gradient-to-position)!important}
+html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--tw-gradient-to:rgb(var(--brand-600)) var(--tw-gradient-to-position)!important}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -757,7 +784,8 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
         </div>
         <form onsubmit="activateNutriAssist(event)" class="space-y-3">
           <label for="activation-code" class="block text-xs font-black">كود التفعيل</label>
-          <textarea id="activation-code" required rows="3" placeholder="الصق كود التفعيل هنا" class="na-activation-field font-mono text-xs" dir="ltr"></textarea>
+          <textarea id="activation-code" required rows="3" placeholder="الصق كود التفعيل هنا" autocomplete="off" autocapitalize="off" spellcheck="false" class="na-activation-field font-mono text-xs" dir="ltr"></textarea>
+          <button type="button" onclick="pasteActivationCode()" class="na-activation-action na-activation-soft w-full"><i data-lucide="clipboard-paste" class="w-4 h-4"></i> لصق كود التفعيل من الحافظة</button>
           <p id="activation-error" class="hidden rounded-xl bg-rose-50 dark:bg-rose-950/30 text-rose-700 dark:text-rose-300 text-xs font-bold p-3"></p>
           <button id="activation-submit" type="submit" class="na-activation-action w-full bg-gradient-to-r from-emerald-600 to-teal-500 text-white shadow-lg shadow-emerald-600/20"><i data-lucide="shield-check" class="w-5 h-5"></i> التحقق وتفعيل التطبيق</button>
         </form>
@@ -2196,7 +2224,7 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
         <div class="w-full max-w-sm rounded-3xl bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 shadow-2xl p-5 space-y-4">
             <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-amber-100 text-amber-700 flex items-center justify-center"><i data-lucide="alert-triangle" class="w-5 h-5"></i></div><div><h3 id="confirm-title" class="font-black text-slate-900 dark:text-white">تأكيد الإجراء</h3><p class="text-[11px] text-slate-500">يرجى مراجعة هذا الإجراء قبل المتابعة</p></div></div>
             <p id="confirm-message" class="text-sm leading-7 text-slate-700 dark:text-slate-200"></p>
-            <div class="grid grid-cols-2 gap-2"><button type="button" onclick="closeConfirmDialog(false)" class="rounded-xl py-3 bg-slate-100 dark:bg-darkbg-800 font-bold text-sm">إلغاء</button><button type="button" onclick="closeConfirmDialog(true)" class="rounded-xl py-3 bg-rose-600 text-white font-bold text-sm">نعم، احذف</button></div>
+            <div class="grid grid-cols-2 gap-2"><button type="button" onclick="closeConfirmDialog(false)" class="rounded-xl py-3 bg-slate-100 dark:bg-darkbg-800 font-bold text-sm">إلغاء</button><button id="confirm-accept-btn" type="button" onclick="closeConfirmDialog(true)" class="rounded-xl py-3 bg-rose-600 text-white font-bold text-sm transition">نعم، احذف</button></div>
         </div>
     </div>
     <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
@@ -3039,6 +3067,22 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
             try { await navigator.clipboard.writeText(value); showToast('تم النسخ'); }
             catch (_) { const el=document.getElementById(id); el.select(); document.execCommand('copy'); showToast('تم النسخ'); }
         }
+        async function pasteActivationCode() {
+            const field=document.getElementById('activation-code');
+            if(!field)return;
+            try {
+                if(!navigator.clipboard?.readText)throw new Error('clipboard-unavailable');
+                const value=await navigator.clipboard.readText();
+                if(!value.trim()){showToast('الحافظة فارغة؛ انسخ كود التفعيل أولاً','warning');field.focus();return;}
+                field.value=value.trim();
+                field.dispatchEvent(new Event('input',{bubbles:true}));
+                field.focus();
+                showToast('تم لصق كود التفعيل','success');
+            } catch (_) {
+                field.focus();
+                showToast('اضغط مطولاً داخل الحقل ثم اختر لصق','warning');
+            }
+        }
         async function showActivationScreen() {
             document.getElementById('activation-screen').classList.remove('hidden');
             document.getElementById('onboarding-screen').classList.add('hidden');
@@ -3208,7 +3252,7 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
         }
 
         function requestLogout() {
-            openConfirmDialog('تسجيل الخروج','هل تريد إنهاء جلسة الدخول والعودة إلى شاشة الدخول؟ ستبقى ملفات المرضى وبياناتك محفوظة على الجهاز.',()=>logoutUser());
+            openConfirmDialog('تأكيد الخروج','هل تريد الخروج من تطبيق نسق؟ ستبقى جلستك وبيانات المرضى محفوظة على هذا الجهاز.',()=>logoutUser(),'تأكيد الخروج');
         }
 
         function logoutUser() {
@@ -3267,7 +3311,7 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
             e.preventDefault();
             const name = document.getElementById('ob-name').value.trim();
             if (!name) { showToast('أدخل الاسم'); return; }
-            if (!obGender) { showToast('أدخل الجنس', 'success'); return; }
+            if (!obGender) { showToast('يرجى اختيار الجنس أولاً', 'warning'); document.querySelector('.ob-gender-btn')?.focus(); return; }
             const dob = getDobFromPrefix('ob');
             if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
             if (userProfile && userProfile.name) { if(isVerifiedDeveloperAccount())localStorage.setItem(WORKSPACE_MODE_KEY,onboardingDeveloperMode); enterMainApp(); return; }
@@ -3881,9 +3925,11 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
         }
 
         let pendingConfirmAction = null;
-        function openConfirmDialog(title, message, onConfirm) {
+        function openConfirmDialog(title, message, onConfirm, confirmLabel = 'نعم، احذف') {
             document.getElementById('confirm-title').textContent = title;
             document.getElementById('confirm-message').textContent = message;
+            const acceptBtn=document.getElementById('confirm-accept-btn');
+            if(acceptBtn){acceptBtn.textContent=confirmLabel;acceptBtn.classList.toggle('bg-brand-600',confirmLabel==='تأكيد الخروج');acceptBtn.classList.toggle('hover:bg-brand-500',confirmLabel==='تأكيد الخروج');acceptBtn.classList.toggle('bg-rose-600',confirmLabel!=='تأكيد الخروج');}
             pendingConfirmAction = onConfirm;
             const modal = document.getElementById('confirm-dialog');
             modal.classList.remove('hidden');
@@ -3896,6 +3942,7 @@ html.dark[data-accent] .app-screen .text-emerald-400{color:rgb(var(--brand-400))
             modal.classList.remove('flex');
             const action = pendingConfirmAction;
             pendingConfirmAction = null;
+            const acceptBtn=document.getElementById('confirm-accept-btn');if(acceptBtn){acceptBtn.textContent='نعم، احذف';acceptBtn.classList.remove('bg-brand-600','hover:bg-brand-500');acceptBtn.classList.add('bg-rose-600');}
             if (confirmed && typeof action === 'function') action();
         }
 
