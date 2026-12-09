@@ -4219,6 +4219,10 @@ body{letter-spacing:0}
             let tee = isDirectKcal ? consult.bmr : Math.round(consult.bmr * activity);
             consult.baseTee = tee;
             consult.calorieAdjustment = 0;
+            const energyAdjustmentSelect=document.getElementById('nasaq-energy-adjustment');
+            if(energyAdjustmentSelect)energyAdjustmentSelect.value='0';
+            const energyAdjustmentReason=document.getElementById('nasaq-energy-adjustment-reason');
+            if(energyAdjustmentReason)energyAdjustmentReason.textContent='لم يتم اختيار تعديل إضافي.';
 
             let maternalNote = '';
             if (consult.popGroup === 'maternal') {
