@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="light">
+<html lang="ar" dir="rtl" class="light" data-accent="ghazal">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -658,6 +658,31 @@ html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-
 html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-700{color:#cbd5e1!important}
 html.dark .app-screen :is(input,select,textarea){color:#f1f5f9}
 html.dark .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8}
+
+/* Contrast corrections for both themes: prevent utility text colors from disappearing. */
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-500,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-600,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-700,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-800,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-900,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-500,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-600,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-700,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-800,
+html.dark .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-900{color:#e2e8f0!important}
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-slate-400,
+html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-gray-400{color:#64748b!important}
+html.dark .app-screen :is(input,select,textarea){background-color:#111c30;color:#f1f5f9;border-color:#334155}
+html.dark .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8!important}
+html.dark .app-screen select option{background:#111c30!important;color:#f1f5f9!important}
+html[data-accent="ghazal"] .app-screen .bg-emerald-500,
+html[data-accent="ghazal"] .app-screen .bg-emerald-600{background-color:rgb(var(--brand-600))!important}
+html[data-accent="ghazal"] .app-screen .text-emerald-500,
+html[data-accent="ghazal"] .app-screen .text-emerald-600,
+html[data-accent="ghazal"] .app-screen .text-emerald-700{color:rgb(var(--brand-600))!important}
+html.dark[data-accent="ghazal"] .app-screen .text-emerald-300,
+html.dark[data-accent="ghazal"] .app-screen .text-emerald-400{color:#fda4af!important}
+html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(--brand-500))!important}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -1251,7 +1276,7 @@ html.dark .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8}
                                 <button type="button" onclick="selectConsultGender('female')" id="f-gender-female" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">أنثى</button>
                                 <button type="button" onclick="selectConsultGender('male')" id="f-gender-male" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">ذكر</button>
                             </div>
-                            <p id="f-gender-hint" role="alert" class="hidden mt-2 text-[11px] font-bold text-rose-700 dark:text-rose-300"><i data-lucide="alert-circle" class="inline w-4 h-4 ml-1"></i>يرجى تحديد الجنس للمتابعة</p>
+                            <p id="f-gender-hint" role="status" class="hidden mt-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-300"><i data-lucide="check-circle-2" class="inline w-4 h-4 ml-1"></i>أدخل الجنس للمتابعة</p>
                         </div>
 
                         <div>
@@ -3164,7 +3189,7 @@ html.dark .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8}
         }
 
         function selectAccentColor(accentKey) {
-            const allowedAccents=['emerald','blue','teal','indigo','ghazal'];
+            const allowedAccents=['blue','teal','indigo','ghazal'];
             if(!allowedAccents.includes(accentKey))accentKey='ghazal';
             currentAccent = accentKey;
             document.documentElement.setAttribute('data-accent', accentKey);
@@ -4096,7 +4121,7 @@ html.dark .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8}
 
             if (!consult.gender) {
                 const hint=document.getElementById('f-gender-hint');
-                if(hint)hint.classList.remove('hidden');
+                if(hint){hint.classList.remove('hidden');hint.innerHTML='<i data-lucide="check-circle-2" class="inline w-4 h-4 ml-1"></i>أدخل الجنس للمتابعة';if(window.lucide)lucide.createIcons();}
                 document.getElementById('f-gender-female')?.scrollIntoView({behavior:'smooth',block:'center'});
                 return;
             }
@@ -5768,13 +5793,10 @@ function getFoodPatientPortion(food) {
             if(foodPicker&&!foodPicker.classList.contains('hidden')){foodPicker.classList.add('hidden');return true;}
             const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
             if(active!=='home'){
-                const stateScreen=history.state?.nasaqScreen;
-                if(stateScreen && stateScreen!==active && history.length>1){
-                    history.back();
-                    return true;
-                }
                 const previous=naScreenStack.pop();
-                switchScreen(previous||'home',{fromPopstate:true,skipStack:true});
+                const destination=previous&&document.getElementById('screen-'+previous)?previous:'home';
+                switchScreen(destination,{fromPopstate:true,skipStack:true});
+                try{history.replaceState({nasaqScreen:destination,nasaqBackGuard:true},'','#'+destination);}catch(_){}
                 return true;
             }
             openConfirmDialog('الخروج من التطبيق','هل أنت متأكد من الخروج من تطبيق نسق؟ ستبقى جلستك وبياناتك محفوظة.',()=>{
@@ -5794,19 +5816,17 @@ function getFoodPatientPortion(food) {
             naScreenHistoryReady = true;
             window.addEventListener('popstate', event => {
                 const target=event.state?.nasaqScreen;
-                if(target && document.getElementById('screen-'+target)){
-                    const current=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','');
-                    if(current && current!==target){
-                        const idx=naScreenStack.lastIndexOf(target);
-                        if(idx>=0)naScreenStack=naScreenStack.slice(0,idx);
-                    }
+                const current=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+                if(target && target!==current && document.getElementById('screen-'+target)){
+                    const idx=naScreenStack.lastIndexOf(target);
+                    if(idx>=0)naScreenStack=naScreenStack.slice(0,idx);
                     switchScreen(target,{fromPopstate:true,skipStack:true});
-                }else{
-                    const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                    if(shown!=='home')switchScreen('home',{fromPopstate:true,skipStack:true});
-                    else handleNasaqBack();
-                }
+                }else handleNasaqBack();
             });
+            try{
+                const nativeApp=window.Capacitor?.Plugins?.App;
+                nativeApp?.addListener?.('backButton',()=>handleNasaqBack());
+            }catch(error){console.warn('Native back listener unavailable:',error);}
             initApp().catch(showStartupError);
         });
         window.addEventListener('DOMContentLoaded', () => {
