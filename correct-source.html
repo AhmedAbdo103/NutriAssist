@@ -1071,6 +1071,47 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
       html.dark #main-app-shell>nav.md\:hidden{
         border-top-color:var(--na-night-border)!important;
       }
+      /* حقل تاريخ الميلاد في بطاقة الترحيب: نص واضح فوق الخلفية الزجاجية */
+      #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"]{
+        background:rgba(255,255,255,.15)!important;
+        color:#fff!important;
+        -webkit-text-fill-color:#fff!important;
+        border:1px solid rgba(255,255,255,.25)!important;
+        box-shadow:0 2px 8px rgba(0,0,0,.08)!important;
+      }
+      #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] #hero-dob-display{
+        display:inline!important;color:#fff!important;-webkit-text-fill-color:#fff!important;
+        opacity:1!important;visibility:visible!important;
+      }
+      #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] i{
+        color:#dbeafe!important;opacity:1!important;
+      }
+
+      /* تنبيه واضح وهادئ بدل الشريط الصغير */
+      #toast{width:min(calc(100vw - 28px),420px)!important;top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+      #toast>div{
+        width:100%!important;min-height:58px!important;padding:13px 16px!important;
+        border-radius:18px!important;gap:11px!important;
+        background:#fff!important;color:#172033!important;
+        border:1px solid #e2e8f0!important;
+        box-shadow:0 14px 38px rgba(15,23,42,.18)!important;
+        font-size:13px!important;line-height:1.7!important;
+        justify-content:flex-start!important;text-align:right!important;
+      }
+      #toast>div [data-toast-icon]{width:21px!important;height:21px!important;flex:0 0 21px!important}
+      html.dark #toast>div{
+        background:#20292b!important;color:#f1f5f4!important;
+        border-color:rgba(148,163,184,.22)!important;
+        box-shadow:0 16px 42px rgba(0,0,0,.38)!important;
+      }
+      #toast>div.bg-amber-400{border-inline-start:4px solid #d97706!important}
+      #toast>div.bg-rose-600{border-inline-start:4px solid #e11d48!important}
+      #toast>div.bg-emerald-600{border-inline-start:4px solid #059669!important}
+      #ob-name.na-field-invalid{
+        border-color:#e11d48!important;box-shadow:0 0 0 3px rgba(225,29,72,.12)!important;
+        background:#fff7f8!important;
+      }
+      html.dark #ob-name.na-field-invalid{background:#2a1820!important}
     </style>
 
     <!-- ===================================================================== -->
@@ -1092,7 +1133,7 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
 <button type="button" onclick="closeNaDrawer();startNasaqTutorial(true)"><i data-lucide="circle-help"></i> الدليل التعريفي</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('about')"><i data-lucide="info"></i> عن التطبيق</button>
 <button type="button" onclick="closeNaDrawer();requestLogout()" class="na-drawer-logout"><i data-lucide="log-out"></i> تسجيل الخروج</button>
-</aside></div>><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
+</aside></div><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
             <span id="na-workspace-status-label">مساحة المطور المفعّلة</span>
             <button type="button" onclick="openProfileSettingsModal()" class="px-3 py-1 rounded-lg bg-brand-200/70 dark:bg-brand-900/60">تغيير المساحة</button>
         </div>
@@ -3413,10 +3454,22 @@ html[data-accent] .app-screen :is(.to-teal-500,.to-teal-600,.to-emerald-600){--t
             if(developer){onboardingDeveloperMode=localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist';selectOnboardingDeveloperMode(onboardingDeveloperMode);}
         }
 
+        document.addEventListener('DOMContentLoaded', () => {
+            const onboardingName = document.getElementById('ob-name');
+            onboardingName?.addEventListener('input', () => onboardingName.classList.remove('na-field-invalid'));
+        });
+
         function handleOnboardingSubmit(e) {
             e.preventDefault();
             const name = document.getElementById('ob-name').value.trim();
-            if (!name) { showToast('أدخل الاسم'); return; }
+            if (!name) {
+                const nameField = document.getElementById('ob-name');
+                nameField?.classList.add('na-field-invalid');
+                showToast('يرجى كتابة الاسم في الحقل المخصص حتى نكمل إعداد حسابك.', 'warning');
+                nameField?.focus();
+                return;
+            }
+            document.getElementById('ob-name')?.classList.remove('na-field-invalid');
             if (!obGender) { showToast('يرجى اختيار الجنس أولاً', 'warning'); document.querySelector('.ob-gender-btn')?.focus(); return; }
             const dob = getDobFromPrefix('ob');
             if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
