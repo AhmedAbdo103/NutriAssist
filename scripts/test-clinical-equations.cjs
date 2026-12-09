@@ -206,3 +206,10 @@ assert(source.includes('nasaq-theme-contrast-fix') && source.includes('html:not(
 assert(source.includes('id="f-gender-hint" role="alert"') && source.includes('alert-circle'), "Missing gender must show a warning rather than a success check");
 assert(!source.includes('f-phone-country-search') && !source.includes('filterPhoneCountries'), "Country picker must not require a separate redundant search field");
 assert(source.includes("const target=event.state?.nasaqScreen") && source.includes("history.back()"), "Back navigation must follow the actual previous screen history");
+
+// Regression checks for the latest reported UI issues.
+
+assert(source.includes("localStorage.getItem(ACCENT_KEY)||'ghazal'") && source.includes("userProfile.accent=accentKey"), "Ghazal accent must override stale profile accent and persist across launches");
+assert(source.includes(".dark .app-screen .text-slate-900") && source.includes("color:#f1f5f9!important"), "Dark mode must restore contrast for legacy text utility classes");
+assert(source.includes("اختر الجنس للمتابعة") && source.includes("alert-circle") && source.includes("['female','male'].forEach"), "New patient form must clear stale gender selection and show an error until selected");
+assert(source.includes("window.addEventListener('popstate', () => {") && source.includes("history.pushState({nasaqScreen:shown,nasaqBackGuard:true}"), "System back must be routed through the same screen stack without leaving the app");
