@@ -830,8 +830,13 @@ body{letter-spacing:0!important}
 #screen-home #hero-greeting-card.nasaq-occasion-card #greeting-title,
 #screen-home #hero-greeting-card.nasaq-occasion-card #greeting-subtitle{position:relative;z-index:5}
 #screen-home #occasion-badge-pill{background:rgba(255,255,255,.12)!important;border:1px solid rgba(255,255,255,.19)!important;box-shadow:none!important}
-#screen-home #greeting-title{font-size:clamp(22px,4vw,29px)!important;line-height:1.45!important}
-#screen-home #greeting-subtitle{font-size:13px!important;color:rgba(245,250,247,.84)!important}
+#screen-home #hero-greeting-card #greeting-title{font-size:clamp(22px,4vw,29px)!important;line-height:1.45!important;color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important;position:relative;z-index:6!important}
+#screen-home #hero-greeting-card #greeting-subtitle{font-size:13px!important;color:#f1f8f5!important;text-shadow:0 1px 2px rgba(0,0,0,.28)!important;position:relative;z-index:6!important}
+#screen-home #hero-greeting-card #hero-dob-display,
+#screen-home #hero-greeting-card #hijri-date-display,
+#screen-home #hero-greeting-card #gregorian-date-display{color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.3)!important}
+#screen-home #hero-greeting-card #hero-dob-display{font-weight:800!important}
+#screen-home #hero-greeting-card #hijri-date-display{background:rgba(255,255,255,.16)!important}
 #screen-home #hijri-date-display{background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.18)!important;border-radius:12px!important}
 #screen-home #nasaq-appointment-dashboard{background:var(--na-surface)!important;border:1px solid var(--na-line)!important;border-radius:18px!important;padding:17px!important}
 #screen-home .grid>div.card-3d,#screen-home button.card-3d{
@@ -916,9 +921,10 @@ body{letter-spacing:0!important}
         @media(max-width:420px){.na-celebration{padding:15px}.na-celebration-card{padding:30px 19px 21px;border-radius:25px}.na-toast-panel{min-height:60px;padding:10px 13px;font-size:12px}}
 </style>
 <style id="nasaq-for-you-and-greetings">
-#nasaq-for-you-header{position:relative;z-index:35;touch-action:manipulation}
+#nasaq-for-you-header{position:relative;z-index:2;flex:0 0 40px;touch-action:manipulation;margin-inline:2px}
 #nasaq-for-you-header i{width:20px;height:20px;stroke-width:2.1}
 #nasaq-for-you-header:focus-visible{outline:3px solid rgba(16,185,129,.45);outline-offset:2px}
+@media(max-width:767px){#nasaq-for-you-header{order:-1}}
 .nasaq-for-you-overlay{position:fixed;inset:0;z-index:2147483200;display:flex;align-items:center;justify-content:center;padding:20px;background:rgba(3,14,20,.68);backdrop-filter:blur(9px);animation:nasaqForYouFade .22s ease both}
 .nasaq-for-you-card{position:relative;width:min(100%,420px);padding:34px 25px 25px;border:1px solid rgba(16,145,124,.2);border-radius:27px;background:linear-gradient(145deg,#fff 0%,#f2faf7 100%);color:#18353b;text-align:center;box-shadow:0 25px 85px rgba(0,0,0,.28);animation:nasaqForYouPop .38s cubic-bezier(.2,.8,.2,1) both}
 .dark .nasaq-for-you-card{background:linear-gradient(145deg,#172b30,#102126);color:#e7f1ef;border-color:#31534f}
@@ -1320,7 +1326,6 @@ body{letter-spacing:0!important}
             <div class="flex flex-wrap items-center justify-between gap-2">
                 <div class="flex items-center gap-2 shrink-0">
                     <button id="na-menu-trigger" type="button" onclick="openNaDrawer()" aria-label="فتح القائمة" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700"><i data-lucide="menu" class="w-5 h-5"></i></button>
-                    <button id="nasaq-for-you-header" type="button" onclick="openNasaqForYou()" aria-label="من أجلك" title="من أجلك" class="w-10 h-10 shrink-0 flex items-center justify-center rounded-xl border border-emerald-300/70 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 shadow-sm active:scale-95 transition"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
                 </div><button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
                     <img src="assets/nutriassist-logo.svg" alt="نَسَق" class="w-10 h-10 rounded-2xl object-cover shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
                     <div>
@@ -1332,6 +1337,7 @@ body{letter-spacing:0!important}
                 <div id="license-status" class="w-full text-[10px] font-bold text-brand-700 dark:text-brand-300 px-2 pt-1" aria-live="polite">حالة الترخيص</div>
                 <!-- أدوات الشريط العلوي -->
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+                    <button id="nasaq-for-you-header" type="button" onclick="openNasaqForYou()" aria-label="من أجلك" title="من أجلك" class="w-10 h-10 shrink-0 rounded-xl border border-emerald-300/70 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shadow-sm active:scale-95 transition"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
                     <button type="button" onclick="startNasaqTutorial(true)" title="إعادة الجولة التعليمية" aria-label="إعادة الجولة التعليمية" class="w-9 h-9 shrink-0 rounded-xl border border-brand-300/70 dark:border-brand-700 bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center hover:bg-brand-100 dark:hover:bg-brand-500/20 active:scale-95 transition shadow-sm"><i data-lucide="circle-help" class="w-[18px] h-[18px]"></i></button>
                     <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
                         <button type="button" onclick="selectAccentColor('emerald')" title="الزمردي" class="w-4 h-4 rounded-full bg-[#10b981] hover:scale-125 transition"></button>
