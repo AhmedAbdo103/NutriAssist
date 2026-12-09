@@ -156,6 +156,10 @@ assert(source.includes('${escapeReportHtml(item.title)}') && source.includes('${
 assert(source.includes('data-food-add=') && source.includes("button.addEventListener('click'"), "Food cards must use delegated-safe data attributes rather than inline JavaScript");
 assert(source.includes('role="status" aria-live="polite"'), "Interaction results must announce updates accessibly");
 assert(source.includes(".app-screen select") && source.includes("background-image:url("), "App pickers must use the themed modern control system");
+assert(source.includes("macros: { pPct: 20, cPct: 50, fPct: 30"), "Default macro distribution must match the manual's 20/50/30 reference pattern");
+assert(source.includes("النمط المرجعي الأولي: بروتين 20% · كربوهيدرات 50% · دهون 30%"), "Macro reference pattern must be clearly identified as an initial pattern, not a universal clinical prescription");
+assert(source.includes("id=\"nasaq-clinical-identity-v3\""), "New Nasaq clinical visual identity stylesheet must be present");
+assert(source.includes("selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'teal' : savedAccent)"), "Legacy default accent must migrate to the new clinical teal identity");
 assert(source.includes('id="set-doctor-logo"') && source.includes('id="set-doctor-signature"'), "Optional clinician logo and signature controls must exist");
 assert(source.includes("function saveDoctorBrandAsset(kind)") && source.includes("function clearDoctorBrandAsset(kind)"), "Clinician branding assets must be saveable and removable");
 assert(source.includes("file.size > 12 * 1024 * 1024") && source.includes("image\\/(png|jpeg|webp)") && source.includes("createImageBitmap"), "Clinician branding uploads must validate type, 12 MB limit and large-image optimization");
