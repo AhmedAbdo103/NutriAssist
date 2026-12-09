@@ -159,7 +159,7 @@ assert(source.includes(".app-screen select") && source.includes("background-imag
 assert(source.includes("macros: { pPct: 20, cPct: 50, fPct: 30"), "Default macro distribution must match the manual's 20/50/30 reference pattern");
 assert(source.includes("النمط المرجعي الأولي: بروتين 20% · كربوهيدرات 50% · دهون 30%"), "Macro reference pattern must be clearly identified as an initial pattern, not a universal clinical prescription");
 assert(source.includes("id=\"nasaq-clinical-identity-v3\""), "New Nasaq clinical visual identity stylesheet must be present");
-assert(source.includes("selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'ghazal' : savedAccent)"), "Legacy default accent must migrate to the Ghazal red identity");
+assert(source.includes("selectAccentColor(allowedAccents.includes(savedAccent) ? savedAccent : 'emerald')"), "Unknown or missing accent must use emerald as the automatic default while preserving saved selections");
 assert(source.includes('id="set-doctor-logo"') && source.includes('id="set-doctor-signature"'), "Optional clinician logo and signature controls must exist");
 assert(source.includes("function saveDoctorBrandAsset(kind)") && source.includes("function clearDoctorBrandAsset(kind)"), "Clinician branding assets must be saveable and removable");
 assert(source.includes("file.size > 12 * 1024 * 1024") && source.includes("image\\/(png|jpeg|webp)") && source.includes("createImageBitmap"), "Clinician branding uploads must validate type, 12 MB limit and large-image optimization");
@@ -200,8 +200,12 @@ assert(source.includes("const NASAQ_QUIZ=[") && source.includes("prevNasaqQuiz()
 
 // Regression checks for reported theme and navigation issues.
 
+assert((source.match(/data-accent-btn="emerald"/g)||[]).length >= 2, "Emerald must be selectable in onboarding and account settings");
+assert(source.includes("const allowedAccents = ['emerald','blue','teal','indigo','ghazal']"), "All five accent colors must be accepted");
+assert(!source.includes("obAccentChosen") && !source.includes("اختر لون الواجهة الذي يناسبك"), "First entry must not force users to make an accent choice");
+
 assert((source.match(/data-accent-btn="ghazal"/g)||[]).length >= 2, "Ghazal red accent must be available in both onboarding and account settings");
-assert(source.includes("let currentAccent = 'ghazal'") && source.includes("selectAccentColor(!savedAccent || savedAccent === 'emerald' ? 'ghazal'"), "Ghazal red must be the real default and migrate old emerald default");
+assert(source.includes("let currentAccent = 'emerald'") && source.includes("localStorage.getItem(ACCENT_KEY)||'emerald'") && source.includes("[data-accent=\"emerald\"]"), "Emerald must be the automatic default accent, not turquoise");
 assert(source.includes('nasaq-theme-contrast-fix') && source.includes('html:not(.dark) .app-screen'), "Light theme must retain readable contrast");
 assert(source.includes('id="f-gender-hint" role="alert"') && source.includes('alert-circle'), "Missing gender must show a warning rather than a success check");
 assert(!source.includes('f-phone-country-search') && !source.includes('filterPhoneCountries'), "Country picker must not require a separate redundant search field");
@@ -209,7 +213,7 @@ assert(source.includes("window.addEventListener('popstate', (event) => {") && so
 
 // Regression checks for the latest reported UI issues.
 
-assert(source.includes("localStorage.getItem(ACCENT_KEY)||'ghazal'") && source.includes("userProfile.accent=accentKey"), "Ghazal accent must override stale profile accent and persist across launches");
+assert(source.includes("localStorage.getItem(ACCENT_KEY)||'emerald'") && source.includes("userProfile.accent=accentKey"), "Selected accent must persist across launches with emerald as the automatic default");
 assert(source.includes(".dark .app-screen .text-slate-900") && source.includes("color:#f1f5f9!important"), "Dark mode must restore contrast for legacy text utility classes");
 assert(source.includes("اختر الجنس للمتابعة") && source.includes("alert-circle") && source.includes("['female','male'].forEach"), "New patient form must clear stale gender selection and show an error until selected");
 assert(source.includes("window.addEventListener('popstate', (event) => {") && source.includes("const target=event.state?.nasaqScreen") && source.includes("switchScreen(target,{fromPopstate:true,skipStack:true})"), "System back must restore the actual previous screen from browser history");
