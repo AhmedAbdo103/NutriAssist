@@ -169,6 +169,12 @@
             --brand-600: 79 70 229; --brand-700: 67 56 202; --brand-800: 55 48 163;
             --brand-900: 49 46 129; --brand-950: 30 27 75;
         }
+        [data-accent="ghazal"] {
+            --brand-50: 255 241 242; --brand-100: 255 228 230; --brand-200: 254 205 211;
+            --brand-300: 253 164 175; --brand-400: 251 113 133; --brand-500: 190 24 61;
+            --brand-600: 159 18 57; --brand-700: 136 19 55; --brand-800: 136 19 55;
+            --brand-900: 76 5 25; --brand-950: 45 4 17;
+        }
 
         /* الحركات والتأثيرات البصرية */
         @keyframes gradientMesh {
@@ -752,6 +758,10 @@ body{letter-spacing:0}
                             <span class="w-5 h-5 rounded-full bg-[#6366f1]"></span>
                             <span class="text-[10px] font-extrabold">البنفسجي</span>
                         </button>
+                        <button type="button" onclick="selectAccentColor('ghazal')" data-accent-btn="ghazal" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
+                            <span class="w-5 h-5 rounded-full bg-[#be183d]"></span>
+                            <span class="text-[10px] font-extrabold">دم الغزال</span>
+                        </button>
                     </div>
                 </div>
 
@@ -1210,6 +1220,7 @@ body{letter-spacing:0}
                                 <button type="button" onclick="selectConsultGender('female')" id="f-gender-female" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">أنثى</button>
                                 <button type="button" onclick="selectConsultGender('male')" id="f-gender-male" class="p-2.5 rounded-xl border-2 text-xs font-bold transition">ذكر</button>
                             </div>
+                            <p id="f-gender-hint" class="hidden mt-2 text-[11px] font-bold text-emerald-700 dark:text-emerald-300"><i data-lucide="check-circle-2" class="inline w-4 h-4 ml-1"></i>أدخل الجنس</p>
                         </div>
 
                         <div>
@@ -3594,9 +3605,13 @@ body{letter-spacing:0}
         }
 
         let naScreenHistoryReady = false;
+        let naScreenStack = [];
         function switchScreen(screenId, navigationOptions = {}) {
+            const current = document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','');
+            if(current && current!==screenId && !navigationOptions.skipStack && !navigationOptions.fromPopstate){
+                naScreenStack.push(current);if(naScreenStack.length>30)naScreenStack.shift();
+            }
             if (!navigationOptions.fromPopstate && naScreenHistoryReady) {
-                const current = document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','');
                 if (current && current !== screenId) history.pushState({nasaqScreen:screenId}, '', '#'+screenId);
             }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
@@ -3803,6 +3818,7 @@ body{letter-spacing:0}
 
         function selectConsultGender(g) {
             consult.gender = g;
+            document.getElementById('f-gender-hint')?.classList.add('hidden');
             invalidateCalculationResults();
             document.getElementById('f-gender-female').className = g === 'female'
                 ? 'p-2.5 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-extrabold transition'
@@ -4011,6 +4027,13 @@ body{letter-spacing:0}
             const activity = parseFloat(document.getElementById('f-activity').value);
             const eqKey = document.getElementById('f-equation').value;
 
+            if (!consult.gender) {
+                const hint=document.getElementById('f-gender-hint');
+                if(hint)hint.classList.remove('hidden');
+                document.getElementById('f-gender-female')?.scrollIntoView({behavior:'smooth',block:'center'});
+                return;
+            }
+            document.getElementById('f-gender-hint')?.classList.add('hidden');
             if (!name || !Number.isFinite(ageRaw) || !Number.isFinite(weight) || !Number.isFinite(height) || ageRaw <= 0 || weight <= 0 || height <= 0) {
                 showToast('أدخل الاسم والعمر والوزن والطول بقيم صحيحة.');
                 return;
@@ -5637,6 +5660,8 @@ function getFoodPatientPortion(food) {
             showStartupError(event && event.reason || 'Unhandled promise rejection');
         });
         function handleNasaqBack() {
+            const confirm=document.getElementById('confirm-dialog');
+            if(confirm&&!confirm.classList.contains('hidden')){closeConfirmDialog(false);return true;}
             const drawer=document.getElementById('na-side-drawer');
             if(drawer?.classList.contains('is-open')){closeNaDrawer();return true;}
             const settings=document.getElementById('profile-settings-modal');
@@ -5651,8 +5676,17 @@ function getFoodPatientPortion(food) {
             if(foodPicker&&!foodPicker.classList.contains('hidden')){foodPicker.classList.add('hidden');return true;}
             const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
             if(active==='wizard'&&consult?.patientId){switchScreen('profile',{fromPopstate:true});return true;}
-            if(active!=='home'){switchScreen('home',{fromPopstate:true});return true;}
-            showToast('أنت في الشاشة الرئيسية. استخدم تسجيل الخروج لإنهاء الجلسة.');
+            if(active!=='home'){
+                const previous=naScreenStack.pop();
+                switchScreen(previous||'home',{fromPopstate:true,skipStack:true});
+                return true;
+            }
+            openConfirmDialog('الخروج من التطبيق','هل أنت متأكد من الخروج من تطبيق نسق؟ ستبقى جلستك وبياناتك محفوظة.',()=>{
+                const appPlugin=window.Capacitor?.Plugins?.App;
+                if(appPlugin?.exitApp){appPlugin.exitApp();return;}
+                if(window.navigator?.app?.exitApp){window.navigator.app.exitApp();return;}
+                showToast('لم يتم تسجيل خروجك. يمكنك إغلاق التطبيق من جهازك.','success');
+            });
             return true;
         }
 
