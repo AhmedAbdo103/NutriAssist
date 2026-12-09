@@ -20,7 +20,16 @@ const checks = [
   ['Eid al-Adha occasion', 'eid_adha:'],
   ['Ramadan occasion', 'ramadan:'],
   ['Hijri new year occasion', 'hijri_new_year:'],
-  ['occasion entry trigger', 'showOccasionCelebration(currentOccasion)']
+  ['occasion entry trigger', 'showOccasionCelebration(currentOccasion)'],
+  ['birthday cake and candles', 'كيكة عيد ميلاد وبالونات'],
+  ['Eid lanterns and crescent', 'هلال وفوانيس وزخارف العيد'],
+  ['Ramadan lantern', 'فانوس رمضان وهلال ونجوم'],
+  ['Eid al-Adha sheep', 'خروف العيد وزخارف وهلال'],
+  ['Hijri year camel caravan', 'قافلة جمال في صحراء تحت الهلال'],
+  ['lantern swing animation', '@keyframes naLanternSwing'],
+  ['camel movement animation', '@keyframes naCamelWalk'],
+  ['sheep movement animation', '@keyframes naSheepBounce'],
+  ['balloon float animation', '@keyframes naBalloonFloat']
 ];
 for (const [label, needle] of checks) assert(html.includes(needle), 'Missing: ' + label);
 
