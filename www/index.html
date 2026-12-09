@@ -408,6 +408,40 @@
 .dark .na-confirm-sheet{background:#101a2a;color:#f1f5f9}
 @media(prefers-reduced-motion:reduce){#hero-greeting-card.na-greeting-enter{animation:none}}
 </style>
+<style> 
+        /* إشعارات داخلية واضحة وثابتة في الوضعين الليلي والنهاري */
+        .na-toast{position:fixed;top:calc(env(safe-area-inset-top,0px) + 18px);left:50%;z-index:120;pointer-events:none;width:min( calc(100% - 28px), 520px);opacity:0;transform:translate(-50%,-14px) scale(.98);transition:opacity .22s ease,transform .28s cubic-bezier(.2,.8,.2,1)}
+        .na-toast.is-visible{opacity:1;transform:translate(-50%,0) scale(1)}
+        .na-toast-panel{display:flex;align-items:center;gap:12px;min-height:66px;padding:12px 16px;border:1px solid transparent;border-radius:18px;box-shadow:0 16px 42px #0005;color:#fff;font-family:'NutriCairo',Tahoma,sans-serif;font-size:13px;font-weight:800;line-height:1.7;backdrop-filter:blur(14px)}
+        .na-toast-icon{width:38px;height:38px;flex:0 0 38px;border-radius:13px;display:grid;place-items:center;background:#ffffff24;color:#fff}
+        .na-toast-icon svg{width:23px;height:23px}
+        .na-toast.is-success .na-toast-panel{background:#12834d;border-color:#55d99a}
+        .na-toast.is-warning .na-toast-panel{background:#f4c542;border-color:#ffe08a;color:#332500}
+        .na-toast.is-warning .na-toast-icon{background:#ffffff70;color:#684600}
+        .na-toast.is-error .na-toast-panel{background:#bd2945;border-color:#ff8295}
+        .na-toast-msg{flex:1}
+        @keyframes naCelebrationIn{0%{opacity:0;transform:translateY(22px) scale(.9)}70%{transform:translateY(-4px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
+        @keyframes naCelebrationGlow{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.85;transform:scale(1.12)}}
+        @keyframes naCelebrationFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
+        @keyframes naCelebrationConfetti{0%{transform:translate3d(0,-30px,0) rotate(0);opacity:0}12%{opacity:1}100%{transform:translate3d(var(--drift),460px,0) rotate(620deg);opacity:0}}
+        .na-celebration{position:fixed;inset:0;z-index:115;display:grid;place-items:center;padding:22px;isolation:isolate}
+        .na-celebration.hidden{display:none!important}
+        .na-celebration-backdrop{position:absolute;inset:0;width:100%;height:100%;border:0;background:#050a12d9;backdrop-filter:blur(9px)}
+        .na-celebration-card{position:relative;overflow:hidden;width:min(100%,440px);padding:34px 24px 26px;text-align:center;border:1px solid #ffffff2b;border-radius:30px;background:radial-gradient(circle at 50% 0,#8c3159 0,#20203d 48%,#101827 100%);color:#fff;box-shadow:0 28px 90px #0009;animation:naCelebrationIn .7s cubic-bezier(.2,.85,.25,1) both}
+        .na-celebration-card:before{content:"";position:absolute;width:240px;height:240px;left:50%;top:-125px;transform:translateX(-50%);border-radius:50%;background:#f7c66b55;filter:blur(32px);animation:naCelebrationGlow 3s ease-in-out infinite;pointer-events:none}
+        .na-celebration-close{position:absolute;top:13px;left:13px;z-index:4;width:36px;height:36px;display:grid;place-items:center;border:1px solid #ffffff35;border-radius:12px;background:#ffffff15;color:#fff}
+        .na-celebration-close svg{width:18px;height:18px}
+        .na-celebration-art{position:relative;z-index:1;width:116px;height:116px;margin:8px auto 18px;display:grid;place-items:center;border:1px solid #f9d58a77;border-radius:34px;background:linear-gradient(145deg,#ffffff25,#ffffff08);box-shadow:0 0 48px #f6c66b2e;animation:naCelebrationFloat 3.2s ease-in-out infinite}
+        .na-celebration-art svg{width:72px;height:72px;overflow:visible}
+        .na-celebration-kicker{position:relative;z-index:1;margin:0 0 8px;color:#f6d58c;font-size:12px;font-weight:800;letter-spacing:.04em}
+        .na-celebration-title{position:relative;z-index:1;margin:0;color:#fff;font-size:clamp(22px,6vw,29px);font-weight:900;line-height:1.5}
+        .na-celebration-message{position:relative;z-index:1;margin:10px auto 22px;max-width:330px;color:#e4e8f0;font-size:13px;line-height:2}
+        .na-celebration-action{position:relative;z-index:2;width:100%;min-height:49px;border:0;border-radius:15px;background:linear-gradient(100deg,#c13c61,#a40e3c);color:#fff;font:800 14px 'NutriCairo',Tahoma,sans-serif;box-shadow:0 10px 28px #9f123955}
+        .na-celebration-particles{position:absolute;inset:0;overflow:hidden;pointer-events:none}
+        .na-celebration-particle{position:absolute;top:-18px;width:8px;height:13px;border-radius:3px;background:var(--particle-color);animation:naCelebrationConfetti var(--fall-time) linear var(--fall-delay) infinite}
+        @media(prefers-reduced-motion:reduce){.na-toast,.na-celebration-card,.na-celebration-art,.na-celebration-card:before,.na-celebration-particle{animation:none!important;transition:none!important}}
+        @media(max-width:420px){.na-celebration{padding:15px}.na-celebration-card{padding:30px 19px 21px;border-radius:25px}.na-toast-panel{min-height:60px;padding:10px 13px;font-size:12px}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -1785,10 +1819,26 @@
             <div class="grid grid-cols-2 gap-2"><button type="button" onclick="closeConfirmDialog(false)" class="rounded-xl py-3 bg-slate-100 dark:bg-darkbg-800 font-bold text-sm">إلغاء</button><button type="button" onclick="closeConfirmDialog(true)" class="rounded-xl py-3 bg-rose-600 text-white font-bold text-sm">نعم، احذف</button></div>
         </div>
     </div>
-    <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 -translate-y-2 transition-all duration-300">
-        <div class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 px-4 py-2 rounded-2xl shadow-xl text-xs font-extrabold flex items-center gap-2">
-            <i data-lucide="check-circle" data-toast-icon class="w-4 h-4 text-brand-400"></i>
+    <div id="toast" class="na-toast" role="status" aria-live="polite" aria-atomic="true">
+        <div id="toast-panel" class="na-toast-panel">
+            <span id="toast-icon-wrap" class="na-toast-icon" aria-hidden="true">
+                <svg id="toast-icon-svg" viewBox="0 0 24 24" fill="none"><path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </span>
             <span id="toast-msg">تمت العملية</span>
+        </div>
+    </div>
+    <div id="occasion-celebration" class="na-celebration hidden" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
+        <button type="button" class="na-celebration-backdrop" aria-label="إغلاق التهنئة" onclick="closeOccasionCelebration()"></button>
+        <div class="na-celebration-card">
+            <button type="button" class="na-celebration-close" aria-label="إغلاق" onclick="closeOccasionCelebration()">
+                <svg viewBox="0 0 24 24" fill="none"><path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </button>
+            <div id="celebration-particles" class="na-celebration-particles" aria-hidden="true"></div>
+            <div id="celebration-art" class="na-celebration-art" aria-hidden="true"></div>
+            <p id="celebration-kicker" class="na-celebration-kicker">مناسبة سعيدة</p>
+            <h2 id="celebration-title" class="na-celebration-title">كل عام وأنت بخير</h2>
+            <p id="celebration-message" class="na-celebration-message"></p>
+            <button type="button" class="na-celebration-action" onclick="closeOccasionCelebration()">متابعة إلى التطبيق</button>
         </div>
     </div>
 
@@ -2860,6 +2910,10 @@
             renderSimCase();
             loadADIMENote();
             switchScreen('home');
+            const currentOccasion = detectAutomaticOccasion(new Date());
+            if (['birthday','eid_fitr','eid_adha','hijri_new_year','ramadan'].includes(currentOccasion)) {
+                setTimeout(() => showOccasionCelebration(currentOccasion), 650);
+            }
             if (window.lucide) lucide.createIcons();
             if (localStorage.getItem(NASAQ_TOUR_KEY) !== '1') setTimeout(() => startNasaqTour(false), 500);
         }
@@ -3338,32 +3392,72 @@
         }
 
         function showToast(msg, type = 'auto') {
-            const t = document.getElementById('toast');
-            const panel = t.firstElementChild;
+            const toast = document.getElementById('toast');
             const message = String(msg ?? '');
             const inferred = type === 'auto'
-                ? (/(فشل|تعذر|خطأ|لم يتم|غير متاح)/i.test(message) ? 'error' : (/^(تم|نجح|اكتمل|حُفظ|حفظ)/.test(message) ? 'success' : 'warning'))
-                : type;
-            const icon = t.querySelector('[data-toast-icon]');
-            if (panel) {
-                panel.classList.remove('bg-slate-900','dark:bg-white','bg-emerald-600','bg-amber-400','bg-rose-600','text-white','dark:text-slate-900','text-slate-950');
-                panel.classList.add(inferred === 'success' ? 'bg-emerald-600' : inferred === 'error' ? 'bg-rose-600' : 'bg-amber-400');
-                panel.classList.add(inferred === 'warning' ? 'text-slate-950' : 'text-white');
-            }
-            if (icon) {
-                icon.setAttribute('data-lucide', inferred === 'success' ? 'check-circle' : inferred === 'error' ? 'x-circle' : 'alert-triangle');
-                icon.classList.remove('text-brand-400','text-rose-500','text-amber-900');
-                icon.classList.add(inferred === 'success' ? 'text-white' : inferred === 'error' ? 'text-white' : 'text-amber-950');
-                if (window.lucide) lucide.createIcons({nodes:[icon]});
-            }
+                ? (/(فشل|تعذر|خطأ|لم يتم|غير صحيح|غير متاح|لا يمكن)/i.test(message)
+                    ? 'error'
+                    : (/^(تم|نجح|اكتمل|حُفظ|حفظ|جرى)/.test(message) ? 'success' : 'warning'))
+                : (['success','warning','error'].includes(type) ? type : 'warning');
+            const icons = {
+                success: '<path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
+                warning: '<path d="M12 3.5 2.9 19.2a1.2 1.2 0 0 0 1.04 1.8h16.12a1.2 1.2 0 0 0 1.04-1.8L12 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5m0 3h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
+                error: '<path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+            };
+            toast.classList.remove('is-success','is-warning','is-error');
+            toast.classList.add('is-' + inferred);
+            document.getElementById('toast-icon-svg').innerHTML = icons[inferred];
             document.getElementById('toast-msg').textContent = message;
-            t.classList.remove('opacity-0', '-translate-y-2');
-            t.classList.add('opacity-100', 'translate-y-0');
+            toast.classList.add('is-visible');
             clearTimeout(window.__nutriToastTimer);
-            window.__nutriToastTimer = setTimeout(() => {
-                t.classList.add('opacity-0', '-translate-y-2');
-                t.classList.remove('opacity-100', 'translate-y-0');
-            }, 2800);
+            window.__nutriToastTimer = setTimeout(() => toast.classList.remove('is-visible'), 3400);
+        }
+
+        function closeOccasionCelebration() {
+            const modal = document.getElementById('occasion-celebration');
+            if (modal) modal.classList.add('hidden');
+        }
+
+        function showOccasionCelebration(occasion) {
+            const configs = {
+                birthday: {
+                    kicker: 'اليوم يومك',
+                    title: userProfile?.gender === 'female' ? 'كل عام وأنتِ بخير' : 'كل عام وأنت بخير',
+                    message: 'نتمنى لك عاماً جديداً مليئاً بالصحة والطمأنينة والنجاحات الجميلة.',
+                    art: '<svg viewBox="0 0 100 100" fill="none"><path d="M25 48h50v34H25z" fill="#e9a4bc" stroke="#fff0d2" stroke-width="2.5"/><path d="M20 48c0-7 10-12 30-12s30 5 30 12-10 10-30 10-30-3-30-10Z" fill="#fff0d2"/><path d="M36 35V20m14 15V15m14 20V20" stroke="#ffd36e" stroke-width="3" stroke-linecap="round"/><path d="M32 20c-5-7 5-10 3-15m15 10c-5-7 5-10 3-15m11 20c-5-7 5-10 3-15" stroke="#ffb84d" stroke-width="2" stroke-linecap="round"/><path d="M25 63h50M25 74h50" stroke="#fff0d2" stroke-width="2" stroke-linecap="round"/><path d="m16 30 3-5 3 5 5 3-5 3-3 5-3-5-5-3 5-3Zm65 8 2-4 2 4 4 2-4 2-2 4-2-4-4-2 4-2Z" fill="#ffd36e"/></svg>'
+                },
+                eid_fitr: {kicker:'فرحة العيد',title:'عيد فطر مبارك',message:'تقبل الله طاعاتكم، وأعاد العيد عليكم بالخير والبركة.',art:'<svg viewBox="0 0 100 100" fill="none"><path d="M62 13a34 34 0 1 0 26 55A31 31 0 0 1 62 13Z" fill="#f6d27e"/><path d="m75 18 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#fff1bd"/><path d="m35 70 3 6 6 3-6 3-3 6-3-6-6-3 6-3 3-6Z" fill="#f6d27e"/></svg>'},
+                eid_adha: {kicker:'أيام مباركة',title:'عيد أضحى مبارك',message:'أعاده الله عليكم بالخير واليُمن والبركات، وتقبل صالح أعمالكم.',art:'<svg viewBox="0 0 100 100" fill="none"><path d="M28 62c-7-4-8-14-2-20 4-4 10-5 15-2 6-8 20-8 26 0 8-2 15 4 15 12 0 6-4 11-10 13H37c-4 0-7-1-9-3Z" fill="#fff0d2"/><path d="M36 64v15m29-15v15m-31 0h8m18 0h8" stroke="#e6b85d" stroke-width="4" stroke-linecap="round"/><path d="M23 42c-7-10 3-19 12-12m30-1c8-7 18 2 13 11" stroke="#f6d27e" stroke-width="4" stroke-linecap="round"/></svg>'},
+                hijri_new_year: {kicker:'بداية عام جديد',title:'عام هجري مبارك',message:'نسأل الله أن يجعله عاماً مليئاً بالخير والسلام والتوفيق.',art:'<svg viewBox="0 0 100 100" fill="none"><path d="M61 13a34 34 0 1 0 26 55A31 31 0 0 1 61 13Z" fill="#f6d27e"/><path d="m72 16 3 7 7 3-7 3-3 7-3-7-7-3 7-3 3-7Z" fill="#fff1bd"/><circle cx="28" cy="27" r="3" fill="#fff1bd"/><circle cx="23" cy="58" r="2.5" fill="#fff1bd"/></svg>'},
+                ramadan: {kicker:'نفحات رمضانية',title:'رمضان كريم',message:'نسأل الله لكم شهراً مباركاً مليئاً بالرحمة والقبول والعافية.',art:'<svg viewBox="0 0 100 100" fill="none"><path d="M62 12a35 35 0 1 0 27 57A32 32 0 0 1 62 12Z" fill="#f6d27e"/><path d="M22 19v12m-6-6h12M78 68v10m-5-5h10" stroke="#fff1bd" stroke-width="2.5" stroke-linecap="round"/></svg>'}
+            };
+            const config = configs[occasion];
+            if (!config) return;
+            const dayKey = new Date().toISOString().slice(0,10);
+            const storageKey = 'nutriassist_celebration_seen_' + occasion + '_' + dayKey;
+            if (localStorage.getItem(storageKey) === '1') return;
+            localStorage.setItem(storageKey,'1');
+            document.getElementById('celebration-kicker').textContent = config.kicker;
+            document.getElementById('celebration-title').textContent = config.title;
+            document.getElementById('celebration-message').textContent = config.message;
+            document.getElementById('celebration-art').innerHTML = config.art;
+            const particles = document.getElementById('celebration-particles');
+            particles.innerHTML = '';
+            const palette = ['#f6d27e','#f29ab4','#7dd3c7','#9bb9ff','#ffffff'];
+            for(let i=0;i<26;i++){
+                const piece=document.createElement('span');
+                piece.className='na-celebration-particle';
+                piece.style.left=(Math.random()*100)+'%';
+                piece.style.setProperty('--particle-color',palette[i%palette.length]);
+                piece.style.setProperty('--drift',((Math.random()-.5)*150)+'px');
+                piece.style.setProperty('--fall-time',(3.2+Math.random()*2.4)+'s');
+                piece.style.setProperty('--fall-delay',(Math.random()*2.2)+'s');
+                particles.appendChild(piece);
+            }
+            const modal=document.getElementById('occasion-celebration');
+            modal.classList.remove('hidden');
+            const closeBtn=modal.querySelector('.na-celebration-close');
+            setTimeout(()=>closeBtn?.focus(),80);
         }
 
         let pendingConfirmAction = null;
