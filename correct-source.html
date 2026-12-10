@@ -6568,7 +6568,7 @@ function getFoodPatientPortion(food) {
                 if (!group) return '';
                 const cells = active.map(meal => {
                     const value = Number(plan[id]?.[meal.id]);
-                    return '<td class="p-2 text-center">' + (Number.isFinite(value) ? value.toFixed(1).replace(/\\.0$/, '') : '—') + '</td>';
+                    return '<td class="p-2 text-center">' + (Number.isFinite(value) ? value.toFixed(1).replace(/\.0$/, '') : '—') + '</td>';
                 }).join('');
                 return '<tr class="border-b border-slate-100 dark:border-slate-800"><th class="p-2 text-right">' + escapePatientText(group.name) + '</th>' + cells + '</tr>';
             }).join('');
