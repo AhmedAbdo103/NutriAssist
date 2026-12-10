@@ -6559,6 +6559,22 @@ function getFoodPatientPortion(food) {
             }).join('');
         }
 
+        function renderNasaqVisitExchangePlan(plan) {
+            if (!plan || typeof plan !== 'object') return '';
+            const active = NASAQ_EXCHANGE_MEALS.filter(meal => Object.values(plan).some(row => row && Object.prototype.hasOwnProperty.call(row, meal.id)));
+            if (!active.length) return '';
+            const rows = NASAQ_EXCHANGE_PLAN_GROUPS.map(id => {
+                const group = FOOD_EXCHANGE_DB.find(item => item.id === id);
+                if (!group) return '';
+                const cells = active.map(meal => {
+                    const value = Number(plan[id]?.[meal.id]);
+                    return '<td class="p-2 text-center">' + (Number.isFinite(value) ? value.toFixed(1).replace(/\\.0$/, '') : '—') + '</td>';
+                }).join('');
+                return '<tr class="border-b border-slate-100 dark:border-slate-800"><th class="p-2 text-right">' + escapePatientText(group.name) + '</th>' + cells + '</tr>';
+            }).join('');
+            return '<details class="mt-2 rounded-xl border border-slate-200 dark:border-slate-700 p-3"><summary class="cursor-pointer font-bold text-brand-700 dark:text-brand-300">عرض توزيع البدائل المحفوظ</summary><div class="overflow-x-auto mt-2"><table class="w-full text-[10px] border-collapse"><thead><tr><th class="p-2 text-right">المجموعة</th>' + active.map(meal => '<th class="p-2">' + escapePatientText(meal.label) + '</th>').join('') + '</tr></thead><tbody>' + rows + '</tbody></table></div></details>';
+        }
+
         function renderProfileView() {
             const p = clinicDB.patients.find(item => item.id === consult.patientId);
             if (!p) {
@@ -6585,6 +6601,7 @@ function getFoodPatientPortion(food) {
                 <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 text-xs space-y-2">
                     <div class="flex items-center justify-between gap-2"><div class="font-black text-brand-600">زيارة ${escapePatientText(v.date)} — الوزن: ${escapePatientText(v.weight)} كجم (BMI: ${escapePatientText(v.bmi)})</div><button type="button" onclick="openVisitEditor('${escapePatientText(p.id)}',${idx})" class="px-3 py-1.5 rounded-lg bg-amber-500/10 text-amber-700 dark:text-amber-300 font-bold">تعديل الزيارة</button></div>
                     <div>السعرات: ${escapePatientText(v.calories)} سعرة | السوائل: ${escapePatientText(v.fluidsLiters)} لتر | P:${escapePatientText(v.macros?.pG)}g C:${escapePatientText(v.macros?.cG)}g F:${escapePatientText(v.macros?.fG)}g</div>
+                    ${renderNasaqVisitExchangePlan(v.exchangePlan)}
                 </div>
             `).join('');
             renderPatientLabs(p);
