@@ -19,7 +19,7 @@
 - Anthropometric measurements and calculation wizard.
 - Energy equation selector with Mifflin–St Jeor, Harris–Benedict (original/revised), WHO/FAO, Schofield, Owen, kcal/kg estimates, Curreri, and Ireton–Jones options.
 - BMI, IBW, ABW, energy/macronutrient outputs, and fluid estimate UI.
-- Food database and custom food entry; source currently declares 218 default food records.
+- Food database and custom food entry; source currently declares 270 default food records and 12 exchange groups.
 - Food exchange database with 12 groups.
 - Food–drug interaction lookup.
 - Meal plan editing, saved consultations, patient records, laboratory reference display, ADIME/PES tools, simulation cases, backup/restore, and PDF/print paths.
@@ -50,7 +50,7 @@ This list is an inventory of code paths and UI, **not a statement that every fea
 - The source currently declares 218 default food records and 12 exchange groups.
 - Food values need source-level provenance: reference name, edition/year, food code, preparation state, edible portion, serving weight, and nutrient units.
 - Verify all local Yemeni and Jordanian entries against identifiable composition studies/databases. A food label alone is not a source.
-- The fats exchange group currently has missing macro/energy values; keep them explicitly unavailable until the original reference table is verified.
+- The fats exchange is currently represented as 45 kcal and 5 g fat, with 0 g carbohydrate and protein explicitly recorded. Its individual serving examples and source provenance still require line-by-line validation.
 - Distinguish raw, cooked, drained, fried, and recipe-based values. For mixed dishes, show recipe assumptions and serving mass.
 - Never silently convert missing nutrient values to zero; zero and unknown are different.
 
@@ -86,7 +86,7 @@ This list is an inventory of code paths and UI, **not a statement that every fea
 4. Install the resulting APK on at least one physical Android device and test offline.
 5. Do not publish a production APK until the clinical and security checks above are signed off.
 
-The workflow currently has manual dispatch and a push trigger for `main`; pushes to this feature branch alone do not automatically build an APK.
+The workflow currently has manual dispatch and push triggers for `main` and `feature/nutriassist-clinical-v2`; repeated pushes can cancel older in-progress builds because the workflow uses a shared concurrency group.
 
 ## 6. Scope of this review pack
 
