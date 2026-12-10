@@ -5830,53 +5830,11 @@ function getFoodPatientPortion(food) {
         }
 
         function applySmartMealPreset() {
-            if ((consult.diseases && consult.diseases.length) || (consult.customDiseases && consult.customDiseases.length)) {
-                showToast('التعبئة التلقائية العامة متوقفة للحالات المرضية؛ اختر الأغذية والحصص وفق الخطة العلاجية المعتمدة.', 'warning');
-                return;
-            }
-            const targetCalories = Number(consult.calories);
-            if (!Number.isFinite(targetCalories) || targetCalories <= 0) {
-                showToast('احسب الاحتياج اليومي أولاً قبل تعبئة الوجبات.', 'warning');
-                return;
-            }
-            const allFoods=foodsDB.map(food=>({...food,category:getFoodCategory(food)})).filter(food=>Number(food.cal)>0);
-            const pools={
-                starches:allFoods.filter(f=>f.category==='starches'),
-                proteins:allFoods.filter(f=>f.category==='proteins'),
-                dairy:allFoods.filter(f=>f.category==='dairy'),
-                fruits:allFoods.filter(f=>f.category==='fruits'),
-                vegetables:allFoods.filter(f=>f.category==='vegetables'),
-                fats:allFoods.filter(f=>f.category==='fats')
-            };
-            const used=new Set();
-            const choose=(groups,limit=1)=>{
-                const candidates=groups.flatMap(g=>pools[g]||[]).filter(f=>!used.has(f.id));
-                const chosen=[];
-                while(candidates.length&&chosen.length<limit){
-                    const idx=Math.floor(Math.random()*candidates.length),f=candidates.splice(idx,1)[0];
-                    chosen.push(f);used.add(f.id);
-                }
-                return chosen;
-            };
-            const plan={
-                breakfast:{share:.23,foods:()=>[...choose(['starches']),...choose(['proteins','dairy']),...choose(['fruits'])]},
-                snack1:{share:.10,foods:()=>choose(['fruits','dairy'])},
-                lunch:{share:.33,foods:()=>[...choose(['proteins']),...choose(['starches']),...choose(['vegetables'])]},
-                snack2:{share:.08,foods:()=>choose(['fruits','dairy','fats'])},
-                dinner:{share:.18,foods:()=>[...choose(['proteins','dairy']),...choose(['starches']),...choose(['vegetables'])]},
-                snack3:{share:.08,foods:()=>choose(['fruits','dairy'])}
-            };
-            const nextMeals={};
-            for(const [slot,config] of Object.entries(plan)){
-                const foods=config.foods().filter(food=>food&&Number(food.cal)>0);
-                if(!foods.length){showToast('قاعدة الأغذية لا تحتوي تنوعاً كافياً لإكمال هذه الوجبة. أضف أصنافاً للمجموعة الناقصة أولاً.','error');return;}
-                const baseCalories=foods.reduce((sum,food)=>sum+Number(food.cal),0);
-                const scale=(targetCalories*config.share)/baseCalories;
-                nextMeals[slot]=foods.map(food=>({title:food.title+' — '+scale.toFixed(2)+' حصة من '+getFoodPatientPortion(food),cal:Math.round(Number(food.cal)*scale),p:Math.round(Number(food.p||0)*scale*10)/10,c:Math.round(Number(food.c||0)*scale*10)/10,f:Math.round(Number(food.f||0)*scale*10)/10}));
-            }
-            consult.meals = nextMeals;
-            renderMealsList();
-            showToast('تم إنشاء اقتراح متنوع من قاعدة الأغذية، دون تكرار الصنف نفسه في اليوم. راجع الحصص والماكروز قبل اعتماد الخطة.', 'warning');
+            // Safety hold: the former random calorie-scaling routine did not solve
+            // exchange-unit or macronutrient constraints and could create impractical portions.
+            // Keep manual meal construction available until a validated exchange solver is implemented.
+            showToast('الإنشاء التلقائي قيد المراجعة العلمية؛ لأن توزيع السعرات وحده لا يكفي لبناء نظام غذائي متوازن. أضف الحصص يدويًا مؤقتًا.', 'warning');
+            return;
         }
         function saveConsultRecord() {
             if (!consult.name) { showToast('أدخل بيانات الحالة أولاً'); return; }
