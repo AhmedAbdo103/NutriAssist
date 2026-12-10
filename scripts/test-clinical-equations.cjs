@@ -260,6 +260,33 @@ assert(source.includes("accent-color:rgb(var(--brand-600))!important"), "Range c
 assert(!source.includes(".app-screen .from-brand-700,.app-screen .from-brand-800{background-color:#145d51") && !source.includes(".app-screen .to-brand-900{background-color:#10483f"), "Fixed teal backgrounds must not override selected brand gradients");
 assert(!source.includes(".app-screen .bg-gradient-to-r,.app-screen .bg-gradient-to-br{background-image:none!important}"), "Brand gradients must remain visible and respond to the selected palette");
 
+// User-requested For You quote regressions.
+assert(source.includes("وأن ليس للإنسان إلا ما سعى"), "For You must include requested quote: وأن ليس للإنسان إلا ما سعى");
+assert(source.includes("لا تبحث عن الراحة، وأنت في عُمر السعي"), "For You must include requested quote: لا تبحث عن الراحة، وأنت في عُمر السعي");
+assert(source.includes("ينال المرء مقصدهُ بسعىٍ وليس ينال شيئاً  إن تمنى"), "For You must include requested quote: ينال المرء مقصدهُ بسعىٍ وليس ينال شيئاً  إن تمنى");
+assert(source.includes("Don't give up"), "For You must include requested quote: Don't give up");
+assert(source.includes("قاوم ما تكره لتصل إلى ما تُحب"), "For You must include requested quote: قاوم ما تكره لتصل إلى ما تُحب");
+assert(source.includes("وما نيل المطالبِ بالتمني، ولكن تُأخذ الدُنيا غلاباً"), "For You must include requested quote: وما نيل المطالبِ بالتمني، ولكن تُأخذ الدُنيا غلاباً");
+assert(source.includes("If I can dream it , I can do it"), "For You must include requested quote: If I can dream it , I can do it");
+assert(source.includes("لو أن أحدكم هم بإزالة جبل، وهو واثق بالله لا زاله"), "For You must include requested quote: لو أن أحدكم هم بإزالة جبل، وهو واثق بالله لا زاله");
+assert(source.includes("جهد يتعبك خيراً من فراغٍ يُفسدك"), "For You must include requested quote: جهد يتعبك خيراً من فراغٍ يُفسدك");
+assert(source.includes("كن صاحب همه لعل الله، يحيي بك أمة"), "For You must include requested quote: كن صاحب همه لعل الله، يحيي بك أمة");
+assert(source.includes("Follow your plan not your mood"), "For You must include requested quote: Follow your plan not your mood");
+assert(source.includes("ميدانك الأول نفسك"), "For You must include requested quote: ميدانك الأول نفسك");
+assert(source.includes("وما سعى ساعٍ إلا بلغ"), "For You must include requested quote: وما سعى ساعٍ إلا بلغ");
+assert(source.includes("Small steps big change"), "For You must include requested quote: Small steps big change");
+assert(source.includes("فلزم طريق السائرين إلى العلا"), "For You must include requested quote: فلزم طريق السائرين إلى العلا");
+assert(source.includes("ولا تكن شاب البدن أشيب الهمة"), "For You must include requested quote: ولا تكن شاب البدن أشيب الهمة");
+assert(source.includes("وعن عمره فيما أفناه"), "For You must include requested quote: وعن عمره فيما أفناه");
+assert(source.includes("لن يخوض أحد معركتك شمر وانزل"), "For You must include requested quote: لن يخوض أحد معركتك شمر وانزل");
+assert(source.includes("داوي التعب بالتعب"), "For You must include requested quote: داوي التعب بالتعب");
+assert(source.includes("قاوم هواك تبلغ علاك"), "For You must include requested quote: قاوم هواك تبلغ علاك");
+assert(source.includes("Life is a project of resistance"), "For You must include requested quote: Life is a project of resistance");
+assert(source.includes("لا تبرح حتى تبلغ"), "For You must include requested quote: لا تبرح حتى تبلغ");
+assert(source.includes("أقوى الناس من قوي على نفسه"), "For You must include requested quote: أقوى الناس من قوي على نفسه");
+assert(source.includes("غنائم المرء تجاربه"), "For You must include requested quote: غنائم المرء تجاربه");
+assert(source.includes("جهاد العشرين ولا ندم الأربعين"), "For You must include requested quote: جهاد العشرين ولا ندم الأربعين");
+
 // Seven-feature educational and clinical learning suite regressions.
 
 assert(source.includes('id="nasaq-advanced-learning-suite"'), "Advanced clinical learning suite must exist");
