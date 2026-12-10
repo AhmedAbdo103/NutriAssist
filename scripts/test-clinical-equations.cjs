@@ -169,6 +169,14 @@ assert(source.includes("na-report-signature-image") && source.includes("userProf
 
 
 
+// The meal generator must not create a clinical-looking plan by random calorie scaling.
+const smartPlanStart = source.indexOf("function applySmartMealPreset()");
+const smartPlanEnd = source.indexOf("\\n        function saveConsultRecord()", smartPlanStart);
+assert(smartPlanStart >= 0 && smartPlanEnd > smartPlanStart, "Smart meal generator boundaries missing");
+const smartPlanSource = source.slice(smartPlanStart, smartPlanEnd);
+assert(smartPlanSource.includes("الإنشاء التلقائي قيد المراجعة العلمية"), "Unvalidated automatic meal generation must be held");
+assert(!smartPlanSource.includes("Math.random()") && !smartPlanSource.includes("const scale="), "Random calorie scaling must not generate a meal plan");
+
 console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
 
 assert(source.includes("const MACRO_KCAL_PER_GRAM = Object.freeze({ p: 4, c: 4, f: 9 })"), "Macro energy factors must be protein 4, carbohydrate 4, fat 9 kcal/g");
