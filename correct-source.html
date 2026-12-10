@@ -5964,7 +5964,7 @@ function getFoodPatientPortion(food) {
                 const plugin=NUTRIASSIST_FILES_PLUGIN();
                 if(!plugin || typeof plugin.saveBackupFile!=='function') { showToast('ميزة حفظ الملفات تحتاج إلى نسخة Android المحدثة'); return; }
                 const date=new Date().toISOString().slice(0,10);
-                const result=await plugin.saveBackupFile({fileName:'NutriAssist-Backup-'+date+'.json',contentBase64:utf8ToBase64(JSON.stringify(buildNutriAssistBackup(),null,2))});
+                const result=await plugin.saveBackupFile({fileName:'نسق-نسخة-احتياطية-'+date+'.json',contentBase64:utf8ToBase64(JSON.stringify(buildNutriAssistBackup(),null,2))});
                 await saveAutomaticBackup();
                 showToast(result&&result.saved?'تم حفظ النسخة الاحتياطية في الملفات':'اكتمل اختيار مكان الحفظ');
             } catch(error) { showToast(error.message||'تعذر حفظ النسخة الاحتياطية'); }
@@ -6088,7 +6088,7 @@ function getFoodPatientPortion(food) {
             const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report" dir="rtl">'+reportContent+'</main>';
             if (plugin && typeof plugin.printReport === 'function') {
                 try {
-                    const result = await plugin.printReport({ jobName: jobName || 'NutriAssist', html: reportHtml });
+                    const result = await plugin.printReport({ jobName: jobName || 'نسق', html: reportHtml });
                     if (!result || result.opened !== true) throw new Error('لم يؤكد نظام Android فتح نافذة الطباعة');
                     showToast('تم إرسال التقرير إلى نافذة الطباعة. اختر حفظ كملف PDF.', 'success');
                     return true;
@@ -6134,7 +6134,7 @@ function getFoodPatientPortion(food) {
             }).join('');
             area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>التقرير السريري التغذوي</h1><p>تاريخ إصدار التقرير: <strong>'+exportDate+'</strong></p><p>عدد الملفات: <strong>'+patients.length+'</strong></p>'+reportClinicianBlock(sup)+'</div>'+sections+
                 '</div>';
-            printNutriAssistPDF(patientId?'NutriAssist-Patient-Record':'NutriAssist-Patient-Records');
+            printNutriAssistPDF(patientId?'نسق-سجل-المريض':'نسق-سجلات-المرضى');
         }
 
         function copyPlanForWhatsApp() {
@@ -6160,7 +6160,7 @@ function getFoodPatientPortion(food) {
                 ['الخضروات غير النشوية','كوب نيئة أو نصف كوب مطبوخة','خيار؛ طماطم؛ خس؛ جرجير؛ كوسة؛ بامية؛ سبانخ؛ خضروات موسمية']
             ];
             area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>جدول البدائل الغذائية المنزلية</h1><p>مرجع حصص تقريبية لتسهيل استبدال الأصناف داخل المجموعة الغذائية.</p>'+reportClinicianBlock(escapeReportHtml(getUserDisplayTitle(userProfile)))+'</div><table><thead><tr><th>المجموعة</th><th>الحصة المرجعية</th><th>البدائل المنزلية</th></tr></thead><tbody>'+rows.map(r=>'<tr>'+r.map(c=>'<td>'+escapeReportHtml(c)+'</td>').join('')+'</tr>').join('')+'</tbody></table><p style="font-size:9pt;color:#53616b">المصدر: ملف «نظام غذائي وفاء»، صفحة 3. هذه بدائل تقريبية وليست متساوية تماماً في الطاقة أو البروتين أو الصوديوم؛ راجع بطاقة الصنف وطريقة التحضير والحصة الفعلية قبل اعتماد الاستبدال السريري.</p></div>';
-            printNutriAssistPDF('NutriAssist-Food-Exchanges');
+            printNutriAssistPDF('نسق-جدول-البدائل');
         }
 
         function exportPlanToPDF() {
@@ -6175,7 +6175,7 @@ function getFoodPatientPortion(food) {
                 (consult.diseases.includes('type1_diabetes') ? '<h2>توزيع الكربوهيدرات — سكري النوع الأول</h2><table><thead><tr><th>الوجبة</th><th>كربوهيدرات (جم)</th><th>تغطية ICR* (وحدة)</th></tr></thead><tbody>'+MEAL_SLOTS.map(slot=>{const carbs=(totals[slot.id]||[]).reduce((n,it)=>n+Number(it.c||0),0);const ratio=Number(document.getElementById('type1-icr')?.value);return '<tr><td>'+slot.label+'</td><td>'+carbs.toFixed(1)+'</td><td>'+(ratio>0?(carbs/ratio).toFixed(2):'—')+'</td></tr>';}).join('')+'</tbody></table><p>* تقدير حسابي للتغطية حسب ICR المدخل فقط، ولا يشمل جرعة التصحيح أو الإنسولين الفعال.</p>' : '')+
                 (document.getElementById('include-exercise-plan')?.checked ? '<h2>خطة النشاط البدني والتمارين</h2><p>'+escapeReportHtml(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent||'')+' — '+escapeReportHtml(document.getElementById('exercise-days')?.value||'—')+' أيام أسبوعياً، '+escapeReportHtml(document.getElementById('exercise-minutes')?.value||'—')+' دقيقة للجلسة، ومقاومة '+escapeReportHtml(document.getElementById('exercise-strength-days')?.value||'—')+' أيام أسبوعياً.</p><p>التمارين: '+escapeReportHtml(Array.from(document.querySelectorAll('.exercise-choice:checked')).map(x=>x.value).join('، ')||'لم تحدد')+'</p><p>'+escapeReportHtml(document.getElementById('exercise-plan-note')?.value||'')+'</p>' : '')+
                 '</div>';
-            printNutriAssistPDF('NutriAssist-Diet-Plan');
+            printNutriAssistPDF('نسق-الخطة-الغذائية');
         }
 
         // =====================================================================
@@ -6244,7 +6244,7 @@ function getFoodPatientPortion(food) {
             if(!values.some(x=>x[1].trim())){showToast('لا يوجد توثيق ADIME لتصديره.','warning');return;}
             const area=document.getElementById('print-area'),sup=escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
             area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>'+escapeReportHtml(consult.name||'غير محدد')+'</strong></p><p>التاريخ: <strong>'+new Date().toLocaleDateString('ar')+'</strong></p>'+reportClinicianBlock(sup)+'</div>'+values.map(x=>'<section><h2>'+x[0]+'</h2><p style="white-space:pre-wrap">'+escapeReportHtml(x[1])+'</p></section>').join('')+'</div>';
-            printNutriAssistPDF('NutriAssist-ADIME');
+            printNutriAssistPDF('نسق-توثيق-ADIME');
         }
 
         function generatePESStatement() {
