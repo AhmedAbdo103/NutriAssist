@@ -287,6 +287,19 @@ assert(source.includes("أقوى الناس من قوي على نفسه."), "For
 assert(source.includes("غنائم المرء تجاربه."), "For You must include requested quote: غنائم المرء تجاربه");
 assert(source.includes("جهاد العشرين، ولا ندم الأربعين."), "For You must include requested quote: جهاد العشرين ولا ندم الأربعين");
 
+// Patient workflow and untrusted meal-data regressions.
+assert(source.includes('escapePatientText(it.title)'), 'Meal item titles must be HTML-escaped before rendering');
+assert(source.includes('Number(i.cal) || 0') && source.includes('Number(i.p) || 0') && source.includes('Number(i.c) || 0') && source.includes('Number(i.f) || 0'), 'Meal totals must normalize numeric values instead of concatenating imported strings');
+assert(source.includes('exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null'), 'Saved patient visits must preserve the exchange distribution');
+assert(source.includes('function getNasaqLocalDateISO(date = new Date())') && source.includes('const today = getNasaqLocalDateISO();'), 'Visit dates must use the device local date rather than UTC date');
+const localDateStart = source.indexOf('function getNasaqLocalDateISO(date = new Date())');
+const localDateEnd = source.indexOf('function saveConsultRecord()', localDateStart);
+assert(localDateStart >= 0 && localDateEnd > localDateStart, 'Local date helper must be available before visit persistence');
+const localDateSandbox = {};
+vm.createContext(localDateSandbox);
+vm.runInContext(source.slice(localDateStart, localDateEnd) + '\\nthis.getNasaqLocalDateISO=getNasaqLocalDateISO;', localDateSandbox);
+assert.equal(localDateSandbox.getNasaqLocalDateISO({getFullYear:()=>2026,getMonth:()=>11,getDate:()=>10}), '2026-12-10', 'Local visit date must format local calendar components');
+
 // Seven-feature educational and clinical learning suite regressions.
 
 assert(source.includes('id="nasaq-advanced-learning-suite"'), "Advanced clinical learning suite must exist");
