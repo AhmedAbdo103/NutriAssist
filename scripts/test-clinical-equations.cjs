@@ -251,3 +251,14 @@ assert(!source.includes(":root{\n --brand-50: 237 248 246"), "A later global roo
 assert(source.includes("accent-color:rgb(var(--brand-600))!important"), "Range controls must use the selected accent");
 assert(!source.includes(".app-screen .from-brand-700,.app-screen .from-brand-800{background-color:#145d51") && !source.includes(".app-screen .to-brand-900{background-color:#10483f"), "Fixed teal backgrounds must not override selected brand gradients");
 assert(!source.includes(".app-screen .bg-gradient-to-r,.app-screen .bg-gradient-to-br{background-image:none!important}"), "Brand gradients must remain visible and respond to the selected palette");
+
+// Seven-feature educational and clinical learning suite regressions.
+
+assert(source.includes('id="nasaq-advanced-learning-suite"'), "Advanced clinical learning suite must exist");
+for (const fn of ["generateNasaqClinicalCase","checkNasaqClinicalCase","runNasaqAdvancedPlanAudit","startNasaqVirtualPatient","answerNasaqVirtualPatient","runNasaqEquationLab","searchNasaqLocalFoods","saveNasaqInstructorAssessment"]) assert(source.includes("function "+fn+"("), "Missing learning suite function "+fn);
+assert(source.includes("const NASAQ_VIRTUAL_PATIENTS=[") && source.includes("NASAQ_VIRTUAL_PATIENTS[Math.floor(Math.random()*NASAQ_VIRTUAL_PATIENTS.length)]"), "Virtual patient scenarios must be available offline and varied");
+assert(source.includes("computeBMRByEquation('mifflin'") && source.includes("computeBMRByEquation('harris_rev'"), "Equation lab must use the validated in-app equation functions");
+assert(source.includes("foodsDB") && source.includes("nasaq-local-food-results"), "Local food search must use the on-device food database");
+assert(source.includes("nasaq_instructor_assessments_v1") && source.includes("max:8"), "Instructor rubric must persist a transparent local score");
+assert(source.includes("لا يراجع تشخيص المرض") && source.includes("لا تُعد تشخيصاً أو اعتماداً سريرياً"), "Learning suite must clearly distinguish arithmetic checks from clinical approval");
+assert(source.includes("renderNasaqPatientContinuity(p)") && source.includes("nasaq-patient-trend"), "Patient progress tracking must remain wired to patient records");
