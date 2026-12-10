@@ -5791,19 +5791,19 @@ function getFoodPatientPortion(food) {
 
             container.innerHTML = toggles + enabledSlots.map(slot => {
                 const items = consult.meals[slot.id] || [];
-                const slotCal = items.reduce((s, i) => s + i.cal, 0);
+                const slotCal = items.reduce((s, i) => s + (Number(i.cal) || 0), 0);
                 sumCal += slotCal;
-                sumP += items.reduce((s, i) => s + i.p, 0);
-                sumC += items.reduce((s, i) => s + i.c, 0);
-                sumF += items.reduce((s, i) => s + i.f, 0);
+                sumP += items.reduce((s, i) => s + (Number(i.p) || 0), 0);
+                sumC += items.reduce((s, i) => s + (Number(i.c) || 0), 0);
+                sumF += items.reduce((s, i) => s + (Number(i.f) || 0), 0);
 
                 const rows = items.length === 0
                     ? `<p class="text-[11px] text-slate-400">لا توجد أصناف مضافة</p>`
                     : items.map((it, idx) => `
                         <div class="flex items-center justify-between bg-slate-50 dark:bg-darkbg-800 px-3 py-2 rounded-xl text-xs">
                             <div>
-                                <div class="font-bold">${it.title}</div>
-                                <div class="text-[10px] text-slate-400">${it.cal} سعرة • P:${it.p}g C:${it.c}g F:${it.f}g</div>
+                                <div class="font-bold">${escapePatientText(it.title)}</div>
+                                <div class="text-[10px] text-slate-400">${Number.isFinite(Number(it.cal))?Number(it.cal).toFixed(1):'—'} سعرة • P:${Number.isFinite(Number(it.p))?Number(it.p).toFixed(1):'—'}g C:${Number.isFinite(Number(it.c))?Number(it.c).toFixed(1):'—'}g F:${Number.isFinite(Number(it.f))?Number(it.f).toFixed(1):'—'}g</div>
                             </div>
                             <button type="button" onclick="deleteMealFood('${slot.id}', ${idx})" class="text-slate-400 hover:text-rose-500"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
                         </div>
@@ -5890,11 +5890,19 @@ function getFoodPatientPortion(food) {
             showToast('الإنشاء التلقائي قيد المراجعة العلمية؛ لأن توزيع السعرات وحده لا يكفي لبناء نظام غذائي متوازن. أضف الحصص يدويًا مؤقتًا.', 'warning');
             return;
         }
+        function getNasaqLocalDateISO(date = new Date()) {
+            const year = date.getFullYear();
+            const month = String(date.getMonth() + 1).padStart(2, '0');
+            const day = String(date.getDate()).padStart(2, '0');
+            return `${year}-${month}-${day}`;
+        }
+
         function saveConsultRecord() {
             if (!consult.name) { showToast('أدخل بيانات الحالة أولاً'); return; }
-            const today = new Date().toISOString().split('T')[0];
+            const today = getNasaqLocalDateISO();
             const visit = {
                 date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
+                exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null,
                 bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                 calories: consult.calories, fluidsLiters: consult.fluidsLiters,
                 macros: { ...consult.macros }, diseases: [...consult.diseases], customDiseases: [...(consult.customDiseases||[])],
