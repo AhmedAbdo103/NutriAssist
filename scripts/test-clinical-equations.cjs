@@ -189,6 +189,14 @@ const smartPlanSource = source.slice(smartPlanStart, smartPlanEnd);
 assert(smartPlanSource.includes("الإنشاء التلقائي قيد المراجعة العلمية"), "Unvalidated automatic meal generation must be held");
 assert(!smartPlanSource.includes("Math.random()") && !smartPlanSource.includes("const scale="), "Random calorie scaling must not generate a meal plan");
 
+
+assert(source.includes('id="nasaq-exchange-planner"'), "Exchange-based meal planner UI must exist");
+for (const fn of ["exchangeNumericValue","getNasaqExchangeTargets","renderNasaqExchangePlanner","updateNasaqExchangePortion","calculateNasaqExchangeTotals","suggestNasaqExchangePlan"]) assert(source.includes("function "+fn+"("), "Missing exchange planner function "+fn);
+assert(source.includes("FOOD_EXCHANGE_DB.find(g=>g.id===id)") && source.includes("milk_lowfat") && source.includes("meat_lean"), "Exchange planner must reuse existing reference exchange groups");
+assert(source.includes("nasaq-exchange-meal-body") && source.includes("onchange=\"updateNasaqExchangePortion"), "Exchange portions must be editable for each meal");
+assert(source.includes("اقتراح حصص أولية قابلة للتعديل") && source.includes("مقارنة حسابية فقط"), "Exchange suggestions must be presented as editable arithmetic estimates, not clinical approval");
+assert(source.includes("nasaqExchangePlan = null;"), "Exchange plan must reset for a new patient");
+
 console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
 
 assert(source.includes("const MACRO_KCAL_PER_GRAM = Object.freeze({ p: 4, c: 4, f: 9 })"), "Macro energy factors must be protein 4, carbohydrate 4, fat 9 kcal/g");
