@@ -216,7 +216,11 @@ assert(source.includes('id="f-gender-hint"') && source.includes("if (!consult.ge
 assert(source.includes("let naScreenStack = []") && source.includes("const previous=naScreenStack.pop()"), "Android back navigation must return to the previous screen");
 assert(source.includes("هل أنت متأكد من الخروج من تطبيق نسق؟") && source.includes("NutriAssistFiles"), "Home back action must confirm exit without logging out");
 assert(source.includes("function applyNasaqEnergyAdjustment()") && source.includes("consult.baseTee+value"), "Manual calorie adjustment must explain and update the target from base energy");
-assert(source.includes("const NASAQ_QUIZ=[") && source.includes("prevNasaqQuiz()") && source.includes("السؤال '+(nasaqQuizIndex+1)+' من '+NASAQ_QUIZ.length"), "Expanded learning quiz must show progress and previous/next navigation");
+assert(source.includes("const NASAQ_QUIZ=[") && source.includes("prevNasaqQuiz()") && source.includes("nasaqQuizPool.length"), "Expanded learning quiz must show progress and previous/next navigation");
+assert(source.includes("const NASAQ_QUIZ_GENERATORS =") && source.includes("buildNasaqQuizSet()"), "Offline dynamic case generators and fresh quiz rounds must exist");
+assert(source.includes("nasaqNumericQuestion(") && source.includes("numericAnswer:correct"), "Generated numeric cases must store a computed answer and explanation");
+assert(source.includes("renderNasaqReportPreview()") && source.includes('id="nasaq-report-template-preview"'), "Report template selector must show a live preview");
+assert(source.includes("na-report-classic-title") && source.includes("na-report-minimal-title") && source.includes("na-report-header-"), "Report templates must use distinct header structures, not only recolored CSS");
 
 // Regression checks for reported theme and navigation issues.
 
