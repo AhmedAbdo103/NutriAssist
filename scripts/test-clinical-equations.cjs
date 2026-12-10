@@ -287,6 +287,8 @@ assert(source.includes("أقوى الناس من قوي على نفسه."), "For
 assert(source.includes("غنائم المرء تجاربه."), "For You must include requested quote: غنائم المرء تجاربه");
 assert(source.includes("جهاد العشرين، ولا ندم الأربعين."), "For You must include requested quote: جهاد العشرين ولا ندم الأربعين");
 
+assert(source.includes('function renderNasaqVisitExchangePlan(plan)') && source.includes('${renderNasaqVisitExchangePlan(v.exchangePlan)}'), 'Saved exchange distributions must be visible in patient visit history');
+assert(source.includes('عرض توزيع البدائل المحفوظ') && source.includes('FOOD_EXCHANGE_DB.find(item => item.id === id)'), 'Patient visit exchange history must use the existing exchange database');
 // Patient workflow and untrusted meal-data regressions.
 assert(source.includes('escapePatientText(it.title)'), 'Meal item titles must be HTML-escaped before rendering');
 assert(source.includes('Number(i.cal) || 0') && source.includes('Number(i.p) || 0') && source.includes('Number(i.c) || 0') && source.includes('Number(i.f) || 0'), 'Meal totals must normalize numeric values instead of concatenating imported strings');
