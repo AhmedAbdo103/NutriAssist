@@ -171,7 +171,7 @@ assert(source.includes("na-report-signature-image") && source.includes("userProf
 
 // The meal generator must not create a clinical-looking plan by random calorie scaling.
 const smartPlanStart = source.indexOf("function applySmartMealPreset()");
-const smartPlanEnd = source.indexOf("\\n        function saveConsultRecord()", smartPlanStart);
+const smartPlanEnd = source.indexOf("function saveConsultRecord()", smartPlanStart);
 assert(smartPlanStart >= 0 && smartPlanEnd > smartPlanStart, "Smart meal generator boundaries missing");
 const smartPlanSource = source.slice(smartPlanStart, smartPlanEnd);
 assert(smartPlanSource.includes("الإنشاء التلقائي قيد المراجعة العلمية"), "Unvalidated automatic meal generation must be held");
