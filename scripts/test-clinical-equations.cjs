@@ -297,7 +297,7 @@ const localDateEnd = source.indexOf('function saveConsultRecord()', localDateSta
 assert(localDateStart >= 0 && localDateEnd > localDateStart, 'Local date helper must be available before visit persistence');
 const localDateSandbox = {};
 vm.createContext(localDateSandbox);
-vm.runInContext(source.slice(localDateStart, localDateEnd) + '\\nthis.getNasaqLocalDateISO=getNasaqLocalDateISO;', localDateSandbox);
+vm.runInContext(source.slice(localDateStart, localDateEnd) + '\nthis.getNasaqLocalDateISO=getNasaqLocalDateISO;', localDateSandbox);
 assert.equal(localDateSandbox.getNasaqLocalDateISO({getFullYear:()=>2026,getMonth:()=>11,getDate:()=>10}), '2026-12-10', 'Local visit date must format local calendar components');
 
 // Seven-feature educational and clinical learning suite regressions.
