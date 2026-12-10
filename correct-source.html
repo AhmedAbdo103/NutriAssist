@@ -575,7 +575,7 @@
 #main-app-shell>header>div>button[onclick*="switchScreen('home')"] span:last-child{display:block!important;white-space:nowrap!important;overflow:visible!important;font-size:10px!important;line-height:1.45!important}
 #main-app-shell #license-status{direction:rtl!important;grid-column:2!important;grid-row:2!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:5px 7px!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.5!important;font-size:10px!important;border-radius:10px!important;background:rgba(16,185,129,.09)!important;box-sizing:border-box!important}
 #main-app-shell>header>div>div:last-child{display:contents!important}
-#main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts{direction:ltr!important;grid-column:1!important;grid-row:1 / span 2!important;justify-self:start!important;align-self:center!important;display:grid!important;grid-template-columns:40px 40px!important;grid-template-rows:40px 40px!important;gap:7px!important;width:87px!important;height:87px!important}
+#main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts{direction:ltr!important;grid-column:1!important;grid-row:1 / span 2!important;justify-self:start!important;align-self:center!important;display:grid!important;grid-template-columns:40px 40px!important;grid-template-rows:40px 40px!important;gap:7px!important;width:87px!important;height:87px!important;transform:translateY(6px)!important}
 #main-app-shell>header>div>div:last-child>button:not(#nasaq-header-shortcuts){display:none!important}
 #main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts>#nasaq-theme-shortcut{grid-column:1!important;grid-row:1!important}
 #main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts>#nasaq-help-shortcut{grid-column:1!important;grid-row:2!important}
@@ -2201,11 +2201,11 @@ body{letter-spacing:0!important}
 
             <!-- الشاشة 4: الغذاء والبدائل -->
             <section id="screen-foods" class="app-screen hidden screen-enter space-y-4">
-                <div id="foods-workspace-tabs" class="grid grid-cols-4 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700">
+                <div id="foods-workspace-tabs" class="grid grid-cols-3 gap-2 p-1.5 rounded-2xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700">
                     <button type="button" data-food-tab="database" aria-pressed="true" onclick="setFoodWorkspaceTab('database')" class="na-food-tab is-active">قاعدة الأغذية</button>
                     <button type="button" data-food-tab="exchanges" aria-pressed="false" onclick="setFoodWorkspaceTab('exchanges')" class="na-food-tab">البدائل</button>
                     <button type="button" data-food-tab="interactions" aria-pressed="false" onclick="setFoodWorkspaceTab('interactions')" class="na-food-tab">التداخلات</button>
-                    <button type="button" data-food-tab="planner" aria-pressed="false" onclick="setFoodWorkspaceTab('planner')" class="na-food-tab">خطة أسبوعية</button>
+                    
                 </div>
                 <div id="food-panel-database" data-food-panel="database" class="space-y-4">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-3">
@@ -2276,12 +2276,7 @@ body{letter-spacing:0!important}
                     <button type="button" onclick="checkFoodDrugInteraction()" class="px-4 py-3 rounded-xl bg-amber-500 text-slate-950 text-xs font-black">فحص التداخل</button>
                     <div id="interaction-result" role="status" aria-live="polite" class="hidden rounded-xl p-3 text-xs leading-7 border border-amber-500/30 bg-amber-50 dark:bg-amber-950/20"></div>
                 </div>
-                <section id="nasaq-week-planner" data-food-panel="planner" class="hidden rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
-                  <div><h3 class="font-black text-sm">مخطط الوجبات الأسبوعي</h3><p class="text-[10px] text-slate-500">خطط الوجبات لكل يوم، ثم استخرج قائمة المشتريات من المكونات المكتوبة.</p></div>
-                  <div id="nasaq-week-days" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
-                  <div class="flex flex-wrap gap-2"><button type="button" onclick="saveNasaqWeeklyPlan()" class="px-4 py-2 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ الجدول</button><button type="button" onclick="buildNasaqShoppingList()" class="px-4 py-2 rounded-xl border border-brand-500 text-brand-700 dark:text-brand-300 text-xs font-black">استخراج قائمة المشتريات</button></div>
-                  <div id="nasaq-shopping-list" class="hidden rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-xs"></div>
-                </section>
+                
                 </div>
             </section>
 
@@ -5699,7 +5694,7 @@ function getFoodPatientPortion(food) {
         }
         function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
         function setFoodWorkspaceTab(tab) {
-            const allowed=['database','exchanges','interactions','planner'];
+            const allowed=['database','exchanges','interactions'];
             if(!allowed.includes(tab))return;
             document.querySelectorAll('[data-food-panel]').forEach(panel=>panel.classList.toggle('hidden',panel.dataset.foodPanel!==tab));
             document.querySelectorAll('[data-food-tab]').forEach(button=>{
