@@ -63,6 +63,18 @@ assert(fatExchange, "Fat exchange group missing");
 assert.equal(fatExchange.cal, "45", "Fat exchange calories should be 45 kcal");
 assert.equal(fatExchange.fat, "5", "Fat exchange fat should be 5 g");
 assert.notEqual(fatExchange.cal, null, "Fat exchange calories must not be null");
+assert.equal(fatExchange.carbs, "0", "Fat exchange carbohydrate should be explicitly zero");
+assert.equal(fatExchange.protein, "0", "Fat exchange protein should be explicitly zero");
+const fruitExchange = exchanges.find(item => item.id === "fruits");
+const vegetableExchange = exchanges.find(item => item.id === "vegetables");
+const meatExchanges = exchanges.filter(item => item.id.startsWith("meat_"));
+assert.equal(fruitExchange.protein, "—", "Fruit exchange source may omit protein rather than assume all fruits are exactly zero");
+assert.equal(fruitExchange.fat, "0", "Fruit exchange fat should be explicitly zero");
+assert.equal(vegetableExchange.fat, "0", "Non-starchy vegetable exchange fat should be explicitly zero");
+assert(meatExchanges.every(item => item.carbs === "0"), "Meat exchange carbohydrate should be explicitly zero");
+assert(!fruitExchange.items.some(item => item[0] === "موز" || item[0] === "بلح أو تمر"), "Ambiguous banana/date exchange portions must not return");
+assert(!meatExchanges[0].items.some(item => item[0].includes("السالمون")), "Salmon must not be classified as very-lean without a defined type and preparation");
+
 const foodMarker = source.indexOf("DEFAULT_FOODS = [");
 assert(foodMarker >= 0, "Default food database missing");
 const foodStart = source.indexOf("[", foodMarker);
