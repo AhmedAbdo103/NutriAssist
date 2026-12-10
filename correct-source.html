@@ -564,17 +564,22 @@
 #na-side-drawer .na-drawer-panel>.na-drawer-heading>.na-drawer-close i{width:17px!important;height:17px!important;stroke-width:2.2!important;color:inherit!important}
 #na-side-drawer .na-drawer-panel>.na-drawer-heading>.na-drawer-close:hover{background:rgba(16,185,129,.14)!important;border-color:rgba(16,185,129,.35)!important}
 @media(max-width:520px){
-#main-app-shell>header{padding:9px 12px!important;min-height:unset!important}
-#main-app-shell>header>div{display:grid!important;grid-template-columns:42px minmax(0,1fr) 42px!important;grid-template-rows:auto auto;align-items:center!important;column-gap:10px!important;row-gap:7px!important}
-#main-app-shell>header>div>#na-menu-trigger{grid-column:3!important;grid-row:1!important;width:40px!important;height:40px!important;justify-self:end!important}
-#main-app-shell>header>div>button[onclick*="switchScreen('home')"]{grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:9px!important}
-#main-app-shell>header>div>button[onclick*="switchScreen('home')"] img{width:42px!important;height:42px!important;flex:0 0 42px!important}
+#main-app-shell{width:100%!important;max-width:100%!important;min-width:0!important;overflow-x:clip!important;box-sizing:border-box!important}
+#main-app-shell>header{width:100%!important;max-width:100%!important;min-width:0!important;padding:9px 10px!important;min-height:unset!important;box-sizing:border-box!important}
+#main-app-shell>header>div{direction:ltr!important;display:grid!important;width:100%!important;min-width:0!important;box-sizing:border-box!important;grid-template-columns:87px minmax(0,1fr) 40px!important;grid-template-rows:42px auto!important;align-items:center!important;column-gap:8px!important;row-gap:7px!important}
+#main-app-shell>header>div>div:first-child{grid-column:3!important;grid-row:1!important;width:40px!important;min-width:40px!important;justify-self:end!important;display:flex!important;align-items:center!important;justify-content:center!important}
+#main-app-shell>header>div>div:first-child>#na-menu-trigger{width:40px!important;height:40px!important;flex:0 0 40px!important}
+#main-app-shell>header>div>button[onclick*="switchScreen('home')"]{direction:rtl!important;grid-column:2!important;grid-row:1!important;min-width:0!important;width:100%!important;display:flex!important;align-items:center!important;justify-content:flex-start!important;gap:8px!important}
+#main-app-shell>header>div>button[onclick*="switchScreen('home')"] img{width:40px!important;height:40px!important;flex:0 0 40px!important}
 #main-app-shell>header>div>button[onclick*="switchScreen('home')"]>div{min-width:0!important}
 #main-app-shell>header>div>button[onclick*="switchScreen('home')"] span:last-child{display:block!important;white-space:nowrap!important;overflow:visible!important;font-size:10px!important;line-height:1.45!important}
-#main-app-shell #license-status{grid-column:2!important;grid-row:2!important;width:100%!important;max-width:none!important;margin:0!important;padding:5px 8px!important;text-align:center!important;white-space:normal!important;overflow:visible!important;text-overflow:clip!important;line-height:1.5!important;font-size:10px!important;border-radius:10px!important;background:rgba(16,185,129,.09)!important}
+#main-app-shell #license-status{direction:rtl!important;grid-column:2!important;grid-row:2!important;width:100%!important;min-width:0!important;max-width:none!important;margin:0!important;padding:5px 7px!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;line-height:1.5!important;font-size:10px!important;border-radius:10px!important;background:rgba(16,185,129,.09)!important;box-sizing:border-box!important}
 #main-app-shell>header>div>div:last-child{display:contents!important}
-#main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts{grid-column:1!important;grid-row:1 / span 2!important;justify-self:start!important;align-self:center!important;display:grid!important}
+#main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts{direction:ltr!important;grid-column:1!important;grid-row:1 / span 2!important;justify-self:start!important;align-self:center!important;display:grid!important;grid-template-columns:40px 40px!important;grid-template-rows:40px 40px!important;gap:7px!important;width:87px!important;height:87px!important}
 #main-app-shell>header>div>div:last-child>button:not(#nasaq-header-shortcuts){display:none!important}
+#main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts>#nasaq-theme-shortcut{grid-column:1!important;grid-row:1!important}
+#main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts>#nasaq-help-shortcut{grid-column:1!important;grid-row:2!important}
+#main-app-shell>header>div>div:last-child>#nasaq-header-shortcuts>#nasaq-for-you-header{grid-column:2!important;grid-row:1 / span 2!important}
 }
 </style>
 <style>
@@ -1339,7 +1344,7 @@ body{letter-spacing:0!important}
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <div id="nasaq-header-shortcuts" aria-label="اختصارات سريعة">
                         <button id="nasaq-theme-shortcut" type="button" onclick="toggleTheme()" title="الوضع الليلي/النهاري" aria-label="تبديل المظهر" class="w-10 h-10 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition border border-slate-200/70 dark:border-slate-700"><i data-lucide="moon" class="theme-icon-el w-4 h-4"></i></button>
-                        <button id="nasaq-help-shortcut" type="button" onclick="startNasaqTutorial(true)" title="إعادة الجولة التعليمية" aria-label="المساعدة" class="w-10 h-10 shrink-0 rounded-xl border border-brand-300/70 dark:border-brand-700 bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center hover:bg-brand-100 dark:hover:bg-brand-500/20 active:scale-95 transition shadow-sm"><i data-lucide="circle-help" class="w-[18px] h-[18px]"></i></button>
+                        <button id="nasaq-help-shortcut" type="button" onclick="startNasaqTutorial(true)" title="إعادة الدليل التعريفي" aria-label="التعليمات والدليل التعريفي" class="w-10 h-10 shrink-0 rounded-xl border border-brand-300/70 dark:border-brand-700 bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center hover:bg-brand-100 dark:hover:bg-brand-500/20 active:scale-95 transition shadow-sm"><i data-lucide="circle-help" class="w-[18px] h-[18px]"></i></button>
                         <button id="nasaq-for-you-header" type="button" onclick="openNasaqForYou()" aria-label="من أجلك" title="من أجلك" class="w-10 h-10 shrink-0 rounded-xl border border-emerald-300/70 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shadow-sm active:scale-95 transition"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
                     </div>
                     <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
