@@ -16,7 +16,7 @@
 
 ## بناء APK
 
-من GitHub Actions شغّل workflow باسم **Build NutriAssist Android APK** واختر الفرع المطلوب. البناء التلقائي عند push مضبوط حالياً على `main` فقط؛ لذلك لا يعني رفع تغييرات فرع المراجعة أن APK قد بُني تلقائياً.
+من GitHub Actions شغّل workflow باسم **Build NutriAssist Android APK** واختر الفرع المطلوب. البناء التلقائي عند push مضبوط على `main` و`feature/nutriassist-clinical-v2`. تحقق من نجاح GitHub Actions قبل تنزيل APK؛ وقد تلغي الدفعات المتقاربة عمليات البناء الأقدم.
 
 ## تنبيه الاستخدام
 
