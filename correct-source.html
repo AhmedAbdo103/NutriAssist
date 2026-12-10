@@ -6068,7 +6068,8 @@ function getFoodPatientPortion(food) {
             const reportContent = reportBody.startsWith('<div class="na-print-report"') && reportBody.endsWith('</div>')
                 ? reportBody.slice(reportBody.indexOf('>')+1, reportBody.length-6)
                 : reportBody;
-            const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report" dir="rtl">'+reportContent+'</main>';
+            const selectedReportTemplate=['modern','classic','minimal'].includes(localStorage.getItem('nasaq_report_template_v1'))?localStorage.getItem('nasaq_report_template_v1'):'modern';
+            const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report" data-report-template="'+selectedReportTemplate+'" dir="rtl">'+reportContent+'</main>';
             if (plugin && typeof plugin.printReport === 'function') {
                 try {
                     const result = await plugin.printReport({ jobName: jobName || 'نسق', html: reportHtml });
@@ -6907,6 +6908,7 @@ function getFoodPatientPortion(food) {
         function getNasaqReportTemplate(){const v=document.getElementById('nasaq-report-template')?.value||localStorage.getItem('nasaq_report_template_v1')||'modern';return ['modern','classic','minimal'].includes(v)?v:'modern';}
         function renderNasaqReportPreview(){const box=document.getElementById('nasaq-report-template-preview');if(!box)return;const v=getNasaqReportTemplate();const samples={modern:{name:'طبي حديث',desc:'رأس ملون بارز، عنوان التقرير في شريط مستقل، بيانات التقرير أسفل الرأس، وأقسام طبية واضحة.'},classic:{name:'كلاسيكي رسمي',desc:'ترويسة رسمية بخطوط فاصلة، عنوان في المنتصف، بيانات المراجع في جدول منظم، وطابع تقليدي للطباعة.'},minimal:{name:'بسيط وأنيق',desc:'ترويسة مختصرة بلا مساحات زخرفية، عنوان واضح، حدود خفيفة، وجداول مضغوطة لتقليل عدد الصفحات.'}};const x=samples[v];box.dataset.previewTemplate=v;box.innerHTML='<div class="nasaq-template-preview nasaq-preview-'+v+'"><div class="preview-head"><b>التغذية العلاجية</b><span>'+x.name+'</span></div><h4>تقرير التقييم التغذوي</h4><div class="preview-meta"><span>التاريخ: 10/12/2026</span><span>رقم التقرير: MED-001</span></div><div class="preview-line"></div><p>بيانات الحالة • القياسات • التقييم • الخطة والمتابعة</p><table><tr><th>المؤشر</th><th>النتيجة</th></tr><tr><td>الوزن</td><td>70 كجم</td></tr><tr><td>الطول</td><td>170 سم</td></tr></table></div><p class="text-[10px] mt-2 text-slate-500">'+x.desc+'</p>';}
         function saveNasaqReportTemplate(){const value=getNasaqReportTemplate();localStorage.setItem('nasaq_report_template_v1',value);renderNasaqReportPreview();showToast('تم حفظ قالب التقارير','success');}
+        (function initNasaqReportTemplate(){const select=document.getElementById('nasaq-report-template');if(select){select.value=['modern','classic','minimal'].includes(localStorage.getItem('nasaq_report_template_v1'))?localStorage.getItem('nasaq_report_template_v1'):'modern';renderNasaqReportPreview();}})();
 </script>
 <!-- Nasaq brand asset: assets/nutriassist-logo.svg -->
 </body>
