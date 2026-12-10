@@ -200,13 +200,13 @@ assert(source.includes("const sum = pPct + cPct + fPct"), "Macro distribution to
 assert(source.includes('id="nasaq-patient-continuity"') && source.includes("function saveNasaqPatientContinuity("), "Patient follow-up center must be present");
 assert(source.includes("function renderNasaqPatientContinuity(") && source.includes("function renderNasaqAppointmentDashboard("), "Patient progress and appointment rendering must be present");
 assert(source.includes("function nasaqAudit(") && source.includes("auditTrail"), "Patient audit trail must be available");
-assert(source.includes('id="nasaq-week-planner"') && source.includes('data-food-tab="planner"'), "Weekly meal planner must be integrated as a food workspace tab");
-assert(source.includes("function saveNasaqWeeklyPlan(") && source.includes("function buildNasaqShoppingList("), "Weekly planning and shopping list actions must exist");
+assert(!source.includes('id="nasaq-week-planner"') && !source.includes('data-food-tab="planner"'), "Weekly meal planner must remain removed from the food workspace");
+assert(source.includes('data-food-tab="database"') && source.includes('data-food-tab="exchanges"') && source.includes('data-food-tab="interactions"'), "Food workspace must retain database, exchanges and interactions tabs");
 assert(source.includes('id="nasaq-learning-center"') && source.includes("function answerNasaqQuiz("), "Student learning and quiz center must exist");
 assert(source.includes("function reviewNasaqCurrentPlan(") && source.includes("لا تُعد تشخيصاً أو اعتماداً سريرياً"), "Plan review must be explicitly limited to arithmetic checks");
 assert(source.includes('id="nasaq-report-template"') && source.includes("function saveNasaqReportTemplate("), "Selectable report templates must exist");
 assert(source.includes("data-report-template") && source.includes('data-report-template="classic"'), "Report template preference must affect print styling");
-assert(source.includes("renderNasaqPatientContinuity(p)") && source.includes("renderNasaqWeeklyPlan()"), "New tools must be wired into their screens");
+assert(source.includes("renderNasaqPatientContinuity(p)"), "Patient continuity tools must be wired into their screen");
 
 // Nasaq UX and student-learning regression coverage.
 
