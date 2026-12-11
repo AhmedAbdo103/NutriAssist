@@ -433,3 +433,47 @@ for(const badFields of [
 }
 const longNotes=runInstructorAssessment(rubricFields,"x".repeat(2001));
 assert.equal(JSON.parse(longNotes.store.nasaq_instructor_assessments_v1).length,0,"Overlong instructor notes must not be saved");
+
+
+// Patient visit persistence must be atomic: failed storage writes cannot mutate live state or claim success.
+const patientSaveStart=source.indexOf("function saveConsultRecord()");
+const patientSaveEnd=source.indexOf("\\n\\n        const NUTRIASSIST_FILES_PLUGIN",patientSaveStart);
+assert(patientSaveStart>=0&&patientSaveEnd>patientSaveStart,"Patient save function boundaries missing");
+const patientSaveFn=source.slice(patientSaveStart,patientSaveEnd);
+function runPatientSave({initialDB,storageFails=false,patientId=null}) {
+  const calls={toasts:[],profile:[],kpis:0,backups:0,stored:null};
+  const sandbox={
+    consult:{name:"مريض اختبار",phone:"777",gender:"male",age:30,ageUnit:"years",height:175,weight:70,calories:1800,macros:{pG:90,cG:200,fG:60},diseases:[],customDiseases:[],meals:{breakfast:[]},mealSlotEnabled:{breakfast:true},patientId},
+    nasaqExchangePlan:{starches:{breakfast:1}},
+    clinicDB:initialDB,
+    DB_KEY:"patients",
+    getNasaqLocalDateISO:()=>"2026-12-11",
+    localStorage:{setItem:(key,value)=>{if(storageFails)throw new Error("quota exceeded");calls.stored={key,value};}},
+    saveAutomaticBackup:()=>{calls.backups++;},
+    updateKPIs:()=>{calls.kpis++;},
+    showToast:(message,type)=>calls.toasts.push({message,type}),
+    viewPatientProfile:id=>calls.profile.push(id),
+    console:{error:()=>{}},
+    Date
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(patientSaveFn+"\\nthis.saveConsultRecord=saveConsultRecord;",sandbox);
+  const result=sandbox.saveConsultRecord();
+  return {result,calls,db:sandbox.clinicDB,patientId:sandbox.consult.patientId};
+}
+const failedPatientSave=runPatientSave({initialDB:{patients:[]},storageFails:true});
+assert.equal(failedPatientSave.result,false,"Failed patient persistence must return false");
+assert.equal(failedPatientSave.db.patients.length,0,"Failed persistence must not mutate the live patient database");
+assert.equal(failedPatientSave.patientId,null,"Failed new-patient save must not assign a phantom patient ID");
+assert.equal(failedPatientSave.calls.profile.length,0,"Failed persistence must not open a patient profile");
+assert.equal(failedPatientSave.calls.toasts.at(-1).type,"error","Failed persistence must show an error");
+const successfulNewPatient=runPatientSave({initialDB:{patients:[]}});
+assert.equal(successfulNewPatient.result,true,"Valid new-patient visit must save");
+assert.equal(successfulNewPatient.db.patients.length,1,"Successful new-patient save must add exactly one patient");
+assert.equal(successfulNewPatient.db.patients[0].visits.length,1,"New patient must start with the saved visit");
+assert.equal(successfulNewPatient.calls.profile[0],successfulNewPatient.patientId,"Successful save must open the persisted patient profile");
+const existingPatient={id:"existing-1",name:"مريض سابق",visits:[{date:"2026-12-01",weight:71}]};
+const successfulFollowUp=runPatientSave({initialDB:{patients:[existingPatient]},patientId:"existing-1"});
+assert.equal(successfulFollowUp.db.patients.length,1,"Follow-up must not duplicate an existing patient");
+assert.equal(successfulFollowUp.db.patients[0].visits.length,2,"Follow-up must append one visit");
+assert.equal(existingPatient.visits.length,1,"Follow-up must not mutate the previous in-memory database object");
