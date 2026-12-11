@@ -591,14 +591,7 @@
     <style id="na-workspace-styles">
         #na-workspace-status-banner{display:none}
         body.na-workspace-student #na-workspace-status-banner{display:flex}
-        body.na-workspace-student [data-nav="profile"],
-        body.na-workspace-student [data-nav="adime"],
-        body.na-workspace-student #screen-adime,
-        body.na-workspace-student #patients-grid,
-        body.na-workspace-student #patient-search,
-        body.na-workspace-student #btn-new-consultation,body.na-workspace-student #btn-new-consultation-card,body.na-workspace-student #kpi-patients{display:none!important}
-        body.na-workspace-student #screen-profile,
-        body.na-workspace-student #screen-wizard{display:none!important}
+        body.na-workspace-student .na-financial-only{display:none!important}
         body.na-workspace-student #print-area{display:none!important}
         @media print{
           .na-print-report,.na-print-report *{text-align:center!important}
@@ -1635,13 +1628,30 @@
 
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-brand-500/30 space-y-3">
                     <h3 class="text-base font-black text-slate-900 dark:text-white">توثيق ADIME للحالة</h3>
-                    <p class="text-[10px] text-slate-500">Assessment · Diagnosis · Intervention · Monitoring & Evaluation</p>
+                    <p class="text-[10px] text-slate-500">سجل سريري متتابع؛ لكل مريض توثيق مستقل لكل زيارة.</p>
+                    <div class="grid grid-cols-1 sm:grid-cols-[1fr_auto] gap-2">
+                        <label class="block text-xs font-bold">ملف المريض المرتبط
+                            <select id="adime-patient-select" onchange="setADIMEPatient(this.value)" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs">
+                                <option value="">توثيق عام غير مرتبط بمريض</option>
+                            </select>
+                        </label>
+                        <div class="flex items-end"><button type="button" onclick="insertADIMEPatientContext()" class="w-full px-3 py-3 rounded-xl bg-sky-600/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 text-xs font-bold">إدراج بيانات المريض</button></div>
+                    </div>
+                    <div id="adime-linked-context" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 p-3 text-[11px] text-slate-500">اختر ملف مريض لعرض بياناته وربط التوثيق به.</div>
                     <label class="block text-xs font-bold">A — التقييم التغذوي</label><textarea id="adime-assessment" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="التاريخ الغذائي، القياسات، التاريخ المرضي، التحاليل..."></textarea>
                     <label class="block text-xs font-bold">D — التشخيص التغذوي</label><textarea id="adime-diagnosis" rows="2" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="التشخيص التغذوي المرتبط بالسبب والعلامات..."></textarea>
                     <label class="block text-xs font-bold">I — التدخل التغذوي</label><textarea id="adime-intervention" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="الأهداف، وصفة الطاقة والمغذيات، التثقيف، الإحالة..."></textarea>
                     <label class="block text-xs font-bold">ME — المتابعة والتقييم</label><textarea id="adime-monitoring" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="مؤشرات المتابعة، الموعد، معيار النجاح..."></textarea>
-                    <div class="flex flex-wrap gap-2"><button type="button" onclick="saveADIMENote()" class="px-4 py-3 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ توثيق ADIME</button><button type="button" onclick="exportADIMENotePDF()" class="px-4 py-3 rounded-xl bg-slate-800 text-white text-xs font-black">تصدير ADIME PDF</button></div>
-                    <p id="adime-save-status" class="text-[10px] text-slate-500">يرتبط التوثيق بملف المريض المحدد؛ وإلا يحفظ كسجل عام على هذا الجهاز.</p>
+                    <div class="flex flex-wrap gap-2">
+                        <button id="adime-save-btn" type="button" onclick="saveADIMENote()" class="px-4 py-3 rounded-xl bg-brand-600 text-white text-xs font-black">حفظ توثيق الزيارة</button>
+                        <button type="button" onclick="startNewADIMENote()" class="px-4 py-3 rounded-xl bg-slate-100 dark:bg-darkbg-800 text-xs font-black">توثيق زيارة جديدة</button>
+                        <button type="button" onclick="exportADIMENotePDF()" class="px-4 py-3 rounded-xl bg-slate-800 text-white text-xs font-black">تصدير ADIME PDF</button>
+                    </div>
+                    <p id="adime-save-status" role="status" aria-live="polite" class="text-[10px] text-slate-500">يُحفظ كل توثيق مستقلاً داخل ملف المريض على هذا الجهاز.</p>
+                    <div class="pt-2 border-t border-slate-200 dark:border-slate-700 space-y-2">
+                        <div class="flex items-center justify-between gap-2"><h4 class="text-sm font-black">سجل التوثيقات والزيارات السابقة</h4><span id="adime-record-count" class="text-[10px] text-slate-500"></span></div>
+                        <div id="adime-records-list" class="space-y-2"></div>
+                    </div>
                 </div>
 
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
@@ -1668,14 +1678,14 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="p-followup-btn" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
-                            <button type="button" onclick="openFinancialDocument('receipt',consult.patientId)" class="bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">سند قبض</button>
-                            <button type="button" onclick="openFinancialDocument('quote',consult.patientId)" class="bg-amber-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسعيرة</button>
+                            <button type="button" onclick="openFinancialDocument('receipt',consult.patientId)" class="na-financial-only bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">سند قبض</button>
+                            <button type="button" onclick="openFinancialDocument('quote',consult.patientId)" class="na-financial-only bg-amber-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسعيرة</button>
                             <button type="button" onclick="exportPatientRecordsToPDF(consult.patientId)" class="bg-rose-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">طباعة</button>
                             <button type="button" onclick="deletePatient(consult.patientId)" class="bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold px-4 py-2.5 rounded-xl">حذف ملف المريض</button>
                         </div>
                     </div>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
-                    <section class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-emerald-500/30 space-y-3">
+                    <section class="na-financial-only bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-emerald-500/30 space-y-3">
                         <div class="flex items-center justify-between gap-2 flex-wrap"><div><h3 class="text-sm font-black">السندات والتسعيرات</h3><p class="text-[10px] text-slate-500">إصدار سند قبض أو عرض سعر وحفظه ضمن ملف المريض لإعادة طباعته لاحقاً.</p></div><div class="flex gap-2"><button type="button" onclick="openFinancialDocument('receipt',consult.patientId)" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">سند قبض جديد</button><button type="button" onclick="openFinancialDocument('quote',consult.patientId)" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-extrabold">تسعيرة جديدة</button></div></div>
                         <div id="p-financial-documents" class="space-y-2"></div>
                     </section>
@@ -2516,6 +2526,8 @@
         let foodsDB = [];
         let activeMealSlot = 'breakfast';
         let currentSimIdx = 0;
+        let adimePatientId = null;
+        let currentADIMEEditingId = null;
 
         let consult = {
             patientId: null, name: '', phone: '', popGroup: 'adult', gender: 'female',
@@ -3404,7 +3416,6 @@
             if(banner){banner.style.display='flex';}
             if(label)label.textContent=student?'مساحة المطور — تعمل الآن كطالب':'مساحة المطور — تعمل الآن كأخصائي';
             const aboutLabel=document.querySelector('[data-nav="about"]');
-            if(student && document.querySelector('#screen-profile:not(.hidden)'))switchScreen('home');
             if(window.lucide)lucide.createIcons();
         }
         function restoreVerifiedDeveloperWorkspace(payload) {
@@ -3417,10 +3428,6 @@
         }
 
         function switchScreen(screenId) {
-            if(isVerifiedDeveloperAccount() && localStorage.getItem(WORKSPACE_MODE_KEY)==='student' && ['wizard','profile','adime'].includes(screenId)){
-                showToast('التقييم السريري وسجل المرضى والتوثيق متاحة في مساحة الأخصائي فقط.','warning');
-                screenId='home';
-            }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
             if (target) target.classList.remove('hidden');
@@ -3439,6 +3446,7 @@
 
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
             if (screenId === 'profile') renderProfileView();
+            if (screenId === 'adime') loadADIMENote();
             if (screenId === 'foods') {
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
@@ -5013,39 +5021,222 @@
             });
         }
 
-        function getADIMEStorageKey() { return 'nutriassist_adime_' + String(consult.patientId || 'general'); }
-        function saveADIMENote() {
-            const note={assessment:document.getElementById('adime-assessment').value,diagnosis:document.getElementById('adime-diagnosis').value,intervention:document.getElementById('adime-intervention').value,monitoring:document.getElementById('adime-monitoring').value,updatedAt:new Date().toISOString()};
-            if(![note.assessment,note.diagnosis,note.intervention,note.monitoring].some(v=>String(v).trim())){showToast('اكتب جزءاً واحداً على الأقل قبل الحفظ.','warning');return;}
-            localStorage.setItem(getADIMEStorageKey(),JSON.stringify(note));
-            saveAutomaticBackup();
-            document.getElementById('adime-save-status').textContent='تم الحفظ: '+new Date(note.updatedAt).toLocaleString('ar');
-            showToast('تم حفظ توثيق ADIME','success');
+        function getADIMEStorageKey(patientId = adimePatientId) {
+            return 'nutriassist_adime_' + String(patientId || 'general');
         }
-        function loadADIMENote() {
-            const fields={
-                assessment:document.getElementById('adime-assessment'),
-                diagnosis:document.getElementById('adime-diagnosis'),
-                intervention:document.getElementById('adime-intervention'),
-                monitoring:document.getElementById('adime-monitoring')
+        function getADIMEFields() {
+            return {
+                assessment: document.getElementById('adime-assessment'),
+                diagnosis: document.getElementById('adime-diagnosis'),
+                intervention: document.getElementById('adime-intervention'),
+                monitoring: document.getElementById('adime-monitoring')
             };
-            try {
-                const note=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null')||{};
-                Object.entries(fields).forEach(([key,el])=>{if(el)el.value=String(note[key]||'');});
-                const status=document.getElementById('adime-save-status');
-                if(status)status.textContent=note.updatedAt?'آخر حفظ: '+new Date(note.updatedAt).toLocaleString('ar'):'لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد.';
-            } catch(_) {
-                Object.values(fields).forEach(el=>{if(el)el.value='';});
-                const status=document.getElementById('adime-save-status');
-                if(status)status.textContent='تعذر قراءة التوثيق المحفوظ؛ تم إفراغ الحقول لمنع خلط بيانات المرضى.';
+        }
+        function readADIMERecords(patientId = adimePatientId) {
+            const raw = localStorage.getItem(getADIMEStorageKey(patientId));
+            if (!raw) return [];
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+            if (parsed && Array.isArray(parsed.records)) return parsed.records;
+            // Migrate the previous one-note-per-patient format without discarding its content.
+            if (parsed && ['assessment','diagnosis','intervention','monitoring'].some(k => parsed[k])) {
+                const stamp = parsed.updatedAt || new Date().toISOString();
+                return [{ id: 'legacy-' + new Date(stamp).getTime(), assessment: String(parsed.assessment || ''), diagnosis: String(parsed.diagnosis || ''), intervention: String(parsed.intervention || ''), monitoring: String(parsed.monitoring || ''), createdAt: stamp, updatedAt: stamp, visitDate: stamp.slice(0,10), migrated: true }];
+            }
+            return [];
+        }
+        function writeADIMERecords(records, patientId = adimePatientId) {
+            localStorage.setItem(getADIMEStorageKey(patientId), JSON.stringify({ version: 2, records }));
+        }
+        function getADIMEPatient() {
+            return adimePatientId ? clinicDB.patients.find(p => p.id === adimePatientId) || null : null;
+        }
+        function getADIMEContextSnapshot() {
+            const p = getADIMEPatient();
+            if (!p) return null;
+            const visits = Array.isArray(p.visits) ? p.visits : [];
+            const latest = visits.length ? visits[visits.length - 1] : null;
+            const activeConsult = consult.patientId === p.id;
+            const source = activeConsult ? {
+                weight: consult.weight, height: consult.height, bmi: consult.bmi,
+                calories: consult.calories, fluidsLiters: consult.fluidsLiters,
+                macros: consult.macros, diseases: consult.diseases
+            } : latest;
+            const plan = activeConsult ? {
+                calories: consult.calories, fluidsLiters: consult.fluidsLiters,
+                macros: consult.macros ? { pG: consult.macros.pG, cG: consult.macros.cG, fG: consult.macros.fG } : null
+            } : (latest ? { calories: latest.calories, fluidsLiters: latest.fluidsLiters, macros: latest.macros || null } : null);
+            return {
+                patient: { id: p.id, name: p.name, age: p.age, ageUnit: p.ageUnit || 'years', gender: p.gender, phone: p.phone || '' },
+                latestVisit: source ? { date: source.date || latest?.date || '', weight: source.weight ?? null, height: source.height ?? p.height ?? null, bmi: source.bmi ?? null, diseases: source.diseases || [] } : null,
+                plan
+            };
+        }
+        function renderADIMEPatientSelector() {
+            const select = document.getElementById('adime-patient-select');
+            if (!select) return;
+            const preferred = adimePatientId || (clinicDB.patients.some(p => p.id === consult.patientId) ? consult.patientId : '');
+            adimePatientId = preferred || null;
+            select.innerHTML = '<option value="">توثيق عام غير مرتبط بمريض</option>' + clinicDB.patients.map(p => '<option value="' + escapePatientText(p.id) + '">' + escapePatientText(p.name) + '</option>').join('');
+            select.value = adimePatientId || '';
+            const context = document.getElementById('adime-linked-context');
+            const p = getADIMEPatient();
+            if (context) {
+                if (!p) context.textContent = 'هذا التوثيق سيُحفظ كسجل عام على هذا الجهاز، دون ربطه بملف مريض.';
+                else {
+                    const visits = Array.isArray(p.visits) ? p.visits : [];
+                    const latest = visits[visits.length - 1];
+                    const active = consult.patientId === p.id;
+                    const w = active ? consult.weight : latest?.weight;
+                    const h = active ? consult.height : latest?.height || p.height;
+                    const bmi = active ? consult.bmi : latest?.bmi;
+                    context.textContent = 'المريض: ' + p.name + ' • ' + (p.gender === 'male' ? 'ذكر' : 'أنثى') + ' • العمر: ' + (p.age ?? '—') + ' • آخر وزن: ' + (w ?? '—') + ' كجم • الطول: ' + (h ?? '—') + ' سم • BMI: ' + (bmi ?? '—') + ' • الزيارات المسجلة: ' + visits.length + (active && consult.calories ? ' • احتياج الخطة الحالية: ' + consult.calories + ' kcal' : '');
+                }
             }
         }
+        function setADIMEPatient(patientId) {
+            adimePatientId = patientId || null;
+            currentADIMEEditingId = null;
+            Object.values(getADIMEFields()).forEach(el => { if (el) el.value = ''; });
+            loadADIMENote();
+        }
+        function insertADIMEPatientContext() {
+            const snapshot = getADIMEContextSnapshot();
+            if (!snapshot) { showToast('اختر ملف مريض أولاً لإدراج بياناته.','warning'); return; }
+            const p = snapshot.patient, v = snapshot.latestVisit || {}, plan = snapshot.plan || {};
+            const lines = [
+                'بيانات المريض: ' + p.name,
+                'العمر: ' + (p.age ?? '—') + ' ' + (p.ageUnit === 'months' ? 'شهر' : 'سنة') + ' • الجنس: ' + (p.gender === 'male' ? 'ذكر' : 'أنثى'),
+                'الوزن: ' + (v.weight ?? '—') + ' كجم • الطول: ' + (v.height ?? '—') + ' سم • BMI: ' + (v.bmi ?? '—'),
+                'الأمراض المسجلة: ' + ((v.diseases || []).join('، ') || 'غير مسجل'),
+                'الاحتياج المسجل: ' + (plan.calories ?? '—') + ' kcal • السوائل: ' + (plan.fluidsLiters ?? '—') + ' لتر'
+            ];
+            if (plan.macros) lines.push('المغذيات الكبرى: بروتين ' + (plan.macros.pG ?? '—') + ' جم، كربوهيدرات ' + (plan.macros.cG ?? '—') + ' جم، دهون ' + (plan.macros.fG ?? '—') + ' جم');
+            const field = document.getElementById('adime-assessment');
+            const block = lines.join('\n');
+            if (field && !field.value.includes('بيانات المريض: ' + p.name)) field.value = (field.value.trim() ? field.value.trim() + '\n\n' : '') + block;
+            showToast('تم إدراج البيانات المتاحة من ملف المريض؛ راجعها قبل اعتماد التوثيق.','success');
+        }
+        function renderADIMERecords() {
+            const host = document.getElementById('adime-records-list');
+            if (!host) return;
+            const records = readADIMERecords().slice().sort((a,b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')));
+            const count = document.getElementById('adime-record-count');
+            if (count) count.textContent = records.length + ' توثيق';
+            if (!records.length) {
+                host.innerHTML = '<div class="rounded-xl border border-dashed border-slate-300 dark:border-slate-700 p-4 text-center text-xs text-slate-500">لا توجد توثيقات سابقة لهذا الملف. أنشئ توثيق الزيارة الأولى.</div>';
+                return;
+            }
+            host.innerHTML = records.map((note, index) => {
+                const stamp = note.visitDate || note.updatedAt || note.createdAt || '';
+                const date = stamp ? new Date(stamp).toLocaleDateString('ar') : 'تاريخ غير محدد';
+                const active = note.id === currentADIMEEditingId;
+                const summary = String(note.diagnosis || note.assessment || 'توثيق دون ملخص').slice(0,110);
+                return '<div class="rounded-xl border ' + (active ? 'border-brand-500 bg-brand-500/5' : 'border-slate-200 dark:border-slate-700') + ' p-3 flex flex-col sm:flex-row sm:items-center gap-2">' +
+                    '<div class="flex-1 min-w-0"><div class="text-xs font-black">' + (index + 1) + '. ' + date + (note.migrated ? ' • سجل سابق' : '') + '</div><p class="text-[11px] text-slate-500 mt-1 break-words">' + escapePatientText(summary) + '</p></div>' +
+                    '<div class="flex gap-2 shrink-0"><button type="button" onclick="selectADIMENote(\'' + escapePatientText(note.id) + '\')" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[11px] font-bold">فتح وتعديل</button><button type="button" onclick="deleteADIMENote(\'' + escapePatientText(note.id) + '\')" class="px-3 py-2 rounded-lg bg-rose-500/10 text-rose-600 text-[11px] font-bold">حذف</button></div></div>';
+            }).join('');
+        }
+        function updateADIMESaveButton() {
+            const button = document.getElementById('adime-save-btn');
+            if (button) button.textContent = currentADIMEEditingId ? 'حفظ تعديلات التوثيق' : 'حفظ توثيق الزيارة';
+        }
+        function startNewADIMENote() {
+            currentADIMEEditingId = null;
+            Object.values(getADIMEFields()).forEach(el => { if (el) el.value = ''; });
+            updateADIMESaveButton();
+            const status = document.getElementById('adime-save-status');
+            if (status) status.textContent = 'توثيق جديد؛ سيُضاف كسجل زيارة مستقل ولن يستبدل الزيارات السابقة.';
+            renderADIMERecords();
+        }
+        function selectADIMENote(id) {
+            const note = readADIMERecords().find(item => item.id === id);
+            if (!note) { showToast('لم يتم العثور على التوثيق المطلوب.','error'); return; }
+            currentADIMEEditingId = note.id;
+            const fields = getADIMEFields();
+            Object.entries(fields).forEach(([key,el]) => { if (el) el.value = String(note[key] || ''); });
+            updateADIMESaveButton();
+            const status = document.getElementById('adime-save-status');
+            if (status) status.textContent = 'تعديل توثيق زيارة محفوظة بتاريخ ' + new Date(note.visitDate || note.createdAt || note.updatedAt).toLocaleDateString('ar') + '؛ لن تُنشأ زيارة جديدة عند الحفظ.';
+            renderADIMERecords();
+        }
+        function saveADIMENote() {
+            const fields = getADIMEFields();
+            const values = Object.fromEntries(Object.entries(fields).map(([key,el]) => [key, String(el?.value || '').trim()]));
+            if (!Object.values(values).some(Boolean)) { showToast('اكتب جزءاً واحداً على الأقل قبل الحفظ.','warning'); return; }
+            try {
+                const patientId = adimePatientId || null;
+                const records = readADIMERecords(patientId);
+                const now = new Date().toISOString();
+                const linkedData = getADIMEContextSnapshot();
+                if (currentADIMEEditingId) {
+                    const index = records.findIndex(item => item.id === currentADIMEEditingId);
+                    if (index < 0) { currentADIMEEditingId = null; showToast('لم يعد التوثيق المحدد موجوداً؛ ابدأ توثيقاً جديداً.','warning'); updateADIMESaveButton(); return; }
+                    records[index] = { ...records[index], ...values, linkedData, updatedAt: now };
+                } else {
+                    const note = { id: 'adime_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), ...values, linkedData, createdAt: now, updatedAt: now, visitDate: now.slice(0,10) };
+                    records.unshift(note);
+                    currentADIMEEditingId = note.id;
+                }
+                writeADIMERecords(records, patientId);
+                saveAutomaticBackup();
+                const status = document.getElementById('adime-save-status');
+                if (status) status.textContent = (currentADIMEEditingId ? 'تم حفظ التوثيق: ' : 'تم حفظ الزيارة: ') + new Date(now).toLocaleString('ar') + ' • ' + (getADIMEPatient()?.name || 'سجل عام');
+                updateADIMESaveButton();
+                renderADIMERecords();
+                showToast('تم حفظ توثيق ADIME دون استبدال الزيارات السابقة.','success');
+            } catch (error) {
+                console.error('ADIME save failed', error);
+                showToast('تعذر حفظ التوثيق؛ لم يتم تأكيد الحفظ. تحقق من مساحة الجهاز.','error');
+            }
+        }
+        async function deleteADIMENote(id) {
+            const records = readADIMERecords();
+            if (!records.some(item => item.id === id)) return;
+            openConfirmDialog('حذف توثيق ADIME', 'سيُحذف هذا التوثيق فقط من سجل الزيارات. هل تريد المتابعة؟', async () => {
+                const next = readADIMERecords().filter(item => item.id !== id);
+                try {
+                    writeADIMERecords(next);
+                    if (currentADIMEEditingId === id) startNewADIMENote();
+                    await saveAutomaticBackup();
+                    renderADIMERecords();
+                    showToast('تم حذف التوثيق المحدد.','success');
+                } catch (error) { showToast('تعذر حذف التوثيق.','error'); }
+            });
+        }
+        function loadADIMENote() {
+            const select = document.getElementById('adime-patient-select');
+            if (select) {
+                const preferred = adimePatientId || (clinicDB.patients.some(p => p.id === consult.patientId) ? consult.patientId : '');
+                adimePatientId = preferred || null;
+            }
+            renderADIMEPatientSelector();
+            const records = readADIMERecords();
+            if (currentADIMEEditingId && records.some(item => item.id === currentADIMEEditingId)) {
+                selectADIMENote(currentADIMEEditingId);
+            } else if (records.length) {
+                const latest = records.slice().sort((a,b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')))[0];
+                selectADIMENote(latest.id);
+            } else {
+                startNewADIMENote();
+                const status = document.getElementById('adime-save-status');
+                if (status) status.textContent = 'لا توجد توثيقات محفوظة لهذا الملف بعد. يمكنك إنشاء توثيق الزيارة الأولى.';
+            }
+            renderADIMERecords();
+        }
         function exportADIMENotePDF() {
-            const values=[['التقييم التغذوي',document.getElementById('adime-assessment').value],['التشخيص التغذوي',document.getElementById('adime-diagnosis').value],['التدخل التغذوي',document.getElementById('adime-intervention').value],['المتابعة والتقييم',document.getElementById('adime-monitoring').value]];
-            if(!values.some(x=>x[1].trim())){showToast('لا يوجد توثيق ADIME لتصديره.','warning');return;}
-            const area=document.getElementById('print-area'),sup=escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
-            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>'+escapeReportHtml(consult.name||'غير محدد')+'</strong></p><p>التاريخ: <strong>'+new Date().toLocaleDateString('ar')+'</strong></p>'+reportClinicianBlock(sup)+'</div>'+values.map(x=>'<section><h2>'+x[0]+'</h2><p style="white-space:pre-wrap">'+escapeReportHtml(x[1])+'</p></section>').join('')+'</div>';
-            printNutriAssistPDF('NutriAssist-ADIME');
+            const fields = getADIMEFields();
+            const values = [['التقييم التغذوي',fields.assessment?.value || ''],['التشخيص التغذوي',fields.diagnosis?.value || ''],['التدخل التغذوي',fields.intervention?.value || ''],['المتابعة والتقييم',fields.monitoring?.value || '']];
+            if (!values.some(x => String(x[1]).trim())) { showToast('لا يوجد توثيق ADIME لتصديره.','warning'); return; }
+            const p = getADIMEPatient();
+            const linked = getADIMEContextSnapshot();
+            const sup = escapeReportHtml(getUserDisplayTitle(userProfile) || 'NutriAssist');
+            const patientName = p?.name || 'سجل عام';
+            const visitDate = new Date().toLocaleDateString('ar');
+            const contextHtml = linked ? '<section><h2>بيانات الحالة المرتبطة</h2><p>العمر: ' + escapeReportHtml(linked.patient.age ?? '—') + ' • الجنس: ' + (linked.patient.gender === 'male' ? 'ذكر' : 'أنثى') + '</p><p>الوزن: ' + escapeReportHtml(linked.latestVisit?.weight ?? '—') + ' كجم • الطول: ' + escapeReportHtml(linked.latestVisit?.height ?? '—') + ' سم • BMI: ' + escapeReportHtml(linked.latestVisit?.bmi ?? '—') + '</p><p>الاحتياج: ' + escapeReportHtml(linked.plan?.calories ?? '—') + ' kcal • السوائل: ' + escapeReportHtml(linked.plan?.fluidsLiters ?? '—') + ' لتر</p>' + (linked.plan?.macros ? '<p>بروتين: ' + escapeReportHtml(linked.plan.macros.pG ?? '—') + ' جم • كربوهيدرات: ' + escapeReportHtml(linked.plan.macros.cG ?? '—') + ' جم • دهون: ' + escapeReportHtml(linked.plan.macros.fG ?? '—') + ' جم</p>' : '') + '</section>' : '';
+            const area = document.getElementById('print-area');
+            area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>' + escapeReportHtml(patientName) + '</strong></p><p>تاريخ الزيارة: <strong>' + visitDate + '</strong></p>' + reportClinicianBlock(sup) + '</div>' + contextHtml + values.map(x => '<section><h2>' + x[0] + '</h2><p style="white-space:pre-wrap">' + escapeReportHtml(x[1]) + '</p></section>').join('') + '</div>';
+            printNutriAssistPDF('NutriAssist-ADIME-' + patientName.replace(/[^\w\u0600-\u06FF-]+/g,'-'));
         }
 
         function generatePESStatement() {
@@ -5117,6 +5308,8 @@
 
         function viewPatientProfile(id) {
             consult.patientId = id;
+            adimePatientId = id;
+            currentADIMEEditingId = null;
             loadADIMENote();
             switchScreen('profile');
         }
@@ -5151,6 +5344,8 @@
             const p = clinicDB.patients.find(item => item.id === id);
             if (!p) return;
             consult.patientId = p.id;
+            adimePatientId = p.id;
+            currentADIMEEditingId = null;
             loadADIMENote();
             document.getElementById('f-name').value = p.name;
             if (document.getElementById('f-phone')) document.getElementById('f-phone').value = p.phone || '';
