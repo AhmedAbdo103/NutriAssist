@@ -2,14 +2,14 @@
   "title": "NutriAssist food database review queue",
   "generatedFromBranch": "feature/nutriassist-clinical-v2",
   "recordCount": 270,
-  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. Only entries with an explicit USDA FoodData Central FDC identifier are currently eligible for the experimental meal-draft selector; all clinical use still requires dietitian review.",
+  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. Only records with a matching food form and explicit USDA FDC identifier are candidates for the experimental meal-draft selector; all clinical use still requires dietitian review.",
   "statusCounts": {
-    "unverified": 45,
+    "usda-fdc-id-listed": 17,
+    "unverified": 40,
     "claimed-lab-analysis": 5,
     "estimated": 54,
-    "usda-source-label-no-fdc-id": 95,
-    "published-study-listed": 61,
-    "usda-fdc-id-listed": 10
+    "usda-source-label-no-fdc-id": 93,
+    "published-study-listed": 61
   },
   "records": [
     {
@@ -19,12 +19,12 @@
       "portion": "100 جم (حبتان)",
       "nutrientsPerListedPortion": {
         "kcal": 155,
-        "protein_g": 13,
-        "carbohydrate_g": 1.1,
-        "fat_g": 11
+        "protein_g": 12.6,
+        "carbohydrate_g": 1.12,
+        "fat_g": 10.6
       },
-      "sourceNote": "مطبوخ — مصدر بروتين مرجعي",
-      "triageStatus": "unverified"
+      "sourceNote": "مطبوخ؛ USDA FoodData Central؛ FDC 173424؛ لكل 100 جم",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "f2",
@@ -32,27 +32,27 @@
       "category": "proteins",
       "portion": "150 جم مطهو",
       "nutrientsPerListedPortion": {
-        "kcal": 248,
-        "protein_g": 46,
+        "kcal": 247.5,
+        "protein_g": 46.5,
         "carbohydrate_g": 0,
-        "fat_g": 5.4
+        "fat_g": 5.36
       },
-      "sourceNote": "مطبوخ — بروتين صافي قليل الدهون",
-      "triageStatus": "unverified"
+      "sourceNote": "صدر دجاج محمص، لحم فقط؛ USDA FoodData Central؛ FDC 171477؛ القيم للحصة 150 جم",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "f3",
       "name": "أرز مطهو",
       "category": "starches",
-      "portion": "6 ملاعق طعام (100 جم)",
+      "portion": "100 جم مطبوخ",
       "nutrientsPerListedPortion": {
         "kcal": 130,
-        "protein_g": 2.7,
-        "carbohydrate_g": 28,
-        "fat_g": 0.3
+        "protein_g": 2.69,
+        "carbohydrate_g": 28.17,
+        "fat_g": 0.28
       },
-      "sourceNote": "مطبوخ — حصة نشويات",
-      "triageStatus": "unverified"
+      "sourceNote": "أرز أبيض طويل الحبة مطبوخ؛ USDA FoodData Central؛ FDC 168878؛ لكل 100 جم",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "f4",
@@ -98,17 +98,17 @@
     },
     {
       "id": "f7",
-      "name": "زبادي يوناني قليل الدسم",
+      "name": "زبادي يوناني خالي الدسم",
       "category": "dairy",
       "portion": "عبوة (170 جم)",
       "nutrientsPerListedPortion": {
-        "kcal": 100,
-        "protein_g": 17,
-        "carbohydrate_g": 6,
-        "fat_g": 0.7
+        "kcal": 100.3,
+        "protein_g": 17.34,
+        "carbohydrate_g": 6.12,
+        "fat_g": 0.66
       },
-      "sourceNote": "غني بالكالسيوم والبروبيوتيك",
-      "triageStatus": "unverified"
+      "sourceNote": "زبادي يوناني سادة خالي الدسم؛ USDA FoodData Central؛ FDC 170894؛ القيم لحصة 170 جم",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "f8",
@@ -128,15 +128,15 @@
       "id": "f9",
       "name": "شوفان كامل الحبة",
       "category": "starches",
-      "portion": "4 ملاعق كبيرة (40 جم)",
+      "portion": "40 جم جاف",
       "nutrientsPerListedPortion": {
-        "kcal": 152,
-        "protein_g": 5.3,
-        "carbohydrate_g": 27,
-        "fat_g": 2.7
+        "kcal": 151.6,
+        "protein_g": 5.28,
+        "carbohydrate_g": 27.08,
+        "fat_g": 2.6
       },
-      "sourceNote": "وزن جاف — ألياف بيتا جلوكان",
-      "triageStatus": "unverified"
+      "sourceNote": "شوفان ملفوف جاف؛ USDA FoodData Central؛ FDC 173904؛ القيم لحصة 40 جم",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "f10",
@@ -3248,17 +3248,17 @@
     },
     {
       "id": "usda_potato",
-      "name": "بطاطس مسلوقة",
-      "category": "vegetables",
-      "portion": "100 جم",
+      "name": "بطاطس مسلوقة دون ملح",
+      "category": "starches",
+      "portion": "100 جم من اللب المطهو",
       "nutrientsPerListedPortion": {
         "kcal": 87,
-        "protein_g": 1.9,
-        "carbohydrate_g": 20.1,
+        "protein_g": 1.87,
+        "carbohydrate_g": 20.13,
         "fat_g": 0.1
       },
-      "sourceNote": "USDA FoodData Central؛ مسلوقة، لكل 100 جم",
-      "triageStatus": "usda-source-label-no-fdc-id"
+      "sourceNote": "Potatoes, boiled, cooked in skin, flesh, without salt؛ USDA FoodData Central؛ FDC 170438؛ لكل 100 جم من الجزء المأكول",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_cauliflower",
@@ -3278,15 +3278,15 @@
       "id": "usda_lowfat_milk",
       "name": "حليب قليل الدسم 1%",
       "category": "dairy",
-      "portion": "100 مل تقريباً",
+      "portion": "100 جم",
       "nutrientsPerListedPortion": {
         "kcal": 42,
-        "protein_g": 3.4,
-        "carbohydrate_g": 5,
-        "fat_g": 1
+        "protein_g": 3.37,
+        "carbohydrate_g": 4.99,
+        "fat_g": 0.97
       },
-      "sourceNote": "USDA FoodData Central؛ مرجع عام، تحقق من بطاقة المنتج المحلي",
-      "triageStatus": "usda-source-label-no-fdc-id"
+      "sourceNote": "Milk, fluid, 1% fat, without added vitamin A and vitamin D؛ USDA FoodData Central؛ FDC 173441؛ لكل 100 جم",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_plain_yogurt",
@@ -3793,7 +3793,7 @@
       "triageStatus": "usda-source-label-no-fdc-id"
     }
   ],
-  "duplicateTitleGroupCount": 31,
+  "duplicateTitleGroupCount": 30,
   "duplicateTitleGroups": [
     {
       "title": "مندي دجاج مع الأرز",
@@ -3887,30 +3887,6 @@
           "c": 20,
           "f": 6,
           "source": "تقدير للطبق المركب؛ يعتمد على الوصفة."
-        }
-      ],
-      "nutrientValuesDiffer": false
-    },
-    {
-      "title": "بطاطس مسلوقة",
-      "records": [
-        {
-          "id": "na_potato",
-          "portion": "100 جم",
-          "kcal": 87,
-          "p": 1.9,
-          "c": 20.1,
-          "f": 0.1,
-          "source": "دون زيت أو إضافات."
-        },
-        {
-          "id": "usda_potato",
-          "portion": "100 جم",
-          "kcal": 87,
-          "p": 1.9,
-          "c": 20.1,
-          "f": 0.1,
-          "source": "USDA FoodData Central؛ مسلوقة، لكل 100 جم"
         }
       ],
       "nutrientValuesDiffer": false
