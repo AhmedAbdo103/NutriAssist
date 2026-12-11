@@ -194,7 +194,7 @@ assert(source.includes('id="nasaq-exchange-planner"'), "Exchange-based meal plan
 for (const fn of ["exchangeNumericValue","getNasaqExchangeTargets","renderNasaqExchangePlanner","updateNasaqExchangePortion","calculateNasaqExchangeTotals","suggestNasaqExchangePlan"]) assert(source.includes("function "+fn+"("), "Missing exchange planner function "+fn);
 assert(source.includes("FOOD_EXCHANGE_DB.find(g=>g.id===id)") && source.includes("milk_lowfat") && source.includes("meat_lean"), "Exchange planner must reuse existing reference exchange groups");
 assert(source.includes("nasaq-exchange-meal-body") && source.includes("onchange=\"updateNasaqExchangePortion"), "Exchange portions must be editable for each meal");
-assert(source.includes("اقتراح حصص أولية قابلة للتعديل") && source.includes("مقارنة حسابية فقط"), "Exchange suggestions must be presented as editable arithmetic estimates, not clinical approval");
+assert(source.includes("تم اقتراح حصص أولية للمجموعات ذات القيم المكتملة") && source.includes("مقارنة حسابية فقط"), "Exchange suggestions must be presented as editable arithmetic estimates, not clinical approval");
 assert(source.includes("nasaqExchangePlan = null;"), "Exchange plan must reset for a new patient");
 
 console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
