@@ -4,11 +4,11 @@ const assert = require("node:assert/strict");
 
 const source = fs.readFileSync("correct-source.html", "utf8");
 const start = source.indexOf("const DEFAULT_FOODS = [");
-const end = source.indexOf("\n        ];", start);
+const end = source.indexOf("];", start);
 assert(start >= 0 && end > start, "Default food database boundaries missing");
-const foods = new Function(source.slice(start, end + 11) + "; return DEFAULT_FOODS;")();
-const statusStart = source.indexOf("        DEFAULT_FOODS.forEach(food => {", end);
-const statusEnd = source.indexOf("        const MEAL_SLOTS", statusStart);
+const foods = new Function(source.slice(start, end + 2) + "; return DEFAULT_FOODS;")();
+const statusStart = source.indexOf("DEFAULT_FOODS.forEach(food => {", end + 2);
+const statusEnd = source.indexOf("const MEAL_SLOTS", statusStart);
 assert(statusStart >= 0 && statusEnd > statusStart, "Food provenance classification block missing");
 vm.runInNewContext(source.slice(statusStart, statusEnd), { DEFAULT_FOODS: foods });
 assert.equal(foods.length, 270, "Unexpected default food record count");
