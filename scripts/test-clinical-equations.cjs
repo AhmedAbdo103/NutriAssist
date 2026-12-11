@@ -403,7 +403,7 @@ const draftGroups = {
   meat_lean:{name:"لحوم قليلة الدهن",categories:["proteins"],nutrients:{cal:100,p:20,c:0,f:2}}
 };
 const draftInput = {
-  targets:{cal:1000,p:100,c:100,f:20},
+  targets:{cal:1000,p:100,c:100,f:15},
   exchangePlan:{starches:{breakfast:2.5,lunch:2.5},meat_lean:{breakfast:2.5,lunch:2.5}},
   foods:draftFoods,
   activeSlots:[{id:"breakfast",label:"الإفطار"},{id:"lunch",label:"الغداء"}],
