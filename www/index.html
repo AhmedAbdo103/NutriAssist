@@ -4599,10 +4599,18 @@
                 !el.classList.contains('na-report-provider') && !/^التاريخ[:：]/.test(el.textContent.trim())
             ).map(el => el.cloneNode(true)) : [];
             if (oldCover) oldCover.remove();
-            const header = document.createElement('header');
+            // Use a DIV rather than a semantic HEADER: the print stylesheet hides
+            // application headers globally, which previously hid the report masthead.
+            const header = document.createElement('div');
             header.className = 'na-report-modern-header';
-            const doctorLogo = userProfile?.doctorLogo ? '<img class="na-report-doctor-logo" src="' + escapeReportHtml(userProfile.doctorLogo) + '" alt="شعار الطبيب">' : '';
-            header.innerHTML = '<div class="na-report-date">التاريخ: ' + escapeReportHtml(dateText) + '</div>' + doctorLogo + '<div class="na-report-app">NutriAssist</div><div class="na-report-title">' + escapeReportHtml(titleText) + '</div>';
+            const doctorLogo = userProfile?.doctorLogo ? '<img class="na-report-doctor-logo" src="' + escapeReportHtml(userProfile.doctorLogo) + '" alt="شعار الأخصائي">' : '';
+            header.innerHTML =
+                '<div class="na-report-date">تاريخ الإصدار<br><strong>' + escapeReportHtml(dateText) + '</strong></div>' +
+                doctorLogo +
+                '<div class="na-report-app">نسق</div>' +
+                '<div class="na-report-kicker">نظام التغذية السريرية</div>' +
+                '<div class="na-report-title">' + escapeReportHtml(titleText) + '</div>' +
+                '<div class="na-report-header-rule"></div>';
             report.insertBefore(header, report.firstChild);
             if (retainedCoverDetails.length) {
                 const details = document.createElement('section');
@@ -4642,42 +4650,47 @@
                 @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
                 @page{size:A4;margin:12mm 13mm}
                 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
-                html,body{margin:0;padding:0;background:#fff;color:#24343d;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:11pt;line-height:1.65}
-                .na-print-report{width:100%;max-width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#24343d}
-                .na-report-cover{position:relative;border:1px solid #d7e5e1;border-right:5px solid #087f6a;border-radius:12px;padding:15px 18px;margin:0 0 15px;background:#f4f9f7;break-inside:avoid;page-break-inside:avoid}
-                .na-report-modern-header{position:relative;border:1.5px solid rgb(${reportAccent});border-radius:14px;padding:15px 18px 13px;margin:0 0 16px;background:rgba(0,0,0,.025);text-align:center;break-inside:avoid;page-break-inside:avoid}
-                .na-report-modern-header .na-report-date{position:absolute;left:14px;top:12px;font-size:8.5pt;color:#52616b;text-align:left}
-                .na-report-modern-header .na-report-app{font-size:18pt;font-weight:900;color:rgb(${reportAccent});text-align:center}
-                .na-report-modern-header .na-report-title{font-size:12pt;font-weight:800;color:#24343d;text-align:center;margin-top:2px}
-                .na-report-doctor-logo{display:block;width:auto;height:auto;max-width:76px;max-height:54px;object-fit:contain;margin:0 auto 5px}
-                .na-report-signature-image{display:inline-block;max-width:150px;max-height:58px;object-fit:contain;vertical-align:middle}
+                html,body{margin:0;padding:0;background:#fff;color:#24343d;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:11pt;line-height:1.75}
+                .na-print-report{width:100%;max-width:100%;margin:0 auto;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#24343d;font-size:11pt;line-height:1.75;text-align:center}
                 .na-print-report,.na-print-report *{text-align:center!important}
-                .na-print-report .na-report-sign{margin:26px auto 0;padding-top:12px;border-top:1px solid #b8c7c4;text-align:center;font-weight:900;max-width:340px}
-                .na-report-signature-line{display:flex;align-items:center;justify-content:center;gap:12px;margin-top:10px}
-                .na-report-signature-line i{display:inline-block;width:130px;border-bottom:1px solid #53646a;height:15px}
-                .na-report-brand{color:#087f6a;font-family:Arial,sans-serif;font-size:16pt;font-weight:900;letter-spacing:.2px}
-                .na-report-cover h1,.na-print-report h1{font-size:17pt;line-height:1.35;color:#173c43;font-weight:900;margin:8px 0 9px}
-                .na-print-report h2{font-size:12pt;line-height:1.4;color:#087f6a;font-weight:900;margin:15px 0 7px;padding:0 0 5px;border-bottom:1px solid #d9e8e3;break-after:avoid;page-break-after:avoid}
-                .na-print-report h3{font-size:10.5pt;color:#155e57;font-weight:800;margin:10px 0 5px;break-after:avoid}
-                .na-print-report p{margin:3px 0}
-                .na-print-report table{width:100%;table-layout:fixed;border-collapse:collapse;margin:7px 0 13px;border:1px solid #d7e3e0;page-break-inside:auto}
+                .na-report-modern-header{display:block!important;position:relative;width:100%;margin:0 0 18px;padding:18px 18px 15px;border:1px solid #d9e6e2;border-top:5px solid rgb(${reportAccent});border-radius:13px;background:#f5faf8;break-inside:avoid;page-break-inside:avoid}
+                .na-report-modern-header .na-report-date{position:static;display:inline-block;margin:0 auto 8px;padding:4px 13px;border:1px solid #dce9e5;border-radius:20px;background:#fff;color:#60736e;font-size:9pt;line-height:1.5}
+                .na-report-modern-header .na-report-date strong{display:inline-block;color:#294b44;font-size:10pt;font-weight:800}
+                .na-report-doctor-logo{display:block;width:auto;height:auto;max-width:68px;max-height:52px;object-fit:contain;margin:0 auto 7px}
+                .na-report-modern-header .na-report-app{font-size:23pt;line-height:1.25;font-weight:900;letter-spacing:.2px;color:rgb(${reportAccent})}
+                .na-report-kicker{margin:2px 0 8px;color:#71817d;font-size:9pt;font-weight:700}
+                .na-report-modern-header .na-report-title{margin:0;color:#203b36;font-size:15pt;line-height:1.5;font-weight:900}
+                .na-report-header-rule{width:54px;height:3px;margin:11px auto 0;border-radius:4px;background:rgb(${reportAccent})}
+                .na-report-patient-details{margin:0 0 14px;padding:10px 12px;border:1px solid #e1e9e6;border-radius:10px;background:#fbfdfc;break-inside:avoid;page-break-inside:avoid}
+                .na-report-patient-details p{margin:3px 0;font-size:10pt}
+                .na-report-cover{border:1px solid #d9e6e2;border-right:4px solid rgb(${reportAccent});border-radius:10px;padding:12px 15px;margin:0 0 15px;background:#f5faf8;break-inside:avoid;page-break-inside:avoid}
+                .na-report-brand{color:rgb(${reportAccent});font-size:19pt;font-weight:900}
+                .na-print-report h1{margin:8px 0 10px;color:#203b36;font-size:17pt;line-height:1.4;font-weight:900}
+                .na-print-report h2{margin:17px 0 9px;padding:8px 10px;border:1px solid #dce9e5;border-right:4px solid rgb(${reportAccent});border-radius:8px;background:#f3f8f6;color:#24534a;font-size:12pt;line-height:1.5;font-weight:900;break-after:avoid;page-break-after:avoid}
+                .na-print-report h3{margin:12px 0 6px;color:#24534a;font-size:11pt;font-weight:800;break-after:avoid;page-break-after:avoid}
+                .na-print-report p{margin:5px 0;font-size:10.5pt}
+                .na-print-report table{width:100%;table-layout:auto;border-collapse:separate;border-spacing:0;margin:9px 0 16px;border:1px solid #d8e4e0;border-radius:8px;overflow:hidden;page-break-inside:auto}
                 .na-print-report thead{display:table-header-group}
-                .na-print-report th{background:#e9f2ef;color:#16443e;font-weight:900}
-                .na-print-report th,.na-print-report td{border:1px solid #d7e3e0;padding:7px 8px;text-align:right;vertical-align:middle;font-size:9.6pt;line-height:1.55;overflow-wrap:anywhere}
+                .na-print-report th{background:#e8f2ee;color:#244b42;font-weight:900;font-size:10pt}
+                .na-print-report th,.na-print-report td{border:0;border-bottom:1px solid #e1e9e6;border-left:1px solid #e1e9e6;padding:8px 7px;text-align:center!important;vertical-align:middle;font-size:9.8pt;line-height:1.6;overflow-wrap:anywhere}
+                .na-print-report tr:last-child td{border-bottom:0}
                 .na-print-report tbody tr:nth-child(even){background:#f7faf9}
                 .na-print-report tr{break-inside:avoid;page-break-inside:avoid}
-                .na-report-meta{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
-                .na-report-meta span{display:inline-block;background:#eaf3f0;border:1px solid #dbe9e4;border-radius:7px;padding:4px 8px;color:#28524b;font-size:8.5pt}
-                .na-report-provider{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #d5e3df;color:#244b45}
-                .na-report-provider>div:first-child{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap}
-                .na-report-provider-label{font-size:8pt;color:#647a75}
-                .na-report-provider strong{font-size:10pt;font-weight:900}
-                .na-report-signature-line{display:flex;align-items:center;gap:7px;font-size:8pt;white-space:nowrap}
-                .na-report-signature-line i{display:inline-block;width:92px;border-bottom:1px solid #78918a;height:12px}
-                .na-report-note{background:#f5f8f7;border-right:3px solid #83b8a9;padding:8px 10px;border-radius:7px;color:#455c59}
+                .na-report-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:7px;margin:9px 0}
+                .na-report-meta span{display:inline-block;padding:5px 10px;border:1px solid #dce9e5;border-radius:8px;background:#f5faf8;color:#31574e;font-size:9pt}
+                .na-report-provider{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:10px;border-top:1px solid #d5e3df;color:#244b45}
+                .na-report-provider>div:first-child{display:flex;align-items:baseline;justify-content:center;gap:7px;flex-wrap:wrap}
+                .na-report-provider-label{font-size:9pt;color:#647a75}
+                .na-report-provider strong{font-size:10.5pt;font-weight:900}
+                .na-report-sign{display:block;width:100%;max-width:360px;margin:20px auto 0;padding:12px 14px;border:1px solid #d5e3df;border-radius:9px;background:#fbfdfc;color:#294b44;text-align:center!important;font-weight:900;break-inside:avoid!important;page-break-inside:avoid!important;break-before:avoid!important;page-break-before:avoid!important}
+                .na-report-signature-line{display:flex;align-items:center;justify-content:center;gap:9px;margin-top:8px;font-size:9pt}
+                .na-report-signature-line i{display:inline-block;width:105px;border-bottom:1px solid #78918a;height:13px}
+                .na-report-signature-image{display:inline-block;max-width:135px;max-height:52px;object-fit:contain;vertical-align:middle}
+                .na-report-note{margin:10px 0;padding:9px 12px;border:1px solid #e1e9e6;border-right:3px solid #83b8a9;border-radius:8px;background:#f7faf9;color:#455c59;font-size:9.5pt}
                 .na-print-report img{max-width:100%;height:auto}
                 .na-print-report button,.no-print{display:none!important}
-                .na-print-patient{break-after:auto;page-break-after:auto}.na-print-patient+.na-print-patient{break-before:page;page-break-before:always}.na-report-sign{break-inside:avoid;page-break-inside:avoid;break-before:avoid;page-break-before:avoid;margin:14px auto 0;padding-top:9px}
+                .na-print-patient{break-after:auto!important;page-break-after:auto!important}
+                .na-print-patient+.na-print-patient{break-before:page!important;page-break-before:always!important}
                 @media print{a{color:inherit;text-decoration:none}}
             `;
 
