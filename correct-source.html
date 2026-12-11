@@ -5999,7 +5999,7 @@ function getFoodPatientPortion(food) {
             });
             const draft=buildNasaqDraftMealPlan({
                 targets,exchangePlan:nasaqExchangePlan,foods:foodsDB,activeSlots:active,groupData,
-                classifyFood:getFoodCategory,getPortion:getFoodPatientPortion,isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||''))
+                classifyFood:getFoodCategory,getPortion:getFoodPatientPortion,isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||'')) && /\\bFDC\\s*\\d+/i.test(String(food.notes||''))
             });
             if(!draft.ok){showToast(draft.reason,'warning');return;}
             openConfirmDialog(
