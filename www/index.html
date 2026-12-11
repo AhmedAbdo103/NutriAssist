@@ -1728,6 +1728,10 @@
                     <input type="text" id="set-input-name" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
                 </div>
 
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    <div><label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">اسم العيادة / المركز (اختياري)</label><input type="text" id="set-clinic-name" maxlength="90" placeholder="عيادة التغذية العلاجية" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></div>
+                    <div><label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">هاتف العيادة (اختياري)</label><input type="tel" id="set-clinic-phone" maxlength="35" placeholder="رقم التواصل" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></div>
+                </div>
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">تاريخ الميلاد</label>
                     <div class="grid grid-cols-3 gap-1.5">
@@ -2747,6 +2751,9 @@
                 const sDB = localStorage.getItem(DB_KEY);
                 if (sDB) clinicDB = JSON.parse(sDB);
             } catch (_) { clinicDB = { patients: [] }; }
+            if (!clinicDB || typeof clinicDB !== 'object') clinicDB = { patients: [] };
+            if (!Array.isArray(clinicDB.patients)) clinicDB.patients = [];
+            if (!Array.isArray(clinicDB.financialDocuments)) clinicDB.financialDocuments = [];
 
             try {
                 const sFoods = localStorage.getItem(FOODS_KEY);
@@ -3234,6 +3241,8 @@
 
         function openProfileSettingsModal() {
             document.getElementById('set-input-name').value = userProfile?.name || '';
+            const clinicNameInput=document.getElementById('set-clinic-name'); if(clinicNameInput)clinicNameInput.value=userProfile?.clinicName||'';
+            const clinicPhoneInput=document.getElementById('set-clinic-phone'); if(clinicPhoneInput)clinicPhoneInput.value=userProfile?.clinicPhone||'';
             ['logo','signature'].forEach(kind=>{const img=document.getElementById(kind==='logo'?'set-doctor-logo-preview':'set-doctor-signature-preview');const val=userProfile?.[kind==='logo'?'doctorLogo':'doctorSignature']||'';if(img){img.src=val;img.hidden=!val;}});
             modalGender = userProfile?.gender || 'female';
             selectModalGender(modalGender);
@@ -3311,7 +3320,9 @@
             userProfile = {
                 ...userProfile,
                 name: val, gender: modalGender,
-                dob: dob, accent: currentAccent
+                dob: dob, accent: currentAccent,
+                clinicName: document.getElementById('set-clinic-name')?.value.trim() || '',
+                clinicPhone: document.getElementById('set-clinic-phone')?.value.trim() || ''
             };
             localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
             renderSmartGreeting();
