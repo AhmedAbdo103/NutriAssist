@@ -162,6 +162,8 @@ assert.equal(categorySandbox.getFoodCategory({title:"بيض مسلوق",category
 
 assert(source.includes("حصة منزلية (كوب / ملعقة / حبة / قطعة)"), "Custom food form must request a household serving");
 assert(source.includes("getFoodPatientPortion(item)") && source.includes("getFoodPatientPortion(f)"), "Meal builder and picker must display household serving labels");
+assert(source.includes("const foodSource=String(item.source|| (item.id.startsWith('usda_')?'USDA FoodData Central':'غير موثق داخل قاعدة البيانات'))"), "Food cards must distinguish USDA-sourced foods from foods whose source is not documented");
+assert(source.includes("المصدر: ${escapeReportHtml(foodSource)}"), "Food source provenance must be visible and escaped in the food database");
 assert(source.includes("لا تستخدم الوزن بالجرام في وصف الحصة"), "Custom food form must reject gram-based serving descriptions");
 assert(source.includes("\\b(?:جم|غرام|جرام|كجم|كيلوجرام|g|kg)\\b/i.test(portion)"), "Custom food gram validation must use real word boundaries");
 assert(source.includes("flex-wrap:nowrap") && source.includes("overflow-x:auto"), "Food category tabs must scroll horizontally");
