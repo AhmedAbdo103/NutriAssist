@@ -5689,12 +5689,14 @@ function getFoodPatientPortion(food) {
             if (cleaned && /كوب|ملعقة|حبة|حبتان|حبات|رغيف|طبق|قطعة|عبوة|شريحة|قبضة|راحة اليد|كف/.test(cleaned)) return cleaned;
             const category = getFoodCategory(food || {});
             if (/(?:^|\s)(?:بيض(?:ة|تان|تين)?|بياض بيض)(?:\s|$)/.test(title)) return 'حبة متوسطة أو حبتان صغيرتان';
-            if (/دجاج|لحم|سمك|تونة|روبيان|جمبري/.test(title)) return 'قطعة بحجم راحة اليد تقريباً';
+            if (/دجاج|لحم|سمك|تونة|روبيان|جمبري|سردين|سلمون|ديك رومي|كبدة/.test(title)) return 'قطعة بحجم راحة اليد تقريباً';
             if (/زيت|سمن|طحينة|زبدة/.test(title)) return /(?:1[1-9]|[2-9]\d)\s*(?:جم|غرام|جرام)/.test(raw) ? 'ملعقة كبيرة تقريباً' : 'ملعقة صغيرة تقريباً';
             if (/أرز|مكرونة|معكرونة|برغل|فريكة/.test(title)) return 'نصف كوب مطبوخ تقريباً';
             if (/شوفان|دقيق|طحين|حبوب/.test(title)) return 'نصف كوب جاف تقريباً';
             if (category === 'fruits') return 'حبة متوسطة أو كوب مقطع حسب الصنف';
             if (category === 'vegetables') return 'كوب خضروات أو طبق صغير';
+            if (category === 'legumes') return 'نصف كوب مطبوخ تقريباً';
+            if (category === 'starches') return /جاف|قبل الطبخ|غير مطبوخ/.test(raw) ? 'نصف كوب جاف تقريباً' : 'نصف كوب مطبوخ أو شريحة حسب الصنف';
             if (category === 'dairy') return 'كوب أو عبوة فردية حسب الصنف';
             if (category === 'fats') return 'ملعقة صغيرة أو كبيرة حسب الصنف';
             if (category === 'proteins') return 'قطعة بحجم راحة اليد تقريباً';
