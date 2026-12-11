@@ -957,7 +957,8 @@ body{letter-spacing:0!important}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
-<div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
+<div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
+<p id="developer-welcome-note" class="hidden mt-3 text-sm font-semibold leading-7 text-emerald-100 whitespace-pre-wrap break-words"></p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
 
 
     <style>
@@ -1024,6 +1025,8 @@ body{letter-spacing:0!important}
                     <i data-lucide="moon" class="theme-icon-el w-4 h-4"></i>
                 </button>
             </div>
+
+            <div id="license-user-note" class="hidden rounded-xl border border-brand-500/20 bg-brand-500/5 px-4 py-3 text-sm font-semibold leading-7 text-slate-700 dark:text-slate-200 whitespace-pre-wrap break-words"></div>
 
             <form id="onboarding-form" novalidate onsubmit="handleOnboardingSubmit(event)" class="space-y-3.5">
                 <!-- 1. الجنس (يحدد اللقب تلقائياً: دكتورة/ أو دكتور/) -->
@@ -3561,11 +3564,20 @@ body{letter-spacing:0!important}
             }
             if (window.lucide) lucide.createIcons();
         }
+        let verifiedLicenseNote = '';
+        function renderVerifiedLicenseNote() {
+            const note=String(verifiedLicenseNote||'').trim().slice(0,1000);
+            const developerNote=document.getElementById('developer-welcome-note');
+            if(developerNote){developerNote.textContent=note;developerNote.classList.toggle('hidden',!note);}
+            const userNote=document.getElementById('license-user-note');
+            if(userNote){userNote.textContent=note;userNote.classList.toggle('hidden',!note||isVerifiedDeveloperAccount());}
+        }
         function showDeveloperWelcome(name) {
             const overlay=document.getElementById('developer-welcome');
             const nameEl=document.getElementById('developer-welcome-name');
             if(!overlay||!nameEl)return;
             nameEl.textContent=String(name||'شريكنا').slice(0,80);
+            renderVerifiedLicenseNote();
             overlay.classList.remove('hidden');
             if(window.lucide) lucide.createIcons();
         }
@@ -3592,6 +3604,7 @@ body{letter-spacing:0!important}
                 localStorage.setItem(LICENSE_CODE_KEY, token);
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
                 restoreVerifiedDeveloperWorkspace(payload);
+                verifiedLicenseNote = String(payload.note || '').trim().slice(0,1000);
                 document.getElementById('activation-screen').classList.add('hidden');
                 showOnboardingScreen();
                 if (payload.accountType === 'developer') showDeveloperWelcome(payload.accountName || payload.customer || 'شريكنا');
@@ -3694,6 +3707,7 @@ body{letter-spacing:0!important}
         function showOnboardingScreen() {
             document.getElementById('onboarding-screen').classList.remove('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
+            renderVerifiedLicenseNote();
             syncOnboardingDeveloperMode();
             selectOnboardingGender(userProfile?.gender || '');
             document.getElementById('ob-name').value = userProfile?.name || '';
