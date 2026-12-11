@@ -245,7 +245,7 @@ exchangeSandbox.runSuggest();
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.nasaqExchangePlan)), {retained:{breakfast:1}}, "Missing energy/macronutrient targets must not overwrite an existing exchange plan");
 assert.equal(exchangeSandbox.toast.kind, "warning", "Incomplete targets must produce a warning");
 exchangeSandbox.consult.calories=80;
-exchangeSandbox.consult.macros={cG:15,pG:3,fG:0};
+exchangeSandbox.consult.macros={cG:15,pG:3,fG:1};
 exchangeSandbox.runSuggest();
 assert.equal(exchangeSandbox.rendered, true, "A valid exchange suggestion must refresh the planner");
 assert.equal(Object.prototype.hasOwnProperty.call(exchangeSandbox.nasaqExchangePlan,"fruits"), false, "Groups with missing nutrient data must be excluded from suggested portions");
