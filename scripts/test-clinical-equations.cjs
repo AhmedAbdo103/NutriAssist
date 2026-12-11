@@ -211,6 +211,7 @@ assert(smartPlanStart >= 0 && smartPlanEnd > smartPlanStart, "Smart meal generat
 const smartPlanSource = source.slice(smartPlanStart, smartPlanEnd);
 assert(smartPlanSource.includes("buildNasaqDraftMealPlan") && smartPlanSource.includes("consult.popGroup!=='adult'") && smartPlanSource.includes("(consult.diseases||[]).length"), "Meal generation must use the deterministic exchange solver and block clinical cases outside its validated scope");
 assert(smartPlanSource.includes("openConfirmDialog(") && smartPlanSource.includes("راجع كل صنف وكمية قبل الحفظ"), "Generated meal drafts must require clinician confirmation and explicit review");
+assert(smartPlanSource.includes("isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||''))"), "Meal drafts must exclude foods without an explicit USDA FoodData Central source");
 assert(!smartPlanSource.includes("Math.random()") && !smartPlanSource.includes("const scale="), "Random calorie scaling must not generate a meal plan");
 
 
@@ -395,8 +396,8 @@ const draftSandbox = {};
 vm.createContext(draftSandbox);
 vm.runInContext(source.slice(draftStart, draftEnd) + "\nthis.buildNasaqDraftMealPlan=buildNasaqDraftMealPlan;", draftSandbox);
 const draftFoods = [
-  {id:"rice",title:"أرز مطهو",portion:"كوب",category:"starches",cal:100,p:3,c:20,f:1},
-  {id:"chicken",title:"دجاج مشوي",portion:"قطعة",category:"proteins",cal:100,p:20,c:0,f:2}
+  {id:"rice",title:"أرز مطهو",portion:"كوب",category:"starches",cal:100,p:3,c:20,f:1,notes:"USDA FoodData Central"},
+  {id:"chicken",title:"دجاج مشوي",portion:"قطعة",category:"proteins",cal:100,p:20,c:0,f:2,notes:"USDA FoodData Central"}
 ];
 const draftGroups = {
   starches:{name:"نشويات",categories:["starches"],nutrients:{cal:100,p:3,c:20,f:1}},
@@ -409,7 +410,8 @@ const draftInput = {
   activeSlots:[{id:"breakfast",label:"الإفطار"},{id:"lunch",label:"الغداء"}],
   groupData:draftGroups,
   classifyFood:food=>food.category,
-  getPortion:food=>food.portion
+  getPortion:food=>food.portion,
+  isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||""))
 };
 const validDraft=draftSandbox.buildNasaqDraftMealPlan(draftInput);
 assert.equal(validDraft.ok,true,"A feasible adult meal draft must be produced");
@@ -423,6 +425,7 @@ assert.ok(exactBasisDraft.meals.breakfast.every(item=>item.title.includes("100 �
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,targets:{...draftInput.targets,p:0}}).ok,false,"Missing macro targets must block generation");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,exchangePlan:{starches:{breakfast:1},meat_lean:{breakfast:1}}}).ok,false,"Exchange energy far below the calorie target must block generation");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:[]}).ok,false,"An empty food database must block generation");
+assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:draftFoods.map(food=>({...food,notes:"تقدير منزلي"}))}).ok,false,"Foods without an explicit USDA source must never enter a clinical meal draft");
 const lowProteinFoods=draftFoods.map(food=>food.id==="chicken"?{...food,p:1}:food);
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:lowProteinFoods}).ok,false,"A draft with a macro deviation above 25% must be rejected");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,groupData:{...draftGroups,starches:{...draftGroups.starches,nutrients:{...draftGroups.starches.nutrients,f:NaN}}}}).ok,false,"Incomplete exchange nutrients must block generation");
