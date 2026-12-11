@@ -1,88 +1,92 @@
 <!doctype html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NutriAssist License Manager</title>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101820">
+<title>نسق | إصدار الأكواد</title>
 <style>
-:root{font-family:Tahoma,Arial,sans-serif;color:#e8f0f2;background:#07131b}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(circle at 15% 10%,#164b50 0,transparent 34%),radial-gradient(circle at 90% 80%,#193a58 0,transparent 35%),#07131b;padding:22px 12px}.wrap{max-width:780px;margin:auto}.top{display:flex;align-items:center;gap:14px;margin-bottom:18px}.logo{width:50px;height:50px;border-radius:16px;background:linear-gradient(135deg,#25c5a1,#087a78);display:grid;place-items:center;font-size:24px}.brand{font-weight:900;font-size:20px}.sub,.note{color:#91aeb5;font-size:12px;line-height:1.9}.pill{display:inline-block;border:1px solid #27695e;border-radius:99px;padding:5px 10px;color:#68ddbd;font-size:10px;margin-top:7px}.card{background:#10232d;border:1px solid #24424d;border-radius:20px;padding:18px;margin:14px 0}.intro{color:#afc5ca;line-height:1.9;font-size:13px}.field{margin:13px 0}label{display:block;font-size:12px;font-weight:700;color:#b6cbd0;margin-bottom:7px}input,textarea,select{width:100%;border:1px solid #31515c;background:#091922;color:#eaf5f6;border-radius:11px;padding:12px;font:13px Tahoma}textarea{resize:vertical;direction:ltr;text-align:left;font-family:monospace}.btn{border:0;border-radius:12px;padding:13px 16px;background:linear-gradient(100deg,#0c9f8a,#23c59d);color:#03211e;font-weight:900;cursor:pointer;width:100%;margin-top:9px}.secondary{background:#1c3742;color:#d8eaec}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.status{font-size:12px;color:#ffcf78;margin-top:10px;line-height:1.8}.result{display:none;margin-top:16px;padding:14px;background:#09251f;border:1px solid #176a59;border-radius:14px}.result textarea{margin-top:8px;min-height:105px}.warning{background:#352718;border:1px solid #80602b;border-radius:12px;padding:12px;color:#f5d59b;font-size:12px;line-height:1.8}.stat{background:#09251f;border:1px solid #176a59;border-radius:12px;padding:11px}.stat b{display:block;font-size:22px;margin-top:4px}.hidden{display:none!important}@media(max-width:520px){.row{grid-template-columns:1fr}}
-</style></head><body><main class="wrap">
-<header class="top"><div class="logo">✣</div><div><div class="brand">NutriAssist <span style="color:#48d7b5">License Manager</span></div><div class="sub">إصدار التراخيص الفردية وأكواد العروض الجماعية — يعمل دون اتصال</div><span class="pill">OWNER TOOL · OFFLINE</span></div></header>
-<section class="card">
-<p class="intro">أدخل المفتاح الخاص للمالك لإصدار ترخيص موقع رقمياً. المفتاح الخاص لا يُرسل للعملاء ولا ترفعه إلى GitHub.</p>
-<div class="field"><label>ملف المفتاح الخاص PKCS#8 Base64</label><input id="keyfile" type="file" accept=".txt,.b64,.key"></div>
-<div class="field"><label>أو الصق المفتاح الخاص</label><textarea id="privateKey" rows="3" placeholder="Private key Base64"></textarea></div>
-<div class="field"><label>نوع الحساب</label><select id="accountType"><option value="specialist">حساب أخصائي</option><option value="student">حساب طالب</option><option value="developer">حساب مطور</option></select></div>
-<div class="field"><label>الاسم الذي سيظهر في التطبيق</label><input id="accountName" placeholder="اكتب الاسم كما تريد ظهوره" maxlength="80" required></div>
-<div class="field"><label>نوع الترخيص</label><select id="mode" onchange="changeMode()"><option value="single">ترخيص لجهاز واحد (بالطريقة القديمة)</option><option value="promo">كود عرض جماعي — يعمل على أجهزة متعددة</option></select></div>
+:root{font-family:Tahoma,Arial,sans-serif;color:#edf3f4;background:#0b1218;color-scheme:dark}*{box-sizing:border-box}body{margin:0;min-height:100vh;padding:28px 16px;background:radial-gradient(ellipse at 50% -15%,#23433f 0,transparent 48%),#0b1218}.shell{width:min(100%,650px);margin:auto}.head{display:flex;align-items:center;gap:13px;margin:0 0 24px}.mark{width:46px;height:46px;border-radius:14px;background:#a72e49;display:grid;place-items:center;font-size:25px;font-weight:900;color:white;flex:none}.brand{font-size:20px;font-weight:800;letter-spacing:-.4px}.subtitle{font-size:12px;color:#9aadb3;margin-top:5px}.panel{background:#141f27;border:1px solid #293943;border-radius:20px;padding:22px;box-shadow:0 16px 45px #0003}.section-title{font-size:16px;font-weight:800;margin:0 0 5px}.hint{font-size:12px;color:#9aadb3;line-height:1.8;margin:0 0 20px}.modes{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;background:#0c151c;border:1px solid #263640;border-radius:13px;margin-bottom:20px}.mode{border:0;border-radius:9px;background:transparent;color:#9aadb3;padding:12px 8px;font:700 13px Tahoma;cursor:pointer}.mode.active{background:#a72e49;color:white;box-shadow:0 3px 12px #0003}.field{margin:15px 0}.field label{display:block;font-size:12px;font-weight:700;color:#cbd7da;margin-bottom:8px}.field input,.field select,.field textarea{width:100%;min-height:46px;border:1px solid #354852;border-radius:11px;background:#0c161d;color:#f1f5f5;padding:12px;font:13px Tahoma;outline:none}.field input:focus,.field select:focus,.field textarea:focus{border-color:#c14a64;box-shadow:0 0 0 3px #a72e4926}.field textarea{min-height:90px;resize:vertical;direction:ltr;text-align:left;font-family:monospace}.field input[type=file]{padding:9px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.hidden{display:none!important}.key-box{padding:14px;background:#101a21;border:1px solid #293943;border-radius:14px;margin:16px 0}.key-box summary{font-size:13px;font-weight:700;cursor:pointer;color:#dbe5e7}.key-box .field:last-child{margin-bottom:0}.primary,.secondary{width:100%;min-height:48px;border:0;border-radius:12px;font:800 14px Tahoma;cursor:pointer;margin-top:10px}.primary{background:#b13250;color:white}.primary:disabled{opacity:.55;cursor:wait}.secondary{background:#263740;color:#e5eeee}.status{font-size:12px;line-height:1.8;color:#e7c78b;margin-top:13px;min-height:20px}.result{display:none;margin-top:18px;padding:15px;border:1px solid #286b58;background:#10251f;border-radius:14px}.result strong{font-size:13px}.result textarea{width:100%;min-height:105px;margin-top:10px;border:1px solid #31564a;border-radius:10px;background:#0a1713;color:#e7f5ed;padding:10px;direction:ltr;text-align:left;resize:vertical;font:12px monospace}.foot{font-size:11px;color:#71858d;text-align:center;line-height:1.8;margin:16px 0 0}.date-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:520px){body{padding:18px 12px}.panel{padding:17px;border-radius:16px}.grid,.date-row{grid-template-columns:1fr}.head{margin-bottom:18px}}
+</style>
+</head>
+<body><main class="shell">
+<header class="head"><div class="mark">ن</div><div><div class="brand">نسق <span style="color:#d45a73">| إصدار الأكواد</span></div><div class="subtitle">إصدار تراخيص التطبيق</div></div></header>
+<section class="panel">
+<h1 class="section-title">إنشاء كود تفعيل</h1>
+<p class="hint">اختر نوع الترخيص، أدخل البيانات، ثم أصدر الكود.</p>
+<div class="modes" role="tablist" aria-label="نوع الترخيص">
+<button type="button" class="mode active" id="singleTab" onclick="setMode('single')">كود فردي</button>
+<button type="button" class="mode" id="promoTab" onclick="setMode('promo')">كود جماعي</button>
+</div>
+<div class="grid">
+<div class="field"><label for="accountType">نوع الحساب</label><select id="accountType"><option value="specialist">أخصائي</option><option value="student">طالب</option><option value="developer">مطور</option></select></div>
+<div class="field"><label for="accountName">اسم صاحب الحساب</label><input id="accountName" maxlength="80" placeholder="الاسم الذي سيظهر في التطبيق"></div>
+</div>
 <div id="singleFields">
-<div class="field"><label>معرّف الجهاز</label><input id="deviceId" placeholder="DEV-XXXXXX" dir="ltr"></div>
-<div class="field"><label>المفتاح العام للجهاز</label><textarea id="deviceKey" rows="3" placeholder="Base64 public key (SPKI)"></textarea></div>
+<div class="field"><label for="deviceId">معرّف الجهاز</label><input id="deviceId" dir="ltr" placeholder="DEV-XXXXXX" autocomplete="off"></div>
+<div class="field"><label for="deviceKey">المفتاح العام للجهاز</label><textarea id="deviceKey" rows="3" placeholder="Public key (SPKI)"></textarea></div>
+<div class="field"><label for="duration">مدة الاشتراك</label><select id="duration"><option value="30">شهر واحد — 30 يوماً</option><option value="90">3 أشهر — 90 يوماً</option><option value="180" selected>6 أشهر — 180 يوماً</option><option value="365">سنة — 365 يوماً</option><option value="0">مدى الحياة</option><option value="custom">مدة مخصصة</option></select></div>
+<div class="field hidden" id="customField"><label for="customDays">المدة بالأيام</label><input id="customDays" type="number" min="1" max="36500" value="45"></div>
 </div>
 <div id="promoFields" class="hidden">
-<div class="field"><label>اسم العرض / الحملة</label><input id="campaign" placeholder="مثلاً: عرض نهاية العام"></div>
-<div class="field"><label>طريقة تحديد صلاحية العرض</label><select id="promoType" onchange="changePromoType()"><option value="dates">فترة ثابتة: من تاريخ إلى تاريخ</option><option value="duration">مدة تبدأ من أول تفعيل لكل جهاز</option></select></div>
-<div id="dateFields" class="row">
-<div class="field"><label>يبدأ في</label><input id="validFrom" type="date"></div>
-<div class="field"><label>ينتهي في</label><input id="validUntil" type="date"></div>
+<div class="field"><label for="campaign">اسم العرض (اختياري)</label><input id="campaign" maxlength="80" placeholder="اسم العرض أو الحملة"></div>
+<div class="field"><label for="promoType">صلاحية الكود</label><select id="promoType" onchange="changePromoType()"><option value="dates">تاريخ بداية ونهاية ثابت</option><option value="duration">مدة من أول تفعيل لكل جهاز</option></select></div>
+<div id="dateFields" class="date-row">
+<div class="field"><label for="validFrom">تاريخ البداية</label><input id="validFrom" type="date"></div>
+<div class="field"><label for="validUntil">تاريخ النهاية</label><input id="validUntil" type="date"></div>
 </div>
-<div id="durationFields" class="field hidden"><label>مدة العرض بالأيام</label><input id="promoDays" type="number" min="1" max="36500" value="14"></div>
-<div class="warning">هذا الكود الجماعي غير مربوط بجهاز معين، ويمكن استخدامه على أجهزة متعددة. في الوضع دون سيرفر لا يمكن فرض حد عالمي لعدد الأجهزة أو معرفة عدد مرات استخدام الكود بين الأجهزة.</div>
+<div class="field hidden" id="durationFields"><label for="promoDays">مدة الاشتراك بالأيام</label><input id="promoDays" type="number" min="1" max="36500" value="14"></div>
 </div>
-<div class="field"><label>اسم العميل (اختياري للترخيص الفردي)</label><input id="customer" placeholder="اسم الأخصائي أو المؤسسة"></div>
-<div id="singleDurationField" class="field"><label>مدة الاشتراك</label><select id="duration"><option value="30">شهري — 30 يوماً</option><option value="90">3 أشهر — 90 يوماً</option><option value="180" selected>6 أشهر — 180 يوماً</option><option value="365">سنوي — 365 يوماً</option><option value="0">مدى الحياة</option><option value="custom">مدة مخصصة</option></select></div>
-<div id="customDurationField" class="field hidden"><label>المدة المخصصة بالأيام</label><input id="customDays" type="number" min="1" max="36500" value="45"></div>
-<button class="btn" id="generate" onclick="generateLicense()">إصدار كود التفعيل</button><div id="status" class="status"></div>
-<div class="result" id="result"><b>تم إنشاء الترخيص</b><textarea id="licenseCode" readonly></textarea><button class="btn" onclick="copyCode()">نسخ كود التفعيل</button><button class="btn secondary" onclick="downloadCode()">حفظ الترخيص في ملف</button></div>
+<details class="key-box">
+<summary>إعداد المفتاح الخاص للإصدار</summary>
+<div class="field"><label for="keyfile">استيراد ملف المفتاح الخاص</label><input id="keyfile" type="file" accept=".txt,.b64,.key"></div>
+<div class="field"><label for="privateKey">أو الصق المفتاح الخاص PKCS#8 Base64</label><textarea id="privateKey" rows="3" placeholder="Private key Base64"></textarea></div>
+</details>
+<button class="primary" id="generate" type="button" onclick="generateLicense()">إصدار كود التفعيل</button>
+<div class="status" id="status" role="status" aria-live="polite"></div>
+<div class="result" id="result"><strong>كود التفعيل جاهز</strong><textarea id="licenseCode" readonly></textarea><button class="primary" type="button" onclick="copyCode()">نسخ الكود</button><button class="secondary" type="button" onclick="downloadCode()">حفظ الكود في ملف</button></div>
 </section>
-<section class="card"><h3 style="margin:0 0 12px;font-size:17px">سجل التراخيص الصادرة على هذا المتصفح</h3>
-<div class="row"><div class="stat"><small>إجمالي الأكواد</small><b id="licenseCount">0</b></div><div class="stat"><small>أكواد العروض الجماعية</small><b id="promoCount">0</b></div></div>
-<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px"><button class="btn secondary" style="width:auto;flex:1" onclick="exportHistory()">تصدير السجل CSV</button><button class="btn secondary" style="width:auto;flex:1" onclick="clearHistory()">مسح السجل المحلي</button></div><div id="history" style="margin-top:12px;display:grid;gap:8px"></div>
-<p class="note">السجل محفوظ محلياً في المتصفح فقط؛ صدّره واحتفظ بنسخة احتياطية. لا يتزامن مع أجهزة أخرى.</p></section>
-<section class="card"><h3 style="margin:0 0 8px;font-size:16px">تنبيه مهم حول إيقاف الأكواد</h3><p class="note">لأن التطبيق يعمل دون إنترنت ولا يتصل بسيرفر، لا يمكن سحب أو تعطيل كود سبق تفعيله عن بُعد وبشكل فوري. تعطيل كود جماعي بعد نشره يحتاج آلية تحديث/قائمة إلغاء موقعة تصل إلى كل جهاز يدوياً، أو اتصالاً بخادم تحقق. لا تعتبر حذف الكود من سجل هذه اللوحة إلغاءً له.</p></section>
-</main><script>
+<p class="foot">نسق · أداة إصدار التراخيص</p>
+</main>
+<script>
 const enc=new TextEncoder();const $=id=>document.getElementById(id);
 function b64bytes(s){const b=atob(s.trim());return Uint8Array.from(b,c=>c.charCodeAt(0))}
 function b64url(a){let b='';a.forEach(x=>b+=String.fromCharCode(x));return btoa(b).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/g,'')}
 function cleanKey(s){return s.replace(/-----[^-]+-----/g,'').replace(/\s/g,'')}
 $('keyfile').addEventListener('change',async e=>{const f=e.target.files[0];if(f)$('privateKey').value=(await f.text()).trim()});
-$('duration').addEventListener('change',()=>$('customDurationField').classList.toggle('hidden',$('duration').value!=='custom'));
-function changeMode(){const promo=$('mode').value==='promo';$('singleFields').classList.toggle('hidden',promo);$('promoFields').classList.toggle('hidden',!promo);$('singleDurationField').classList.toggle('hidden',promo);$('customDurationField').classList.add('hidden');$('result').style.display='none';}
+$('duration').addEventListener('change',()=>$('customField').classList.toggle('hidden',$('duration').value!=='custom'));
+function setMode(mode){const promo=mode==='promo';$('singleTab').classList.toggle('active',!promo);$('promoTab').classList.toggle('active',promo);$('singleFields').classList.toggle('hidden',promo);$('promoFields').classList.toggle('hidden',!promo);$('result').style.display='none';$('status').textContent=''}
 function changePromoType(){const dates=$('promoType').value==='dates';$('dateFields').classList.toggle('hidden',!dates);$('durationFields').classList.toggle('hidden',dates)}
 async function generateLicense(){
- const status=$('status'),btn=$('generate');status.textContent='';btn.disabled=true;
+ const status=$('status'),btn=$('generate');status.textContent='';$('result').style.display='none';btn.disabled=true;
  try{
-  const pk=cleanKey($('privateKey').value);if(!pk)throw Error('أدخل المفتاح الخاص للمالك.');
+  const pk=cleanKey($('privateKey').value);if(!pk)throw Error('أدخل المفتاح الخاص أولاً.');
   const imported=await crypto.subtle.importKey('pkcs8',b64bytes(pk),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
-  const now=new Date();let payload; const accountType=$('accountType').value, accountName=$('accountName').value.trim(); if(!accountName)throw Error('اكتب اسم صاحب الحساب أولاً.');
-  if($('mode').value==='promo'){
-   const promoType=$('promoType').value, campaign=$('campaign').value.trim()||'عرض جماعي';
+  const now=new Date(),accountType=$('accountType').value,accountName=$('accountName').value.trim();if(!accountName)throw Error('اكتب اسم صاحب الحساب.');
+  let payload;
+  if(!$('promoFields').classList.contains('hidden')){
+   const promoType=$('promoType').value,campaign=$('campaign').value.trim()||'عرض جماعي';
    if(promoType==='dates'){
     const from=$('validFrom').value,until=$('validUntil').value;if(!from||!until)throw Error('حدد تاريخ بداية ونهاية العرض.');
     const validFrom=new Date(from+'T00:00:00.000Z').toISOString(),validUntil=new Date(until+'T23:59:59.999Z').toISOString();
     if(new Date(validUntil)<=new Date(validFrom))throw Error('تاريخ نهاية العرض يجب أن يكون بعد تاريخ البداية.');
     payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'campaign',campaign,accountType,accountName,validFrom,validUntil,maxDevices:0,issuedAt:now.toISOString()};
    }else{
-    const days=Number($('promoDays').value);if(!Number.isInteger(days)||days<1||days>36500)throw Error('أدخل مدة من يوم إلى 36500 يوماً.');
+    const days=Number($('promoDays').value);if(!Number.isInteger(days)||days<1||days>36500)throw Error('أدخل مدة صحيحة من يوم إلى 36500 يوم.');
     payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'subscription',durationDays:days,durationLabel:days+' يوم',campaign,accountType,accountName,maxDevices:0,issuedAt:now.toISOString()};
    }
   }else{
    const deviceId=$('deviceId').value.trim().toUpperCase(),devicePublicKey=cleanKey($('deviceKey').value);
-   if(!/^DEV-[A-F0-9]{6}$/.test(deviceId))throw Error('أدخل معرّف جهاز صحيحاً بالشكل DEV-XXXXXX.');
+   if(!/^DEV-[A-F0-9]{6}$/.test(deviceId))throw Error('معرّف الجهاز غير صحيح. استخدم DEV-XXXXXX.');
    if(!devicePublicKey)throw Error('أدخل المفتاح العام للجهاز.');
    const selected=$('duration').value,durationDays=selected==='custom'?Number($('customDays').value):Number(selected);
-   if(selected==='custom'&&(!Number.isInteger(durationDays)||durationDays<1||durationDays>36500))throw Error('المدة المخصصة يجب أن تكون بين يوم و36500 يوم.');
+   if(selected==='custom'&&(!Number.isInteger(durationDays)||durationDays<1||durationDays>36500))throw Error('أدخل مدة مخصصة بين يوم و36500 يوم.');
    payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',accountType,accountName,maxDevices:1,customer:accountName,issuedAt:now.toISOString()};
   }
   const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText)));
-  const token='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);
-  $('licenseCode').value=token;$('result').style.display='block';
-  const history=readHistory();history.unshift({licenseId:payload.licenseId,kind:payload.activationMode==='multi-device'?'عرض جماعي':'فردي',campaign:payload.campaign||payload.customer||'—',accountType:payload.accountType||'specialist',accountName:payload.accountName||payload.customer||'—',period:payload.validFrom?new Date(payload.validFrom).toLocaleDateString('ar')+' إلى '+new Date(payload.validUntil).toLocaleDateString('ar'):payload.durationLabel||'—',issuedAt:payload.issuedAt});localStorage.setItem('nutriassist_license_issue_history_v2',JSON.stringify(history.slice(0,1000)));renderHistory();
-  status.textContent=payload.activationMode==='multi-device'?'تم إصدار كود العرض الجماعي. انسخه وانشره.':'تم إصدار الترخيص الفردي بنجاح.';
- }catch(e){status.textContent=e.message||'تعذر إصدار الترخيص.'}finally{btn.disabled=false}
+  $('licenseCode').value='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);$('result').style.display='block';status.textContent='تم إصدار الكود بنجاح.';
+ }catch(e){status.textContent=e.message||'تعذر إصدار الكود.'}finally{btn.disabled=false}
 }
-function readHistory(){try{const x=JSON.parse(localStorage.getItem('nutriassist_license_issue_history_v2')||'[]');return Array.isArray(x)?x:[]}catch(e){return[]}}
-function esc(v){return String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
-function renderHistory(){const rows=readHistory();$('licenseCount').textContent=rows.length;$('promoCount').textContent=rows.filter(x=>x.kind==='عرض جماعي').length;$('history').innerHTML=rows.length?rows.map(x=>'<div style="border:1px solid #24424d;border-radius:12px;padding:11px;background:#091922"><b>'+esc(x.kind)+' — '+esc(x.campaign)+'</b><div class="note">ID: '+esc(x.licenseId)+'<br>الصلاحية: '+esc(x.period)+'<br>الإصدار: '+new Date(x.issuedAt).toLocaleString('ar')+'</div></div>').join(''):'<p class="note">لا توجد أكواد مسجلة.</p>'}
-function exportHistory(){const rows=readHistory();if(!rows.length){$('status').textContent='لا يوجد سجل لتصديره.';return}const keys=['licenseId','kind','accountType','accountName','campaign','period','issuedAt'];const csv=[keys.join(','),...rows.map(r=>keys.map(k=>'"'+String(r[k]??'').replace(/"/g,'""')+'"').join(','))].join('\r\n');const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='NutriAssist-License-History.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-function clearHistory(){if(!confirm('مسح السجل المحلي من هذا المتصفح؟'))return;localStorage.removeItem('nutriassist_license_issue_history_v2');renderHistory()}
-async function copyCode(){try{await navigator.clipboard.writeText($('licenseCode').value)}catch(e){$('licenseCode').select();document.execCommand('copy')}$('status').textContent='تم نسخ كود التفعيل.'}
-function downloadCode(){const blob=new Blob([$('licenseCode').value],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='NutriAssist-License.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
-renderHistory();changePromoType();
+async function copyCode(){try{await navigator.clipboard.writeText($('licenseCode').value)}catch(e){$('licenseCode').select();document.execCommand('copy')} $('status').textContent='تم نسخ كود التفعيل.'}
+function downloadCode(){const blob=new Blob([$('licenseCode').value],{type:'text/plain'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='Nasaq-License.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)}
+changePromoType();
 </script></body></html>
