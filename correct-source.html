@@ -5940,7 +5940,8 @@ function getFoodPatientPortion(food) {
                     const qty=Math.round(best.qty*100)/100, key=best.food.id||best.food.title;
                     const actual={p:Number(best.food.p)*qty,c:Number(best.food.c)*qty,f:Number(best.food.f)*qty};
                     usage[key]=(usage[key]||0)+1;
-                    const portion=String(getPortion(best.food)||best.food.portion||'الحصة المسجلة');
+                    // Keep the exact nutrient database serving basis; household display estimates are not safe to scale mathematically.
+                    const portion=String(best.food.portion||getPortion(best.food)||'الحصة المسجلة');
                     const qtyText=qty.toFixed(2).replace(/\.0+$|(?<=\.[0-9])0$/,'');
                     meals[slot.id].push({
                         title:String(best.food.title)+' — '+qtyText+' × ('+portion+')',
