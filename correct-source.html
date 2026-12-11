@@ -5968,7 +5968,7 @@ function getFoodPatientPortion(food) {
                         const qty=exchangeKcal/Number(food.cal);
                         if(qty<.15 || qty>3.5) continue;
                         const actual={p:Number(food.p)*qty,c:Number(food.c)*qty,f:Number(food.f)*qty};
-                        const score=['p','c','f'].reduce((sum,k)=>sum+Math.pow((actual[k]-expected[k])/Math.max(1,expected[k]),2),0)
+                        const score=['p','c','f'].reduce((sum,k)=>sum+Math.pow((actual[k]-expected[k])/Math.max(k==='c'?5:k==='f'?2:1,expected[k]),2),0)
                             +(usage[food.id||food.title]||0)*.08;
                         if(!best || score<best.score) best={food,qty,actual,score};
                     }
