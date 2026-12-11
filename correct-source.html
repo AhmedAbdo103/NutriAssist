@@ -5954,10 +5954,10 @@ function getFoodPatientPortion(food) {
                 }
             }
             if(!usedGroups) return fail('لا توجد حصص بدائل موجبة لتوزيعها. اقترح حصص البدائل أولاً.');
-            const energyGap=Math.abs(exchangeCalories-Number(targets.cal))/Number(targets.cal);
-            if(energyGap>.15) return fail('مجموع طاقة حصص البدائل يبتعد عن هدف السعرات بأكثر من 15%. عدّل الحصص قبل إنشاء الوجبات.');
+            const energyGap=Math.abs(totals.cal-Number(targets.cal))/Number(targets.cal);
+            if(energyGap>.10) return fail('مجموع طاقة الأغذية الفعلي يبتعد عن هدف السعرات بأكثر من 10%. عدّل الحصص قبل إنشاء الوجبات.');
             const deviations={p:Math.abs(totals.p-Number(targets.p))/Number(targets.p),c:Math.abs(totals.c-Number(targets.c))/Number(targets.c),f:Math.abs(totals.f-Number(targets.f))/Number(targets.f)};
-            if(Object.values(deviations).some(v=>v>.25)) return fail('الأغذية المتاحة لا تحقق أهداف المغذيات ضمن هامش 25%. لم يتم إنشاء خطة؛ راجع البدائل أو قاعدة الأغذية.');
+            if(Object.values(deviations).some(v=>v>.15)) return fail('الأغذية المتاحة لا تحقق أهداف المغذيات ضمن هامش 15%. لم يتم إنشاء خطة؛ راجع البدائل أو قاعدة الأغذية.');
             return {ok:true,meals,totals,deviations,energyGap,usedGroups,rangesUsed};
         }
 
