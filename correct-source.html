@@ -5154,7 +5154,7 @@ body{letter-spacing:0!important}
 
             const selectedDiseases = Array.from(document.querySelectorAll('#multi-disease-grid input:checked')).map(cb => cb.value);
 
-            consult.name = name; consult.phone = phone; consult.age = ageRaw; consult.ageUnit = ageUnit;
+            consult.name = name; consult.age = ageRaw; consult.ageUnit = ageUnit;
             consult.weight = weight; consult.height = height; consult.heightSource = heightSource;
             consult.prevWeight = Number.isFinite(prevWeight) && prevWeight > 0 ? prevWeight : null;
             consult.waist = Number.isFinite(waist) && waist > 0 ? waist : null;
