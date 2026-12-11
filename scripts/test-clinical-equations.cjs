@@ -161,6 +161,12 @@ vm.runInContext(source.slice(categoryStart, categoryEnd) + "\n" + source.slice(c
 assert.equal(categorySandbox.getFoodCategory({title:"ملفوف أبيض",category:"vegetables"}),"vegetables");
 assert.equal(categorySandbox.getFoodCategory({title:"ماء جوز الهند دون سكر",category:"beverages"}),"beverages");
 assert.equal(categorySandbox.getFoodCategory({title:"بيض مسلوق",category:"proteins"}),"proteins");
+assert.equal(categorySandbox.getFoodCategory({title:"شوفان مطبوخ بالماء",category:"starches",notes:"قيمة تقديرية؛ دون حليب أو سكر."}),"starches","Preparation notes must not reclassify oats as dairy");
+assert.equal(categorySandbox.getFoodCategory({title:"بروكلي مطهو بالبخار",category:"vegetables",notes:"دون زيت."}),"vegetables","Preparation notes must not reclassify vegetables as fats");
+assert.equal(categorySandbox.getFoodCategory({title:"موزاريلا",category:"dairy"}),"dairy","Mozzarella must not be classified as fruit because its name begins with موز");
+assert.equal(categorySandbox.getFoodCategory({title:"عدس مطبوخ",category:"proteins"}),"legumes","Legumes must be separated from animal-protein foods");
+assert.equal(categorySandbox.getFoodCategory({title:"سلتة يمنية",category:"proteins"}),"dishes","Composite Yemeni dishes must not be treated as a single protein ingredient");
+assert.equal(categorySandbox.getFoodCategory({title:"زبدة فول سوداني",category:"fats"}),"fats","Peanut butter must remain in fats rather than legumes");
 
 assert(source.includes("حصة منزلية (كوب / ملعقة / حبة / قطعة)"), "Custom food form must request a household serving");
 assert(source.includes("getFoodPatientPortion(item)") && source.includes("getFoodPatientPortion(f)"), "Meal builder and picker must display household serving labels");
