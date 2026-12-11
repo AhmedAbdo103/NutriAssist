@@ -321,6 +321,7 @@ assert.equal(incompleteTotals.p,0,"Missing protein must not be silently added as
 assert.equal(incompleteTotals.c,15,"Known carbohydrate values must still be calculated");
 exchangeSandbox.consult.mealSlotEnabled.breakfast=false;
 assert.equal(exchangeSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
+exchangeSandbox.consult.mealSlotEnabled.breakfast=true;
 assert.equal(exchangeSandbox.updateNasaqExchangePortion("starches","breakfast","1.25"),undefined,"Valid portion update should complete");
 assert.equal(exchangeSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"User-entered portions must snap to half-exchanges");
 exchangeSandbox.updateNasaqExchangePortion("not-a-group","breakfast",1);
