@@ -414,6 +414,9 @@ jobs:
       - name: Audit food database integrity and provenance gates
         run: node scripts/test-food-database-audit.cjs
 
+      - name: Test source-traceable meal draft integration
+        run: node scripts/test-meal-generator-integration.cjs
+
       - name: Test celebration and notification UI behavior
         run: node scripts/test-ui-feedback.cjs
 
