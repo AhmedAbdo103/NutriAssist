@@ -3792,5 +3792,752 @@
       "sourceNote": "ماء جوز الهند دون سكر مضاف؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
       "triageStatus": "usda-source-label-no-fdc-id"
     }
+  ],
+  "duplicateTitleGroupCount": 31,
+  "duplicateTitleGroups": [
+    {
+      "title": "مندي دجاج مع الأرز",
+      "records": [
+        {
+          "id": "ye_mandi_chicken",
+          "portion": "100 جم",
+          "kcal": 175,
+          "p": 12,
+          "c": 19,
+          "f": 5,
+          "source": "تقدير لوصفة معتادة؛ يتغير حسب نسبة الدجاج إلى الأرز والجلد والزيت. المصدر: Me Nutrition."
+        },
+        {
+          "id": "na_yemeni_mandi",
+          "portion": "100 جم",
+          "kcal": 175,
+          "p": 12,
+          "c": 19,
+          "f": 5,
+          "source": "تقدير للطبق المركب؛ تختلف النسبة بين الأرز والدجاج."
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "ملوّح يمني",
+      "records": [
+        {
+          "id": "ye_malawah",
+          "portion": "100 جم",
+          "kcal": 346,
+          "p": 7,
+          "c": 43,
+          "f": 17,
+          "source": "تقدير لوصفة معتادة؛ يعتمد على كمية الزيت أو السمن. المصدر: Me Nutrition."
+        },
+        {
+          "id": "na_yemeni_malawah",
+          "portion": "100 جم",
+          "kcal": 346,
+          "p": 7,
+          "c": 43,
+          "f": 17,
+          "source": "تقدير؛ يعتمد على كمية الزيت أو السمن."
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "شفوت يمني",
+      "records": [
+        {
+          "id": "ye_shafout",
+          "portion": "100 جم",
+          "kcal": 111,
+          "p": 5,
+          "c": 13,
+          "f": 4,
+          "source": "تقدير لوصفة معتادة؛ يختلف حسب اللبن والخبز والصلصة. المصدر: Me Nutrition."
+        },
+        {
+          "id": "na_yemeni_shafout",
+          "portion": "100 جم",
+          "kcal": 111,
+          "p": 5,
+          "c": 13,
+          "f": 4,
+          "source": "تقدير تقريبي؛ يعتمد على اللحوح واللبن والإضافات."
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "زربيان يمني بالدجاج",
+      "records": [
+        {
+          "id": "ye_zurbian",
+          "portion": "100 جم",
+          "kcal": 185,
+          "p": 12,
+          "c": 20,
+          "f": 6,
+          "source": "تقدير تقريبي للطبق المطهو؛ يتغير حسب نسبة الأرز والدجاج والزيت."
+        },
+        {
+          "id": "na_yemeni_zurbian",
+          "portion": "100 جم",
+          "kcal": 185,
+          "p": 12,
+          "c": 20,
+          "f": 6,
+          "source": "تقدير للطبق المركب؛ يعتمد على الوصفة."
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "بطاطس مسلوقة",
+      "records": [
+        {
+          "id": "na_potato",
+          "portion": "100 جم",
+          "kcal": 87,
+          "p": 1.9,
+          "c": 20.1,
+          "f": 0.1,
+          "source": "دون زيت أو إضافات."
+        },
+        {
+          "id": "usda_potato",
+          "portion": "100 جم",
+          "kcal": 87,
+          "p": 1.9,
+          "c": 20.1,
+          "f": 0.1,
+          "source": "USDA FoodData Central؛ مسلوقة، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "مكرونة مسلوقة",
+      "records": [
+        {
+          "id": "na_pasta",
+          "portion": "100 جم",
+          "kcal": 158,
+          "p": 5.8,
+          "c": 30.9,
+          "f": 0.9,
+          "source": "مطبوخة ومصفاة."
+        },
+        {
+          "id": "usda_pasta",
+          "portion": "100 جم",
+          "kcal": 158,
+          "p": 5.8,
+          "c": 30.9,
+          "f": 0.9,
+          "source": "USDA FoodData Central؛ مطبوخة، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "عدس مطبوخ",
+      "records": [
+        {
+          "id": "na_lentil",
+          "portion": "100 جم",
+          "kcal": 116,
+          "p": 9,
+          "c": 20,
+          "f": 0.4,
+          "source": "مطبوخ دون زيت؛ يحتوي أليافاً وكربوهيدرات."
+        },
+        {
+          "id": "usda_lentils",
+          "portion": "100 جم",
+          "kcal": 116,
+          "p": 9,
+          "c": 20.1,
+          "f": 0.4,
+          "source": "USDA FoodData Central؛ مطبوخ، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": true
+    },
+    {
+      "title": "حمص مسلوق",
+      "records": [
+        {
+          "id": "na_chickpea",
+          "portion": "100 جم",
+          "kcal": 164,
+          "p": 8.9,
+          "c": 27.4,
+          "f": 2.6,
+          "source": "مسلوق دون إضافات."
+        },
+        {
+          "id": "usda_chickpeas",
+          "portion": "100 جم",
+          "kcal": 164,
+          "p": 8.9,
+          "c": 27.4,
+          "f": 2.6,
+          "source": "USDA FoodData Central؛ مسلوق، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "جبن قريش قليل الدسم",
+      "records": [
+        {
+          "id": "na_cottage",
+          "portion": "100 جم",
+          "kcal": 98,
+          "p": 11.1,
+          "c": 3.4,
+          "f": 4.3,
+          "source": "تختلف القيم حسب نسبة الدسم والملح."
+        },
+        {
+          "id": "usda_cottage_cheese",
+          "portion": "100 جم",
+          "kcal": 74,
+          "p": 12.4,
+          "c": 3.2,
+          "f": 1,
+          "source": "USDA FoodData Central؛ مرجع جبن قريش قليل الدسم"
+        }
+      ],
+      "nutrientValuesDiffer": true
+    },
+    {
+      "title": "موز طازج",
+      "records": [
+        {
+          "id": "na_banana",
+          "portion": "100 جم",
+          "kcal": 89,
+          "p": 1.1,
+          "c": 22.8,
+          "f": 0.3,
+          "source": "لب الثمرة."
+        },
+        {
+          "id": "usda_banana_raw",
+          "portion": "100 جم بدون قشر",
+          "kcal": 89,
+          "p": 1.1,
+          "c": 22.8,
+          "f": 0.3,
+          "source": "USDA FoodData Central؛ FDC 173944؛ نيئ، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "برتقال طازج",
+      "records": [
+        {
+          "id": "na_orange",
+          "portion": "100 جم",
+          "kcal": 47,
+          "p": 0.9,
+          "c": 11.8,
+          "f": 0.1,
+          "source": "الجزء المأكول."
+        },
+        {
+          "id": "usda_orange_raw",
+          "portion": "100 جم الجزء المأكول",
+          "kcal": 47,
+          "p": 0.9,
+          "c": 11.8,
+          "f": 0.1,
+          "source": "USDA FoodData Central؛ FDC 169097؛ نيئ، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "طماطم طازجة",
+      "records": [
+        {
+          "id": "na_tomato",
+          "portion": "100 جم",
+          "kcal": 18,
+          "p": 0.9,
+          "c": 3.9,
+          "f": 0.2,
+          "source": "طازج."
+        },
+        {
+          "id": "usda_tomato",
+          "portion": "100 جم",
+          "kcal": 18,
+          "p": 0.9,
+          "c": 3.9,
+          "f": 0.2,
+          "source": "USDA FoodData Central؛ FDC 170457؛ نيئة، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "جزر طازج",
+      "records": [
+        {
+          "id": "na_carrot",
+          "portion": "100 جم",
+          "kcal": 41,
+          "p": 0.9,
+          "c": 9.6,
+          "f": 0.2,
+          "source": "طازج."
+        },
+        {
+          "id": "usda_carrot",
+          "portion": "100 جم",
+          "kcal": 41,
+          "p": 0.9,
+          "c": 9.6,
+          "f": 0.2,
+          "source": "USDA FoodData Central؛ نيئ، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "لوز",
+      "records": [
+        {
+          "id": "na_almond",
+          "portion": "30 جم",
+          "kcal": 174,
+          "p": 6.4,
+          "c": 6.5,
+          "f": 15,
+          "source": "مكسرات؛ انتبه للحساسية وحجم الحصة."
+        },
+        {
+          "id": "usda_almonds",
+          "portion": "100 جم",
+          "kcal": 579,
+          "p": 21.2,
+          "c": 21.6,
+          "f": 49.9,
+          "source": "USDA FoodData Central؛ نيئ، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": true
+    },
+    {
+      "title": "عنب طازج",
+      "records": [
+        {
+          "id": "fruit_grapes",
+          "portion": "100 جم (نحو 15 حبة)",
+          "kcal": 69,
+          "p": 0.7,
+          "c": 18.1,
+          "f": 0.2,
+          "source": "USDA FoodData Central"
+        },
+        {
+          "id": "usda_grapes",
+          "portion": "100 جم",
+          "kcal": 69,
+          "p": 0.7,
+          "c": 18.1,
+          "f": 0.2,
+          "source": "USDA FoodData Central؛ نيئ، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "مانجو طازجة",
+      "records": [
+        {
+          "id": "fruit_mango",
+          "portion": "100 جم",
+          "kcal": 60,
+          "p": 0.8,
+          "c": 15,
+          "f": 0.4,
+          "source": "USDA FoodData Central"
+        },
+        {
+          "id": "usda_mango",
+          "portion": "100 جم",
+          "kcal": 60,
+          "p": 0.8,
+          "c": 15,
+          "f": 0.4,
+          "source": "USDA FoodData Central؛ نيئة، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "بطيخ أحمر",
+      "records": [
+        {
+          "id": "fruit_watermelon",
+          "portion": "100 جم",
+          "kcal": 30,
+          "p": 0.6,
+          "c": 7.6,
+          "f": 0.2,
+          "source": "USDA FoodData Central"
+        },
+        {
+          "id": "usda_watermelon",
+          "portion": "100 جم",
+          "kcal": 30,
+          "p": 0.6,
+          "c": 7.6,
+          "f": 0.2,
+          "source": "USDA FoodData Central؛ قيمة مرجعية للجزء المأكول"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "سبانخ طازجة",
+      "records": [
+        {
+          "id": "veg_spinach",
+          "portion": "100 جم",
+          "kcal": 23,
+          "p": 2.9,
+          "c": 3.6,
+          "f": 0.4,
+          "source": "USDA FoodData Central"
+        },
+        {
+          "id": "usda_spinach",
+          "portion": "100 جم",
+          "kcal": 23,
+          "p": 2.9,
+          "c": 3.6,
+          "f": 0.4,
+          "source": "USDA FoodData Central؛ FDC 168462؛ نيئة، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "أرز بني مطبوخ",
+      "records": [
+        {
+          "id": "st_rice_brown",
+          "portion": "100 جم",
+          "kcal": 123,
+          "p": 2.7,
+          "c": 25.6,
+          "f": 1,
+          "source": "USDA FoodData Central"
+        },
+        {
+          "id": "usda_brown_rice",
+          "portion": "100 جم",
+          "kcal": 112,
+          "p": 2.3,
+          "c": 23.5,
+          "f": 0.8,
+          "source": "USDA FoodData Central؛ مطبوخ، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": true
+    },
+    {
+      "title": "سلمون مطهو",
+      "records": [
+        {
+          "id": "pro_salmon",
+          "portion": "100 جم",
+          "kcal": 206,
+          "p": 22.1,
+          "c": 0,
+          "f": 12.4,
+          "source": "USDA FoodData Central"
+        },
+        {
+          "id": "usda_salmon",
+          "portion": "100 جم",
+          "kcal": 182,
+          "p": 25.4,
+          "c": 0,
+          "f": 8.1,
+          "source": "USDA FoodData Central؛ مطهو، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": true
+    },
+    {
+      "title": "جوز عين الجمل",
+      "records": [
+        {
+          "id": "fat_walnut",
+          "portion": "100 جم",
+          "kcal": 654,
+          "p": 15.2,
+          "c": 13.7,
+          "f": 65.2,
+          "source": "USDA FoodData Central"
+        },
+        {
+          "id": "usda_walnuts",
+          "portion": "100 جم",
+          "kcal": 654,
+          "p": 15.2,
+          "c": 13.7,
+          "f": 65.2,
+          "source": "USDA FoodData Central؛ FDC 170187، لكل 100 جم"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "فلافل أردنية",
+      "records": [
+        {
+          "id": "jo_falafel",
+          "portion": "45 جم (نحو قطعتين)",
+          "kcal": 137,
+          "p": 4.9,
+          "c": 11.6,
+          "f": 7.9,
+          "source": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 45 جم"
+        },
+        {
+          "id": "jo_2009_falafel",
+          "portion": "حصتان (45 جم)",
+          "kcal": 137,
+          "p": 4.9,
+          "c": 11.6,
+          "f": 7.9,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "فول مدمس أردني",
+      "records": [
+        {
+          "id": "jo_foul",
+          "portion": "115 جم (نصف كوب)",
+          "kcal": 170,
+          "p": 9.7,
+          "c": 13.8,
+          "f": 8.4,
+          "source": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 115 جم"
+        },
+        {
+          "id": "jo_2009_foul",
+          "portion": "نصف كوب (115 جم)",
+          "kcal": 170,
+          "p": 9.7,
+          "c": 13.8,
+          "f": 8.4,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "بابا غنوج",
+      "records": [
+        {
+          "id": "jo_baba",
+          "portion": "85 جم (ثلث كوب)",
+          "kcal": 79,
+          "p": 3.7,
+          "c": 5.7,
+          "f": 4.6,
+          "source": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 85 جم"
+        },
+        {
+          "id": "jo_2009_baba",
+          "portion": "ثلث كوب (85 جم)",
+          "kcal": 79,
+          "p": 3.7,
+          "c": 5.7,
+          "f": 4.6,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "كنافة",
+      "records": [
+        {
+          "id": "jo_knafeh",
+          "portion": "50 جم (قطعة صغيرة)",
+          "kcal": 184,
+          "p": 5.1,
+          "c": 16.5,
+          "f": 10.8,
+          "source": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 50 جم"
+        },
+        {
+          "id": "jo_2009_kunafa",
+          "portion": "قطعة (50 جم)",
+          "kcal": 184,
+          "p": 5.1,
+          "c": 16.5,
+          "f": 10.8,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "بقلاوة",
+      "records": [
+        {
+          "id": "jo_baklava",
+          "portion": "40 جم (قطعتان صغيرتان)",
+          "kcal": 198,
+          "p": 3.9,
+          "c": 19.8,
+          "f": 11.5,
+          "source": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 40 جم"
+        },
+        {
+          "id": "jo_2009_baklava",
+          "portion": "قطعتان (40 جم)",
+          "kcal": 198,
+          "p": 3.9,
+          "c": 19.8,
+          "f": 11.5,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "بسبوسة",
+      "records": [
+        {
+          "id": "jo_basbousa",
+          "portion": "60 جم (قطعة)",
+          "kcal": 168,
+          "p": 2.7,
+          "c": 29.3,
+          "f": 4.4,
+          "source": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 60 جم"
+        },
+        {
+          "id": "jo_2009_basbousa",
+          "portion": "قطعة (60 جم)",
+          "kcal": 168,
+          "p": 2.7,
+          "c": 29.3,
+          "f": 4.4,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "برازق",
+      "records": [
+        {
+          "id": "jo_barazek",
+          "portion": "30 جم (قطعة)",
+          "kcal": 169,
+          "p": 3.5,
+          "c": 15.3,
+          "f": 10.4,
+          "source": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم"
+        },
+        {
+          "id": "jo_2009_barazek",
+          "portion": "قطعة (30 جم)",
+          "kcal": 169,
+          "p": 3.5,
+          "c": 15.3,
+          "f": 10.4,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "قطايف بالجوز/العجوة",
+      "records": [
+        {
+          "id": "jo_gatayef_dates",
+          "portion": "45 جم (قطعة)",
+          "kcal": 121,
+          "p": 2,
+          "c": 24.7,
+          "f": 1.6,
+          "source": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم"
+        },
+        {
+          "id": "jo_2009_qatayef_date",
+          "portion": "قطعة (45 جم)",
+          "kcal": 121,
+          "p": 2,
+          "c": 24.7,
+          "f": 1.6,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "قطايف بالجبن",
+      "records": [
+        {
+          "id": "jo_gatayef_cheese",
+          "portion": "40 جم (قطعة)",
+          "kcal": 100,
+          "p": 3.5,
+          "c": 14.6,
+          "f": 3.1,
+          "source": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم"
+        },
+        {
+          "id": "jo_2009_qatayef_cheese",
+          "portion": "قطعة (40 جم)",
+          "kcal": 100,
+          "p": 3.5,
+          "c": 14.6,
+          "f": 3.1,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    },
+    {
+      "title": "غريبة",
+      "records": [
+        {
+          "id": "jo_ghraybeh",
+          "portion": "20 جم (قطعتان)",
+          "kcal": 107,
+          "p": 1.5,
+          "c": 12.6,
+          "f": 5.6,
+          "source": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 20 جم"
+        },
+        {
+          "id": "jo_2009_ghraybeh",
+          "portion": "قطعتان (20 جم)",
+          "kcal": 107,
+          "p": 1.5,
+          "c": 12.6,
+          "f": 5.6,
+          "source": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة"
+        }
+      ],
+      "nutrientValuesDiffer": false
+    }
   ]
 }
