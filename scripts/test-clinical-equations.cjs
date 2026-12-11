@@ -298,6 +298,11 @@ assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue(
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("1,5–2,5"))), {value:2,reported:true,range:true}, "Decimal-comma ranges must average correctly");
 assert.equal(exchangeSandbox.exchangeNumericValue("غير محدد").reported,false,"Unreported nutrient values must remain missing");
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("—"))), {value:0,reported:true,range:false}, "A dash in the published exchange table represents zero/negligible content, not an unknown value");
+exchangeSandbox.FOOD_EXCHANGE_DB[1].protein="—";exchangeSandbox.FOOD_EXCHANGE_DB[1].fat="—";
+const fruitNutrients=exchangeSandbox.getNasaqExchangeNutrients(exchangeSandbox.FOOD_EXCHANGE_DB[1]);
+assert.equal(fruitNutrients.missing.length,0,"Fruit exchange dashes in the reference manual must not exclude fruit from suggestions");
+assert.equal(fruitNutrients.p,0,"Fruit exchange protein dash must count as zero");
+assert.equal(fruitNutrients.f,0,"Fruit exchange fat dash must count as zero");
 assert.equal(exchangeSandbox.exchangeNumericValue("").reported,false,"An empty nutrient field must remain unknown");
 exchangeSandbox.setNasaqExchangePlan({starches:{breakfast:1.26,lunch:40,dinner:-2},fruits:{breakfast:1.5}});
 exchangeSandbox.initializeNasaqExchangePlan();
@@ -308,7 +313,7 @@ assert.equal(currentPlan.starches.dinner,0,"Negative legacy portions must be res
 assert.equal(currentPlan.starches.snack1,0,"New meal slots must be initialized without erasing saved portions");
 exchangeSandbox.FOOD_EXCHANGE_DB[0].protein="";
 exchangeSandbox.setNasaqExchangePlan(currentPlan);
-currentPlan.starches.breakfast=1;
+currentPlan.starches={breakfast:1,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
 const incompleteTotals=exchangeSandbox.calculateNasaqExchangeTotals();
 assert(incompleteTotals.missingByMetric.p.includes("نشويات"),"Missing protein value must be tracked against the affected metric");
 assert.equal(incompleteTotals.p,0,"Missing protein must not be silently added as zero while appearing complete");
