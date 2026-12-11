@@ -5902,14 +5902,15 @@ function getFoodPatientPortion(food) {
             if (!exchangePlan || typeof exchangePlan!=='object' || !Array.isArray(foods) || !foods.length) return fail('لا توجد خطة بدائل أو قاعدة أغذية متاحة.');
             const meals={}; activeSlots.forEach(slot=>meals[slot.id]=[]);
             const totals={cal:0,p:0,c:0,f:0}, usage={};
-            let exchangeCalories=0, usedGroups=0;
+            let exchangeCalories=0, usedGroups=0, rangesUsed=false;
             for (const [groupId,portions] of Object.entries(exchangePlan)) {
                 const counts=activeSlots.map(slot=>({slot,count:Number(portions?.[slot.id])||0})).filter(x=>x.count>0);
                 if (!counts.length) continue;
                 const group=groupData?.[groupId];
                 if (!group) return fail('توجد مجموعة بدائل غير معروفة في الخطة: '+groupId);
                 const n=group.nutrients;
-                if (!n || !['cal','p','c','f'].every(k=>Number.isFinite(Number(n[k])) && Number(n[k])>=0) || Number(n.cal)<=0) return fail('بيانات مجموعة '+group.name+' غير مكتملة؛ لم يتم إنشاء خطة.');
+                if (!n || (Array.isArray(n.missing)&&n.missing.length) || !['cal','p','c','f'].every(k=>Number.isFinite(Number(n[k])) && Number(n[k])>=0) || Number(n.cal)<=0) return fail('بيانات مجموعة '+group.name+' غير مكتملة؛ لم يتم إنشاء خطة.');
+                rangesUsed=rangesUsed||!!n.ranges;
                 const categories=Array.isArray(group.categories)?group.categories:[group.categories];
                 const pool=foods.filter(food=>{
                     if(!food || !food.title || ![food.cal,food.p,food.c,food.f].every(v=>Number.isFinite(Number(v))) || Number(food.cal)<=0 || [food.p,food.c,food.f].some(v=>Number(v)<0)) return false;
@@ -5949,7 +5950,7 @@ function getFoodPatientPortion(food) {
             if(energyGap>.15) return fail('مجموع طاقة حصص البدائل يبتعد عن هدف السعرات بأكثر من 15%. عدّل الحصص قبل إنشاء الوجبات.');
             const deviations={p:Math.abs(totals.p-Number(targets.p))/Number(targets.p),c:Math.abs(totals.c-Number(targets.c))/Number(targets.c),f:Math.abs(totals.f-Number(targets.f))/Number(targets.f)};
             if(Object.values(deviations).some(v=>v>.25)) return fail('الأغذية المتاحة لا تحقق أهداف المغذيات ضمن هامش 25%. لم يتم إنشاء خطة؛ راجع البدائل أو قاعدة الأغذية.');
-            return {ok:true,meals,totals,deviations,energyGap,usedGroups};
+            return {ok:true,meals,totals,deviations,energyGap,usedGroups,rangesUsed};
         }
 
         function applySmartMealPreset() {
@@ -5974,7 +5975,7 @@ function getFoodPatientPortion(food) {
             if(!draft.ok){showToast(draft.reason,'warning');return;}
             openConfirmDialog(
                 'إنشاء مسودة الوجبات تلقائياً',
-                'سيتم استبدال الوجبات الحالية بمسودة مبنية على حصص البدائل والأغذية المتاحة. هذه نسخة تجريبية للبالغين الأصحاء فقط؛ لا تفحص الحساسية أو التداخلات الدوائية ولا تعتمد سريرياً. راجع كل صنف وكمية قبل الحفظ.',
+                'سيتم استبدال الوجبات الحالية بمسودة مبنية على حصص البدائل والأغذية المتاحة. هذه نسخة تجريبية للبالغين الأصحاء فقط؛ لا تفحص الحساسية أو التداخلات الدوائية ولا تعتمد سريرياً. '+(draft.rangesUsed?'تتضمن متوسطات لبعض نطاقات قيم البدائل. ':'')+'راجع كل صنف وكمية قبل الحفظ.',
                 ()=>{
                     consult.meals=draft.meals;
                     renderMealsList();
