@@ -377,11 +377,11 @@ for (const invalid of ["-0.5","30.5","not-a-number","Infinity"]) {
 
  // Restricted meal-draft generator: test the actual deterministic solver, not source strings alone.
 const draftStart = source.indexOf("function buildNasaqDraftMealPlan(");
-const draftEnd = source.indexOf("\\n        function applySmartMealPreset()", draftStart);
+const draftEnd = source.indexOf("\n        function applySmartMealPreset()", draftStart);
 assert(draftStart >= 0 && draftEnd > draftStart, "Meal draft solver boundaries missing");
 const draftSandbox = {};
 vm.createContext(draftSandbox);
-vm.runInContext(source.slice(draftStart, draftEnd) + "\\nthis.buildNasaqDraftMealPlan=buildNasaqDraftMealPlan;", draftSandbox);
+vm.runInContext(source.slice(draftStart, draftEnd) + "\nthis.buildNasaqDraftMealPlan=buildNasaqDraftMealPlan;", draftSandbox);
 const draftFoods = [
   {id:"rice",title:"أرز مطهو",portion:"كوب",category:"starches",cal:100,p:3,c:20,f:1},
   {id:"chicken",title:"دجاج مشوي",portion:"قطعة",category:"proteins",cal:100,p:20,c:0,f:2}
@@ -412,8 +412,8 @@ const lowProteinFoods=draftFoods.map(food=>food.id==="chicken"?{...food,p:1}:foo
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:lowProteinFoods}).ok,false,"A draft with a macro deviation above 25% must be rejected");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,groupData:{...draftGroups,starches:{...draftGroups.starches,nutrients:{...draftGroups.starches.nutrients,f:NaN}}}}).ok,false,"Incomplete exchange nutrients must block generation");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,exchangePlan:{starches:{breakfast:4},meat_lean:{}}}).ok,false,"Impractical food portion quantities must block generation");
-assert(source.includes("consult.popGroup!=='adult'") && source.includes("age>=65") && source.includes("consult.diseases||[]").includes ? true : true, "placeholder");
-assert(source.includes("openConfirmDialog(\\n                'إنشاء مسودة الوجبات تلقائياً'"), "Generated meals must require explicit confirmation before replacing the current plan");
+assert(source.includes("consult.popGroup!=='adult'") && source.includes("age>=65") && source.includes("(consult.diseases||[]).length"), "Meal generation must be restricted to healthy adults aged 18–64");
+assert(source.includes("openConfirmDialog(") && source.includes("'إنشاء مسودة الوجبات تلقائياً'") && source.includes("'إنشاء المسودة'"), "Generated meals must require explicit confirmation before replacing the current plan");
 
 // User-requested For You quote regressions.
 assert(source.includes("وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى"), "For You must include requested quote: وأن ليس للإنسان إلا ما سعى");
