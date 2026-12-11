@@ -6041,6 +6041,7 @@ function getFoodPatientPortion(food) {
             report.dataset.reportTemplate=template;
             report.insertBefore(header,report.firstChild);
             if(retained.length){const details=document.createElement('section');details.className='na-report-patient-details';retained.forEach(el=>details.appendChild(el));header.insertAdjacentElement('afterend',details);}
+            report.querySelectorAll('.na-report-modern-header,.na-report-sign').forEach(el=>el.remove());
             report.querySelectorAll('.na-report-provider,.na-report-footer,.na-report-sources').forEach(el=>el.remove());
             report.querySelectorAll('h2').forEach(h=>{if(/^المصادر|^المراجع|^references/i.test(h.textContent.trim())){let node=h.nextElementSibling;h.remove();while(node&&!/^H[1-3]$/.test(node.tagName)){const next=node.nextElementSibling;node.remove();node=next;}}});
             const sign=document.createElement('div');sign.className='na-report-sign';
