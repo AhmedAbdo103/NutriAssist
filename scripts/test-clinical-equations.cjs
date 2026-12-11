@@ -477,3 +477,42 @@ const successfulFollowUp=runPatientSave({initialDB:{patients:[existingPatient]},
 assert.equal(successfulFollowUp.db.patients.length,1,"Follow-up must not duplicate an existing patient");
 assert.equal(successfulFollowUp.db.patients[0].visits.length,2,"Follow-up must append one visit");
 assert.equal(existingPatient.visits.length,1,"Follow-up must not mutate the previous in-memory database object");
+
+
+// Backup restore must validate the complete payload before mutation and roll back storage failures.
+const backupFnStart=source.indexOf("function validateNutriAssistBackup(backup)");
+const backupFnEnd=source.indexOf("\\n        async function saveAutomaticBackup()",backupFnStart);
+assert(backupFnStart>=0&&backupFnEnd>backupFnStart,"Backup validation/apply function boundaries missing");
+const backupFn=source.slice(backupFnStart,backupFnEnd);
+function runBackupApply({backup,failAt=0,initial={}}) {
+  let writes=0,failed=false;
+  const storage={...initial};
+  storage.getItem=function(key){return Object.prototype.hasOwnProperty.call(this,key)?this[key]:null;};
+  storage.setItem=function(key,value){writes++;if(failAt&&writes===failAt&&!failed){failed=true;throw new Error("quota exceeded");}this[key]=String(value);};
+  storage.removeItem=function(key){delete this[key];};
+  const sandbox={localStorage:storage,DB_KEY:"patients",FOODS_KEY:"foods",HIJRI_DAY_OFFSET_KEY:"hijri",clinicDB:{patients:[{id:"old",name:"قديم"}]},foodsDB:[{id:"old-food",title:"قديم"}],console:{error:()=>{}}};
+  vm.createContext(sandbox);
+  vm.runInContext(backupFn+"\\nthis.validateNutriAssistBackup=validateNutriAssistBackup;this.applyNutriAssistBackup=applyNutriAssistBackup;",sandbox);
+  let error=null;
+  try{sandbox.applyNutriAssistBackup(backup);}catch(e){error=e;}
+  return {sandbox,storage,error};
+}
+const validBackup={app:"NutriAssist",format:"nutriassist-backup",version:2,patients:{patients:[{id:"p1",name:"مريض",visits:[]}]},foods:[{id:"f1",title:"تفاح",cal:52}],adime:{"nutriassist_adime_p1":"{}"},intake:{"nutriassist_intake_p1":"{}"},hijriDayOffset:0};
+const appliedBackup=runBackupApply({backup:validBackup,initial:{patients:"old-db",foods:"old-foods",hijri:"1",nutriassist_adime_old:"old-note"}});
+assert.equal(appliedBackup.error,null,"Valid backup must apply");
+assert.equal(JSON.parse(appliedBackup.storage.patients).patients[0].id,"p1","Patient database must be replaced by the backup");
+assert.equal(appliedBackup.storage.nutriassist_adime_p1,"{}","ADIME notes must restore");
+assert.equal(appliedBackup.storage.nutriassist_adime_old,undefined,"Old patient notes must be removed after a successful restore");
+assert.equal(appliedBackup.sandbox.clinicDB.patients[0].id,"p1","Live patient database must update only after storage succeeds");
+const invalidBackup=runBackupApply({backup:{...validBackup,patients:{patients:[{id:"p1",name:"مريض"},{id:"p1",name:"مكرر"}]}},initial:{patients:"old-db",foods:"old-foods",hijri:"1"}});
+assert.ok(invalidBackup.error,"Duplicate patient IDs must invalidate a backup");
+assert.equal(invalidBackup.storage.patients,"old-db","Invalid backup must not mutate stored patient data");
+assert.equal(invalidBackup.sandbox.clinicDB.patients[0].id,"old","Invalid backup must not mutate live patient data");
+const rollbackBackup=runBackupApply({backup:validBackup,failAt:2,initial:{patients:"old-db",foods:"old-foods",hijri:"1",nutriassist_adime_old:"old-note"}});
+assert.ok(rollbackBackup.error,"Storage failure must abort backup restore");
+assert.equal(rollbackBackup.storage.patients,"old-db","Rollback must restore the prior patient database");
+assert.equal(rollbackBackup.storage.foods,"old-foods","Rollback must restore the prior food database");
+assert.equal(rollbackBackup.storage.hijri,"1","Rollback must restore the prior Hijri setting");
+assert.equal(rollbackBackup.storage.nutriassist_adime_old,"old-note","Rollback must restore prior patient notes");
+assert.equal(rollbackBackup.storage.nutriassist_adime_p1,undefined,"Rollback must remove partially imported notes");
+assert.equal(rollbackBackup.sandbox.clinicDB.patients[0].id,"old","Failed restore must not mutate live patient database");
