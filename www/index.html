@@ -5138,7 +5138,7 @@
         function renderADIMERecords() {
             const host = document.getElementById('adime-records-list');
             if (!host) return;
-            const records = readADIMERecords().slice().sort((a,b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')));
+            const records = readADIMERecords().slice().sort((a,b) => String(b.visitDate || b.createdAt || b.updatedAt || '').localeCompare(String(a.visitDate || a.createdAt || a.updatedAt || '')));
             const count = document.getElementById('adime-record-count');
             if (count) count.textContent = records.length + ' توثيق';
             if (!records.length) {
@@ -5154,7 +5154,7 @@
                 const previous = records[index + 1]?.linkedData?.latestVisit || null;
                 const weight = Number(currentVitals.weight);
                 const previousWeight = Number(previous?.weight);
-                const weightDelta = Number.isFinite(weight) && Number.isFinite(previousWeight) ? ' • تغير الوزن عن الزيارة السابقة: ' + (weight - previousWeight > 0 ? '+' : '') + (weight - previousWeight).toFixed(1) + ' كجم' : '';
+                const weightDelta = currentVitals.weight != null && previous?.weight != null && Number.isFinite(weight) && Number.isFinite(previousWeight) ? ' • تغير الوزن عن الزيارة السابقة: ' + (weight - previousWeight > 0 ? '+' : '') + (weight - previousWeight).toFixed(1) + ' كجم' : '';
                 const metrics = (currentVitals.weight != null ? 'الوزن: ' + currentVitals.weight + ' كجم' : 'الوزن غير مسجل') + (currentVitals.bmi != null ? ' • BMI: ' + currentVitals.bmi : '') + (note.linkedData?.plan?.calories ? ' • ' + note.linkedData.plan.calories + ' kcal' : '') + weightDelta;
                 return '<div class="rounded-xl border ' + (active ? 'border-brand-500 bg-brand-500/5' : 'border-slate-200 dark:border-slate-700') + ' p-3 flex flex-col sm:flex-row sm:items-center gap-2">' +
                     '<div class="flex-1 min-w-0"><div class="text-xs font-black">' + (index + 1) + '. ' + date + (note.migrated ? ' • سجل سابق' : '') + '</div><p class="text-[11px] text-slate-500 mt-1 break-words">' + escapePatientText(summary) + '</p><p class="text-[10px] text-brand-600 mt-1">' + escapePatientText(metrics) + '</p></div>' +
@@ -5244,7 +5244,7 @@
             if (currentADIMEEditingId && records.some(item => item.id === currentADIMEEditingId)) {
                 selectADIMENote(currentADIMEEditingId);
             } else if (records.length) {
-                const latest = records.slice().sort((a,b) => String(b.updatedAt || b.createdAt || '').localeCompare(String(a.updatedAt || a.createdAt || '')))[0];
+                const latest = records.slice().sort((a,b) => String(b.visitDate || b.createdAt || b.updatedAt || '').localeCompare(String(a.visitDate || a.createdAt || a.updatedAt || '')))[0];
                 selectADIMENote(latest.id);
             } else {
                 startNewADIMENote();
