@@ -152,6 +152,9 @@ assert.equal(portionSandbox.getFoodPatientPortion({title:"أرز مطهو",porti
 assert.equal(portionSandbox.getFoodPatientPortion({title:"زيت زيتون",portion:"14 جم",category:"fats"}),"ملعقة كبيرة تقريباً");
 assert.equal(portionSandbox.getFoodPatientPortion({title:"بيض مسلوق",portion:"100 جم (حبتان)",category:"proteins"}),"حبتان");
 assert.equal(portionSandbox.getFoodPatientPortion({title:"ملفوف أبيض",portion:"100 جم",category:"vegetables"}),"كوب خضروات أو طبق صغير");
+assert.equal(portionSandbox.getFoodPatientPortion({title:"سردين معلب بالزيت مصفى",portion:"100 جم",category:"proteins"}),"قطعة بحجم راحة اليد تقريباً","Fish packed in oil must keep a protein household portion");
+assert.equal(portionSandbox.getFoodPatientPortion({title:"عدس مطبوخ",portion:"100 جم",category:"legumes"}),"نصف كوب مطبوخ تقريباً","Legume portions must use a household measure");
+assert.equal(portionSandbox.getFoodPatientPortion({title:"حنطة سوداء مطبوخة",portion:"100 جم",category:"starches"}),"نصف كوب مطبوخ أو شريحة حسب الصنف","Cooked starch portions must not fall back to an undefined generic measure");
 const categoryStart = source.indexOf("const FOOD_CATEGORIES = [");
 const categoryEnd = source.indexOf("];", categoryStart) + 2;
 const categoryFnStart = source.indexOf("function getFoodCategory(food)");
