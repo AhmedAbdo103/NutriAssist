@@ -5929,16 +5929,17 @@ function getFoodPatientPortion(food) {
                     }
                     if(!best) return fail('تعذر إيجاد حصة منزلية عملية لمجموعة '+group.name+' في '+slot.label+'. لم يتم تغيير الوجبات الحالية.');
                     const qty=Math.round(best.qty*100)/100, key=best.food.id||best.food.title;
+                    const actual={p:Number(best.food.p)*qty,c:Number(best.food.c)*qty,f:Number(best.food.f)*qty};
                     usage[key]=(usage[key]||0)+1;
                     const portion=String(getPortion(best.food)||best.food.portion||'الحصة المسجلة');
                     const qtyText=qty.toFixed(2).replace(/\.0+$|(?<=\.[0-9])0$/,'');
                     meals[slot.id].push({
                         title:String(best.food.title)+' — '+qtyText+' × ('+portion+')',
                         cal:Math.round(Number(best.food.cal)*qty*10)/10,
-                        p:Math.round(best.actual.p*10)/10,c:Math.round(best.actual.c*10)/10,f:Math.round(best.actual.f*10)/10,
+                        p:Math.round(actual.p*10)/10,c:Math.round(actual.c*10)/10,f:Math.round(actual.f*10)/10,
                         sourceFoodId:best.food.id||null,quantity:qty,portion
                     });
-                    totals.cal+=Number(best.food.cal)*qty; totals.p+=best.actual.p; totals.c+=best.actual.c; totals.f+=best.actual.f;
+                    totals.cal+=Number(best.food.cal)*qty; totals.p+=actual.p; totals.c+=actual.c; totals.f+=actual.f;
                     exchangeCalories+=exchangeKcal; usedGroups++;
                 }
             }
