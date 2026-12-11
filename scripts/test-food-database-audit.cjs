@@ -11,7 +11,7 @@ const statusStart = source.indexOf("DEFAULT_FOODS.forEach(food => {", end + 2);
 const statusEnd = source.indexOf("const MEAL_SLOTS", statusStart);
 assert(statusStart >= 0 && statusEnd > statusStart, "Food provenance classification block missing");
 vm.runInNewContext(source.slice(statusStart, statusEnd), { DEFAULT_FOODS: foods });
-assert.equal(foods.length, 270, "Unexpected default food record count");
+assert.equal(foods.length, 271, "Unexpected default food record count");
 assert(foods.every(food => food && food.id && food.title && food.category), "Every default food must have an explicit category and identity");
 assert.equal(new Set(foods.map(food => food.id)).size, foods.length, "Food IDs must be unique");
 for (const food of foods) {
@@ -20,7 +20,7 @@ for (const food of foods) {
 }
 const counts = {};
 for (const food of foods) counts[food.sourceStatus] = (counts[food.sourceStatus] || 0) + 1;
-assert.equal(counts["reference-listed"], 111, "USDA source labels must remain separately counted");
+assert.equal(counts["reference-listed"], 112, "USDA source labels must remain separately counted");
 assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
 assert.equal(counts["claimed-lab-analysis"], 5, "Local lab-analysis claims must remain separately counted");
 assert.equal(counts.estimated, 54, "Estimated foods must remain explicitly identified");
@@ -35,6 +35,6 @@ assert(source.includes("isSourceVerified:food=>/USDA FoodData Central/i.test(Str
 
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
 assert.equal(manifest.recordCount, foods.length, "Review queue must cover every food");
-assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 18, "Review queue must count explicit FDC identifiers");
-assert.equal(manifest.statusCounts["usda-source-label-no-fdc-id"], 93, "Review queue must distinguish USDA labels without FDC identifiers");
+assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 20, "Review queue must count explicit FDC identifiers");
+assert.equal(manifest.statusCounts["usda-source-label-no-fdc-id"], 92, "Review queue must distinguish USDA labels without FDC identifiers");
 console.log("Food database integrity and provenance gates passed; scientific item-by-item verification remains open.");
