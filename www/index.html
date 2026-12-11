@@ -4872,7 +4872,11 @@
             }).join('');
         }
 
+        function isStudentWorkspace() {
+            return document.body.classList.contains('na-workspace-student') || localStorage.getItem(WORKSPACE_MODE_KEY)==='student';
+        }
         function openFinancialDocument(type, patientId) {
+            if (isStudentWorkspace()) { showToast('السندات والتسعيرات المالية مخصصة لمساحة الأخصائي.','warning'); return; }
             const patient=clinicDB.patients.find(p=>p.id===patientId);
             if(!patient){showToast('ملف المريض غير موجود.','warning');return;}
             document.getElementById('na-financial-document-overlay')?.remove();
@@ -4893,6 +4897,7 @@
 
         async function saveFinancialDocument(event,type,patientId) {
             event.preventDefault();
+            if (isStudentWorkspace()) { showToast('لا تتوفر السندات والتسعيرات في مساحة الطالب.','warning'); return; }
             const patient=clinicDB.patients.find(p=>p.id===patientId);
             if(!patient)return;
             const amount=Number(document.getElementById('na-fin-amount')?.value);
@@ -4927,6 +4932,7 @@
         }
 
         function printFinancialDocument(documentId) {
+            if (isStudentWorkspace()) { showToast('طباعة السندات والتسعيرات مخصصة لمساحة الأخصائي.','warning'); return; }
             const doc=(Array.isArray(clinicDB.financialDocuments)?clinicDB.financialDocuments:[]).find(d=>d.id===documentId);
             if(!doc){showToast('المستند غير موجود.','error');return;}
             const isReceipt=doc.type==='receipt';
