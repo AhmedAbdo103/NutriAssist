@@ -27,6 +27,7 @@
 <div class="field"><label for="duration">مدة الاشتراك</label><select id="duration"><option value="30">شهر واحد — 30 يوماً</option><option value="90">3 أشهر — 90 يوماً</option><option value="180" selected>6 أشهر — 180 يوماً</option><option value="365">سنة — 365 يوماً</option><option value="0">مدى الحياة</option><option value="custom">مدة مخصصة</option></select></div>
 <div class="field hidden" id="customField"><label for="customDays">المدة بالأيام</label><input id="customDays" type="number" min="1" max="36500" value="45"></div>
 </div>
+<div class="field"><label for="licenseNote">ملاحظة للمستخدم (اختيارية)</label><textarea id="licenseNote" maxlength="1000" dir="rtl" style="direction:rtl;text-align:right;font-family:Tahoma,Arial,sans-serif" placeholder="اكتب الملاحظة التي ستظهر لصاحب هذا الكود..."></textarea><div style="font-size:11px;color:#81969d;margin-top:5px">ستظهر للمستخدم بالنص نفسه، دون إضافة عنوان قبلها.</div></div>
 <div id="promoFields" class="hidden">
 <div class="field"><label for="campaign">اسم العرض (اختياري)</label><input id="campaign" maxlength="80" placeholder="اسم العرض أو الحملة"></div>
 <div class="field"><label for="promoType">صلاحية الكود</label><select id="promoType" onchange="changePromoType()"><option value="dates">تاريخ بداية ونهاية ثابت</option><option value="duration">مدة من أول تفعيل لكل جهاز</option></select></div>
@@ -61,7 +62,7 @@ async function generateLicense(){
  try{
   const pk=cleanKey($('privateKey').value);if(!pk)throw Error('أدخل المفتاح الخاص أولاً.');
   const imported=await crypto.subtle.importKey('pkcs8',b64bytes(pk),{name:'ECDSA',namedCurve:'P-256'},false,['sign']);
-  const now=new Date(),accountType=$('accountType').value,accountName=$('accountName').value.trim();if(!accountName)throw Error('اكتب اسم صاحب الحساب.');
+  const now=new Date(),accountType=$('accountType').value,accountName=$('accountName').value.trim(),note=$('licenseNote').value.trim();if(!accountName)throw Error('اكتب اسم صاحب الحساب.');
   let payload;
   if(!$('promoFields').classList.contains('hidden')){
    const promoType=$('promoType').value,campaign=$('campaign').value.trim()||'عرض جماعي';
@@ -69,10 +70,10 @@ async function generateLicense(){
     const from=$('validFrom').value,until=$('validUntil').value;if(!from||!until)throw Error('حدد تاريخ بداية ونهاية العرض.');
     const validFrom=new Date(from+'T00:00:00.000Z').toISOString(),validUntil=new Date(until+'T23:59:59.999Z').toISOString();
     if(new Date(validUntil)<=new Date(validFrom))throw Error('تاريخ نهاية العرض يجب أن يكون بعد تاريخ البداية.');
-    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'campaign',campaign,accountType,accountName,validFrom,validUntil,maxDevices:0,issuedAt:now.toISOString()};
+    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'campaign',campaign,accountType,accountName,note,validFrom,validUntil,maxDevices:0,issuedAt:now.toISOString()};
    }else{
     const days=Number($('promoDays').value);if(!Number.isInteger(days)||days<1||days>36500)throw Error('أدخل مدة صحيحة من يوم إلى 36500 يوم.');
-    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'subscription',durationDays:days,durationLabel:days+' يوم',campaign,accountType,accountName,maxDevices:0,issuedAt:now.toISOString()};
+    payload={product:'NutriAssist',version:1,licenseId:'NA-PROMO-'+crypto.randomUUID(),activationMode:'multi-device',licenseType:'subscription',durationDays:days,durationLabel:days+' يوم',campaign,accountType,accountName,note,maxDevices:0,issuedAt:now.toISOString()};
    }
   }else{
    const deviceId=$('deviceId').value.trim().toUpperCase(),devicePublicKey=cleanKey($('deviceKey').value);
@@ -80,7 +81,7 @@ async function generateLicense(){
    if(!devicePublicKey)throw Error('أدخل المفتاح العام للجهاز.');
    const selected=$('duration').value,durationDays=selected==='custom'?Number($('customDays').value):Number(selected);
    if(selected==='custom'&&(!Number.isInteger(durationDays)||durationDays<1||durationDays>36500))throw Error('أدخل مدة مخصصة بين يوم و36500 يوم.');
-   payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',accountType,accountName,maxDevices:1,customer:accountName,issuedAt:now.toISOString()};
+   payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',accountType,accountName,note,maxDevices:1,customer:accountName,issuedAt:now.toISOString()};
   }
   const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText)));
   $('licenseCode').value='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);$('result').style.display='block';status.textContent='تم إصدار الكود بنجاح.';
