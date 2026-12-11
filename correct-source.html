@@ -3265,6 +3265,20 @@ body{letter-spacing:0!important}
                 /تقدير|تقريب|يتغير|تختلف|يعتمد/i.test(note)?'estimated':'unverified';
         });
 
+        // Refresh built-in reference foods on upgrade while preserving user-added foods and household display overrides.
+        function mergeDefaultFoodsWithSavedFoods(savedFoods, defaultFoods=DEFAULT_FOODS) {
+            const defaults=new Map(defaultFoods.map(food=>[String(food.id),food]));
+            const seen=new Set();
+            const merged=(Array.isArray(savedFoods)?savedFoods:[]).filter(food=>food&&typeof food==='object'&&food.id).map(food=>{
+                const id=String(food.id),reference=defaults.get(id);
+                if(!reference){seen.add(id);return food;}
+                seen.add(id);
+                return {...reference,...(food.patientPortion?{patientPortion:food.patientPortion}:{})};
+            });
+            defaultFoods.forEach(food=>{if(!seen.has(String(food.id)))merged.push(food);});
+            return merged;
+        }
+
         const MEAL_SLOTS = [
             { id: 'breakfast', label: 'وجبة الإفطار', icon: 'sunrise' },
             { id: 'snack1', label: 'وجبة خفيفة صباحية', icon: 'apple' },
@@ -3670,9 +3684,7 @@ body{letter-spacing:0!important}
                     notes: String(food.notes || ''),
                     ...(food.category ? {category:String(food.category)} : {})
                 }));
-                const knownFoodIds = new Set(foodsDB.map(food => food.id));
-                const newDefaultFoods = DEFAULT_FOODS.filter(food => !knownFoodIds.has(food.id));
-                if (newDefaultFoods.length) foodsDB.push(...newDefaultFoods);
+                foodsDB = mergeDefaultFoodsWithSavedFoods(foodsDB, DEFAULT_FOODS);
                 localStorage.setItem(FOODS_KEY, JSON.stringify(foodsDB));
             } catch (_) { foodsDB = [...DEFAULT_FOODS]; }
 
