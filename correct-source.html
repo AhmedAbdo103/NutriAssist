@@ -5892,12 +5892,95 @@ function getFoodPatientPortion(food) {
             renderMealsList();
         }
 
+        function buildNasaqDraftMealPlan({targets,exchangePlan,foods,activeSlots,groupData,classifyFood,getPortion}) {
+            const fail = reason => ({ok:false,reason});
+            if (!targets || !['cal','p','c','f'].every(k=>Number.isFinite(Number(targets[k])) && Number(targets[k])>0)) return fail('أهداف الطاقة والبروتين والكربوهيدرات والدهون غير مكتملة.');
+            const macroEnergy=4*Number(targets.p)+4*Number(targets.c)+9*Number(targets.f);
+            if (Math.abs(macroEnergy-Number(targets.cal))/Number(targets.cal)>.10) return fail('مجموع طاقة المغذيات يختلف عن هدف السعرات بأكثر من 10%. راجع توزيع المغذيات أولاً.');
+            if (!Array.isArray(activeSlots) || !activeSlots.length) return fail('فعّل وجبة واحدة على الأقل قبل إنشاء المسودة.');
+            if (!exchangePlan || typeof exchangePlan!=='object' || !Array.isArray(foods) || !foods.length) return fail('لا توجد خطة بدائل أو قاعدة أغذية متاحة.');
+            const meals={}; activeSlots.forEach(slot=>meals[slot.id]=[]);
+            const totals={cal:0,p:0,c:0,f:0}, usage={};
+            let exchangeCalories=0, usedGroups=0;
+            for (const [groupId,portions] of Object.entries(exchangePlan)) {
+                const counts=activeSlots.map(slot=>({slot,count:Number(portions?.[slot.id])||0})).filter(x=>x.count>0);
+                if (!counts.length) continue;
+                const group=groupData?.[groupId];
+                if (!group) return fail('توجد مجموعة بدائل غير معروفة في الخطة: '+groupId);
+                const n=group.nutrients;
+                if (!n || !['cal','p','c','f'].every(k=>Number.isFinite(Number(n[k])) && Number(n[k])>=0) || Number(n.cal)<=0) return fail('بيانات مجموعة '+group.name+' غير مكتملة؛ لم يتم إنشاء خطة.');
+                const categories=Array.isArray(group.categories)?group.categories:[group.categories];
+                const pool=foods.filter(food=>{
+                    if(!food || !food.title || ![food.cal,food.p,food.c,food.f].every(v=>Number.isFinite(Number(v))) || Number(food.cal)<=0 || [food.p,food.c,food.f].some(v=>Number(v)<0)) return false;
+                    return categories.includes(classifyFood(food)) && String(getPortion(food)||'').trim().length>0;
+                });
+                if(!pool.length) return fail('لا توجد أغذية مكتملة البيانات ضمن مجموعة '+group.name+'.');
+                for (const {slot,count} of counts) {
+                    const exchangeKcal=Number(n.cal)*count;
+                    const expected={p:Number(n.p)*count,c:Number(n.c)*count,f:Number(n.f)*count};
+                    let best=null;
+                    for(const food of pool) {
+                        const qty=exchangeKcal/Number(food.cal);
+                        if(qty<.15 || qty>3.5) continue;
+                        const actual={p:Number(food.p)*qty,c:Number(food.c)*qty,f:Number(food.f)*qty};
+                        const score=['p','c','f'].reduce((sum,k)=>sum+Math.pow((actual[k]-expected[k])/Math.max(1,expected[k]),2),0)
+                            +(usage[food.id||food.title]||0)*.08;
+                        if(!best || score<best.score) best={food,qty,actual,score};
+                    }
+                    if(!best) return fail('تعذر إيجاد حصة منزلية عملية لمجموعة '+group.name+' في '+slot.label+'. لم يتم تغيير الوجبات الحالية.');
+                    const qty=Math.round(best.qty*100)/100, key=best.food.id||best.food.title;
+                    usage[key]=(usage[key]||0)+1;
+                    const portion=String(getPortion(best.food)||best.food.portion||'الحصة المسجلة');
+                    const qtyText=qty.toFixed(2).replace(/\.0+$|(?<=\.[0-9])0$/,'');
+                    meals[slot.id].push({
+                        title:String(best.food.title)+' — '+qtyText+' × ('+portion+')',
+                        cal:Math.round(Number(best.food.cal)*qty*10)/10,
+                        p:Math.round(best.actual.p*10)/10,c:Math.round(best.actual.c*10)/10,f:Math.round(best.actual.f*10)/10,
+                        sourceFoodId:best.food.id||null,quantity:qty,portion
+                    });
+                    totals.cal+=Number(best.food.cal)*qty; totals.p+=best.actual.p; totals.c+=best.actual.c; totals.f+=best.actual.f;
+                    exchangeCalories+=exchangeKcal; usedGroups++;
+                }
+            }
+            if(!usedGroups) return fail('لا توجد حصص بدائل موجبة لتوزيعها. اقترح حصص البدائل أولاً.');
+            const energyGap=Math.abs(exchangeCalories-Number(targets.cal))/Number(targets.cal);
+            if(energyGap>.15) return fail('مجموع طاقة حصص البدائل يبتعد عن هدف السعرات بأكثر من 15%. عدّل الحصص قبل إنشاء الوجبات.');
+            const deviations={p:Math.abs(totals.p-Number(targets.p))/Number(targets.p),c:Math.abs(totals.c-Number(targets.c))/Number(targets.c),f:Math.abs(totals.f-Number(targets.f))/Number(targets.f)};
+            if(Object.values(deviations).some(v=>v>.25)) return fail('الأغذية المتاحة لا تحقق أهداف المغذيات ضمن هامش 25%. لم يتم إنشاء خطة؛ راجع البدائل أو قاعدة الأغذية.');
+            return {ok:true,meals,totals,deviations,energyGap,usedGroups};
+        }
+
         function applySmartMealPreset() {
-            // Safety hold: the former random calorie-scaling routine did not solve
-            // exchange-unit or macronutrient constraints and could create impractical portions.
-            // Keep manual meal construction available until a validated exchange solver is implemented.
-            showToast('الإنشاء التلقائي قيد المراجعة العلمية؛ لأن توزيع السعرات وحده لا يكفي لبناء نظام غذائي متوازن. أضف الحصص يدويًا مؤقتًا.', 'warning');
-            return;
+            const age=Number(consult.age);
+            if(consult.popGroup!=='adult' || consult.ageUnit!=='years' || !Number.isFinite(age) || age<18 || age>=65 ||
+                (consult.diseases||[]).length || (consult.customDiseases||[]).length) {
+                showToast('التوليد التجريبي متاح حالياً للبالغين الأصحاء بعمر 18–64 سنة فقط. الحالات المرضية والحمل والأطفال وكبار السن تحتاج قواعد سريرية منفصلة.', 'warning');
+                return;
+            }
+            const targets=getNasaqExchangeTargets();
+            const active=MEAL_SLOTS.filter(slot=>consult.mealSlotEnabled?.[slot.id]!==false);
+            const categoryMap={starches:['starches'],fruits:['fruits'],vegetables:['vegetables'],milk_lowfat:['dairy'],meat_lean:['proteins','legumes'],fats:['fats','nuts']};
+            const groupData={};
+            NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{
+                const group=getNasaqExchangeGroup(id), nutrients=group?getNasaqExchangeNutrients(group):null;
+                if(group)groupData[id]={name:group.name,categories:categoryMap[id]||[],nutrients};
+            });
+            const draft=buildNasaqDraftMealPlan({
+                targets,exchangePlan:nasaqExchangePlan,foods:foodsDB,activeSlots:active,groupData,
+                classifyFood:getFoodCategory,getPortion:getFoodPatientPortion
+            });
+            if(!draft.ok){showToast(draft.reason,'warning');return;}
+            openConfirmDialog(
+                'إنشاء مسودة الوجبات تلقائياً',
+                'سيتم استبدال الوجبات الحالية بمسودة مبنية على حصص البدائل والأغذية المتاحة. هذه نسخة تجريبية للبالغين الأصحاء فقط؛ لا تفحص الحساسية أو التداخلات الدوائية ولا تعتمد سريرياً. راجع كل صنف وكمية قبل الحفظ.',
+                ()=>{
+                    consult.meals=draft.meals;
+                    renderMealsList();
+                    reviewNasaqCurrentPlan();
+                    showToast('أُنشئت مسودة أولية. راجع الكميات والمغذيات والحساسية والقيود قبل اعتمادها.','warning');
+                },
+                'إنشاء المسودة'
+            );
         }
         function getNasaqLocalDateISO(date = new Date()) {
             const year = date.getFullYear();
