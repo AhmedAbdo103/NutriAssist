@@ -283,7 +283,7 @@ assert(source.includes("استُخدم متوسط النطاقات لبعض ال
 const exchangeBlockStart = source.indexOf("const NASAQ_EXCHANGE_PLAN_GROUPS=");
 const exchangeBlockEnd = source.indexOf("function updateNasaqExchangeSummary()", exchangeBlockStart);
 assert(exchangeBlockStart >= 0 && exchangeBlockEnd > exchangeBlockStart, "Exchange calculation block boundaries missing");
-const exchangeSandbox = { consult: { calories: 2000, macros: { cG: 250, pG: 100, fG: 67 }, mealSlotEnabled: {} }, FOOD_EXCHANGE_DB: [
+const exchangeSandbox = { consult: { calories: 2000, macros: { cG: 250, pG: 100, fG: 67 }, mealSlotEnabled: {} }, document: { getElementById: () => null }, showToast: () => {}, FOOD_EXCHANGE_DB: [
   {id:"starches",name:"نشويات",carbs:"15",protein:"2",fat:"0",cal:"68"},
   {id:"fruits",name:"فواكه",carbs:"15",protein:"0",fat:"0",cal:"60"},
   {id:"vegetables",name:"خضروات",carbs:"5",protein:"2",fat:"0",cal:"25"},
@@ -292,7 +292,7 @@ const exchangeSandbox = { consult: { calories: 2000, macros: { cG: 250, pG: 100,
   {id:"fats",name:"دهون",carbs:"0",protein:"0",fat:"5",cal:"45"}
 ] };
 vm.createContext(exchangeSandbox);
-vm.runInContext(source.slice(exchangeBlockStart, exchangeBlockEnd) + "\nthis.exchangeNumericValue=exchangeNumericValue;this.getNasaqExchangeNutrients=getNasaqExchangeNutrients;this.initializeNasaqExchangePlan=initializeNasaqExchangePlan;this.calculateNasaqExchangeTotals=calculateNasaqExchangeTotals;this.setNasaqExchangePlan=value=>{nasaqExchangePlan=value;};this.getNasaqExchangePlan=()=>nasaqExchangePlan;", exchangeSandbox);
+vm.runInContext(source.slice(exchangeBlockStart, exchangeBlockEnd) + "\nthis.exchangeNumericValue=exchangeNumericValue;this.getNasaqExchangeNutrients=getNasaqExchangeNutrients;this.initializeNasaqExchangePlan=initializeNasaqExchangePlan;this.calculateNasaqExchangeTotals=calculateNasaqExchangeTotals;this.updateNasaqExchangePortion=updateNasaqExchangePortion;this.setNasaqExchangePlan=value=>{nasaqExchangePlan=value;};this.getNasaqExchangePlan=()=>nasaqExchangePlan;", exchangeSandbox);
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("1,5"))), {value:1.5,reported:true,range:false}, "Decimal comma must be parsed as a decimal, not two values");
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("١٥٫٥"))), {value:15.5,reported:true,range:false}, "Arabic-Indic digits and decimal separator must parse");
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("1,5–2,5"))), {value:2,reported:true,range:true}, "Decimal-comma ranges must average correctly");
@@ -321,6 +321,20 @@ assert.equal(incompleteTotals.p,0,"Missing protein must not be silently added as
 assert.equal(incompleteTotals.c,15,"Known carbohydrate values must still be calculated");
 exchangeSandbox.consult.mealSlotEnabled.breakfast=false;
 assert.equal(exchangeSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
+assert.equal(exchangeSandbox.updateNasaqExchangePortion("starches","breakfast","1.25"),undefined,"Valid portion update should complete");
+assert.equal(exchangeSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"User-entered portions must snap to half-exchanges");
+exchangeSandbox.updateNasaqExchangePortion("not-a-group","breakfast",1);
+assert.equal(exchangeSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Unknown groups must not mutate the exchange plan");
+exchangeSandbox.updateNasaqExchangePortion("starches","not-a-meal",1);
+assert.equal(exchangeSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Unknown meal slots must not mutate the exchange plan");
+exchangeSandbox.consult.mealSlotEnabled.breakfast=false;
+exchangeSandbox.updateNasaqExchangePortion("starches","breakfast",2);
+assert.equal(exchangeSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Disabled meal slots must reject manual edits");
+exchangeSandbox.consult.mealSlotEnabled.breakfast=true;
+for (const invalid of ["-0.5","30.5","not-a-number","Infinity"]) {
+  exchangeSandbox.updateNasaqExchangePortion("starches","breakfast",invalid);
+  assert.equal(exchangeSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Invalid portion input must not mutate the plan: "+invalid);
+}
 
 
 // User-requested For You quote regressions.
