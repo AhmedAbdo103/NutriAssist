@@ -9,6 +9,8 @@ for (const [index, match] of inlineScripts.entries()) {
   new vm.Script(match[2], { filename: "correct-source.html:inline-script-" + (index + 1) });
 }
 assert(source.includes("function showStartupError(error)"), "Startup failures must show a visible diagnostic instead of a blank screen");
+assert(source.includes("consult.phone = phone ? countryCode + phoneDigits.replace(/^0+/, '') : '';"), "Patient phone must retain the selected country code and normalized digits");
+assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw phone input must not overwrite the normalized international phone number");
 assert(source.includes("initApp().catch(showStartupError)"), "Async application initialization failures must be caught");
 assert(source.includes("addEventListener('unhandledrejection'"), "Unhandled startup promise failures must be reported");
 assert(source.includes(".hidden{display:none!important}"), "Initial hidden screens must not depend solely on generated CSS");
