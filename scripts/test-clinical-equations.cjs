@@ -27,6 +27,13 @@ function near(actual, expected, label, tolerance = 0.02) {
   assert.ok(Math.abs(actual - expected) <= tolerance, label + ": expected " + expected + ", got " + actual);
 }
 
+// Input validation must reject invalid units, missing sex, and unknown equation keys.
+assert.throws(() => calc("mifflin", "", 70, 175, 30), /تحديد الجنس/);
+assert.throws(() => calc("mifflin", "male", 70, 0, 30), /الطول/);
+assert.throws(() => calc("mifflin", "male", 70, 175, 121), /العمر/);
+assert.throws(() => calc("not-a-formula", "male", 70, 175, 30), /غير معروفة/);
+assert.throws(() => calc("mifflin", "male", "abc", 175, 30), /أرقام صحيحة/);
+
 // Published-formula spot checks using fixed reference inputs.
 near(calc("mifflin", "male", 70, 175, 30), 1648.75, "Mifflin male");
 near(calc("mifflin", "female", 60, 165, 30), 1320.25, "Mifflin female");
@@ -321,3 +328,5 @@ assert(source.includes("foodsDB") && source.includes("nasaq-local-food-results")
 assert(source.includes("nasaq_instructor_assessments_v1") && source.includes("max:8"), "Instructor rubric must persist a transparent local score");
 assert(source.includes("لا يراجع تشخيص المرض") && source.includes("لا تُعد تشخيصاً أو اعتماداً سريرياً"), "Learning suite must clearly distinguish arithmetic checks from clinical approval");
 assert(source.includes("renderNasaqPatientContinuity(p)") && source.includes("nasaq-patient-trend"), "Patient progress tracking must remain wired to patient records");
+
+assert(source.includes("function getNasaqLocalDateISO(date = new Date())") && source.includes("const today=getNasaqLocalDateISO();"), "Appointment and visit dates must use the device local date rather than UTC date");
