@@ -14,6 +14,22 @@ assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw pho
 assert(source.includes("initApp().catch(showStartupError)"), "Async application initialization failures must be caught");
 assert(source.includes("addEventListener('unhandledrejection'"), "Unhandled startup promise failures must be reported");
 assert(source.includes(".hidden{display:none!important}"), "Initial hidden screens must not depend solely on generated CSS");
+assert(source.includes("foodsDB = mergeDefaultFoodsWithSavedFoods(foodsDB, DEFAULT_FOODS)"), "App upgrades must refresh built-in food reference records");
+const foodMergeStart=source.indexOf("function mergeDefaultFoodsWithSavedFoods(");
+const foodMergeEnd=source.indexOf("\n        const MEAL_SLOTS",foodMergeStart);
+assert(foodMergeStart>=0&&foodMergeEnd>foodMergeStart,"Built-in food migration helper boundaries missing");
+const foodMergeSandbox={};
+vm.createContext(foodMergeSandbox);
+vm.runInContext(source.slice(foodMergeStart,foodMergeEnd)+"\nthis.mergeDefaultFoodsWithSavedFoods=mergeDefaultFoodsWithSavedFoods;",foodMergeSandbox);
+const mergedFoods=foodMergeSandbox.mergeDefaultFoodsWithSavedFoods(
+  [{id:"f1",title:"قديم",cal:999,patientPortion:"كوب خاص"},{id:"custom-1",title:"غذاء أضافه المستخدم",cal:50}],
+  [{id:"f1",title:"مرجع محدث",cal:155,notes:"USDA FoodData Central; FDC 173424"},{id:"f2",title:"غذاء مرجعي جديد",cal:100}]
+);
+assert.equal(mergedFoods.find(food=>food.id==="f1").cal,155,"Upgrade must refresh stale built-in nutrient values");
+assert.equal(mergedFoods.find(food=>food.id==="f1").patientPortion,"كوب خاص","Upgrade must preserve user household display overrides");
+assert.equal(mergedFoods.find(food=>food.id==="custom-1").title,"غذاء أضافه المستخدم","Upgrade must preserve user-added foods");
+assert.ok(mergedFoods.some(food=>food.id==="f2"),"Upgrade must append newly added built-in reference foods");
+
 
 const start = source.indexOf("function computeBMRByEquation(");
 const end = source.indexOf("\n        function toggleEquationInputs()", start);
