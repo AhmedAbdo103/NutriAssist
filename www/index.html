@@ -805,6 +805,10 @@ main{width:100%;max-width:1480px;margin:0 auto;padding:18px clamp(12px,3vw,28px)
                     <i data-lucide="clipboard-check" class="w-4 h-4"></i>
                     <span>التوثيق والتدريب</span>
                 </button>
+                <button type="button" onclick="switchScreen('documents')" data-nav="documents" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                    <i data-lucide="files" class="w-4 h-4"></i>
+                    <span>التقارير والسندات</span>
+                </button>
                 <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="book-marked" class="w-4 h-4"></i>
                     <span>عن التطبيق</span>
@@ -1748,6 +1752,30 @@ main{width:100%;max-width:1480px;margin:0 auto;padding:18px clamp(12px,3vw,28px)
             </section>
 
             <!-- الشاشة 7: عن التطبيق -->
+            <section id="screen-documents" class="app-screen hidden screen-enter space-y-4">
+                <div class="flex flex-wrap items-end justify-between gap-3">
+                    <div><p class="text-xs font-bold text-brand-600 mb-1">مركز المستندات</p><h2 class="text-xl font-black text-slate-900 dark:text-white">التقارير والسندات</h2><p class="text-xs text-slate-500 mt-1">أنشئ تقارير المريض واطبع سندات القبض وعروض الأسعار من مكان واحد.</p></div>
+                </div>
+                <section class="bg-white dark:bg-darkbg-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <div><h3 class="text-sm font-black">اختيار المريض</h3><p class="text-[11px] text-slate-500 mt-1">اختر ملف الحالة الذي تريد إصدار مستنداته.</p></div>
+                    <select id="documents-patient-select" onchange="renderDocumentsCenter()" class="w-full p-3 text-sm font-bold rounded-xl">
+                        <option value="">اختر المريض</option>
+                    </select>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="exportSelectedPatientReport()" class="rounded-xl bg-brand-600 text-white px-4 py-3 text-sm font-extrabold flex items-center justify-center gap-2"><i data-lucide="file-text" class="w-4 h-4"></i> طباعة تقرير المريض</button>
+                        <button type="button" onclick="openSelectedPatientProfile()" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 text-slate-700 dark:text-slate-200 px-4 py-3 text-sm font-extrabold flex items-center justify-center gap-2"><i data-lucide="folder-open" class="w-4 h-4"></i> فتح الملف السريري</button>
+                    </div>
+                </section>
+                <section class="na-financial-only bg-white dark:bg-darkbg-900 rounded-3xl p-4 sm:p-5 border border-slate-200 dark:border-slate-800 space-y-4">
+                    <div><h3 class="text-sm font-black">السندات والتسعيرات</h3><p class="text-[11px] text-slate-500 mt-1">إصدار سند قبض أو عرض سعر، وحفظه ثم إعادة طباعته في أي وقت.</p></div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                        <button type="button" onclick="openSelectedPatientFinancialDocument('receipt')" class="rounded-xl bg-brand-600 text-white px-4 py-3 text-sm font-extrabold flex items-center justify-center gap-2"><i data-lucide="receipt" class="w-4 h-4"></i> إصدار سند قبض</button>
+                        <button type="button" onclick="openSelectedPatientFinancialDocument('quote')" class="rounded-xl bg-amber-500 text-white px-4 py-3 text-sm font-extrabold flex items-center justify-center gap-2"><i data-lucide="file-spreadsheet" class="w-4 h-4"></i> إصدار عرض سعر</button>
+                    </div>
+                    <div id="documents-financial-list" class="space-y-2"><p class="text-xs text-slate-400">اختر مريضاً لعرض المستندات المحفوظة.</p></div>
+                </section>
+            </section>
+
             <section id="screen-about" class="app-screen hidden screen-enter space-y-4">
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
                     <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">NutriAssist</h2><p class="text-xs text-slate-300">منصة التغذية العلاجية والسريرية</p></div></div>
@@ -1788,6 +1816,9 @@ main{width:100%;max-width:1480px;margin:0 auto;padding:18px clamp(12px,3vw,28px)
             </button>
             <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>التوثيق</span>
+            </button>
+            <button type="button" onclick="switchScreen('documents')" data-nav="documents" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
+                <i data-lucide="files" class="w-4 h-4"></i><span>التقارير</span>
             </button>
             <button type="button" onclick="switchScreen('about')" data-nav="about" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="book-marked" class="w-4 h-4"></i><span>عن نسق</span>
@@ -3486,6 +3517,49 @@ main{width:100%;max-width:1480px;margin:0 auto;padding:18px clamp(12px,3vw,28px)
             }
         }
 
+        function selectedDocumentsPatientId() {
+            return String(document.getElementById('documents-patient-select')?.value || '');
+        }
+        function renderDocumentsCenter() {
+            const select = document.getElementById('documents-patient-select');
+            const list = document.getElementById('documents-financial-list');
+            if (!select) return;
+            const current = select.value;
+            const patients = Array.isArray(clinicDB.patients) ? clinicDB.patients : [];
+            select.innerHTML = '<option value="">اختر المريض</option>' + patients.map(p => '<option value="' + escapePatientText(p.id) + '">' + escapePatientText(p.name) + '</option>').join('');
+            if (patients.some(p => String(p.id) === current)) select.value = current;
+            if (!list) return;
+            if (isStudentWorkspace()) { list.innerHTML = ''; return; }
+            const patientId = selectedDocumentsPatientId();
+            if (!patientId) { list.innerHTML = '<p class="text-xs text-slate-400">اختر مريضاً لعرض المستندات المحفوظة.</p>'; return; }
+            const docs = (Array.isArray(clinicDB.financialDocuments) ? clinicDB.financialDocuments : []).filter(d => String(d.patientId) === patientId).slice().reverse();
+            if (!docs.length) { list.innerHTML = '<p class="text-xs text-slate-400">لا توجد سندات أو عروض أسعار محفوظة لهذا المريض.</p>'; return; }
+            list.innerHTML = docs.map(doc => {
+                const receipt = doc.type === 'receipt';
+                return '<article class="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 dark:border-slate-700 p-3"><div class="min-w-0"><strong class="block text-xs">' + (receipt ? 'سند قبض' : 'عرض سعر') + ' — ' + escapePatientText(doc.number) + '</strong><span class="block text-[10px] text-slate-500 mt-1">' + escapePatientText(doc.date) + ' • ' + escapePatientText(doc.description) + '</span><b class="block text-xs text-brand-700 dark:text-brand-300 mt-1">' + escapePatientText(doc.amount) + ' ' + escapePatientText(doc.currency) + '</b></div><button type="button" onclick="printFinancialDocument(\'' + escapePatientText(doc.id) + '\')" class="rounded-xl bg-brand-600 text-white px-3 py-2 text-xs font-extrabold">طباعة / PDF</button></article>';
+            }).join('');
+            if (window.lucide) lucide.createIcons();
+        }
+        function exportSelectedPatientReport() {
+            const id = selectedDocumentsPatientId();
+            if (!id) { showToast('اختر المريض أولاً.', 'warning'); return; }
+            exportPatientRecordsToPDF(id);
+        }
+        function openSelectedPatientProfile() {
+            const id = selectedDocumentsPatientId();
+            if (!id) { showToast('اختر المريض أولاً.', 'warning'); return; }
+            const patient = clinicDB.patients.find(p => String(p.id) === id);
+            if (!patient) { showToast('ملف المريض غير موجود.', 'error'); return; }
+            consult.patientId = patient.id;
+            renderProfileView();
+            switchScreen('profile');
+        }
+        function openSelectedPatientFinancialDocument(type) {
+            const id = selectedDocumentsPatientId();
+            if (!id) { showToast('اختر المريض أولاً.', 'warning'); return; }
+            openFinancialDocument(type, id);
+        }
+
         function switchScreen(screenId) {
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
@@ -3506,6 +3580,7 @@ main{width:100%;max-width:1480px;margin:0 auto;padding:18px clamp(12px,3vw,28px)
             if (screenId === 'home') { renderPatients(); updateKPIs(); }
             if (screenId === 'profile') renderProfileView();
             if (screenId === 'adime') loadADIMENote();
+            if (screenId === 'documents') renderDocumentsCenter();
             if (screenId === 'foods') {
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
