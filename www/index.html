@@ -4623,13 +4623,15 @@
             const doctorLogo = userProfile?.doctorLogo ? '<img class="na-report-doctor-logo" src="' + escapeReportHtml(userProfile.doctorLogo) + '" alt="شعار الأخصائي">' : '';
             const clinicName = String(userProfile?.clinicName || 'عيادة التغذية العلاجية').trim();
             const clinicianName = getUserDisplayTitle(userProfile) || 'أخصائي التغذية';
-            const coverText = oldCover?.textContent || '';
-            const coverPatientMatch = coverText.match(/اسم المريض\s*[:：]\s*([^|\n]+)/);
-            const coverNumberMatch = coverText.match(/رقم المستند\s*[:：]\s*([^\s]+)/);
-            const reportPatient = String(coverPatientMatch?.[1]?.trim() || consult?.name || clinicDB?.patients?.find(p => p.id === consult?.patientId)?.name || '').trim();
+            const coverParagraphs = Array.from(oldCover?.querySelectorAll('p') || []);
+            const coverPatientParagraph = coverParagraphs.find(p => /اسم المريض/.test(p.textContent));
+            const coverNumberParagraph = coverParagraphs.find(p => /رقم المستند/.test(p.textContent));
+            const coverPatientValue = coverPatientParagraph?.querySelector('strong')?.textContent || '';
+            const coverNumberValue = coverNumberParagraph?.querySelector('strong')?.textContent || '';
+            const reportPatient = String(coverPatientValue.trim() || consult?.name || clinicDB?.patients?.find(p => p.id === consult?.patientId)?.name || '').trim();
             const reportStamp = new Date();
             const generatedReportNumber = 'NSQ-' + reportStamp.getFullYear() + String(reportStamp.getMonth()+1).padStart(2,'0') + String(reportStamp.getDate()).padStart(2,'0') + '-' + String(reportStamp.getHours()).padStart(2,'0') + String(reportStamp.getMinutes()).padStart(2,'0');
-            const reportNumber = String(coverNumberMatch?.[1] || generatedReportNumber);
+            const reportNumber = String(coverNumberValue.trim() || generatedReportNumber);
             header.innerHTML =
                 '<div class="na-report-brandline">' +
                     doctorLogo +
