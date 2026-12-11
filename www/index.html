@@ -592,7 +592,6 @@
         #na-workspace-status-banner{display:none}
         body.na-workspace-student #na-workspace-status-banner{display:flex}
         body.na-workspace-student .na-financial-only{display:none!important}
-        body.na-workspace-student #print-area{display:none!important}
         @media print{
           .na-print-report,.na-print-report *{text-align:center!important}
           .na-print-report th,.na-print-report td{vertical-align:middle!important}
@@ -2527,6 +2526,7 @@
         let activeMealSlot = 'breakfast';
         let currentSimIdx = 0;
         let adimePatientId = null;
+        let adimePatientSelectionInitialized = false;
         let currentADIMEEditingId = null;
 
         let consult = {
@@ -5075,8 +5075,10 @@
         function renderADIMEPatientSelector() {
             const select = document.getElementById('adime-patient-select');
             if (!select) return;
-            const preferred = adimePatientId || (clinicDB.patients.some(p => p.id === consult.patientId) ? consult.patientId : '');
-            adimePatientId = preferred || null;
+            if (!adimePatientSelectionInitialized) {
+                adimePatientId = clinicDB.patients.some(p => p.id === consult.patientId) ? consult.patientId : null;
+                adimePatientSelectionInitialized = true;
+            }
             select.innerHTML = '<option value="">توثيق عام غير مرتبط بمريض</option>' + clinicDB.patients.map(p => '<option value="' + escapePatientText(p.id) + '">' + escapePatientText(p.name) + '</option>').join('');
             select.value = adimePatientId || '';
             const context = document.getElementById('adime-linked-context');
@@ -5096,6 +5098,7 @@
         }
         function setADIMEPatient(patientId) {
             adimePatientId = patientId || null;
+            adimePatientSelectionInitialized = true;
             currentADIMEEditingId = null;
             Object.values(getADIMEFields()).forEach(el => { if (el) el.value = ''; });
             loadADIMENote();
@@ -5206,9 +5209,9 @@
         }
         function loadADIMENote() {
             const select = document.getElementById('adime-patient-select');
-            if (select) {
-                const preferred = adimePatientId || (clinicDB.patients.some(p => p.id === consult.patientId) ? consult.patientId : '');
-                adimePatientId = preferred || null;
+            if (select && !adimePatientSelectionInitialized) {
+                adimePatientId = clinicDB.patients.some(p => p.id === consult.patientId) ? consult.patientId : null;
+                adimePatientSelectionInitialized = true;
             }
             renderADIMEPatientSelector();
             const records = readADIMERecords();
@@ -5309,6 +5312,7 @@
         function viewPatientProfile(id) {
             consult.patientId = id;
             adimePatientId = id;
+            adimePatientSelectionInitialized = true;
             currentADIMEEditingId = null;
             loadADIMENote();
             switchScreen('profile');
@@ -5345,6 +5349,7 @@
             if (!p) return;
             consult.patientId = p.id;
             adimePatientId = p.id;
+            adimePatientSelectionInitialized = true;
             currentADIMEEditingId = null;
             loadADIMENote();
             document.getElementById('f-name').value = p.name;
