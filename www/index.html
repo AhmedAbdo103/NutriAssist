@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>NutriAssist | منصة التغذية العلاجية والسريرية</title>
+    <title>نسق | مساعدك الطبي التغذوي</title>
 
     <!-- الخطوط العربية والإنجليزية الطبية -->
     <style>
@@ -451,6 +451,74 @@
         @media(prefers-reduced-motion:reduce){.na-toast,.na-celebration-card,.na-celebration-art,.na-celebration-card:before,.na-celebration-particle{animation:none!important;transition:none!important}}
         @media(max-width:420px){.na-celebration{padding:15px}.na-celebration-card{padding:30px 19px 21px;border-radius:25px}.na-toast-panel{min-height:60px;padding:10px 13px;font-size:12px}}
 </style>
+
+<style id="nasaq-modern-ui">
+:root{--nasaq-surface:#ffffff;--nasaq-canvas:#f4f7f6;--nasaq-ink:#172b2a;--nasaq-muted:#647572;--nasaq-line:#e0e9e6}
+.dark{--nasaq-surface:#172321;--nasaq-canvas:#101a19;--nasaq-ink:#edf5f2;--nasaq-muted:#a3b4af;--nasaq-line:#2b403b}
+html,body{background:var(--nasaq-canvas)}
+body{color:var(--nasaq-ink)}
+header.sticky.z-30{padding:0!important;box-shadow:0 5px 22px rgba(18,48,40,.045)}
+.nasaq-header-inner{max-width:1440px;margin:auto;padding:10px clamp(12px,3vw,28px);display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 14px}
+.nasaq-brand{display:flex;align-items:center;gap:10px;min-width:0}
+.nasaq-brand-logo{width:42px;height:42px;object-fit:contain;border-radius:13px;flex:none}
+.nasaq-brand strong{display:block;font-size:19px;line-height:1.25;font-weight:900;letter-spacing:-.4px;color:var(--nasaq-ink)}
+.nasaq-brand small{display:block;font-size:10px;color:var(--nasaq-muted);font-weight:700;margin-top:2px}
+.nasaq-header-actions{display:flex;align-items:center;gap:7px;min-width:0}
+.nasaq-icon-action,.nasaq-account-action,.nasaq-primary-action,.nasaq-logout-action{min-height:38px;border-radius:13px;display:inline-flex;align-items:center;justify-content:center;gap:7px;font-size:11px;font-weight:800;transition:background .18s,border-color .18s,transform .18s}
+.nasaq-icon-action{width:38px;background:var(--nasaq-canvas);border:1px solid var(--nasaq-line);color:var(--nasaq-muted)}
+.nasaq-account-action{padding:0 11px;background:var(--nasaq-canvas);border:1px solid var(--nasaq-line);color:var(--nasaq-ink)}
+.nasaq-primary-action{padding:0 13px;background:rgb(var(--brand-600));color:#fff;box-shadow:0 4px 12px rgb(var(--brand-600)/.16)}
+.nasaq-logout-action{padding:0 10px;background:#fff1f2;color:#be123c;border:1px solid #ffe0e5}
+.dark .nasaq-logout-action{background:#3a2028;border-color:#60303d;color:#fda4af}
+.nasaq-license-status{grid-column:1/-1;width:max-content;max-width:100%;padding:4px 10px;border-radius:999px;background:rgb(var(--brand-500)/.08);color:rgb(var(--brand-700));font-size:10px;font-weight:800;line-height:1.5}
+.dark .nasaq-license-status{color:rgb(var(--brand-300))}
+header.sticky button[title="معاينة واجهة الطالب والأخصائي"]{display:none!important}
+header.sticky button[onclick="toggleTheme()"]{display:none!important}
+nav.hidden.md\:flex{padding:12px clamp(12px,3vw,28px) 0!important;justify-content:flex-start!important}
+nav.hidden.md\:flex>div{width:100%;max-width:1440px;margin:auto;display:flex;gap:4px;padding:5px!important;border-radius:17px!important;overflow-x:auto;scrollbar-width:none}
+nav.hidden.md\:flex>div::-webkit-scrollbar,.nasaq-mobile-nav::-webkit-scrollbar{display:none}
+nav.hidden.md\:flex .nav-pill{min-height:42px;padding:0 13px!important;border-radius:12px!important;white-space:nowrap}
+main{width:100%;max-width:1480px;margin:0 auto;padding:18px clamp(12px,3vw,28px) 112px!important;gap:18px!important}
+.app-screen{max-width:100%;min-width:0}
+.app-screen .rounded-3xl{border-radius:21px!important}
+.app-screen .rounded-2xl{border-radius:17px!important}
+.app-screen .card-3d{box-shadow:0 4px 16px rgba(19,48,40,.045)!important;transform:none!important}
+.app-screen input:not([type=checkbox]):not([type=radio]),.app-screen select,.app-screen textarea{border-radius:13px!important}
+.app-screen button{transition:background-color .18s,border-color .18s,box-shadow .18s,transform .18s}
+.app-screen button:active{transform:scale(.985)}
+.nasaq-mobile-nav{display:flex!important;align-items:stretch;gap:5px;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding:7px max(8px,env(safe-area-inset-right)) calc(7px + env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))!important;background:rgba(255,255,255,.96)!important;box-shadow:0 -8px 26px rgba(20,45,40,.08);backdrop-filter:blur(18px)}
+.dark .nasaq-mobile-nav{background:rgba(19,32,30,.97)!important}
+.nasaq-mobile-nav .mobile-nav-btn{flex:1 0 62px;min-width:62px;max-width:100px;min-height:54px;padding:6px 4px!important;border-radius:13px!important;scroll-snap-align:center;font-size:10px!important;color:var(--nasaq-muted)}
+.nasaq-mobile-nav .mobile-nav-btn svg{width:19px!important;height:19px!important}
+.nasaq-mobile-nav .mobile-nav-btn.text-brand-600{background:rgb(var(--brand-500)/.12)!important;color:rgb(var(--brand-600))!important}
+.dark .nasaq-mobile-nav .mobile-nav-btn.text-brand-400{background:rgb(var(--brand-500)/.16)!important;color:rgb(var(--brand-300))!important}
+#toast{z-index:200!important}
+.na-toast-panel{border-radius:15px!important;box-shadow:0 12px 32px rgba(0,0,0,.16)!important;backdrop-filter:blur(16px)!important}
+#profile-settings-modal>div{border-radius:23px!important}
+.nasaq-theme-setting{background:var(--nasaq-canvas);color:var(--nasaq-ink)}
+#hero-greeting-card{box-shadow:0 8px 25px rgba(15,45,38,.12)!important;border-radius:23px!important}
+@media(max-width:767px){
+ .nasaq-header-inner{padding:9px 12px;gap:7px}
+ .nasaq-brand-logo{width:38px;height:38px}
+ .nasaq-brand strong{font-size:17px}
+ .nasaq-brand small{font-size:9px}
+ .nasaq-header-actions{gap:5px}
+ .nasaq-icon-action{width:35px;min-height:35px}
+ .nasaq-account-action{padding:0 8px;max-width:105px;min-height:35px}
+ .nasaq-primary-action{width:36px;min-width:36px;height:35px;padding:0}
+ .nasaq-primary-action span{display:none}
+ .nasaq-logout-action{width:35px;min-width:35px;height:35px;padding:0}
+ .nasaq-logout-action span{display:none}
+ .nasaq-license-status{font-size:9px;margin-inline-start:1px}
+ main{padding-top:13px!important;padding-bottom:112px!important}
+ .app-screen{gap:13px!important}
+}
+@media(max-width:380px){
+ .nasaq-brand small{display:none}
+ .nasaq-account-action{max-width:82px}
+ .nasaq-mobile-nav .mobile-nav-btn{flex-basis:58px;min-width:58px}
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
@@ -460,7 +528,7 @@
         <div class="w-full max-w-md bg-white/95 dark:bg-darkbg-900/95 backdrop-blur-2xl rounded-3xl p-6 sm:p-7 border border-slate-200/80 dark:border-slate-800 shadow-2xl space-y-5 relative z-10">
             <div class="flex items-center gap-3">
                 <div class="w-12 h-12 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg"><i data-lucide="shield-check" class="w-6 h-6"></i></div>
-                <div><h1 class="text-xl font-black font-en text-slate-900 dark:text-white">NutriAssist</h1><p class="text-xs font-bold text-slate-500 dark:text-slate-400">تفعيل النسخة الأصلية</p></div>
+                <div><h1 class="text-xl font-black text-slate-900 dark:text-white">نسق</h1><p class="text-xs font-bold text-slate-500 dark:text-slate-400">تفعيل النسخة الأصلية</p></div>
             </div>
             <div class="rounded-2xl bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900 p-4 text-sm leading-7 text-slate-700 dark:text-slate-200">
                 هذا الجهاز يحتاج إلى تفعيل مرة واحدة. أرسل معرّف جهازك ومفتاحه العام إلى م/ أحمد عبده لاستلام كود التفعيل الخاص بجهازك.
@@ -681,63 +749,36 @@
             <button type="button" onclick="openProfileSettingsModal()" class="px-3 py-1 rounded-lg bg-brand-200/70 dark:bg-brand-900/60">تغيير المساحة</button>
         </div>
 
-        <!-- الشريط العلوي -->
-        <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkbg-900/95 glass-header border-b border-slate-200/80 dark:border-slate-800 px-3 sm:px-6 py-2.5 transition-colors">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <button type="button" onclick="switchScreen('home')" class="flex items-center gap-2.5 text-right group focus:outline-none">
-                    <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-brand-500 to-brand-700 flex items-center justify-center text-white shadow-lg shadow-brand-500/25 group-hover:scale-105 transition-transform shrink-0">
-                        <i data-lucide="activity" class="w-5 h-5 stroke-[2.4]"></i>
-                    </div>
-                    <div>
-                        <span class="text-base sm:text-lg font-black font-en tracking-tight text-slate-900 dark:text-white block leading-tight">NutriAssist</span>
-                        <span class="text-[10px] sm:text-[11px] text-slate-500 dark:text-slate-400 font-semibold">منصة التغذية العلاجية والسريرية</span>
-                    </div>
+        <!-- شريط علوي مبسط لنسق -->
+        <header class="sticky top-0 z-30 bg-white/95 dark:bg-darkbg-900/95 glass-header border-b border-slate-200/80 dark:border-slate-800 transition-colors">
+            <div class="nasaq-header-inner">
+                <button type="button" onclick="switchScreen('home')" class="nasaq-brand text-right group focus:outline-none">
+                    <img src="assets/nutriassist-logo.svg" alt="شعار نسق" class="nasaq-brand-logo">
+                    <span class="min-w-0">
+                        <strong>نسق</strong>
+                        <small>مساعدك الطبي التغذوي</small>
+                    </span>
                 </button>
-
-                <div id="license-status" class="w-full text-[10px] font-bold text-brand-700 dark:text-brand-300 px-2 pt-1" aria-live="polite">حالة الترخيص</div>
-                <!-- أدوات الشريط العلوي -->
-                <button type="button" onclick="startNasaqTour(true)" title="شرح استخدام نسق" aria-label="شرح استخدام نسق" class="w-9 h-9 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-950/40 text-brand-700 dark:text-brand-300 font-black text-lg flex items-center justify-center hover:scale-105 transition">؟</button>
-                <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
-                    <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
-                        <button type="button" onclick="selectAccentColor('emerald')" title="الزمردي" class="w-4 h-4 rounded-full bg-[#10b981] hover:scale-125 transition"></button>
-                        <button type="button" onclick="selectAccentColor('blue')" title="الأزرق" class="w-4 h-4 rounded-full bg-[#3b82f6] hover:scale-125 transition"></button>
-                        <button type="button" onclick="selectAccentColor('teal')" title="التركوازي" class="w-4 h-4 rounded-full bg-[#14b8a6] hover:scale-125 transition"></button>
-                        <button type="button" onclick="selectAccentColor('indigo')" title="البنفسجي" class="w-4 h-4 rounded-full bg-[#6366f1] hover:scale-125 transition"></button>
-                    </div>
-
-                    <!-- معاينة واجهات الاشتراك -->
-                    <button type="button" onclick="openProfileSettingsModal()" title="معاينة واجهة الطالب والأخصائي" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-brand-50 hover:bg-brand-100 dark:bg-brand-500/10 dark:hover:bg-brand-500/20 text-brand-700 dark:text-brand-300 text-xs font-bold transition border border-brand-200/70 dark:border-brand-500/30">
-                        <i data-lucide="panels-top-left" class="w-4 h-4 shrink-0"></i>
-                        <span>تبديل مساحة المطور</span>
+                <div class="nasaq-header-actions">
+                    <button type="button" onclick="startNasaqTour(true)" title="شرح استخدام نسق" aria-label="شرح استخدام نسق" class="nasaq-icon-action">
+                        <i data-lucide="circle-help" class="w-5 h-5"></i>
                     </button>
-
-                    <!-- الملف الشخصي -->
-                    <button type="button" onclick="openProfileSettingsModal()" title="تعديل الملف الشخصي" class="flex items-center gap-1.5 px-2.5 py-2 rounded-xl bg-slate-100 hover:bg-brand-50 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition border border-slate-200/70 dark:border-slate-700">
-                        <i data-lucide="user-cog" class="w-4 h-4 text-brand-600 dark:text-brand-400 shrink-0"></i>
-                        <span id="header-user-badge" class="max-w-[110px] sm:max-w-[140px] truncate">-</span>
+                    <button type="button" onclick="openProfileSettingsModal()" title="الإعدادات والملف الشخصي" class="nasaq-account-action">
+                        <i data-lucide="user-round" class="w-4 h-4"></i>
+                        <span id="header-user-badge" class="max-w-[100px] truncate">حسابي</span>
                     </button>
-
-                    <!-- تبديل الثيم -->
-                    <button type="button" onclick="toggleTheme()" title="الوضع الليلي/النهاري" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition border border-slate-200/70 dark:border-slate-700 shrink-0">
-                        <i data-lucide="moon" class="theme-icon-el w-4 h-4"></i>
+                    <button type="button" id="btn-new-consultation" onclick="startNewConsultation()" class="nasaq-primary-action">
+                        <i data-lucide="plus" class="w-4 h-4"></i><span>حالة جديدة</span>
                     </button>
-
-                    <!-- حالة جديدة -->
-                    <button type="button" id="btn-new-consultation" onclick="startNewConsultation()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-bold text-xs px-3 py-2 rounded-xl shadow-md shadow-brand-600/20 transition active:scale-95 flex items-center gap-1.5 shrink-0">
-                        <i data-lucide="plus" class="w-4 h-4 stroke-[2.5]"></i>
-                        <span>حالة جديدة</span>
-                    </button>
-
-                    <!-- تسجيل خروج -->
-                    <button type="button" id="header-logout-btn" onclick="logoutUser()" aria-label="تسجيل خروج" class="bg-rose-600 hover:bg-rose-500 active:scale-95 text-white font-extrabold text-xs px-3 py-2 rounded-xl shadow-md shadow-rose-600/25 transition flex items-center gap-1.5 border border-rose-700 dark:border-rose-500 shrink-0">
-                        <i data-lucide="log-out" class="w-4 h-4 stroke-[2.4]"></i>
-                        <span>تسجيل خروج</span>
+                    <button type="button" id="header-logout-btn" onclick="logoutUser()" aria-label="تسجيل خروج" title="تسجيل خروج" class="nasaq-logout-action">
+                        <i data-lucide="log-out" class="w-4 h-4"></i><span>خروج</span>
                     </button>
                 </div>
+                <div id="license-status" class="nasaq-license-status" aria-live="polite">حالة الترخيص</div>
             </div>
         </header>
 
-        <!-- شريط التنقل لسطح المكتب -->
+                <!-- شريط التنقل لسطح المكتب -->
         <nav class="hidden md:flex items-center justify-between px-6 pt-4">
             <div class="inline-flex bg-white dark:bg-darkbg-900 p-1.5 rounded-2xl border border-slate-200/80 dark:border-slate-800 shadow-xs gap-1 overflow-x-auto">
                 <button type="button" onclick="switchScreen('home')" data-nav="home" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
@@ -1729,7 +1770,7 @@
         </main>
 
         <!-- شريط التنقل السفلي للجوال -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-7 py-1.5 px-1">
+        <nav class="nasaq-mobile-nav md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 py-1.5 px-2">
             <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span>
             </button>
@@ -1772,6 +1813,10 @@
                     <button type="button" onclick="closeProfileSettingsModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-darkbg-800 flex items-center justify-center hover:bg-rose-500 hover:text-white transition"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
 
+                <button type="button" onclick="toggleTheme()" class="nasaq-theme-setting w-full flex items-center justify-between rounded-2xl border border-slate-200 dark:border-slate-700 px-4 py-3 text-sm font-bold">
+                    <span class="flex items-center gap-2"><i data-lucide="sun-moon" class="w-4 h-4 text-brand-600"></i> مظهر التطبيق</span>
+                    <span class="text-xs text-slate-500 dark:text-slate-400">تبديل ليلي / نهاري</span>
+                </button>
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">الجنس</label>
                     <div class="grid grid-cols-2 gap-2">
