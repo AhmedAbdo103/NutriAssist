@@ -5716,12 +5716,13 @@ function getFoodPatientPortion(food) {
                 const complete=Number.isFinite(item.cal)&&[item.p,item.c,item.f].every(Number.isFinite);
                 const shown=value=>Number.isFinite(value)?value:'غير متوفر';
                 const safeId=escapeReportHtml(item.id);
+                const foodSource=String(item.source|| (item.id.startsWith('usda_')?'USDA FoodData Central':'غير موثق داخل قاعدة البيانات'));
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="inline-flex items-center gap-1.5 text-[10px] text-brand-600 font-bold"><i data-lucide="${category?.icon||'utensils'}" class="w-3.5 h-3.5"></i>${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
                         <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
                         <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(item.notes||'')}</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(item.notes||'')}</p><p class="text-[9px] text-slate-400">المصدر: ${escapeReportHtml(foodSource)}</p>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
