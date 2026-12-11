@@ -4615,13 +4615,22 @@
             const header = document.createElement('div');
             header.className = 'na-report-modern-header';
             const doctorLogo = userProfile?.doctorLogo ? '<img class="na-report-doctor-logo" src="' + escapeReportHtml(userProfile.doctorLogo) + '" alt="شعار الأخصائي">' : '';
+            const clinicName = String(userProfile?.clinicName || 'عيادة التغذية العلاجية').trim();
+            const clinicianName = getUserDisplayTitle(userProfile) || 'أخصائي التغذية';
+            const reportPatient = String(consult?.name || clinicDB?.patients?.find(p => p.id === consult?.patientId)?.name || '').trim();
+            const reportStamp = new Date();
+            const reportNumber = 'NSQ-' + reportStamp.getFullYear() + String(reportStamp.getMonth()+1).padStart(2,'0') + String(reportStamp.getDate()).padStart(2,'0') + '-' + String(reportStamp.getHours()).padStart(2,'0') + String(reportStamp.getMinutes()).padStart(2,'0');
             header.innerHTML =
-                '<div class="na-report-date">تاريخ الإصدار<br><strong>' + escapeReportHtml(dateText) + '</strong></div>' +
-                doctorLogo +
-                '<div class="na-report-app">نسق</div>' +
-                '<div class="na-report-kicker">نظام التغذية السريرية</div>' +
-                '<div class="na-report-title">' + escapeReportHtml(titleText) + '</div>' +
-                '<div class="na-report-header-rule"></div>';
+                '<div class="na-report-brandline">' +
+                    doctorLogo +
+                    '<div class="na-report-brandtext"><div class="na-report-clinic-name">' + escapeReportHtml(clinicName) + '</div><div class="na-report-clinic-subtitle">الاستشارات التغذوية والعلاجية</div></div>' +
+                '</div>' +
+                '<div class="na-report-ribbon"><div class="na-report-title">' + escapeReportHtml(titleText) + '</div></div>' +
+                '<div class="na-report-meta-strip">' +
+                    '<div class="na-report-meta-cell"><span class="na-report-meta-label">رقم التقرير</span><strong>' + escapeReportHtml(reportNumber) + '</strong></div>' +
+                    '<div class="na-report-meta-cell"><span class="na-report-meta-label">تاريخ الإصدار</span><strong>' + escapeReportHtml(dateText) + '</strong></div>' +
+                    '<div class="na-report-meta-cell"><span class="na-report-meta-label">' + (reportPatient ? 'اسم المريض' : 'إعداد التقرير') + '</span><strong>' + escapeReportHtml(reportPatient || clinicianName) + '</strong></div>' +
+                '</div>';
             report.insertBefore(header, report.firstChild);
             if (retainedCoverDetails.length) {
                 const details = document.createElement('section');
@@ -4669,20 +4678,28 @@
                 html,body{margin:0;padding:0;background:#fff;color:#24343d;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:11pt;line-height:1.75}
                 .na-print-report{width:100%;max-width:100%;margin:0 auto;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#24343d;font-size:11pt;line-height:1.75;text-align:center}
                 .na-print-report,.na-print-report *{text-align:center!important}
-                .na-report-modern-header{display:block!important;position:relative;width:100%;margin:0 0 18px;padding:20px 18px 16px;border:1px solid #d9e6e2;border-top:5px solid rgb(${reportAccent});border-radius:13px;background:#f5faf8;break-inside:avoid;page-break-inside:avoid;text-align:center!important}
-                .na-report-modern-header .na-report-date{position:static;display:inline-block;margin:0 auto 8px;padding:4px 13px;border:1px solid #dce9e5;border-radius:20px;background:#fff;color:#60736e;font-size:9pt;line-height:1.5}
-                .na-report-modern-header .na-report-date strong{display:inline-block;color:#294b44;font-size:10pt;font-weight:800}
-                .na-report-doctor-logo{display:block;width:auto;height:auto;max-width:68px;max-height:52px;object-fit:contain;margin:0 auto 7px}
-                .na-report-modern-header .na-report-app{font-size:25pt;line-height:1.25;font-weight:900;letter-spacing:.2px;color:rgb(${reportAccent});text-align:center!important}
-                .na-report-kicker{margin:2px 0 8px;color:#71817d;font-size:9pt;font-weight:700}
-                .na-report-modern-header .na-report-title{margin:0;color:#203b36;font-size:16pt;line-height:1.55;font-weight:900;text-align:center!important}
-                .na-report-header-rule{width:54px;height:3px;margin:11px auto 0;border-radius:4px;background:rgb(${reportAccent})}
-                .na-report-patient-details{display:block;margin:0 0 15px;padding:11px 13px;border:1px solid #e1e9e6;border-radius:10px;background:#fbfdfc;break-inside:avoid;page-break-inside:avoid;text-align:center!important}
-                .na-report-patient-details p{margin:3px 0;font-size:10pt}
+                .na-report-modern-header{display:block!important;width:100%;margin:0 0 16px;padding:0;background:#fff;break-inside:avoid;page-break-inside:avoid;text-align:center!important}
+                .na-report-brandline{display:flex;align-items:center;justify-content:center;gap:15px;min-height:78px;padding:7px 12px 12px;text-align:center!important}
+                .na-report-doctor-logo{display:block;flex:0 0 auto;width:auto;height:auto;max-width:76px;max-height:58px;object-fit:contain;margin:0}
+                .na-report-brandtext{flex:1;text-align:center!important}
+                .na-report-clinic-name{color:#172f29;font-size:18pt;line-height:1.35;font-weight:900;text-align:center!important}
+                .na-report-clinic-subtitle{margin-top:2px;color:#61746e;font-size:9.5pt;font-weight:700;text-align:center!important}
+                .na-report-ribbon{position:relative;width:100%;margin:0 0 10px;padding:10px 12px;background:#086747;border-top:4px solid #d6b44e;border-bottom:4px solid #d6b44e;color:#fff;text-align:center!important;break-inside:avoid;page-break-inside:avoid}
+                .na-report-ribbon:before,.na-report-ribbon:after{content:"";position:absolute;top:0;bottom:0;width:13px;background:#d6b44e}
+                .na-report-ribbon:before{right:0}.na-report-ribbon:after{left:0}
+                .na-report-modern-header .na-report-title{margin:0;color:#fff;font-size:17pt;line-height:1.5;font-weight:900;text-align:center!important}
+                .na-report-meta-strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin:0 0 14px;padding:8px 5px;border:1px solid #dce9e5;border-radius:10px;background:#eef7f3;break-inside:avoid;page-break-inside:avoid}
+                .na-report-meta-cell{display:flex;flex-direction:column;justify-content:center;gap:3px;padding:2px 6px;border-left:1px solid #cbded6;text-align:center!important;min-width:0}
+                .na-report-meta-cell:last-child{border-left:0}
+                .na-report-meta-label{color:#71817d;font-size:8.5pt;font-weight:700}
+                .na-report-meta-cell strong{color:#203f35;font-size:9.5pt;font-weight:900;overflow-wrap:anywhere}
+                .na-report-patient-details{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;margin:0 0 15px;padding:10px 12px;border:1px solid #bdd3c9;border-radius:11px;background:#fbfdfc;break-inside:avoid;page-break-inside:avoid;text-align:center!important}
+                .na-report-patient-details p{margin:0;padding:7px 6px;border-bottom:1px solid #e2ece7;font-size:10pt;line-height:1.55;text-align:center!important}
+                .na-report-patient-details p:last-child{border-bottom:0}
                 .na-report-cover{border:1px solid #d9e6e2;border-right:4px solid rgb(${reportAccent});border-radius:10px;padding:12px 15px;margin:0 0 15px;background:#f5faf8;break-inside:avoid;page-break-inside:avoid}
                 .na-report-brand{color:rgb(${reportAccent});font-size:19pt;font-weight:900}
                 .na-print-report h1{margin:8px 0 10px;color:#203b36;font-size:17pt;line-height:1.4;font-weight:900}
-                .na-print-report h2{margin:17px 0 9px;padding:8px 10px;border:1px solid #dce9e5;border-right:4px solid rgb(${reportAccent});border-radius:8px;background:#f3f8f6;color:#24534a;font-size:12pt;line-height:1.5;font-weight:900;break-after:avoid;page-break-after:avoid}
+                .na-print-report h2{display:block;margin:16px 0 9px;padding:8px 10px;border:1px solid #dce9e5;border-right:5px solid rgb(${reportAccent});border-radius:7px;background:#e7f3ed;color:#173f33;font-size:12.5pt;line-height:1.55;font-weight:900;text-align:center!important;break-after:avoid;page-break-after:avoid}
                 .na-print-report h3{margin:12px 0 6px;color:#24534a;font-size:11pt;font-weight:800;break-after:avoid;page-break-after:avoid}
                 .na-print-report p{margin:5px 0;font-size:10.5pt}
                 .na-print-report table{width:100%;table-layout:auto;border-collapse:separate;border-spacing:0;margin:9px 0 16px;border:1px solid #d8e4e0;border-radius:8px;overflow:hidden;page-break-inside:auto}
@@ -4700,6 +4717,7 @@
                 .na-report-provider strong{font-size:10.5pt;font-weight:900}
                 .na-print-report .na-report-sign{display:block;width:100%;max-width:390px;margin:22px auto 0;padding:14px 16px;border:1px solid #d5e3df;border-top:3px solid rgb(${reportAccent});border-radius:10px;background:#fbfdfc;color:#294b44;text-align:center!important;font-weight:900;break-inside:avoid!important;page-break-inside:avoid!important;break-before:avoid!important;page-break-before:avoid!important}
                 .na-report-sign-label{margin-bottom:5px;color:#71817d;font-size:9pt;font-weight:700;text-align:center!important}
+                .na-report-sign strong{display:block;color:#173f33;font-size:11pt;text-align:center!important}
                 .na-report-signature-line{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:9px;font-size:9pt;color:#526b65;text-align:center!important}
                 .na-report-signature-line i{display:inline-block;width:125px;border-bottom:1px solid #78918a;height:16px}
                 .na-report-signature-image{display:inline-block;width:auto;max-width:150px;max-height:58px;object-fit:contain;vertical-align:middle}
