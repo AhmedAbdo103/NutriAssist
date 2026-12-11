@@ -1637,6 +1637,9 @@
                         <div class="flex items-end"><button type="button" onclick="insertADIMEPatientContext()" class="w-full px-3 py-3 rounded-xl bg-sky-600/10 text-sky-700 dark:text-sky-300 border border-sky-500/20 text-xs font-bold">إدراج بيانات المريض</button></div>
                     </div>
                     <div id="adime-linked-context" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 p-3 text-[11px] text-slate-500">اختر ملف مريض لعرض بياناته وربط التوثيق به.</div>
+                    <label class="block text-xs font-bold">تاريخ الزيارة
+                        <input id="adime-visit-date" type="date" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"/>
+                    </label>
                     <label class="block text-xs font-bold">A — التقييم التغذوي</label><textarea id="adime-assessment" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="التاريخ الغذائي، القياسات، التاريخ المرضي، التحاليل..."></textarea>
                     <label class="block text-xs font-bold">D — التشخيص التغذوي</label><textarea id="adime-diagnosis" rows="2" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="التشخيص التغذوي المرتبط بالسبب والعلامات..."></textarea>
                     <label class="block text-xs font-bold">I — التدخل التغذوي</label><textarea id="adime-intervention" rows="3" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs" placeholder="الأهداف، وصفة الطاقة والمغذيات، التثقيف، الإحالة..."></textarea>
@@ -5069,6 +5072,7 @@
             return {
                 patient: { id: p.id, name: p.name, age: p.age, ageUnit: p.ageUnit || 'years', gender: p.gender, phone: p.phone || '' },
                 latestVisit: source ? { date: source.date || latest?.date || '', weight: source.weight ?? null, height: source.height ?? p.height ?? null, bmi: source.bmi ?? null, diseases: source.diseases || [] } : null,
+                labs: (Array.isArray(p.labs) ? p.labs : []).slice().sort((a,b) => String(b.date || '').localeCompare(String(a.date || ''))).slice(0,12),
                 plan
             };
         }
@@ -5092,7 +5096,8 @@
                     const w = active ? consult.weight : latest?.weight;
                     const h = active ? consult.height : latest?.height || p.height;
                     const bmi = active ? consult.bmi : latest?.bmi;
-                    context.textContent = 'المريض: ' + p.name + ' • ' + (p.gender === 'male' ? 'ذكر' : 'أنثى') + ' • العمر: ' + (p.age ?? '—') + ' • آخر وزن: ' + (w ?? '—') + ' كجم • الطول: ' + (h ?? '—') + ' سم • BMI: ' + (bmi ?? '—') + ' • الزيارات المسجلة: ' + visits.length + (active && consult.calories ? ' • احتياج الخطة الحالية: ' + consult.calories + ' kcal' : '');
+                    const labsCount = Array.isArray(p.labs) ? p.labs.length : 0;
+                    context.textContent = 'المريض: ' + p.name + ' • ' + (p.gender === 'male' ? 'ذكر' : 'أنثى') + ' • العمر: ' + (p.age ?? '—') + ' • آخر وزن: ' + (w ?? '—') + ' كجم • الطول: ' + (h ?? '—') + ' سم • BMI: ' + (bmi ?? '—') + ' • الزيارات: ' + visits.length + ' • نتائج التحاليل: ' + labsCount + (active && consult.calories ? ' • احتياج الخطة الحالية: ' + consult.calories + ' kcal' : '');
                 }
             }
         }
@@ -5112,7 +5117,8 @@
                 'العمر: ' + (p.age ?? '—') + ' ' + (p.ageUnit === 'months' ? 'شهر' : 'سنة') + ' • الجنس: ' + (p.gender === 'male' ? 'ذكر' : 'أنثى'),
                 'الوزن: ' + (v.weight ?? '—') + ' كجم • الطول: ' + (v.height ?? '—') + ' سم • BMI: ' + (v.bmi ?? '—'),
                 'الأمراض المسجلة: ' + ((v.diseases || []).join('، ') || 'غير مسجل'),
-                'الاحتياج المسجل: ' + (plan.calories ?? '—') + ' kcal • السوائل: ' + (plan.fluidsLiters ?? '—') + ' لتر'
+                'الاحتياج المسجل: ' + (plan.calories ?? '—') + ' kcal • السوائل: ' + (plan.fluidsLiters ?? '—') + ' لتر',
+                'التحاليل المسجلة: ' + ((snapshot.labs || []).map(l => l.name + ': ' + l.value + ' ' + (l.unit || '') + ' (' + (l.date || 'دون تاريخ') + ')').join('؛ ') || 'لا توجد نتائج مخبرية مسجلة')
             ];
             if (plan.macros) lines.push('المغذيات الكبرى: بروتين ' + (plan.macros.pG ?? '—') + ' جم، كربوهيدرات ' + (plan.macros.cG ?? '—') + ' جم، دهون ' + (plan.macros.fG ?? '—') + ' جم');
             const field = document.getElementById('adime-assessment');
@@ -5147,6 +5153,8 @@
         function startNewADIMENote() {
             currentADIMEEditingId = null;
             Object.values(getADIMEFields()).forEach(el => { if (el) el.value = ''; });
+            const dateField = document.getElementById('adime-visit-date');
+            if (dateField) dateField.value = new Date().toISOString().slice(0,10);
             updateADIMESaveButton();
             const status = document.getElementById('adime-save-status');
             if (status) status.textContent = 'توثيق جديد؛ سيُضاف كسجل زيارة مستقل ولن يستبدل الزيارات السابقة.';
@@ -5159,6 +5167,8 @@
             const fields = getADIMEFields();
             Object.entries(fields).forEach(([key,el]) => { if (el) el.value = String(note[key] || ''); });
             updateADIMESaveButton();
+            const dateField = document.getElementById('adime-visit-date');
+            if (dateField) dateField.value = note.visitDate || String(note.createdAt || note.updatedAt || '').slice(0,10);
             const status = document.getElementById('adime-save-status');
             if (status) status.textContent = 'تعديل توثيق زيارة محفوظة بتاريخ ' + new Date(note.visitDate || note.createdAt || note.updatedAt).toLocaleDateString('ar') + '؛ لن تُنشأ زيارة جديدة عند الحفظ.';
             renderADIMERecords();
@@ -5171,13 +5181,14 @@
                 const patientId = adimePatientId || null;
                 const records = readADIMERecords(patientId);
                 const now = new Date().toISOString();
+                const visitDate = document.getElementById('adime-visit-date')?.value || now.slice(0,10);
                 const linkedData = getADIMEContextSnapshot();
                 if (currentADIMEEditingId) {
                     const index = records.findIndex(item => item.id === currentADIMEEditingId);
                     if (index < 0) { currentADIMEEditingId = null; showToast('لم يعد التوثيق المحدد موجوداً؛ ابدأ توثيقاً جديداً.','warning'); updateADIMESaveButton(); return; }
-                    records[index] = { ...records[index], ...values, linkedData, updatedAt: now };
+                    records[index] = { ...records[index], ...values, linkedData, visitDate, updatedAt: now };
                 } else {
-                    const note = { id: 'adime_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), ...values, linkedData, createdAt: now, updatedAt: now, visitDate: now.slice(0,10) };
+                    const note = { id: 'adime_' + Date.now() + '_' + Math.random().toString(36).slice(2,7), ...values, linkedData, createdAt: now, updatedAt: now, visitDate };
                     records.unshift(note);
                     currentADIMEEditingId = note.id;
                 }
@@ -5235,8 +5246,10 @@
             const linked = getADIMEContextSnapshot();
             const sup = escapeReportHtml(getUserDisplayTitle(userProfile) || 'NutriAssist');
             const patientName = p?.name || 'سجل عام';
-            const visitDate = new Date().toLocaleDateString('ar');
-            const contextHtml = linked ? '<section><h2>بيانات الحالة المرتبطة</h2><p>العمر: ' + escapeReportHtml(linked.patient.age ?? '—') + ' • الجنس: ' + (linked.patient.gender === 'male' ? 'ذكر' : 'أنثى') + '</p><p>الوزن: ' + escapeReportHtml(linked.latestVisit?.weight ?? '—') + ' كجم • الطول: ' + escapeReportHtml(linked.latestVisit?.height ?? '—') + ' سم • BMI: ' + escapeReportHtml(linked.latestVisit?.bmi ?? '—') + '</p><p>الاحتياج: ' + escapeReportHtml(linked.plan?.calories ?? '—') + ' kcal • السوائل: ' + escapeReportHtml(linked.plan?.fluidsLiters ?? '—') + ' لتر</p>' + (linked.plan?.macros ? '<p>بروتين: ' + escapeReportHtml(linked.plan.macros.pG ?? '—') + ' جم • كربوهيدرات: ' + escapeReportHtml(linked.plan.macros.cG ?? '—') + ' جم • دهون: ' + escapeReportHtml(linked.plan.macros.fG ?? '—') + ' جم</p>' : '') + '</section>' : '';
+            const selectedRecord = currentADIMEEditingId ? readADIMERecords().find(n => n.id === currentADIMEEditingId) : null;
+            const visitDate = document.getElementById('adime-visit-date')?.value || selectedRecord?.visitDate || new Date().toISOString().slice(0,10);
+            const labsHtml = linked && linked.labs?.length ? '<p>آخر نتائج التحاليل المسجلة: ' + linked.labs.map(l => escapeReportHtml(l.name) + ': ' + escapeReportHtml(l.value) + ' ' + escapeReportHtml(l.unit || '') + ' (' + escapeReportHtml(l.date || '') + ')').join(' • ') + '</p>' : '';
+            const contextHtml = linked ? '<section><h2>بيانات الحالة المرتبطة</h2><p>العمر: ' + escapeReportHtml(linked.patient.age ?? '—') + ' • الجنس: ' + (linked.patient.gender === 'male' ? 'ذكر' : 'أنثى') + '</p><p>الوزن: ' + escapeReportHtml(linked.latestVisit?.weight ?? '—') + ' كجم • الطول: ' + escapeReportHtml(linked.latestVisit?.height ?? '—') + ' سم • BMI: ' + escapeReportHtml(linked.latestVisit?.bmi ?? '—') + '</p><p>الاحتياج: ' + escapeReportHtml(linked.plan?.calories ?? '—') + ' kcal • السوائل: ' + escapeReportHtml(linked.plan?.fluidsLiters ?? '—') + ' لتر</p>' + (linked.plan?.macros ? '<p>بروتين: ' + escapeReportHtml(linked.plan.macros.pG ?? '—') + ' جم • كربوهيدرات: ' + escapeReportHtml(linked.plan.macros.cG ?? '—') + ' جم • دهون: ' + escapeReportHtml(linked.plan.macros.fG ?? '—') + ' جم</p>' : '') + labsHtml + '</section>' : '';
             const area = document.getElementById('print-area');
             area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>' + escapeReportHtml(patientName) + '</strong></p><p>تاريخ الزيارة: <strong>' + visitDate + '</strong></p>' + reportClinicianBlock(sup) + '</div>' + contextHtml + values.map(x => '<section><h2>' + x[0] + '</h2><p style="white-space:pre-wrap">' + escapeReportHtml(x[1]) + '</p></section>').join('') + '</div>';
             printNutriAssistPDF('NutriAssist-ADIME-' + patientName.replace(/[^\w\u0600-\u06FF-]+/g,'-'));
