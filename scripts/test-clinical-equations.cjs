@@ -397,7 +397,7 @@ assert(source.includes("function getNasaqLocalDateISO(date = new Date())") && so
 
 // Instructor rubric must reject malformed, duplicate, missing and out-of-range scores.
 const instructorFnStart=source.indexOf("function saveNasaqInstructorAssessment()");
-const instructorFnEnd=source.indexOf("\\n        function getNasaqReportTemplate()",instructorFnStart);
+const instructorFnEnd=source.indexOf("\n        function getNasaqReportTemplate()",instructorFnStart);
 assert(instructorFnStart>=0&&instructorFnEnd>instructorFnStart,"Instructor assessment function boundaries missing");
 const instructorFn=source.slice(instructorFnStart,instructorFnEnd);
 function runInstructorAssessment(fields,notes="") {
@@ -410,7 +410,7 @@ function runInstructorAssessment(fields,notes="") {
     Date
   };
   vm.createContext(sandbox);
-  vm.runInContext(instructorFn+"\\nthis.saveNasaqInstructorAssessment=saveNasaqInstructorAssessment;",sandbox);
+  vm.runInContext(instructorFn+"\nthis.saveNasaqInstructorAssessment=saveNasaqInstructorAssessment;",sandbox);
   sandbox.saveNasaqInstructorAssessment();
   return {host,store};
 }
