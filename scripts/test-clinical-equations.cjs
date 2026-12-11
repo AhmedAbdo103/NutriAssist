@@ -437,7 +437,7 @@ assert.equal(JSON.parse(longNotes.store.nasaq_instructor_assessments_v1).length,
 
 // Patient visit persistence must be atomic: failed storage writes cannot mutate live state or claim success.
 const patientSaveStart=source.indexOf("function saveConsultRecord()");
-const patientSaveEnd=source.indexOf("\\n\\n        const NUTRIASSIST_FILES_PLUGIN",patientSaveStart);
+const patientSaveEnd=source.indexOf("\n\n        const NUTRIASSIST_FILES_PLUGIN",patientSaveStart);
 assert(patientSaveStart>=0&&patientSaveEnd>patientSaveStart,"Patient save function boundaries missing");
 const patientSaveFn=source.slice(patientSaveStart,patientSaveEnd);
 function runPatientSave({initialDB,storageFails=false,patientId=null}) {
@@ -481,7 +481,7 @@ assert.equal(existingPatient.visits.length,1,"Follow-up must not mutate the prev
 
 // Backup restore must validate the complete payload before mutation and roll back storage failures.
 const backupFnStart=source.indexOf("function validateNutriAssistBackup(backup)");
-const backupFnEnd=source.indexOf("\\n        async function saveAutomaticBackup()",backupFnStart);
+const backupFnEnd=source.indexOf("\n        async function saveAutomaticBackup()",backupFnStart);
 assert(backupFnStart>=0&&backupFnEnd>backupFnStart,"Backup validation/apply function boundaries missing");
 const backupFn=source.slice(backupFnStart,backupFnEnd);
 function runBackupApply({backup,failAt=0,initial={}}) {
