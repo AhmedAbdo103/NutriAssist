@@ -5924,6 +5924,7 @@ function getFoodPatientPortion(food) {
                 consult.patientId = p.id;
             } else {
                 p.phone = consult.phone || '';
+                if (!Array.isArray(p.visits)) p.visits = [];
                 p.visits.push(visit);
             }
             localStorage.setItem(DB_KEY, JSON.stringify(clinicDB));
@@ -6916,7 +6917,7 @@ function getFoodPatientPortion(food) {
           if(!p)return;const f=p.followUp||{};
           const set=(id,v)=>{const el=document.getElementById(id);if(el)el.value=v||'';};
           set('nasaq-adherence',f.adherence);set('nasaq-next-appointment',f.nextAppointment);set('nasaq-adherence-barriers',f.barriers);set('nasaq-intake-summary',f.intakeSummary);
-          const visits=(Array.isArray(p.visits)?p.visits:[]).filter(v=>Number.isFinite(Number(v.weight))&&Number(v.weight)>0);
+          const visits=(Array.isArray(p.visits)?p.visits:[]).filter(v=>Number.isFinite(Number(v.weight))&&Number(v.weight)>0).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')));
           const trend=document.getElementById('nasaq-patient-trend');
           if(trend){
             if(!visits.length)trend.innerHTML='<p class="text-xs text-slate-500">لا توجد قياسات وزن كافية لعرض التطور بعد.</p>';
