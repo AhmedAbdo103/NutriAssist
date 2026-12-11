@@ -204,7 +204,8 @@ const smartPlanStart = source.indexOf("function applySmartMealPreset()");
 const smartPlanEnd = source.indexOf("function saveConsultRecord()", smartPlanStart);
 assert(smartPlanStart >= 0 && smartPlanEnd > smartPlanStart, "Smart meal generator boundaries missing");
 const smartPlanSource = source.slice(smartPlanStart, smartPlanEnd);
-assert(smartPlanSource.includes("الإنشاء التلقائي قيد المراجعة العلمية"), "Unvalidated automatic meal generation must be held");
+assert(smartPlanSource.includes("buildNasaqDraftMealPlan") && smartPlanSource.includes("consult.popGroup!=='adult'") && smartPlanSource.includes("(consult.diseases||[]).length"), "Meal generation must use the deterministic exchange solver and block clinical cases outside its validated scope");
+assert(smartPlanSource.includes("openConfirmDialog(") && smartPlanSource.includes("راجع كل صنف وكمية قبل الحفظ"), "Generated meal drafts must require clinician confirmation and explicit review");
 assert(!smartPlanSource.includes("Math.random()") && !smartPlanSource.includes("const scale="), "Random calorie scaling must not generate a meal plan");
 
 
