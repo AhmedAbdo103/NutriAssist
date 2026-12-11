@@ -260,6 +260,15 @@ assert(source.includes("accent-color:rgb(var(--brand-600))!important"), "Range c
 assert(!source.includes(".app-screen .from-brand-700,.app-screen .from-brand-800{background-color:#145d51") && !source.includes(".app-screen .to-brand-900{background-color:#10483f"), "Fixed teal backgrounds must not override selected brand gradients");
 assert(!source.includes(".app-screen .bg-gradient-to-r,.app-screen .bg-gradient-to-br{background-image:none!important}"), "Brand gradients must remain visible and respond to the selected palette");
 
+
+// Exchange planner regression checks: meal-slot toggles must preserve and initialize rows,
+// and the auto-suggester must never treat unknown nutrients as zero-valued data.
+assert(source.includes("function initializeNasaqExchangePlan(){if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')"), "Exchange plan must reconcile existing plans instead of returning early");
+assert(source.includes("!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)"), "Exchange portion updates must validate group and meal identifiers");
+assert(source.includes(".filter(x=>x.n.missing.length===0)"), "Automatic exchange suggestions must exclude groups with unknown nutrient values");
+assert(source.includes("استُبعدت مجموعات لقيم غذائية ناقصة"), "Exchange suggestion must disclose excluded groups");
+assert(source.includes("استُخدم متوسط النطاقات لبعض القيم"), "Exchange suggestion must disclose averaged nutrient ranges");
+
 // User-requested For You quote regressions.
 assert(source.includes("وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى"), "For You must include requested quote: وأن ليس للإنسان إلا ما سعى");
 assert(source.includes("لا تبحث عن الراحة وأنت في عُمر السعي."), "For You must include requested quote: لا تبحث عن الراحة، وأنت في عُمر السعي");
