@@ -4623,9 +4623,13 @@
             const doctorLogo = userProfile?.doctorLogo ? '<img class="na-report-doctor-logo" src="' + escapeReportHtml(userProfile.doctorLogo) + '" alt="شعار الأخصائي">' : '';
             const clinicName = String(userProfile?.clinicName || 'عيادة التغذية العلاجية').trim();
             const clinicianName = getUserDisplayTitle(userProfile) || 'أخصائي التغذية';
-            const reportPatient = String(consult?.name || clinicDB?.patients?.find(p => p.id === consult?.patientId)?.name || '').trim();
+            const coverText = oldCover?.textContent || '';
+            const coverPatientMatch = coverText.match(/اسم المريض\s*[:：]\s*([^|\n]+)/);
+            const coverNumberMatch = coverText.match(/رقم المستند\s*[:：]\s*([^\s]+)/);
+            const reportPatient = String(coverPatientMatch?.[1]?.trim() || consult?.name || clinicDB?.patients?.find(p => p.id === consult?.patientId)?.name || '').trim();
             const reportStamp = new Date();
-            const reportNumber = 'NSQ-' + reportStamp.getFullYear() + String(reportStamp.getMonth()+1).padStart(2,'0') + String(reportStamp.getDate()).padStart(2,'0') + '-' + String(reportStamp.getHours()).padStart(2,'0') + String(reportStamp.getMinutes()).padStart(2,'0');
+            const generatedReportNumber = 'NSQ-' + reportStamp.getFullYear() + String(reportStamp.getMonth()+1).padStart(2,'0') + String(reportStamp.getDate()).padStart(2,'0') + '-' + String(reportStamp.getHours()).padStart(2,'0') + String(reportStamp.getMinutes()).padStart(2,'0');
+            const reportNumber = String(coverNumberMatch?.[1] || generatedReportNumber);
             header.innerHTML =
                 '<div class="na-report-brandline">' +
                     doctorLogo +
@@ -4663,6 +4667,11 @@
                 '<strong>' + escapeReportHtml(clinician) + '</strong>' +
                 '<div class="na-report-signature-line"><span>التوقيع</span>' + doctorSignature + '</div>';
             report.appendChild(sign);
+            const footer=document.createElement('div');
+            footer.className='na-report-clinic-footer';
+            const footerParts=[clinicName,userProfile?.clinicPhone?'هاتف: '+String(userProfile.clinicPhone).trim():''].filter(Boolean);
+            footer.textContent=footerParts.join('  |  ');
+            if(footerParts.length)report.appendChild(footer);
         }
 
         async function printNutriAssistPDF(jobName) {
@@ -4727,6 +4736,7 @@
                 .na-report-signature-line{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:9px;font-size:9pt;color:#526b65;text-align:center!important}
                 .na-report-signature-line i{display:inline-block;width:125px;border-bottom:1px solid #78918a;height:16px}
                 .na-report-signature-image{display:inline-block;width:auto;max-width:150px;max-height:58px;object-fit:contain;vertical-align:middle}
+                .na-report-clinic-footer{margin:13px 0 0;padding:8px 5px;border-top:1px solid #dce9e5;color:#6a7d76;font-size:8.5pt;text-align:center!important;break-inside:avoid;page-break-inside:avoid}
                 .na-report-note{margin:10px 0;padding:9px 12px;border:1px solid #e1e9e6;border-right:3px solid #83b8a9;border-radius:8px;background:#f7faf9;color:#455c59;font-size:9.5pt}
                 .na-print-report img{max-width:100%;height:auto}
                 .na-print-report button,.no-print{display:none!important}
