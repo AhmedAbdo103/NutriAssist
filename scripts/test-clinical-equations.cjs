@@ -123,6 +123,7 @@ assert(source.includes("const adime={},intake={}"), "Backup must include both AD
 assert(source.includes("hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0)"), "Backup must include the local Hijri adjustment");
 assert(source.includes("لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد."), "ADIME must clear when switching to a patient without a note");
 assert(source.includes("function prepareNutriAssistReportLayout") && source.includes("function printNutriAssistPDF"), "Branded report and print pipeline must exist");
+assert(source.includes("report.querySelectorAll('.na-report-modern-header,.na-report-sign').forEach(el=>el.remove())"), "Rebuilding a report must remove prior generated headers and signatures to prevent duplicate pages");
 assert(source.includes("const safeCompareKeys = compareKeys.filter"), "Equation comparison must filter invalid age ranges");
 assert(source.includes("(bmi > 27 ? 609 : 0)"), "Ireton-Jones spontaneous BMI threshold must be 27");
 assert(source.includes("(options.burn ? 840 : 0)"), "Ireton-Jones burn coefficient must be 840");
