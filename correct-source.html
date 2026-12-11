@@ -5970,10 +5970,70 @@ function getFoodPatientPortion(food) {
             return {app:'NutriAssist',format:'nutriassist-backup',version:2,createdAt:new Date().toISOString(),
                 patients:clinicDB,foods:foodsDB,adime,intake,hijriDayOffset:Number(localStorage.getItem(HIJRI_DAY_OFFSET_KEY)||0)};
         }
-        function restorePatientNotesFromBackup(backup) {
-            Object.keys(localStorage).filter(k=>k.startsWith('nutriassist_adime_')||k.startsWith('nutriassist_intake_')).forEach(k=>localStorage.removeItem(k));
-            if(backup.adime&&typeof backup.adime==='object')Object.entries(backup.adime).forEach(([k,v])=>{if(k.startsWith('nutriassist_adime_')&&typeof v==='string')localStorage.setItem(k,v);});
-            if(backup.intake&&typeof backup.intake==='object')Object.entries(backup.intake).forEach(([k,v])=>{if(k.startsWith('nutriassist_intake_')&&typeof v==='string')localStorage.setItem(k,v);});
+        function validateNutriAssistBackup(backup) {
+            if (!backup || typeof backup !== 'object' || backup.app !== 'NutriAssist' || backup.format !== 'nutriassist-backup' ||
+                ![1,2].includes(Number(backup.version)) || !backup.patients || typeof backup.patients !== 'object' ||
+                !Array.isArray(backup.patients.patients) || !Array.isArray(backup.foods)) {
+                throw new Error('النسخة الاحتياطية غير صالحة أو غير مدعومة');
+            }
+            const patientIds = new Set();
+            backup.patients.patients.forEach((patient, index) => {
+                if (!patient || typeof patient !== 'object' || Array.isArray(patient) ||
+                    typeof patient.id !== 'string' || !patient.id.trim() ||
+                    typeof patient.name !== 'string' || !patient.name.trim() ||
+                    patientIds.has(patient.id)) throw new Error('بيانات المرضى في النسخة غير صالحة (السجل ' + (index + 1) + ')');
+                patientIds.add(patient.id);
+                if (patient.visits != null && !Array.isArray(patient.visits)) throw new Error('سجل الزيارات غير صالح للمريض ' + patient.name);
+            });
+            backup.foods.forEach((food, index) => {
+                if (!food || typeof food !== 'object' || Array.isArray(food) ||
+                    typeof (food.title || food.name) !== 'string' || !(food.title || food.name).trim()) {
+                    throw new Error('بيانات الأغذية في النسخة غير صالحة (الصنف ' + (index + 1) + ')');
+                }
+            });
+            const validateNotes = (notes, prefix) => {
+                if (notes == null) return {};
+                if (typeof notes !== 'object' || Array.isArray(notes)) throw new Error('ملاحظات المرضى في النسخة غير صالحة');
+                const clean = {};
+                Object.entries(notes).forEach(([key, value]) => {
+                    if (!key.startsWith(prefix) || typeof value !== 'string') throw new Error('أحد سجلات الملاحظات في النسخة غير صالح');
+                    clean[key] = value;
+                });
+                return clean;
+            };
+            const offset = Number(backup.hijriDayOffset || 0);
+            if (![-1,0,1].includes(offset)) throw new Error('تعديل التاريخ الهجري في النسخة غير صالح');
+            return { patients: backup.patients, foods: backup.foods, adime: validateNotes(backup.adime, 'nutriassist_adime_'),
+                intake: validateNotes(backup.intake, 'nutriassist_intake_'), hijriDayOffset: offset };
+        }
+        function applyNutriAssistBackup(backup) {
+            const data = validateNutriAssistBackup(backup);
+            const noteKeys = Object.keys(localStorage).filter(key => key.startsWith('nutriassist_adime_') || key.startsWith('nutriassist_intake_'));
+            const previous = {
+                db: localStorage.getItem(DB_KEY), foods: localStorage.getItem(FOODS_KEY),
+                hijri: localStorage.getItem(HIJRI_DAY_OFFSET_KEY),
+                notes: Object.fromEntries(noteKeys.map(key => [key, localStorage.getItem(key)]))
+            };
+            try {
+                localStorage.setItem(DB_KEY, JSON.stringify(data.patients));
+                localStorage.setItem(FOODS_KEY, JSON.stringify(data.foods));
+                noteKeys.forEach(key => localStorage.removeItem(key));
+                Object.entries(data.adime).forEach(([key,value]) => localStorage.setItem(key,value));
+                Object.entries(data.intake).forEach(([key,value]) => localStorage.setItem(key,value));
+                localStorage.setItem(HIJRI_DAY_OFFSET_KEY, String(data.hijriDayOffset));
+            } catch (error) {
+                try {
+                    Object.keys(localStorage).filter(key => key.startsWith('nutriassist_adime_') || key.startsWith('nutriassist_intake_')).forEach(key => localStorage.removeItem(key));
+                    Object.entries(previous.notes).forEach(([key,value]) => { if (value != null) localStorage.setItem(key,value); });
+                    if (previous.db == null) localStorage.removeItem(DB_KEY); else localStorage.setItem(DB_KEY,previous.db);
+                    if (previous.foods == null) localStorage.removeItem(FOODS_KEY); else localStorage.setItem(FOODS_KEY,previous.foods);
+                    if (previous.hijri == null) localStorage.removeItem(HIJRI_DAY_OFFSET_KEY); else localStorage.setItem(HIJRI_DAY_OFFSET_KEY,previous.hijri);
+                } catch (rollbackError) { console.error('Backup rollback failed:', rollbackError); }
+                throw error;
+            }
+            clinicDB = data.patients;
+            foodsDB = data.foods;
+            return true;
         }
         async function saveAutomaticBackup() {
             try {
@@ -5990,16 +6050,14 @@ function getFoodPatientPortion(food) {
                 const result=await plugin.readAutoBackup();
                 if(!result||!result.found||!result.contentBase64){showToast('لا توجد نسخة تلقائية محفوظة على هذا الجهاز');return;}
                 const backup=JSON.parse(base64ToUtf8(result.contentBase64));
-                if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||![1,2].includes(Number(backup.version))||!backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods))throw Error('النسخة الاحتياطية غير صالحة');
-                openConfirmDialog('استعادة بيانات المرضى والأغذية','ستُستبدل ملفات المرضى وقاعدة الأغذية الحالية بالبيانات الموجودة في النسخة. لن تتغير بيانات الطبيب أو الحساب أو المظهر. هل تريد المتابعة؟',async()=>{
-                    clinicDB=backup.patients;foodsDB=backup.foods;
-                    restorePatientNotesFromBackup(backup);
-                    if([-1,0,1].includes(Number(backup.hijriDayOffset)))localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(Number(backup.hijriDayOffset)));
-                    localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
-                    localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
-                    await saveAutomaticBackup();
-                    showToast('تمت استعادة بيانات المرضى والأغذية','success');
-                    setTimeout(()=>window.location.reload(),700);
+                const validatedBackup = validateNutriAssistBackup(backup);
+                openConfirmDialog('استعادة بيانات المرضى والأغذية','ستُستبدل ملفات المرضى وقاعدة الأغذية الحالية بمحتويات النسخة. لن تتغير بيانات الطبيب أو الحساب أو المظهر. هل تريد المتابعة؟',async()=>{
+                    try {
+                        applyNutriAssistBackup(backup);
+                        await saveAutomaticBackup();
+                        showToast('تمت استعادة بيانات المرضى والأغذية','success');
+                        setTimeout(()=>window.location.reload(),700);
+                    } catch(error) { showToast(error.message||'تعذرت استعادة النسخة؛ لم نعتمد التغيير.','error'); }
                 });
             }catch(error){showToast(error.message||'تعذرت استعادة النسخة الداخلية');}
         }
@@ -6020,16 +6078,14 @@ function getFoodPatientPortion(food) {
                 const result=await plugin.openBackupFile();
                 if(!result || !result.contentBase64) return;
                 const backup=JSON.parse(base64ToUtf8(result.contentBase64));
-                if(backup.app!=='NutriAssist'||backup.format!=='nutriassist-backup'||![1,2].includes(Number(backup.version))||
-                    !backup.patients||!Array.isArray(backup.patients.patients)||!Array.isArray(backup.foods)) throw new Error('ملف النسخة الاحتياطية غير صالح أو غير مدعوم');
+                validateNutriAssistBackup(backup);
                 openConfirmDialog('استعادة بيانات المرضى والأغذية','ستُستبدل ملفات المرضى وقاعدة الأغذية الحالية بمحتويات النسخة. لن تتغير بيانات الطبيب أو الحساب أو المظهر. هل تريد المتابعة؟',async()=>{
-                    clinicDB=backup.patients; foodsDB=backup.foods;
-                    restorePatientNotesFromBackup(backup);
-                    localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));
-                    localStorage.setItem(FOODS_KEY,JSON.stringify(foodsDB));
-                    await saveAutomaticBackup();
-                    showToast('تمت استعادة بيانات المرضى والأغذية','success');
-                    setTimeout(()=>window.location.reload(),700);
+                    try {
+                        applyNutriAssistBackup(backup);
+                        await saveAutomaticBackup();
+                        showToast('تمت استعادة بيانات المرضى والأغذية','success');
+                        setTimeout(()=>window.location.reload(),700);
+                    } catch(error) { showToast(error.message||'تعذرت استعادة النسخة؛ لم نعتمد التغيير.','error'); }
                 });
             } catch(error) { showToast(error.message||'تعذرت استعادة ملف النسخة الاحتياطية'); }
         }
