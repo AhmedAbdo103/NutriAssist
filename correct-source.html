@@ -3574,10 +3574,11 @@ body{letter-spacing:0!important}
         let verifiedLicenseNote = '';
         function renderVerifiedLicenseNote() {
             const note=String(verifiedLicenseNote||'').trim().slice(0,1000);
+            const developer=isVerifiedDeveloperAccount();
             const developerNote=document.getElementById('developer-welcome-note');
-            if(developerNote){developerNote.textContent=note;developerNote.classList.toggle('hidden',!note);}
+            if(developerNote){developerNote.textContent=note;developerNote.classList.toggle('hidden',!note||!developer);}
             const userNote=document.getElementById('license-user-note');
-            if(userNote){userNote.textContent=note;userNote.classList.toggle('hidden',!note||isVerifiedDeveloperAccount());}
+            if(userNote){userNote.textContent=note;userNote.classList.toggle('hidden',!note||developer);}
         }
         function showDeveloperWelcome(name) {
             const overlay=document.getElementById('developer-welcome');
