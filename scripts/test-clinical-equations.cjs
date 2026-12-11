@@ -328,5 +328,7 @@ assert(source.includes("foodsDB") && source.includes("nasaq-local-food-results")
 assert(source.includes("nasaq_instructor_assessments_v1") && source.includes("max:8"), "Instructor rubric must persist a transparent local score");
 assert(source.includes("لا يراجع تشخيص المرض") && source.includes("لا تُعد تشخيصاً أو اعتماداً سريرياً"), "Learning suite must clearly distinguish arithmetic checks from clinical approval");
 assert(source.includes("renderNasaqPatientContinuity(p)") && source.includes("nasaq-patient-trend"), "Patient progress tracking must remain wired to patient records");
+assert(source.includes("if (!Array.isArray(p.visits)) p.visits = [];"), "Legacy patient records without a visits array must be safely upgraded before saving");
+assert(source.includes(".filter(v=>Number.isFinite(Number(v.weight))&&Number(v.weight)>0).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))"), "Patient weight trends must be chronological rather than insertion-order dependent");
 
 assert(source.includes("function getNasaqLocalDateISO(date = new Date())") && source.includes("const today=getNasaqLocalDateISO();"), "Appointment and visit dates must use the device local date rather than UTC date");
