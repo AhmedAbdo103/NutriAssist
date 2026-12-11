@@ -103,6 +103,8 @@ for (let i = foodStart; i < source.length; i++) {
 assert(foodEnd > foodStart, "Could not parse default food database");
 const defaultFoods = vm.runInNewContext(source.slice(foodStart, foodEnd));
 assert(defaultFoods.length >= 250, "Default food database unexpectedly shrank");
+assert(Array.from({length:defaultFoods.length},(_,index)=>Object.prototype.hasOwnProperty.call(defaultFoods,index)).every(Boolean), "Default food database must not contain sparse empty entries");
+assert(defaultFoods.every(food=>food&&typeof food==="object"&&typeof food.title==="string"), "Every default food entry must be a complete food object");
 assert(defaultFoods.every(food => [food.cal, food.p, food.c, food.f].every(Number.isFinite)), "Every default food must have numeric kcal and macros");
 assert(source.includes("const readRequiredNumber = id =>"), "Blank food nutrient fields must not become zero");
 assert(source.includes("saveAutomaticBackup();\n            e.target.reset();"), "Custom food additions must refresh automatic backup");
