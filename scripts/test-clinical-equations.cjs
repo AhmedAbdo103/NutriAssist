@@ -211,7 +211,7 @@ assert(smartPlanStart >= 0 && smartPlanEnd > smartPlanStart, "Smart meal generat
 const smartPlanSource = source.slice(smartPlanStart, smartPlanEnd);
 assert(smartPlanSource.includes("buildNasaqDraftMealPlan") && smartPlanSource.includes("consult.popGroup!=='adult'") && smartPlanSource.includes("(consult.diseases||[]).length"), "Meal generation must use the deterministic exchange solver and block clinical cases outside its validated scope");
 assert(smartPlanSource.includes("openConfirmDialog(") && smartPlanSource.includes("راجع كل صنف وكمية قبل الحفظ"), "Generated meal drafts must require clinician confirmation and explicit review");
-assert(smartPlanSource.includes("isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||''))"), "Meal drafts must exclude foods without an explicit USDA FoodData Central source");
+assert(smartPlanSource.includes("isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||'')) && /\\bFDC\\s*\\d+/i.test(String(food.notes||''))"), "Meal drafts must exclude foods without an explicit USDA FoodData Central source");
 assert(!smartPlanSource.includes("Math.random()") && !smartPlanSource.includes("const scale="), "Random calorie scaling must not generate a meal plan");
 
 
@@ -396,7 +396,7 @@ const draftSandbox = {};
 vm.createContext(draftSandbox);
 vm.runInContext(source.slice(draftStart, draftEnd) + "\nthis.buildNasaqDraftMealPlan=buildNasaqDraftMealPlan;", draftSandbox);
 const draftFoods = [
-  {id:"rice",title:"أرز مطهو",portion:"كوب",category:"starches",cal:100,p:3,c:20,f:1,notes:"USDA FoodData Central"},
+  {id:"rice",title:"أرز مطهو",portion:"كوب",category:"starches",cal:100,p:3,c:20,f:1,notes:"USDA FoodData Central; FDC 123456"},
   {id:"chicken",title:"دجاج مشوي",portion:"قطعة",category:"proteins",cal:100,p:20,c:0,f:2,notes:"USDA FoodData Central"}
 ];
 const draftGroups = {
