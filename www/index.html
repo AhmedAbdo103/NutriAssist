@@ -353,6 +353,15 @@
 .na-food-tab.is-active{background:#fff;color:rgb(var(--brand-700));box-shadow:0 2px 8px rgba(15,23,42,.08)}
 .dark .na-food-tab.is-active{background:#263548;color:#6ee7b7}
 .na-food-tab:focus-visible{outline:3px solid rgb(var(--brand-500)/.25);outline-offset:2px}
+.na-plan-tab{display:flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 5px;border-radius:12px;font-size:11px;font-weight:900;color:#64748b;transition:background .18s,color .18s}
+.na-plan-tab.is-active{background:rgb(var(--brand-600));color:#fff;box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.dark .na-plan-tab{color:#a8b5c7}.dark .na-plan-tab.is-active{color:#fff}
+.na-plan-panel{min-width:0;animation:naScreenIn .18s ease-out}
+#meals-accordion details>summary{list-style:none;cursor:pointer}
+#meals-accordion details>summary::-webkit-details-marker{display:none}
+#meals-accordion details[open]{border-color:rgba(16,185,129,.35)}
+#meals-accordion details[open] .na-meal-chevron{transform:rotate(180deg)}
+.na-meal-chevron{transition:transform .18s ease}
 @media(prefers-reduced-motion:reduce){.na-food-tab{transition:none}}
 </style>
 <style id="na-native-picker-v2">
@@ -743,25 +752,25 @@
                     <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
                     <span>الرئيسية</span>
                 </button>
+                <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                    <i data-lucide="folder-heart" class="w-4 h-4"></i>
+                    <span>المرضى</span>
+                </button>
                 <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="calculator" class="w-4 h-4"></i>
-                    <span>التقييم السريري</span>
-                </button>
-                <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
-                    <i data-lucide="flask-conical" class="w-4 h-4"></i>
-                    <span>التحاليل المرجعية</span>
+                    <span>التقييم</span>
                 </button>
                 <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="utensils" class="w-4 h-4"></i>
                     <span>الغذاء والبدائل</span>
                 </button>
+                <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
+                    <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                    <span>التحاليل</span>
+                </button>
                 <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="clipboard-check" class="w-4 h-4"></i>
                     <span>التوثيق والتدريب</span>
-                </button>
-                <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
-                    <i data-lucide="folder-heart" class="w-4 h-4"></i>
-                    <span>سجل المرضى</span>
                 </button>
                 <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="book-marked" class="w-4 h-4"></i>
@@ -1365,7 +1374,24 @@
                         </div>
                     </div>
 
-                    <div id="meals-accordion" class="space-y-2.5"></div>
+                    <div class="na-plan-workspace space-y-3">
+                        <div class="grid grid-cols-3 gap-1.5 p-1.5 rounded-2xl bg-slate-100 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700" role="tablist" aria-label="أقسام الخطة الغذائية">
+                            <button type="button" data-plan-tab="meals" aria-selected="true" onclick="setPlanWorkspaceTab('meals')" class="na-plan-tab"><i data-lucide="utensils" class="w-4 h-4"></i><span>الوجبات</span></button>
+                            <button type="button" data-plan-tab="therapy" aria-selected="false" onclick="setPlanWorkspaceTab('therapy')" class="na-plan-tab"><i data-lucide="heart-pulse" class="w-4 h-4"></i><span>التغذية العلاجية</span></button>
+                            <button type="button" data-plan-tab="output" aria-selected="false" onclick="setPlanWorkspaceTab('output')" class="na-plan-tab"><i data-lucide="file-check" class="w-4 h-4"></i><span>الحفظ والتقارير</span></button>
+                        </div>
+                        <section data-plan-panel="meals" class="na-plan-panel space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2 px-1">
+                                <div><h3 class="text-sm font-black">توزيع الوجبات اليومية</h3><p class="text-[10px] text-slate-500">افتح الوجبة التي تريد تعديلها؛ بقية الوجبات تبقى مختصرة.</p></div>
+                                <span class="text-[10px] text-slate-500">5 فترات افتراضية قابلة للتخصيص</span>
+                            </div>
+                            <div id="meals-accordion" class="space-y-2.5"></div>
+                        </section>
+                        <section data-plan-panel="therapy" class="na-plan-panel hidden space-y-3">
+                            <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3">
+                                <h3 class="text-sm font-black">الأدوات العلاجية المساندة</h3>
+                                <p class="text-[10px] text-slate-500 mt-1">تظهر الأدوات المرتبطة بالحالة فقط؛ لا تُستخدم كل الأدوات لكل مريض.</p>
+                            </div>
                     <div id="type1-carb-panel" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-3">
                         <div class="flex items-center gap-2"><i data-lucide="syringe" class="w-5 h-5 text-sky-600"></i><h3 class="font-black text-sm">عدّ الكربوهيدرات — سكري النوع الأول</h3></div>
                         <label class="block text-xs font-bold">نسبة ICR الموصوفة: كم جرام كربوهيدرات تغطيها وحدة إنسولين واحدة؟
@@ -1403,9 +1429,16 @@
                         <p class="text-[10px] leading-5 text-amber-700 dark:text-amber-300">تُخصّص التمارين للعمر والقدرة والأمراض والأدوية. أوقف النشاط عند ألم الصدر أو الدوخة الشديدة أو ضيق النفس غير المعتاد. أضف الإحماء والتهدئة.</p>
                     </div>
 
-                    <div class="pt-2 no-print"><button type="button" onclick="printFoodExchanges()" class="w-full py-3 rounded-2xl border border-brand-500/40 bg-brand-500/10 text-brand-700 dark:text-brand-300 font-extrabold text-xs flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i>طباعة جدول البدائل الغذائية</button></div>
-
-
+                        </section>
+                        <section data-plan-panel="output" class="na-plan-panel hidden space-y-3">
+                            <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-4 space-y-2">
+                                <h3 class="text-sm font-black">جدول البدائل الغذائية</h3>
+                                <p class="text-[11px] text-slate-500">مرجع حصص الاستبدال بين المجموعات الغذائية، مستقل عن قائمة الأطعمة المختارة داخل الوجبات.</p>
+                                <div class="no-print"><button type="button" onclick="printFoodExchanges()" class="w-full py-3 rounded-2xl border border-brand-500/40 bg-brand-500/10 text-brand-700 dark:text-brand-300 font-extrabold text-xs flex items-center justify-center gap-2"><i data-lucide="printer" class="w-4 h-4"></i>طباعة جدول البدائل الغذائية</button></div>
+                            </div>
+                            <div class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+                                <h3 class="text-sm font-black">إجراءات الخطة والتقرير</h3>
+                                <p class="text-[11px] text-slate-500">احفظ الخطة في ملف المريض أو شارك ملخصها أو أخرج تقريراً للطباعة.</p>
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1 no-print">
                         <button type="button" onclick="saveConsultRecord()" class="bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 px-4 rounded-2xl shadow-md transition flex items-center justify-center gap-2 text-xs sm:text-sm">
                             <i data-lucide="check-circle-2" class="w-4 h-4"></i>
@@ -1419,6 +1452,9 @@
                             <i data-lucide="printer" class="w-4 h-4"></i>
                             <span>طباعة</span>
                         </button>
+                    </div>
+                            </div>
+                        </section>
                     </div>
                     <div id="print-area" class="hidden print:block"></div>
                 </div>
@@ -1681,24 +1717,27 @@
         </main>
 
         <!-- شريط التنقل السفلي للجوال -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-6 py-1.5 px-1">
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-7 py-1.5 px-1">
             <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span>
             </button>
-            <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="calculator" class="w-4 h-4"></i><span>المعادلات</span>
+            <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
+                <i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span>
             </button>
-            <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="flask-conical" class="w-4 h-4"></i><span>النورملات</span>
+            <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
+                <i data-lucide="calculator" class="w-4 h-4"></i><span>التقييم</span>
             </button>
             <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="utensils" class="w-4 h-4"></i><span>الأغذية</span>
+                <i data-lucide="utensils" class="w-4 h-4"></i><span>الغذاء</span>
+            </button>
+            <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
+                <i data-lucide="flask-conical" class="w-4 h-4"></i><span>التحاليل</span>
             </button>
             <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span>
+                <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>التوثيق</span>
             </button>
             <button type="button" onclick="switchScreen('about')" data-nav="about" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="book-marked" class="w-4 h-4"></i><span>عن التطبيق</span>
+                <i data-lucide="book-marked" class="w-4 h-4"></i><span>عن نسق</span>
             </button>
         </nav>
 
@@ -3644,6 +3683,21 @@
             document.getElementById('ireton-options-box')?.classList.toggle('hidden', key !== 'ireton');
         }
 
+        function setPlanWorkspaceTab(tab) {
+            const allowed=['meals','therapy','output'];
+            if(!allowed.includes(tab)) tab='meals';
+            window.__naPlanWorkspaceTab=tab;
+            document.querySelectorAll('[data-plan-tab]').forEach(btn=>{
+                const active=btn.dataset.planTab===tab;
+                btn.classList.toggle('is-active',active);
+                btn.setAttribute('aria-selected',active?'true':'false');
+            });
+            document.querySelectorAll('[data-plan-panel]').forEach(panel=>{
+                panel.classList.toggle('hidden',panel.dataset.planPanel!==tab);
+            });
+            if(window.lucide)lucide.createIcons();
+        }
+
         function goToWizardStep(stepNum) {
             document.querySelectorAll('.wizard-pane').forEach(p => p.classList.add('hidden'));
             document.getElementById(`wizard-step-${stepNum}`).classList.remove('hidden');
@@ -3659,7 +3713,7 @@
                     num.className = 'w-5 h-5 rounded-full text-[11px] flex items-center justify-center font-black step-num bg-slate-200 dark:bg-darkbg-800 text-slate-600';
                 }
             }
-            if (stepNum === 3) renderMealsList();
+            if (stepNum === 3) { setPlanWorkspaceTab(window.__naPlanWorkspaceTab || 'meals'); renderMealsList(); }
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -4338,7 +4392,7 @@
             const container = document.getElementById('meals-accordion');
             let sumCal = 0, sumP = 0, sumC = 0, sumF = 0;
 
-            container.innerHTML = MEAL_SLOTS.map(slot => {
+            container.innerHTML = MEAL_SLOTS.map((slot, slotIndex) => {
                 const items = consult.meals[slot.id] || [];
                 const slotCal = items.reduce((s, i) => s + i.cal, 0);
                 sumCal += slotCal;
@@ -4359,17 +4413,20 @@
                     `).join('');
 
                 return `
-                    <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-slate-200/80 dark:border-slate-800 space-y-2">
-                        <div class="flex items-center justify-between">
-                            <div class="flex items-center gap-2">
-                                <i data-lucide="${slot.icon}" class="w-4 h-4 text-brand-600"></i>
+                    <details ${slotIndex===0?'open':''} class="bg-white dark:bg-darkbg-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden transition">
+                        <summary class="flex items-center justify-between gap-2 p-3.5">
+                            <div class="flex items-center gap-2 min-w-0">
+                                <i data-lucide="${slot.icon}" class="w-4 h-4 text-brand-600 shrink-0"></i>
                                 <span class="text-xs sm:text-sm font-extrabold">${slot.label}</span>
-                                <span class="text-[10px] text-slate-400">(${slotCal} سعرة)</span>
+                                <span class="text-[10px] text-slate-400 whitespace-nowrap">(${items.length} أصناف • ${slotCal} سعرة)</span>
                             </div>
-                            <button type="button" onclick="openFoodPicker('${slot.id}', '${slot.label}')" class="text-xs font-extrabold text-brand-600 bg-brand-50 dark:bg-brand-500/10 px-3 py-1 rounded-xl">+ إضافة</button>
+                            <i data-lucide="chevron-down" class="na-meal-chevron w-4 h-4 text-slate-400 shrink-0"></i>
+                        </summary>
+                        <div class="px-3.5 pb-3.5 space-y-2">
+                            <div class="flex justify-end"><button type="button" onclick="openFoodPicker('${slot.id}', '${slot.label}')" class="text-xs font-extrabold text-brand-600 bg-brand-50 dark:bg-brand-500/10 px-3 py-2 rounded-xl">+ إضافة صنف</button></div>
+                            <div class="space-y-1.5">${rows}</div>
                         </div>
-                        <div class="space-y-1.5">${rows}</div>
-                    </div>
+                    </details>
                 `;
             }).join('');
 
