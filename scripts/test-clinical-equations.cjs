@@ -457,7 +457,7 @@ function runPatientSave({initialDB,storageFails=false,patientId=null}) {
     Date
   };
   vm.createContext(sandbox);
-  vm.runInContext(patientSaveFn+"\\nthis.saveConsultRecord=saveConsultRecord;",sandbox);
+  vm.runInContext(patientSaveFn+"\nthis.saveConsultRecord=saveConsultRecord;",sandbox);
   const result=sandbox.saveConsultRecord();
   return {result,calls,db:sandbox.clinicDB,patientId:sandbox.consult.patientId};
 }
@@ -492,7 +492,7 @@ function runBackupApply({backup,failAt=0,initial={}}) {
   storage.removeItem=function(key){delete this[key];};
   const sandbox={localStorage:storage,DB_KEY:"patients",FOODS_KEY:"foods",HIJRI_DAY_OFFSET_KEY:"hijri",clinicDB:{patients:[{id:"old",name:"قديم"}]},foodsDB:[{id:"old-food",title:"قديم"}],console:{error:()=>{}}};
   vm.createContext(sandbox);
-  vm.runInContext(backupFn+"\\nthis.validateNutriAssistBackup=validateNutriAssistBackup;this.applyNutriAssistBackup=applyNutriAssistBackup;",sandbox);
+  vm.runInContext(backupFn+"\nthis.validateNutriAssistBackup=validateNutriAssistBackup;this.applyNutriAssistBackup=applyNutriAssistBackup;",sandbox);
   let error=null;
   try{sandbox.applyNutriAssistBackup(backup);}catch(e){error=e;}
   return {sandbox,storage,error};
