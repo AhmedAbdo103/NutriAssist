@@ -8,6 +8,7 @@ assert(issuer.includes('id="licenseNote"'), "License issuer must expose an optio
 assert(issuer.includes("maxlength=\"1000\""), "License note must have a bounded length");
 assert((issuer.match(/accountType,accountName,note,/g) || []).length === 3, "Single and both promotional license payloads must sign the note");
 assert(app.includes("verifiedLicenseNote = String(payload.note || '').trim().slice(0,1000)"), "Activation must read the note from the verified signed payload");
+assert((app.match(/verifiedLicenseNote = String\\(payload\\.note/g) || []).length >= 2, "Signed license note must be restored after app restart as well as initial activation");
 assert(app.includes('id="developer-welcome-note"'), "Developer welcome must include a note slot below the welcome sentence");
 assert(app.includes('id="license-user-note"'), "Other account types must see the note in onboarding");
 assert(app.includes("developerNote.textContent=note"), "Developer note must be inserted as literal text, not HTML");
