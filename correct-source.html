@@ -3707,6 +3707,7 @@ body{letter-spacing:0!important}
                     const identity = await getNativeDeviceIdentity();
                     const payload = await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY), identity);
                     if (payload) {
+                        verifiedLicenseNote = String(payload.note || '').trim().slice(0,1000);
                         const period = await getNutriAssistLicensePeriod(payload);
                         licenseAllowed = !!period.active;
                         if(licenseAllowed)restoreVerifiedDeveloperWorkspace(payload);
