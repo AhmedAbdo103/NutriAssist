@@ -1632,11 +1632,17 @@
                         </div>
                         <div class="flex flex-wrap items-center gap-2">
                             <button type="button" id="p-followup-btn" onclick="openFollowUpFor(consult.patientId)" class="bg-brand-600 hover:bg-brand-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسجيل زيارة متابعة</button>
+                            <button type="button" onclick="openFinancialDocument('receipt',consult.patientId)" class="bg-emerald-700 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">سند قبض</button>
+                            <button type="button" onclick="openFinancialDocument('quote',consult.patientId)" class="bg-amber-500 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">تسعيرة</button>
                             <button type="button" onclick="exportPatientRecordsToPDF(consult.patientId)" class="bg-rose-600 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl">طباعة</button>
                             <button type="button" onclick="deletePatient(consult.patientId)" class="bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 text-xs font-extrabold px-4 py-2.5 rounded-xl">حذف ملف المريض</button>
                         </div>
                     </div>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
+                    <section class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-emerald-500/30 space-y-3">
+                        <div class="flex items-center justify-between gap-2 flex-wrap"><div><h3 class="text-sm font-black">السندات والتسعيرات</h3><p class="text-[10px] text-slate-500">إصدار سند قبض أو عرض سعر وحفظه ضمن ملف المريض لإعادة طباعته لاحقاً.</p></div><div class="flex gap-2"><button type="button" onclick="openFinancialDocument('receipt',consult.patientId)" class="px-3 py-2 rounded-xl bg-emerald-700 text-white text-xs font-extrabold">سند قبض جديد</button><button type="button" onclick="openFinancialDocument('quote',consult.patientId)" class="px-3 py-2 rounded-xl bg-amber-500 text-white text-xs font-extrabold">تسعيرة جديدة</button></div></div>
+                        <div id="p-financial-documents" class="space-y-2"></div>
+                    </section>
                     <section class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-sky-500/30 space-y-3">
                         <div><h3 class="text-sm font-black">الملف المخبري والتحاليل</h3><p class="text-[10px] text-slate-500">سجّل النتيجة والوحدة والمجال المرجعي وتاريخ الفحص؛ تتم مقارنة آخر نتيجة بالسابقة المسجلة.</p></div>
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
@@ -4762,6 +4768,84 @@
                 return false;
             }
         }
+        function renderPatientFinancialDocuments(patient) {
+            const box=document.getElementById('p-financial-documents');
+            if(!box)return;
+            const docs=(Array.isArray(clinicDB.financialDocuments)?clinicDB.financialDocuments:[]).filter(d=>d.patientId===patient.id).slice().reverse();
+            if(!docs.length){box.innerHTML='<p class="text-xs text-slate-400">لا توجد سندات أو تسعيرات محفوظة لهذا المريض حتى الآن.</p>';return;}
+            box.innerHTML=docs.map(doc=>{
+                const isReceipt=doc.type==='receipt';
+                const label=isReceipt?'سند قبض':'عرض سعر';
+                return '<div class="flex items-center justify-between gap-3 flex-wrap rounded-xl border border-slate-200 dark:border-slate-700 p-3"><div><div class="text-xs font-black">'+label+' — '+escapePatientText(doc.number)+'</div><div class="text-[10px] text-slate-500 mt-1">'+escapePatientText(doc.date)+' • '+escapePatientText(doc.description)+'</div><div class="text-xs font-extrabold text-brand-700 dark:text-brand-300 mt-1">'+escapePatientText(doc.amount)+' '+escapePatientText(doc.currency)+'</div></div><button type="button" onclick="printFinancialDocument(\''+escapePatientText(doc.id)+'\')" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-xs font-extrabold">طباعة / PDF</button></div>';
+            }).join('');
+        }
+
+        function openFinancialDocument(type, patientId) {
+            const patient=clinicDB.patients.find(p=>p.id===patientId);
+            if(!patient){showToast('ملف المريض غير موجود.','warning');return;}
+            document.getElementById('na-financial-document-overlay')?.remove();
+            const isReceipt=type==='receipt';
+            const title=isReceipt?'إصدار سند قبض':'إصدار عرض سعر';
+            const overlay=document.createElement('div');
+            overlay.id='na-financial-document-overlay';
+            overlay.className='fixed inset-0 z-[95] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-3';
+            overlay.innerHTML='<form onsubmit="saveFinancialDocument(event,\''+type+'\',\''+escapePatientText(patient.id)+'\')" class="w-full max-w-lg max-h-[92vh] overflow-y-auto bg-white dark:bg-darkbg-900 rounded-2xl p-4 space-y-3 shadow-2xl border border-slate-200 dark:border-slate-700">'+
+                '<div class="flex items-center justify-between"><div><h3 class="text-base font-black">'+title+'</h3><p class="text-xs text-slate-500">المريض: '+escapePatientText(patient.name)+'</p></div><button type="button" onclick="document.getElementById(\'na-financial-document-overlay\').remove()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-darkbg-800">✕</button></div>'+
+                '<div><label class="block text-xs font-bold mb-1">الخدمة / البيان</label><input id="na-fin-description" required maxlength="180" placeholder="مثال: استشارة تغذوية وتقييم سريري" class="w-full p-3 rounded-xl border bg-slate-50 dark:bg-darkbg-800 text-sm"></div>'+
+                '<div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold mb-1">المبلغ</label><input id="na-fin-amount" type="number" min="0.01" step="0.01" required class="w-full p-3 rounded-xl border bg-slate-50 dark:bg-darkbg-800 text-sm" placeholder="0.00"></div><div><label class="block text-xs font-bold mb-1">العملة</label><input id="na-fin-currency" required maxlength="18" value="ريال يمني" class="w-full p-3 rounded-xl border bg-slate-50 dark:bg-darkbg-800 text-sm"></div></div>'+
+                (isReceipt?'<div class="grid grid-cols-2 gap-2"><div><label class="block text-xs font-bold mb-1">المبلغ المستلم</label><input id="na-fin-paid" type="number" min="0.01" step="0.01" required class="w-full p-3 rounded-xl border bg-slate-50 dark:bg-darkbg-800 text-sm" placeholder="0.00"></div><div><label class="block text-xs font-bold mb-1">طريقة الدفع</label><select id="na-fin-method" class="w-full p-3 rounded-xl border bg-slate-50 dark:bg-darkbg-800 text-sm"><option value="نقداً">نقداً</option><option value="تحويل">تحويل</option><option value="شبكة">شبكة</option><option value="أخرى">أخرى</option></select></div></div>':'<div><label class="block text-xs font-bold mb-1">صلاحية عرض السعر (أيام)</label><input id="na-fin-validity" type="number" min="1" max="365" value="7" class="w-full p-3 rounded-xl border bg-slate-50 dark:bg-darkbg-800 text-sm"></div>')+
+                '<div><label class="block text-xs font-bold mb-1">ملاحظات (اختياري)</label><textarea id="na-fin-notes" rows="2" maxlength="500" class="w-full p-3 rounded-xl border bg-slate-50 dark:bg-darkbg-800 text-sm" placeholder="تفاصيل إضافية أو شروط الخدمة"></textarea></div>'+
+                '<div class="flex gap-2"><button type="submit" class="flex-1 p-3 rounded-xl bg-brand-700 text-white text-sm font-black">حفظ وإنشاء المستند</button><button type="button" onclick="document.getElementById(\'na-financial-document-overlay\').remove()" class="px-4 rounded-xl border text-sm font-bold">إلغاء</button></div></form>';
+            document.body.appendChild(overlay);
+        }
+
+        async function saveFinancialDocument(event,type,patientId) {
+            event.preventDefault();
+            const patient=clinicDB.patients.find(p=>p.id===patientId);
+            if(!patient)return;
+            const amount=Number(document.getElementById('na-fin-amount')?.value);
+            const currency=document.getElementById('na-fin-currency')?.value.trim();
+            const description=document.getElementById('na-fin-description')?.value.trim();
+            const paid=type==='receipt'?Number(document.getElementById('na-fin-paid')?.value):0;
+            if(!description||!Number.isFinite(amount)||amount<=0||!currency){showToast('أدخل وصف الخدمة والمبلغ والعملة بشكل صحيح.','warning');return;}
+            if(type==='receipt'&&(!Number.isFinite(paid)||paid<=0||paid>amount)){showToast('المبلغ المستلم يجب أن يكون أكبر من صفر ولا يتجاوز قيمة الخدمة.','warning');return;}
+            const now=new Date();
+            const date=now.toLocaleDateString('ar');
+            const stamp=now.getFullYear()+String(now.getMonth()+1).padStart(2,'0')+String(now.getDate()).padStart(2,'0');
+            const typeCode=type==='receipt'?'REC':'QTN';
+            const doc={
+                id:'fin_'+Date.now(),type,patientId,patientName:patient.name,description,amount,currency,
+                paidAmount:type==='receipt'?paid:0,
+                balance:type==='receipt'?Math.max(0,amount-paid):amount,
+                method:type==='receipt'?document.getElementById('na-fin-method')?.value||'نقداً':'',
+                validityDays:type==='quote'?Math.max(1,Math.min(365,Number(document.getElementById('na-fin-validity')?.value)||7)):null,
+                notes:document.getElementById('na-fin-notes')?.value.trim()||'',
+                date,createdAt:now.toISOString(),
+                number:typeCode+'-'+stamp+'-'+String(Date.now()).slice(-4)
+            };
+            const nextDB={...clinicDB,financialDocuments:[...(Array.isArray(clinicDB.financialDocuments)?clinicDB.financialDocuments:[]),doc]};
+            try{localStorage.setItem(DB_KEY,JSON.stringify(nextDB));}
+            catch(error){showToast('تعذر حفظ المستند؛ لم يتم إنشاء السند. تحقق من مساحة التخزين.','error');return;}
+            clinicDB=nextDB;
+            document.getElementById('na-financial-document-overlay')?.remove();
+            await saveAutomaticBackup();
+            renderPatientFinancialDocuments(patient);
+            printFinancialDocument(doc.id);
+            showToast(type==='receipt'?'تم حفظ سند القبض.':'تم حفظ عرض السعر.','success');
+        }
+
+        function printFinancialDocument(documentId) {
+            const doc=(Array.isArray(clinicDB.financialDocuments)?clinicDB.financialDocuments:[]).find(d=>d.id===documentId);
+            if(!doc){showToast('المستند غير موجود.','error');return;}
+            const isReceipt=doc.type==='receipt';
+            const area=document.getElementById('print-area');
+            const rows=isReceipt
+                ? [['قيمة الخدمة',doc.amount+' '+doc.currency],['المبلغ المستلم',doc.paidAmount+' '+doc.currency],['المتبقي',doc.balance+' '+doc.currency],['طريقة الدفع',doc.method||'—']]
+                : [['قيمة العرض',doc.amount+' '+doc.currency],['صلاحية العرض',doc.validityDays+' يوم']];
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>'+(isReceipt?'سند قبض':'عرض سعر')+'</h1><p>رقم المستند: <strong>'+escapeReportHtml(doc.number)+'</strong></p><p>اسم المريض: <strong>'+escapeReportHtml(doc.patientName)+'</strong></p><p>الخدمة: <strong>'+escapeReportHtml(doc.description)+'</strong></p></div><h2>تفاصيل المستند</h2><table><thead><tr><th>البيان</th><th>القيمة</th></tr></thead><tbody>'+rows.map(r=>'<tr><td>'+escapeReportHtml(r[0])+'</td><td>'+escapeReportHtml(r[1])+'</td></tr>').join('')+'</tbody></table>'+(doc.notes?'<p class="na-report-note">'+escapeReportHtml(doc.notes)+'</p>':'')+'</div>';
+            printNutriAssistPDF((isReceipt?'Receipt-':'Quotation-')+doc.number);
+        }
+
         function exportPatientRecordsToPDF(patientId=null) {
             const patients=patientId?clinicDB.patients.filter(patient=>patient.id===patientId):clinicDB.patients;
             if(!patients.length){showToast('لا توجد سجلات لتصديرها');return;}
@@ -5150,6 +5234,7 @@
                 </div>
             `).join('');
             renderPatientLabs(p);
+            renderPatientFinancialDocuments(p);
             if (window.lucide) lucide.createIcons();
         }
 
