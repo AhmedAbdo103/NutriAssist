@@ -1,14 +1,14 @@
 {
   "title": "NutriAssist food database review queue",
   "generatedFromBranch": "feature/nutriassist-clinical-v2",
-  "recordCount": 270,
+  "recordCount": 271,
   "warning": "This is a provenance triage manifest, not proof of independent scientific verification. Only records with a matching food form and explicit USDA FDC identifier are candidates for the experimental meal-draft selector; all clinical use still requires dietitian review.",
   "statusCounts": {
-    "usda-fdc-id-listed": 18,
+    "usda-fdc-id-listed": 20,
     "unverified": 39,
     "claimed-lab-analysis": 5,
     "estimated": 54,
-    "usda-source-label-no-fdc-id": 93,
+    "usda-source-label-no-fdc-id": 92,
     "published-study-listed": 61
   },
   "records": [
@@ -3178,17 +3178,17 @@
     },
     {
       "id": "usda_broccoli",
-      "name": "بروكلي",
+      "name": "بروكلي طازج",
       "category": "vegetables",
       "portion": "100 جم",
       "nutrientsPerListedPortion": {
         "kcal": 34,
-        "protein_g": 2.8,
-        "carbohydrate_g": 6.6,
-        "fat_g": 0.4
+        "protein_g": 2.82,
+        "carbohydrate_g": 6.64,
+        "fat_g": 0.37
       },
-      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "usda-source-label-no-fdc-id"
+      "sourceNote": "Broccoli, raw؛ USDA FoodData Central؛ FDC 170379؛ لكل 100 جم",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_zucchini",
@@ -3286,6 +3286,20 @@
         "fat_g": 0.97
       },
       "sourceNote": "Milk, fluid, 1% fat, without added vitamin A and vitamin D؛ USDA FoodData Central؛ FDC 173441؛ لكل 100 جم",
+      "triageStatus": "usda-fdc-id-listed"
+    },
+    {
+      "id": "usda_milk_2pct",
+      "name": "حليب منخفض الدسم 2%",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 50,
+        "protein_g": 3.3,
+        "carbohydrate_g": 4.8,
+        "fat_g": 1.98
+      },
+      "sourceNote": "Milk, reduced fat, fluid, 2% milkfat, with added vitamin A and vitamin D؛ USDA FoodData Central؛ FDC 171267؛ لكل 100 جم",
       "triageStatus": "usda-fdc-id-listed"
     },
     {
