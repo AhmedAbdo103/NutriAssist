@@ -279,7 +279,7 @@ assert(source.includes("استُخدم متوسط النطاقات لبعض ال
 
 // Execute the actual exchange helpers in isolation; source-string checks alone missed locale and missing-data defects.
 const exchangeBlockStart = source.indexOf("const NASAQ_EXCHANGE_PLAN_GROUPS=");
-const exchangeBlockEnd = source.indexOf("function renderNasaqExchangePlanner()", exchangeBlockStart);
+const exchangeBlockEnd = source.indexOf("function updateNasaqExchangeSummary()", exchangeBlockStart);
 assert(exchangeBlockStart >= 0 && exchangeBlockEnd > exchangeBlockStart, "Exchange calculation block boundaries missing");
 const exchangeSandbox = { consult: { calories: 2000, macros: { cG: 250, pG: 100, fG: 67 }, mealSlotEnabled: {} }, FOOD_EXCHANGE_DB: [
   {id:"starches",name:"نشويات",carbs:"15",protein:"2",fat:"0",cal:"68"},
