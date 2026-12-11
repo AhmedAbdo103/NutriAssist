@@ -454,6 +454,7 @@
 
 <style id="nasaq-modern-ui">
 :root{--nasaq-surface:#ffffff;--nasaq-canvas:#f4f7f6;--nasaq-ink:#172b2a;--nasaq-muted:#647572;--nasaq-line:#e0e9e6}
+[data-accent="emerald"]{--brand-50:240 250 249;--brand-100:220 242 239;--brand-200:185 226 220;--brand-300:135 204 194;--brand-400:76 174 160;--brand-500:32 145 132;--brand-600:19 122 112;--brand-700:17 100 94;--brand-800:19 79 75;--brand-900:18 61 59;--brand-950:10 39 39}
 .dark{--nasaq-surface:#172321;--nasaq-canvas:#101a19;--nasaq-ink:#edf5f2;--nasaq-muted:#a3b4af;--nasaq-line:#2b403b}
 html,body{background:var(--nasaq-canvas)}
 body{color:var(--nasaq-ink)}
@@ -5047,6 +5048,7 @@ main{width:100%;max-width:1480px;margin:0 auto;padding:18px clamp(12px,3vw,28px)
             document.getElementById('na-financial-document-overlay')?.remove();
             await saveAutomaticBackup();
             renderPatientFinancialDocuments(patient);
+            renderDocumentsCenter();
             printFinancialDocument(doc.id);
             showToast(type==='receipt'?'تم حفظ سند القبض.':'تم حفظ عرض السعر.','success');
         }
