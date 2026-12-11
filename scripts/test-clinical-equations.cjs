@@ -397,7 +397,7 @@ vm.createContext(draftSandbox);
 vm.runInContext(source.slice(draftStart, draftEnd) + "\nthis.buildNasaqDraftMealPlan=buildNasaqDraftMealPlan;", draftSandbox);
 const draftFoods = [
   {id:"rice",title:"أرز مطهو",portion:"كوب",category:"starches",cal:100,p:3,c:20,f:1,notes:"USDA FoodData Central; FDC 123456"},
-  {id:"chicken",title:"دجاج مشوي",portion:"قطعة",category:"proteins",cal:100,p:20,c:0,f:2,notes:"USDA FoodData Central"}
+  {id:"chicken",title:"دجاج مشوي",portion:"قطعة",category:"proteins",cal:100,p:20,c:0,f:2,notes:"USDA FoodData Central; FDC 654321"}
 ];
 const draftGroups = {
   starches:{name:"نشويات",categories:["starches"],nutrients:{cal:100,p:3,c:20,f:1}},
@@ -411,7 +411,7 @@ const draftInput = {
   groupData:draftGroups,
   classifyFood:food=>food.category,
   getPortion:food=>food.portion,
-  isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||""))
+  isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||"")) && /\\bFDC\\s*\\d+/i.test(String(food.notes||""))
 };
 const validDraft=draftSandbox.buildNasaqDraftMealPlan(draftInput);
 assert.equal(validDraft.ok,true,"A feasible adult meal draft must be produced");
