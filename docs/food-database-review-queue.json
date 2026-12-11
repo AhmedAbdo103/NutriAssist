@@ -2,13 +2,14 @@
   "title": "NutriAssist food database review queue",
   "generatedFromBranch": "feature/nutriassist-clinical-v2",
   "recordCount": 270,
-  "warning": "This is a provenance and review triage manifest, not proof of independent scientific verification. Do not treat estimated or unverified entries as validated clinical data.",
+  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. Only entries with an explicit USDA FoodData Central FDC identifier are currently eligible for the experimental meal-draft selector; all clinical use still requires dietitian review.",
   "statusCounts": {
     "unverified": 45,
     "claimed-lab-analysis": 5,
     "estimated": 54,
-    "reference-listed": 105,
-    "published-study-listed": 61
+    "usda-source-label-no-fdc-id": 95,
+    "published-study-listed": 61,
+    "usda-fdc-id-listed": 10
   },
   "records": [
     {
@@ -975,7 +976,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_mango",
@@ -989,7 +990,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_watermelon",
@@ -1003,7 +1004,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_cantaloupe",
@@ -1017,7 +1018,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_pomegranate",
@@ -1031,7 +1032,7 @@
         "fat_g": 1.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_pear",
@@ -1045,7 +1046,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_peach",
@@ -1059,7 +1060,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_strawberry",
@@ -1073,7 +1074,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_kiwi",
@@ -1087,7 +1088,7 @@
         "fat_g": 0.5
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_pineapple",
@@ -1101,7 +1102,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_fig",
@@ -1115,7 +1116,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_dates_dry",
@@ -1129,7 +1130,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central؛ يختلف حسب الصنف",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_apricot",
@@ -1143,7 +1144,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_plum",
@@ -1157,7 +1158,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_cherries",
@@ -1171,7 +1172,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_raisins",
@@ -1185,7 +1186,7 @@
         "fat_g": 0.5
       },
       "sourceNote": "USDA FoodData Central؛ كثيف الطاقة",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fruit_guava2",
@@ -1199,7 +1200,7 @@
         "fat_g": 1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_lettuce",
@@ -1213,7 +1214,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_spinach",
@@ -1227,7 +1228,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_onion",
@@ -1241,7 +1242,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_zucchini",
@@ -1255,7 +1256,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_eggplant",
@@ -1269,7 +1270,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ دون زيت",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_okra",
@@ -1297,7 +1298,7 @@
         "fat_g": 0.5
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_cabbage",
@@ -1311,7 +1312,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_redpepper",
@@ -1325,7 +1326,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_greenbeans",
@@ -1339,7 +1340,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_beet",
@@ -1353,7 +1354,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_pumpkin",
@@ -1367,7 +1368,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_molokhia",
@@ -1395,7 +1396,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_celery",
@@ -1409,7 +1410,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_garlic",
@@ -1423,7 +1424,7 @@
         "fat_g": 0.5
       },
       "sourceNote": "USDA FoodData Central؛ الكمية المعتادة صغيرة",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "veg_mushroom",
@@ -1437,7 +1438,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_rice_brown",
@@ -1451,7 +1452,7 @@
         "fat_g": 1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_bread_white",
@@ -1465,7 +1466,7 @@
         "fat_g": 3.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_pita",
@@ -1493,7 +1494,7 @@
         "fat_g": 3.4
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_bulgur_dry",
@@ -1507,7 +1508,7 @@
         "fat_g": 1.3
       },
       "sourceNote": "USDA FoodData Central؛ لا يخلط بالمطبوخ",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_barley",
@@ -1521,7 +1522,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_couscous",
@@ -1535,7 +1536,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_quinoa",
@@ -1549,7 +1550,7 @@
         "fat_g": 1.9
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_noodles",
@@ -1577,7 +1578,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_cassava",
@@ -1591,7 +1592,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_buckwheat",
@@ -1605,7 +1606,7 @@
         "fat_g": 0.6
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_cornmeal",
@@ -1647,7 +1648,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "st_yam",
@@ -1661,7 +1662,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_chicken_thigh",
@@ -1675,7 +1676,7 @@
         "fat_g": 10.9
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_turkey",
@@ -1689,7 +1690,7 @@
         "fat_g": 1.8
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_lamb_lean",
@@ -1717,7 +1718,7 @@
         "fat_g": 12.4
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_sardines",
@@ -1731,7 +1732,7 @@
         "fat_g": 11.5
       },
       "sourceNote": "USDA FoodData Central؛ يختلف الصوديوم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_shrimp",
@@ -1745,7 +1746,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_whitefish",
@@ -1773,7 +1774,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_lentil_red",
@@ -1787,7 +1788,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central؛ يشمل الكربوهيدرات",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_peas",
@@ -1801,7 +1802,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_blackbeans",
@@ -1815,7 +1816,7 @@
         "fat_g": 0.5
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_soybeans",
@@ -1829,7 +1830,7 @@
         "fat_g": 9
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "pro_hummus",
@@ -1857,7 +1858,7 @@
         "fat_g": 3.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "dairy_milk_skim",
@@ -1871,7 +1872,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "dairy_yogurt_plain",
@@ -1885,7 +1886,7 @@
         "fat_g": 3.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "dairy_laban",
@@ -1927,7 +1928,7 @@
         "fat_g": 21.5
       },
       "sourceNote": "USDA FoodData Central؛ الصوديوم مرتفع",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "dairy_mozzarella",
@@ -1941,7 +1942,7 @@
         "fat_g": 22.4
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "dairy_cheddar",
@@ -1955,7 +1956,7 @@
         "fat_g": 33.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "dairy_labneh_full",
@@ -1997,7 +1998,7 @@
         "fat_g": 81.1
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fat_sunflower",
@@ -2011,7 +2012,7 @@
         "fat_g": 100
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fat_sesame",
@@ -2025,7 +2026,7 @@
         "fat_g": 49.7
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fat_walnut",
@@ -2039,7 +2040,7 @@
         "fat_g": 65.2
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fat_pistachio",
@@ -2053,7 +2054,7 @@
         "fat_g": 45.3
       },
       "sourceNote": "USDA FoodData Central",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "fat_peanutbutter",
@@ -2067,7 +2068,7 @@
         "fat_g": 50.4
       },
       "sourceNote": "USDA FoodData Central؛ راجع السكر والملح",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "jo_falafel",
@@ -3019,7 +3020,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ FDC 171688؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_banana_raw",
@@ -3033,7 +3034,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central؛ FDC 173944؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_orange_raw",
@@ -3047,7 +3048,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central؛ FDC 169097؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_watermelon",
@@ -3061,7 +3062,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ قيمة مرجعية للجزء المأكول",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_grapes",
@@ -3075,7 +3076,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_mango",
@@ -3089,7 +3090,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central؛ نيئة، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_pomegranate",
@@ -3103,7 +3104,7 @@
         "fat_g": 1.2
       },
       "sourceNote": "USDA FoodData Central؛ الجزء المأكول، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_medjool_dates",
@@ -3117,7 +3118,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ تمر مجدول، لكل 100 جم؛ يختلف عن أصناف التمر المحلية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_tomato",
@@ -3131,7 +3132,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ FDC 170457؛ نيئة، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_cucumber",
@@ -3145,7 +3146,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central؛ FDC 168409؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_carrot",
@@ -3159,7 +3160,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_spinach",
@@ -3173,7 +3174,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central؛ FDC 168462؛ نيئة، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_broccoli",
@@ -3187,7 +3188,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_zucchini",
@@ -3201,7 +3202,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central؛ نيئة، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_eggplant",
@@ -3215,7 +3216,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_onion",
@@ -3229,7 +3230,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central؛ FDC 170000؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_cabbage",
@@ -3243,7 +3244,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_potato",
@@ -3257,7 +3258,7 @@
         "fat_g": 0.1
       },
       "sourceNote": "USDA FoodData Central؛ مسلوقة، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_cauliflower",
@@ -3271,7 +3272,7 @@
         "fat_g": 0.3
       },
       "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_lowfat_milk",
@@ -3285,7 +3286,7 @@
         "fat_g": 1
       },
       "sourceNote": "USDA FoodData Central؛ مرجع عام، تحقق من بطاقة المنتج المحلي",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_plain_yogurt",
@@ -3327,7 +3328,7 @@
         "fat_g": 1
       },
       "sourceNote": "USDA FoodData Central؛ مرجع جبن قريش قليل الدسم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_oats",
@@ -3341,7 +3342,7 @@
         "fat_g": 6.5
       },
       "sourceNote": "USDA FoodData Central؛ شوفان ملفوف جاف، FDC 173904",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_brown_rice",
@@ -3355,7 +3356,7 @@
         "fat_g": 0.8
       },
       "sourceNote": "USDA FoodData Central؛ مطبوخ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_pasta",
@@ -3369,7 +3370,7 @@
         "fat_g": 0.9
       },
       "sourceNote": "USDA FoodData Central؛ مطبوخة، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_lentils",
@@ -3383,7 +3384,7 @@
         "fat_g": 0.4
       },
       "sourceNote": "USDA FoodData Central؛ مطبوخ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_chickpeas",
@@ -3397,7 +3398,7 @@
         "fat_g": 2.6
       },
       "sourceNote": "USDA FoodData Central؛ مسلوق، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_tuna",
@@ -3411,7 +3412,7 @@
         "fat_g": 0.8
       },
       "sourceNote": "USDA FoodData Central؛ مصفاة، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_salmon",
@@ -3425,7 +3426,7 @@
         "fat_g": 8.1
       },
       "sourceNote": "USDA FoodData Central؛ مطهو، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_walnuts",
@@ -3439,7 +3440,7 @@
         "fat_g": 65.2
       },
       "sourceNote": "USDA FoodData Central؛ FDC 170187، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_almonds",
@@ -3453,7 +3454,7 @@
         "fat_g": 49.9
       },
       "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "jo_2009_asabe",
@@ -3677,7 +3678,7 @@
         "fat_g": 0.5
       },
       "sourceNote": "توت أزرق نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_raspberries_raw",
@@ -3691,7 +3692,7 @@
         "fat_g": 0.8
       },
       "sourceNote": "توت عليق نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_edamame_cooked",
@@ -3705,7 +3706,7 @@
         "fat_g": 4.1
       },
       "sourceNote": "فول صويا أخضر مطبوخ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_tofu_firm",
@@ -3719,7 +3720,7 @@
         "fat_g": 11
       },
       "sourceNote": "USDA FoodData Central SR Legacy FDC 172475؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "usda_kale_raw",
@@ -3733,7 +3734,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "كرنب أجعد نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_asparagus_cooked",
@@ -3747,7 +3748,7 @@
         "fat_g": 0.2
       },
       "sourceNote": "هليون مطبوخ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_chia_dried",
@@ -3761,7 +3762,7 @@
         "fat_g": 3.7
       },
       "sourceNote": "بذور شيا مجففة؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_flaxseed",
@@ -3775,7 +3776,7 @@
         "fat_g": 4.2
       },
       "sourceNote": "بذور كتان؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     },
     {
       "id": "usda_coconut_water",
@@ -3789,7 +3790,7 @@
         "fat_g": 0.5
       },
       "sourceNote": "ماء جوز الهند دون سكر مضاف؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
-      "triageStatus": "reference-listed"
+      "triageStatus": "usda-source-label-no-fdc-id"
     }
   ]
 }
