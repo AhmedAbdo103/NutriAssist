@@ -411,6 +411,9 @@ jobs:
       - name: Test signed license notes and welcome rendering
         run: node scripts/test-license-notes.cjs
 
+      - name: Audit food database integrity and provenance gates
+        run: node scripts/test-food-database-audit.cjs
+
       - name: Test celebration and notification UI behavior
         run: node scripts/test-ui-feedback.cjs
 
