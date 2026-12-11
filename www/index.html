@@ -4547,7 +4547,8 @@
                 date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
                 bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                 calories: consult.calories, fluidsLiters: consult.fluidsLiters,
-                macros: { ...consult.macros }, diseases: [...consult.diseases]
+                macros: { ...consult.macros }, diseases: [...consult.diseases],
+                meals: Object.fromEntries(Object.entries(consult.meals || {}).map(([slot,items]) => [slot, (items || []).map(item => ({ title: item.title, cal: item.cal, p: item.p, c: item.c, f: item.f }))]))
             };
 
             let p = clinicDB.patients.find(item => item.id === consult.patientId);
@@ -5065,10 +5066,17 @@
                 calories: consult.calories, fluidsLiters: consult.fluidsLiters,
                 macros: consult.macros, diseases: consult.diseases
             } : latest;
-            const plan = activeConsult ? {
-                calories: consult.calories, fluidsLiters: consult.fluidsLiters,
-                macros: consult.macros ? { pG: consult.macros.pG, cG: consult.macros.cG, fG: consult.macros.fG } : null
-            } : (latest ? { calories: latest.calories, fluidsLiters: latest.fluidsLiters, macros: latest.macros || null } : null);
+            const planSource = activeConsult ? consult : latest;
+            const sourceMeals = activeConsult ? (consult.meals || {}) : (latest?.meals || {});
+            const meals = Object.entries(sourceMeals).map(([slot,items]) => ({
+                slotLabel: MEAL_SLOTS.find(item => item.id === slot)?.label || slot,
+                items: (items || []).map(item => ({ title: item.title, cal: item.cal, p: item.p, c: item.c, f: item.f }))
+            }));
+            const plan = planSource ? {
+                calories: planSource.calories, fluidsLiters: planSource.fluidsLiters,
+                macros: planSource.macros ? { pG: planSource.macros.pG, cG: planSource.macros.cG, fG: planSource.macros.fG } : null,
+                meals
+            } : null;
             return {
                 patient: { id: p.id, name: p.name, age: p.age, ageUnit: p.ageUnit || 'years', gender: p.gender, phone: p.phone || '' },
                 latestVisit: source ? { date: source.date || latest?.date || '', weight: source.weight ?? null, height: source.height ?? p.height ?? null, bmi: source.bmi ?? null, diseases: source.diseases || [] } : null,
@@ -5121,6 +5129,7 @@
                 'التحاليل المسجلة: ' + ((snapshot.labs || []).map(l => l.name + ': ' + l.value + ' ' + (l.unit || '') + ' (' + (l.date || 'دون تاريخ') + ')').join('؛ ') || 'لا توجد نتائج مخبرية مسجلة')
             ];
             if (plan.macros) lines.push('المغذيات الكبرى: بروتين ' + (plan.macros.pG ?? '—') + ' جم، كربوهيدرات ' + (plan.macros.cG ?? '—') + ' جم، دهون ' + (plan.macros.fG ?? '—') + ' جم');
+            if (plan.meals?.length) plan.meals.forEach(meal => { if (meal.items.length) lines.push(meal.slotLabel + ': ' + meal.items.map(item => item.title + ' (' + item.cal + ' kcal)').join('، ')); });
             const field = document.getElementById('adime-assessment');
             const block = lines.join('\n');
             if (field && !field.value.includes('بيانات المريض: ' + p.name)) field.value = (field.value.trim() ? field.value.trim() + '\n\n' : '') + block;
@@ -5141,8 +5150,14 @@
                 const date = stamp ? new Date(stamp).toLocaleDateString('ar') : 'تاريخ غير محدد';
                 const active = note.id === currentADIMEEditingId;
                 const summary = String(note.diagnosis || note.assessment || 'توثيق دون ملخص').slice(0,110);
+                const currentVitals = note.linkedData?.latestVisit || {};
+                const previous = records[index + 1]?.linkedData?.latestVisit || null;
+                const weight = Number(currentVitals.weight);
+                const previousWeight = Number(previous?.weight);
+                const weightDelta = Number.isFinite(weight) && Number.isFinite(previousWeight) ? ' • تغير الوزن عن الزيارة السابقة: ' + (weight - previousWeight > 0 ? '+' : '') + (weight - previousWeight).toFixed(1) + ' كجم' : '';
+                const metrics = (currentVitals.weight != null ? 'الوزن: ' + currentVitals.weight + ' كجم' : 'الوزن غير مسجل') + (currentVitals.bmi != null ? ' • BMI: ' + currentVitals.bmi : '') + (note.linkedData?.plan?.calories ? ' • ' + note.linkedData.plan.calories + ' kcal' : '') + weightDelta;
                 return '<div class="rounded-xl border ' + (active ? 'border-brand-500 bg-brand-500/5' : 'border-slate-200 dark:border-slate-700') + ' p-3 flex flex-col sm:flex-row sm:items-center gap-2">' +
-                    '<div class="flex-1 min-w-0"><div class="text-xs font-black">' + (index + 1) + '. ' + date + (note.migrated ? ' • سجل سابق' : '') + '</div><p class="text-[11px] text-slate-500 mt-1 break-words">' + escapePatientText(summary) + '</p></div>' +
+                    '<div class="flex-1 min-w-0"><div class="text-xs font-black">' + (index + 1) + '. ' + date + (note.migrated ? ' • سجل سابق' : '') + '</div><p class="text-[11px] text-slate-500 mt-1 break-words">' + escapePatientText(summary) + '</p><p class="text-[10px] text-brand-600 mt-1">' + escapePatientText(metrics) + '</p></div>' +
                     '<div class="flex gap-2 shrink-0"><button type="button" onclick="selectADIMENote(\'' + escapePatientText(note.id) + '\')" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[11px] font-bold">فتح وتعديل</button><button type="button" onclick="deleteADIMENote(\'' + escapePatientText(note.id) + '\')" class="px-3 py-2 rounded-lg bg-rose-500/10 text-rose-600 text-[11px] font-bold">حذف</button></div></div>';
             }).join('');
         }
@@ -5249,7 +5264,8 @@
             const selectedRecord = currentADIMEEditingId ? readADIMERecords().find(n => n.id === currentADIMEEditingId) : null;
             const visitDate = document.getElementById('adime-visit-date')?.value || selectedRecord?.visitDate || new Date().toISOString().slice(0,10);
             const labsHtml = linked && linked.labs?.length ? '<p>آخر نتائج التحاليل المسجلة: ' + linked.labs.map(l => escapeReportHtml(l.name) + ': ' + escapeReportHtml(l.value) + ' ' + escapeReportHtml(l.unit || '') + ' (' + escapeReportHtml(l.date || '') + ')').join(' • ') + '</p>' : '';
-            const contextHtml = linked ? '<section><h2>بيانات الحالة المرتبطة</h2><p>العمر: ' + escapeReportHtml(linked.patient.age ?? '—') + ' • الجنس: ' + (linked.patient.gender === 'male' ? 'ذكر' : 'أنثى') + '</p><p>الوزن: ' + escapeReportHtml(linked.latestVisit?.weight ?? '—') + ' كجم • الطول: ' + escapeReportHtml(linked.latestVisit?.height ?? '—') + ' سم • BMI: ' + escapeReportHtml(linked.latestVisit?.bmi ?? '—') + '</p><p>الاحتياج: ' + escapeReportHtml(linked.plan?.calories ?? '—') + ' kcal • السوائل: ' + escapeReportHtml(linked.plan?.fluidsLiters ?? '—') + ' لتر</p>' + (linked.plan?.macros ? '<p>بروتين: ' + escapeReportHtml(linked.plan.macros.pG ?? '—') + ' جم • كربوهيدرات: ' + escapeReportHtml(linked.plan.macros.cG ?? '—') + ' جم • دهون: ' + escapeReportHtml(linked.plan.macros.fG ?? '—') + ' جم</p>' : '') + labsHtml + '</section>' : '';
+            const mealsHtml = linked?.plan?.meals?.length ? '<section><h2>الوجبات المرتبطة بالخطة</h2>' + linked.plan.meals.filter(m => m.items?.length).map(m => '<p><strong>' + escapeReportHtml(m.slotLabel) + ':</strong> ' + m.items.map(item => escapeReportHtml(item.title) + ' (' + escapeReportHtml(item.cal) + ' kcal)').join('، ') + '</p>').join('') + '</section>' : '';
+            const contextHtml = linked ? '<section><h2>بيانات الحالة المرتبطة</h2><p>العمر: ' + escapeReportHtml(linked.patient.age ?? '—') + ' • الجنس: ' + (linked.patient.gender === 'male' ? 'ذكر' : 'أنثى') + '</p><p>الوزن: ' + escapeReportHtml(linked.latestVisit?.weight ?? '—') + ' كجم • الطول: ' + escapeReportHtml(linked.latestVisit?.height ?? '—') + ' سم • BMI: ' + escapeReportHtml(linked.latestVisit?.bmi ?? '—') + '</p><p>الاحتياج: ' + escapeReportHtml(linked.plan?.calories ?? '—') + ' kcal • السوائل: ' + escapeReportHtml(linked.plan?.fluidsLiters ?? '—') + ' لتر</p>' + (linked.plan?.macros ? '<p>بروتين: ' + escapeReportHtml(linked.plan.macros.pG ?? '—') + ' جم • كربوهيدرات: ' + escapeReportHtml(linked.plan.macros.cG ?? '—') + ' جم • دهون: ' + escapeReportHtml(linked.plan.macros.fG ?? '—') + ' جم</p>' : '') + labsHtml + '</section>' + mealsHtml : '';
             const area = document.getElementById('print-area');
             area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><div class="na-report-brand">NutriAssist</div><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>' + escapeReportHtml(patientName) + '</strong></p><p>تاريخ الزيارة: <strong>' + visitDate + '</strong></p>' + reportClinicianBlock(sup) + '</div>' + contextHtml + values.map(x => '<section><h2>' + x[0] + '</h2><p style="white-space:pre-wrap">' + escapeReportHtml(x[1]) + '</p></section>').join('') + '</div>';
             printNutriAssistPDF('NutriAssist-ADIME-' + patientName.replace(/[^\w\u0600-\u06FF-]+/g,'-'));
@@ -5348,6 +5364,7 @@
                 clinicDB = nextDB;
                 localStorage.removeItem('nutriassist_adime_' + String(id));
                 localStorage.removeItem('nutriassist_intake_' + String(id));
+                if (adimePatientId === id) { adimePatientId = null; adimePatientSelectionInitialized = true; currentADIMEEditingId = null; }
                 await saveAutomaticBackup();
                 if (consult.patientId === id) consult.patientId = null;
                 updateKPIs();
