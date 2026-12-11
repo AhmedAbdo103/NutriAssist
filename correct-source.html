@@ -4935,6 +4935,14 @@ body{letter-spacing:0!important}
         }
 
         function computeBMRByEquation(eqKey, gender, weight, height, ageYears, options = {}) {
+            const allowedEquations = ['mifflin','harris_orig','harris_rev','who_fao','schofield','owen','kcal_25','kcal_30','kcal_35','curreri','ireton'];
+            if (!allowedEquations.includes(eqKey)) throw new Error('المعادلة المحددة غير معروفة؛ اختر معادلة معتمدة من القائمة.');
+            if (!['male','female'].includes(gender)) throw new Error('يجب تحديد الجنس بشكل صحيح قبل حساب الاحتياج.');
+            if (![weight,height,ageYears].every(value => Number.isFinite(Number(value)))) throw new Error('أدخل الوزن والطول والعمر بأرقام صحيحة.');
+            weight = Number(weight); height = Number(height); ageYears = Number(ageYears);
+            if (weight <= 0 || weight > 500) throw new Error('الوزن يجب أن يكون أكبر من صفر ولا يتجاوز 500 كجم.');
+            if (height < 30 || height > 250) throw new Error('الطول يجب أن يكون بين 30 و250 سم؛ تحقق من وحدة القياس.');
+            if (ageYears < 0 || ageYears > 120) throw new Error('العمر يجب أن يكون بين صفر و120 سنة.');
             const isMale = gender === 'male';
             const bmi = weight / Math.pow(height / 100, 2);
             switch (eqKey) {
@@ -6930,7 +6938,7 @@ function getFoodPatientPortion(food) {
         }
         function renderNasaqAppointmentDashboard(){
           const host=document.getElementById('nasaq-appointment-dashboard');if(!host)return;
-          const today=new Date().toISOString().slice(0,10);
+          const today=getNasaqLocalDateISO();
           const rows=(clinicDB.patients||[]).filter(p=>p.followUp?.nextAppointment).sort((a,b)=>a.followUp.nextAppointment.localeCompare(b.followUp.nextAppointment));
           const due=rows.filter(p=>p.followUp.nextAppointment<=today);
           const upcoming=rows.filter(p=>p.followUp.nextAppointment>today);
