@@ -1,0 +1,46 @@
+const fs = require("node:fs");
+const vm = require("node:vm");
+const assert = require("node:assert/strict");
+
+const app = fs.readFileSync("correct-source.html", "utf8");
+const issuer = fs.readFileSync("tools/NutriAssist-License-Manager.html", "utf8");
+assert(issuer.includes('id="licenseNote"'), "License issuer must expose an optional note field");
+assert(issuer.includes("maxlength=\"1000\""), "License note must have a bounded length");
+assert((issuer.match(/accountType,accountName,note,/g) || []).length === 3, "Single and both promotional license payloads must sign the note");
+assert(app.includes("verifiedLicenseNote = String(payload.note || '').trim().slice(0,1000)"), "Activation must read the note from the verified signed payload");
+assert(app.includes('id="developer-welcome-note"'), "Developer welcome must include a note slot below the welcome sentence");
+assert(app.includes('id="license-user-note"'), "Other account types must see the note in onboarding");
+assert(app.includes("developerNote.textContent=note"), "Developer note must be inserted as literal text, not HTML");
+assert(app.includes("userNote.textContent=note"), "User note must be inserted as literal text, not HTML");
+
+const start = app.indexOf("        function renderVerifiedLicenseNote()");
+const end = app.indexOf("\n        function showDeveloperWelcome", start);
+assert(start >= 0 && end > start, "Could not locate license-note renderer");
+const renderer = app.slice(start, end);
+function run(isDeveloper, note) {
+  const nodes = {
+    "developer-welcome-note": { textContent: "", hidden: true, classList: { toggle(_name, value) { this.value = value; } } },
+    "license-user-note": { textContent: "", hidden: true, classList: { toggle(_name, value) { this.value = value; } } }
+  };
+  const sandbox = {
+    verifiedLicenseNote: note,
+    document: { getElementById: id => nodes[id] || null },
+    isVerifiedDeveloperAccount: () => isDeveloper
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(renderer + "\nrenderVerifiedLicenseNote();", sandbox);
+  return nodes;
+}
+const raw = "يرجى التواصل معي عند انتهاء التجربة\nأحمد";
+const developer = run(true, raw);
+assert.equal(developer["developer-welcome-note"].textContent, raw, "Developer must see the exact note without a prefix");
+assert.equal(developer["developer-welcome-note"].classList.value, false, "Developer note must be visible");
+assert.equal(developer["license-user-note"].classList.value, true, "Developer note must not be duplicated in onboarding");
+const user = run(false, raw);
+assert.equal(user["license-user-note"].textContent, raw, "Non-developer must see the exact note without a prefix");
+assert.equal(user["license-user-note"].classList.value, false, "User note must be visible in onboarding");
+assert.equal(user["developer-welcome-note"].classList.value, true, "Non-developer welcome note must remain hidden");
+const empty = run(true, "   ");
+assert.equal(empty["developer-welcome-note"].classList.value, true, "Empty note must stay hidden");
+assert.equal(run(false, "x".repeat(1200))["license-user-note"].textContent.length, 1000, "Displayed note must be capped at 1000 characters");
+console.log("License note issuer, signed payload, and welcome rendering checks passed.");
