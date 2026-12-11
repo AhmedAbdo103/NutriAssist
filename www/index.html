@@ -2960,7 +2960,7 @@
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
             checkNasaqSubscriptionWarning();
-            if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
+            if (localStorage.getItem(WORKSPACE_MODE_KEY)==='student' || isVerifiedDeveloperAccount()) applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             selectAccentColor(userProfile?.accent || currentAccent);
             renderSmartGreeting();
             selectPopulationGroup('adult');
@@ -3417,17 +3417,28 @@
             const banner=document.getElementById('na-workspace-status-banner');
             const label=document.getElementById('na-workspace-status-label');
             if(banner){banner.style.display='flex';}
-            if(label)label.textContent=student?'مساحة المطور — تعمل الآن كطالب':'مساحة المطور — تعمل الآن كأخصائي';
+            if(label)label.textContent=student?'مساحة الطالب':'مساحة الأخصائي';
             const aboutLabel=document.querySelector('[data-nav="about"]');
             if(window.lucide)lucide.createIcons();
         }
         function restoreVerifiedDeveloperWorkspace(payload) {
-            const developer=!!(payload&&payload.accountType==='developer');
+            const accountType = String(payload?.accountType || '').toLowerCase();
+            const developer = ['developer','developer-code'].includes(accountType);
+            const student = accountType === 'student';
+            const specialist = accountType === 'specialist';
             verifiedDeveloperSession = developer;
-            if(developer)localStorage.setItem(DEVELOPER_ACCOUNT_KEY,'1');
-            else {localStorage.removeItem(DEVELOPER_ACCOUNT_KEY);localStorage.removeItem(WORKSPACE_MODE_KEY);}
-            if(developer)applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
-            else {document.body.classList.remove('na-workspace-student','na-workspace-specialist');const b=document.getElementById('na-workspace-status-banner');if(b)b.style.display='none';}
+            if (developer) localStorage.setItem(DEVELOPER_ACCOUNT_KEY,'1');
+            else localStorage.removeItem(DEVELOPER_ACCOUNT_KEY);
+            if (student || specialist) {
+                localStorage.setItem(WORKSPACE_MODE_KEY, student ? 'student' : 'specialist');
+                applyWorkspaceMode(student ? 'student' : 'specialist');
+            } else if (developer) {
+                applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
+            } else {
+                localStorage.removeItem(WORKSPACE_MODE_KEY);
+                document.body.classList.remove('na-workspace-student','na-workspace-specialist');
+                const b=document.getElementById('na-workspace-status-banner');if(b)b.style.display='none';
+            }
         }
 
         function switchScreen(screenId) {
