@@ -393,3 +393,42 @@ assert(source.includes("if (!Array.isArray(p.visits)) p.visits = [];"), "Legacy 
 assert(source.includes(".filter(v=>Number.isFinite(Number(v.weight))&&Number(v.weight)>0).sort((a,b)=>String(a.date||'').localeCompare(String(b.date||'')))"), "Patient weight trends must be chronological rather than insertion-order dependent");
 
 assert(source.includes("function getNasaqLocalDateISO(date = new Date())") && source.includes("const today=getNasaqLocalDateISO();"), "Appointment and visit dates must use the device local date rather than UTC date");
+
+
+// Instructor rubric must reject malformed, duplicate, missing and out-of-range scores.
+const instructorFnStart=source.indexOf("function saveNasaqInstructorAssessment()");
+const instructorFnEnd=source.indexOf("\\n        function getNasaqReportTemplate()",instructorFnStart);
+assert(instructorFnStart>=0&&instructorFnEnd>instructorFnStart,"Instructor assessment function boundaries missing");
+const instructorFn=source.slice(instructorFnStart,instructorFnEnd);
+function runInstructorAssessment(fields,notes="") {
+  const store={nasaq_instructor_assessments_v1:"[]"};
+  const host={textContent:""};
+  const root={querySelectorAll:()=>fields.map(([key,value])=>({dataset:{rubric:key},value}))};
+  const sandbox={
+    document:{getElementById:id=>id==="nasaq-instructor-rubric"?root:id==="nasaq-instructor-result"?host:{value:notes}},
+    localStorage:{getItem:key=>store[key]??null,setItem:(key,value)=>{store[key]=value;}},
+    Date
+  };
+  vm.createContext(sandbox);
+  vm.runInContext(instructorFn+"\\nthis.saveNasaqInstructorAssessment=saveNasaqInstructorAssessment;",sandbox);
+  sandbox.saveNasaqInstructorAssessment();
+  return {host,store};
+}
+const rubricFields=[["intake","2"],["math","1"],["reasoning","2"],["safety","1"]];
+const validRubric=runInstructorAssessment(rubricFields,"مراجعة جيدة");
+const savedRubric=JSON.parse(validRubric.store.nasaq_instructor_assessments_v1);
+assert.equal(savedRubric.length,1,"Valid instructor rubric must save one record");
+assert.equal(savedRubric[0].total,6,"Instructor score must sum four validated criteria");
+assert.equal(savedRubric[0].max,8,"Instructor rubric maximum must be eight");
+for(const badFields of [
+  [["intake","3"],["math","1"],["reasoning","2"],["safety","1"]],
+  [["intake","1"],["intake","1"],["reasoning","2"],["safety","1"]],
+  [["intake","1"],["math","1"],["reasoning","2"]],
+  [["intake","1"],["math","1"],["reasoning","2"],["unknown","1"]]
+]) {
+  const bad=runInstructorAssessment(badFields);
+  assert.equal(JSON.parse(bad.store.nasaq_instructor_assessments_v1).length,0,"Invalid instructor rubric must not be saved");
+  assert.match(bad.host.textContent,/تعذر الحفظ/,"Invalid rubric must show a clear validation message");
+}
+const longNotes=runInstructorAssessment(rubricFields,"x".repeat(2001));
+assert.equal(JSON.parse(longNotes.store.nasaq_instructor_assessments_v1).length,0,"Overlong instructor notes must not be saved");
