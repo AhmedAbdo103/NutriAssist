@@ -211,7 +211,7 @@ assert(smartPlanStart >= 0 && smartPlanEnd > smartPlanStart, "Smart meal generat
 const smartPlanSource = source.slice(smartPlanStart, smartPlanEnd);
 assert(smartPlanSource.includes("buildNasaqDraftMealPlan") && smartPlanSource.includes("consult.popGroup!=='adult'") && smartPlanSource.includes("(consult.diseases||[]).length"), "Meal generation must use the deterministic exchange solver and block clinical cases outside its validated scope");
 assert(smartPlanSource.includes("openConfirmDialog(") && smartPlanSource.includes("راجع كل صنف وكمية قبل الحفظ"), "Generated meal drafts must require clinician confirmation and explicit review");
-assert(smartPlanSource.includes("isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||'')) && /\\bFDC\\s*\\d+/i.test(String(food.notes||''))"), "Meal drafts must exclude foods without an explicit USDA FoodData Central source");
+assert(smartPlanSource.includes(String.raw`isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||'')) && /\bFDC\s*\d+/i.test(String(food.notes||''))`), "Meal drafts must require a USDA FoodData Central record ID");
 assert(!smartPlanSource.includes("Math.random()") && !smartPlanSource.includes("const scale="), "Random calorie scaling must not generate a meal plan");
 
 
@@ -411,7 +411,7 @@ const draftInput = {
   groupData:draftGroups,
   classifyFood:food=>food.category,
   getPortion:food=>food.portion,
-  isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||"")) && /\\bFDC\\s*\\d+/i.test(String(food.notes||""))
+  isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||"")) && /\bFDC\s*\d+/i.test(String(food.notes||""))
 };
 const validDraft=draftSandbox.buildNasaqDraftMealPlan(draftInput);
 assert.equal(validDraft.ok,true,"A feasible adult meal draft must be produced");
