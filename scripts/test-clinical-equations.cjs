@@ -411,6 +411,7 @@ assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:[]}).ok,f
 const lowProteinFoods=draftFoods.map(food=>food.id==="chicken"?{...food,p:1}:food);
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:lowProteinFoods}).ok,false,"A draft with a macro deviation above 25% must be rejected");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,groupData:{...draftGroups,starches:{...draftGroups.starches,nutrients:{...draftGroups.starches.nutrients,f:NaN}}}}).ok,false,"Incomplete exchange nutrients must block generation");
+assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,groupData:{...draftGroups,starches:{...draftGroups.starches,nutrients:{...draftGroups.starches.nutrients,missing:["p"]}}}}).ok,false,"Exchange values explicitly marked missing must block generation");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,exchangePlan:{starches:{breakfast:4},meat_lean:{}}}).ok,false,"Impractical food portion quantities must block generation");
 assert(source.includes("consult.popGroup!=='adult'") && source.includes("age>=65") && source.includes("(consult.diseases||[]).length"), "Meal generation must be restricted to healthy adults aged 18–64");
 assert(source.includes("openConfirmDialog(") && source.includes("'إنشاء مسودة الوجبات تلقائياً'") && source.includes("'إنشاء المسودة'"), "Generated meals must require explicit confirmation before replacing the current plan");
