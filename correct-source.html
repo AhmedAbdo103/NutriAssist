@@ -5650,23 +5650,28 @@ body{letter-spacing:0!important}
         let activeFoodCategory = 'all';
         function getFoodCategory(food) {
             const title=String(food.title||food.name||'').trim().toLowerCase();
-            const t=title+' '+String(food.notes||'').toLowerCase();
+            // Composite meals must not be mistaken for a single ingredient merely because their category field is broad.
+            if(/عصيدة ذرة/.test(title)) return 'starches';
+            if(/مندي|مظبي|حنيذ|فحسة|فحسه|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط|منسف|مقلوبة|مجدرة|مسخن|رشوف|كبة|ورق عنب|شاورما|فلافل|فتوش|تبولة|بابا غنوج|سمبوسك|فطيرة|عريكة|ملوح|ملوّح/.test(title)) return 'dishes';
+            // Correct common ingredient-category exceptions before trusting a broad stored category.
+            if(/زبدة فول سوداني/.test(title)) return 'fats';
+            if(/فاصوليا خضراء/.test(title)) return 'vegetables';
+            if(/عدس|حمص|فول مدمس|فول صويا|فاصوليا حمراء|فاصوليا سوداء|لوبيا|بازلاء|ترمس|صويا/.test(title)) return 'legumes';
+            if(food.category==='yemeni'||food.category==='jordanian') return 'dishes';
+            if(FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
+            const t=title;
             if(/كنافة|بقلاوة|بسبوسة|هريسة|نمورة|قطايف|غريبة|معمول|زلابية|عوامة|أصابع زينب|بنت الصحن|سبايا|حلوى|كيك|بسكويت|شوكولاتة|آيس كريم|مهلبية|رز بحليب|سحلب/.test(title)) return 'sweets';
-            if(/مندي|مظبي|حنيذ|فحسة|فحسه|سلتة|عقدة|زربيان|صيادية|مطبق|شفوت|فتة|عصيد|مرقوق|كبسة|مقلقل|مضغوط|منسف|مقلوبة|مجدرة|مسخن|رشوف|كبة|ورق عنب|شاورما|فلافل|فتوش|تبولة|بابا غنوج|سمبوسك|فطيرة|عريكة|ملوح|ملوّح|لحوح|عصيدة|مرق لحم/.test(title)) return 'dishes';
             if(/عدس|فاصوليا|فول|حمص|بازلاء|لوبيا|ترمس|صويا|إدامامي|ادامامي/.test(t)) return 'legumes';
             if(/ماء جوز الهند|عصير|شاي|قهوة|قشر يمني|مشروب|شراب|ليمونادة/.test(title)) return 'beverages';
             if(/لوز|جوز|فستق|كاجو|بندق|فول سوداني|مكسرات|بذور|شيا|كتان|سمسم|لب دوار/.test(t)) return 'nuts';
-            if(/(?:^|\s)(?:بيض(?:ة|تان|تين)?|بياض بيض)(?:\s|$)|دجاج|صدر دجاج|لحم|سمك|تونة|روبيان|جمبري|ديك رومي|كبدة|سردين|سلمون/.test(t)) return 'proteins';
+            if(/(?:^|\\s)(?:بيض(?:ة|تان|تين)?|بياض بيض)(?:\\s|$)|دجاج|صدر دجاج|لحم|سمك|تونة|روبيان|جمبري|ديك رومي|كبدة|سردين|سلمون/.test(t)) return 'proteins';
             if(/زيت|سمن|زبدة|طحينة|مايونيز|أفوكادو/.test(t)) return 'fats';
             if(/حليب|لبن|زبادي|جبن|لبنة|قشطة|كفير|شنينة|عيران/.test(t)) return 'dairy';
             if(/تفاح|موز|برتقال|عنب|تمر|مانجو|رمان|كمثرى|خوخ|فراول|بطيخ|شمام|تين|كيوي|فاكه|أناناس|جوافة|بابايا|مشمش|برقوق|كرز|توت|بلوبيري/.test(t)) return 'fruits';
             if(/خيار|طماطم|بندورة|جزر|خس|جرجير|كوسة|باذنجان|بامية|ملوخية|سبانخ|فلفل|بروكلي|قرنبيط|سلطة|خضرو|بصل|ثوم|فجل|لفت|كرنب|ملفوف|كيل|هليون|فطر|كرفس|شمندر|يقطين/.test(t)) return 'vegetables';
             if(/خبز|أرز|رز|قمح|شوفان|ذرة|معكرونة|مكرونة|برغل|بطاطس|بطاطا|شعير|دقيق|حبوب|نشويات|كينوا|كسكس|كسكسي|شعيرية|قلقاس|كسافا/.test(t)) return 'starches';
-            if(food.category==='yemeni'||food.category==='jordanian')return 'dishes';
-            if(FOOD_CATEGORIES.some(c=>c.id===food.category)) return food.category;
             return 'starches';
         }
-
         // Display household portions to patients while keeping the original serving basis and nutrient values unchanged.
         function openNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.add("is-open");d.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(window.lucide)lucide.createIcons();}
 function closeNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.remove("is-open");d.setAttribute("aria-hidden","true");document.body.style.overflow="";}
