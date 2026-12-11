@@ -417,6 +417,9 @@ assert.equal(validDraft.meals.breakfast.length,2,"Breakfast draft must contain t
 assert.equal(validDraft.meals.lunch.length,2,"Lunch draft must contain the allocated food groups");
 assert.equal(Math.round(validDraft.totals.cal),1000,"Draft calories must follow the exchange energy allocation");
 assert.ok(validDraft.meals.breakfast.every(item=>item.sourceFoodId&&item.quantity>0&&item.portion),"Draft items must retain traceable food and portion metadata");
+const exactBasisDraft=draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:draftFoods.map(food=>({...food,portion:"100 جم"})),getPortion:()=>"كوب منزلي تقديري"});
+assert.equal(exactBasisDraft.ok,true,"A valid draft must remain generatable with a raw gram serving basis");
+assert.ok(exactBasisDraft.meals.breakfast.every(item=>item.title.includes("100 جم")&&!item.title.includes("كوب منزلي تقديري")),"Generated meal quantities must scale the exact database serving basis, not an estimated household display");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,targets:{...draftInput.targets,p:0}}).ok,false,"Missing macro targets must block generation");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,exchangePlan:{starches:{breakfast:1},meat_lean:{breakfast:1}}}).ok,false,"Exchange energy far below the calorie target must block generation");
 assert.equal(draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:[]}).ok,false,"An empty food database must block generation");
