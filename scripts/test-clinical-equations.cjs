@@ -277,6 +277,40 @@ assert(source.includes(".filter(x=>x.n.missing.length===0)"), "Automatic exchang
 assert(source.includes("استُبعدت مجموعات لقيم غذائية ناقصة"), "Exchange suggestion must disclose excluded groups");
 assert(source.includes("استُخدم متوسط النطاقات لبعض القيم"), "Exchange suggestion must disclose averaged nutrient ranges");
 
+// Execute the actual exchange helpers in isolation; source-string checks alone missed locale and missing-data defects.
+const exchangeBlockStart = source.indexOf("const NASAQ_EXCHANGE_PLAN_GROUPS=");
+const exchangeBlockEnd = source.indexOf("function renderNasaqExchangePlanner()", exchangeBlockStart);
+assert(exchangeBlockStart >= 0 && exchangeBlockEnd > exchangeBlockStart, "Exchange calculation block boundaries missing");
+const exchangeSandbox = { consult: { calories: 2000, macros: { cG: 250, pG: 100, fG: 67 }, mealSlotEnabled: {} }, FOOD_EXCHANGE_DB: [
+  {id:"starches",name:"نشويات",carbs:"15",protein:"2",fat:"0",cal:"68"},
+  {id:"fruits",name:"فواكه",carbs:"15",protein:"0",fat:"0",cal:"60"},
+  {id:"vegetables",name:"خضروات",carbs:"5",protein:"2",fat:"0",cal:"25"},
+  {id:"milk_lowfat",name:"حليب",carbs:"12",protein:"8",fat:"2.5",cal:"100"},
+  {id:"meat_lean",name:"لحوم قليلة الدهن",carbs:"0",protein:"7",fat:"3",cal:"55"},
+  {id:"fats",name:"دهون",carbs:"0",protein:"0",fat:"5",cal:"45"}
+] };
+vm.createContext(exchangeSandbox);
+vm.runInContext(source.slice(exchangeBlockStart, exchangeBlockEnd) + "\\nthis.exchangeNumericValue=exchangeNumericValue;this.getNasaqExchangeNutrients=getNasaqExchangeNutrients;this.initializeNasaqExchangePlan=initializeNasaqExchangePlan;this.calculateNasaqExchangeTotals=calculateNasaqExchangeTotals;", exchangeSandbox);
+assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("1,5"))), {value:1.5,reported:true,range:false}, "Decimal comma must be parsed as a decimal, not two values");
+assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("١٥٫٥"))), {value:15.5,reported:true,range:false}, "Arabic-Indic digits and decimal separator must parse");
+assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("1,5–2,5"))), {value:2,reported:true,range:true}, "Decimal-comma ranges must average correctly");
+assert.equal(exchangeSandbox.exchangeNumericValue("غير محدد").reported,false,"Unreported nutrient values must remain missing");
+exchangeSandbox.nasaqExchangePlan={starches:{breakfast:1.26,lunch:40,dinner:-2},fruits:{breakfast:1.5}};
+exchangeSandbox.initializeNasaqExchangePlan();
+assert.equal(exchangeSandbox.nasaqExchangePlan.starches.breakfast,1.5,"Existing portions must round to half-exchanges");
+assert.equal(exchangeSandbox.nasaqExchangePlan.starches.lunch,30,"Legacy over-limit portions must be clamped");
+assert.equal(exchangeSandbox.nasaqExchangePlan.starches.dinner,0,"Negative legacy portions must be reset");
+assert.equal(exchangeSandbox.nasaqExchangePlan.starches.snack1,0,"New meal slots must be initialized without erasing saved portions");
+exchangeSandbox.FOOD_EXCHANGE_DB[0].protein="";
+exchangeSandbox.nasaqExchangePlan.starches.breakfast=1;
+const incompleteTotals=exchangeSandbox.calculateNasaqExchangeTotals();
+assert(incompleteTotals.missingByMetric.p.includes("نشويات"),"Missing protein value must be tracked against the affected metric");
+assert.equal(incompleteTotals.p,0,"Missing protein must not be silently added as zero while appearing complete");
+assert.equal(incompleteTotals.c,15,"Known carbohydrate values must still be calculated");
+exchangeSandbox.consult.mealSlotEnabled.breakfast=false;
+assert.equal(exchangeSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
+
+
 // User-requested For You quote regressions.
 assert(source.includes("وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى"), "For You must include requested quote: وأن ليس للإنسان إلا ما سعى");
 assert(source.includes("لا تبحث عن الراحة وأنت في عُمر السعي."), "For You must include requested quote: لا تبحث عن الراحة، وأنت في عُمر السعي");
