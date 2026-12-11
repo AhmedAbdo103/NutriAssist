@@ -1,0 +1,3795 @@
+{
+  "title": "NutriAssist food database review queue",
+  "generatedFromBranch": "feature/nutriassist-clinical-v2",
+  "recordCount": 270,
+  "warning": "This is a provenance and review triage manifest, not proof of independent scientific verification. Do not treat estimated or unverified entries as validated clinical data.",
+  "statusCounts": {
+    "unverified": 45,
+    "claimed-lab-analysis": 5,
+    "estimated": 54,
+    "reference-listed": 105,
+    "published-study-listed": 61
+  },
+  "records": [
+    {
+      "id": "f1",
+      "name": "2 بيضة مسلوقة متوسطة",
+      "category": "proteins",
+      "portion": "100 جم (حبتان)",
+      "nutrientsPerListedPortion": {
+        "kcal": 155,
+        "protein_g": 13,
+        "carbohydrate_g": 1.1,
+        "fat_g": 11
+      },
+      "sourceNote": "مطبوخ — مصدر بروتين مرجعي",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f2",
+      "name": "صدر دجاج مشوي بدون جلد",
+      "category": "proteins",
+      "portion": "150 جم مطهو",
+      "nutrientsPerListedPortion": {
+        "kcal": 248,
+        "protein_g": 46,
+        "carbohydrate_g": 0,
+        "fat_g": 5.4
+      },
+      "sourceNote": "مطبوخ — بروتين صافي قليل الدهون",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f3",
+      "name": "أرز مطهو",
+      "category": "starches",
+      "portion": "6 ملاعق طعام (100 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 130,
+        "protein_g": 2.7,
+        "carbohydrate_g": 28,
+        "fat_g": 0.3
+      },
+      "sourceNote": "مطبوخ — حصة نشويات",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f4",
+      "name": "خبز بر (قمح كامل)",
+      "category": "starches",
+      "portion": "نصف رغيف متوسط (50 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 125,
+        "protein_g": 4.5,
+        "carbohydrate_g": 24,
+        "fat_g": 1.2
+      },
+      "sourceNote": "مخبوز — غني بالألياف",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f5",
+      "name": "عصيدة بر بلدي",
+      "category": "starches",
+      "portion": "طبق متوسط (200 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 210,
+        "protein_g": 6.5,
+        "carbohydrate_g": 42,
+        "fat_g": 1.5
+      },
+      "sourceNote": "طعام تقليدي مطبوخ",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f6",
+      "name": "فول مدمس مطبوخ",
+      "category": "legumes",
+      "portion": "نصف كوب (100 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 110,
+        "protein_g": 7.6,
+        "carbohydrate_g": 19.6,
+        "fat_g": 0.4
+      },
+      "sourceNote": "مطبوخ — بروتين نباتي وألياف",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f7",
+      "name": "زبادي يوناني قليل الدسم",
+      "category": "dairy",
+      "portion": "عبوة (170 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 100,
+        "protein_g": 17,
+        "carbohydrate_g": 6,
+        "fat_g": 0.7
+      },
+      "sourceNote": "غني بالكالسيوم والبروبيوتيك",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f8",
+      "name": "فيليه سمك مشوي",
+      "category": "proteins",
+      "portion": "150 جم مطهو",
+      "nutrientsPerListedPortion": {
+        "kcal": 240,
+        "protein_g": 34,
+        "carbohydrate_g": 0,
+        "fat_g": 11
+      },
+      "sourceNote": "مطبوخ — غني بأوميغا-3",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f9",
+      "name": "شوفان كامل الحبة",
+      "category": "starches",
+      "portion": "4 ملاعق كبيرة (40 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 152,
+        "protein_g": 5.3,
+        "carbohydrate_g": 27,
+        "fat_g": 2.7
+      },
+      "sourceNote": "وزن جاف — ألياف بيتا جلوكان",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f10",
+      "name": "سلطة خضراء مشكلة",
+      "category": "vegetables",
+      "portion": "طبق متوسط (200 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 2,
+        "carbohydrate_g": 9,
+        "fat_g": 0.4
+      },
+      "sourceNote": "طازج — فيتامينات ومعادن",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f11",
+      "name": "تمر",
+      "category": "fruits",
+      "portion": "3 حبات متوسطة (24 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 68,
+        "protein_g": 0.6,
+        "carbohydrate_g": 18,
+        "fat_g": 0.1
+      },
+      "sourceNote": "حصة فاكهة واحدة",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "f12",
+      "name": "زيت زيتون بكر ممتاز",
+      "category": "fats",
+      "portion": "ملعقة كبيرة (14 مل)",
+      "nutrientsPerListedPortion": {
+        "kcal": 119,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 13.5
+      },
+      "sourceNote": "دهون أحادية غير مشبعة",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "ye_fahsa",
+      "name": "فحسة يمنية",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 151,
+        "protein_g": 8.45,
+        "carbohydrate_g": 6.33,
+        "fat_g": 10.24
+      },
+      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ تختلف القيمة حسب الوصفة وقطعة اللحم.",
+      "triageStatus": "claimed-lab-analysis"
+    },
+    {
+      "id": "ye_saltah",
+      "name": "سلتة يمنية (وصفة تقديرية)",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 92,
+        "protein_g": 4.1,
+        "carbohydrate_g": 7.4,
+        "fat_g": 5.3
+      },
+      "sourceNote": "قيمة تقديرية لكل 100 جم؛ تختلف حسب اللحم والبطاطس والبيض والزيت. المصدر: FriendsPantry.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_lahoh",
+      "name": "لحوح يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 208,
+        "protein_g": 1.27,
+        "carbohydrate_g": 31.43,
+        "fat_g": 8.59
+      },
+      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ قد تختلف القيم باختلاف الدقيق والتخمير.",
+      "triageStatus": "claimed-lab-analysis"
+    },
+    {
+      "id": "ye_bint",
+      "name": "بنت الصحن بالعسل",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 351,
+        "protein_g": 6.9,
+        "carbohydrate_g": 45.5,
+        "fat_g": 16.1
+      },
+      "sourceNote": "تقدير محسوب من وصفة نموذجية؛ يختلف حسب السمن والعسل وسُمك الطبقات. المصدر: FriendsPantry.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_sabaya",
+      "name": "سبايا يمنية",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 462,
+        "protein_g": 2.98,
+        "carbohydrate_g": 30.93,
+        "fat_g": 36.34
+      },
+      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ تتغير القيمة كثيراً حسب كمية السمن أو الزبدة.",
+      "triageStatus": "claimed-lab-analysis"
+    },
+    {
+      "id": "ye_maloj",
+      "name": "ملوج يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 312,
+        "protein_g": 4.43,
+        "carbohydrate_g": 63.09,
+        "fat_g": 4.66
+      },
+      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ تختلف القيم حسب نوع الدقيق وطريقة الخَبز.",
+      "triageStatus": "claimed-lab-analysis"
+    },
+    {
+      "id": "ye_zoom",
+      "name": "الزوم اليمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 74,
+        "protein_g": 1.1,
+        "carbohydrate_g": 10.95,
+        "fat_g": 2.91
+      },
+      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ وصفة الزوم ومكوناته تختلف بين المناطق.",
+      "triageStatus": "claimed-lab-analysis"
+    },
+    {
+      "id": "ye_mandi_chicken",
+      "name": "مندي دجاج مع الأرز",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 175,
+        "protein_g": 12,
+        "carbohydrate_g": 19,
+        "fat_g": 5
+      },
+      "sourceNote": "تقدير لوصفة معتادة؛ يتغير حسب نسبة الدجاج إلى الأرز والجلد والزيت. المصدر: Me Nutrition.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_haneeth",
+      "name": "حنيذ لحم",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 197,
+        "protein_g": 23,
+        "carbohydrate_g": 0,
+        "fat_g": 11
+      },
+      "sourceNote": "تقدير غذائي لوصفة معتادة؛ يتغير حسب قطعة اللحم والدهن. المصدر: Me Nutrition.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_malawah",
+      "name": "ملوّح يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 346,
+        "protein_g": 7,
+        "carbohydrate_g": 43,
+        "fat_g": 17
+      },
+      "sourceNote": "تقدير لوصفة معتادة؛ يعتمد على كمية الزيت أو السمن. المصدر: Me Nutrition.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_shafout",
+      "name": "شفوت يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 111,
+        "protein_g": 5,
+        "carbohydrate_g": 13,
+        "fat_g": 4
+      },
+      "sourceNote": "تقدير لوصفة معتادة؛ يختلف حسب اللبن والخبز والصلصة. المصدر: Me Nutrition.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_foul",
+      "name": "فول يمني مطبوخ",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 105,
+        "protein_g": 7,
+        "carbohydrate_g": 15,
+        "fat_g": 1
+      },
+      "sourceNote": "تقدير لوصفة معتادة؛ لا يشمل إضافات الزيت أو الخبز. المصدر: Me Nutrition.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_areeka",
+      "name": "عريكة يمنية بالعسل والسمن",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 290,
+        "protein_g": 5,
+        "carbohydrate_g": 43,
+        "fat_g": 11
+      },
+      "sourceNote": "تقدير لوصفة نموذجية؛ يتغير حسب كمية الخبز والعسل والسمن.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_aqdat_dajaj",
+      "name": "عقدة دجاج يمنية",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 135,
+        "protein_g": 13,
+        "carbohydrate_g": 5,
+        "fat_g": 7
+      },
+      "sourceNote": "تقدير لوصفة منزلية؛ يعتمد على كمية الدجاج والبطاطس والزيت.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_zurbian",
+      "name": "زربيان يمني بالدجاج",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 185,
+        "protein_g": 12,
+        "carbohydrate_g": 20,
+        "fat_g": 6
+      },
+      "sourceNote": "تقدير تقريبي للطبق المطهو؛ يتغير حسب نسبة الأرز والدجاج والزيت.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_zurbian_lamb",
+      "name": "زربيان يمني باللحم",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 210,
+        "protein_g": 12,
+        "carbohydrate_g": 21,
+        "fat_g": 8
+      },
+      "sourceNote": "تقدير تقريبي للطبق المطهو؛ يتغير حسب قطعة اللحم وكمية الدهن.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_madhbi",
+      "name": "مظبي دجاج",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 190,
+        "protein_g": 27,
+        "carbohydrate_g": 0,
+        "fat_g": 8
+      },
+      "sourceNote": "تقدير للحم الدجاج المطهو دون الأرز أو الخبز؛ يتغير حسب الجلد والقطعة.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_haneeth_lamb",
+      "name": "حنيذ لحم يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 197,
+        "protein_g": 23,
+        "carbohydrate_g": 0,
+        "fat_g": 11
+      },
+      "sourceNote": "تقدير لوصفة معتادة؛ يتغير حسب قطعة اللحم وكمية الدهن.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_shorbat_adass",
+      "name": "شوربة عدس يمنية",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 95,
+        "protein_g": 5.5,
+        "carbohydrate_g": 14,
+        "fat_g": 2
+      },
+      "sourceNote": "تقدير لوصفة منزلية؛ يتغير حسب كثافة العدس والزيت والإضافات.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_aseed",
+      "name": "عصيد يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 110,
+        "protein_g": 2.5,
+        "carbohydrate_g": 24,
+        "fat_g": 0.5
+      },
+      "sourceNote": "تقدير للعصيد دون مرق أو سمن مضاف؛ الإضافات تحسب منفصلة.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_qishr",
+      "name": "قشر يمني دون سكر",
+      "category": "yemeni",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 2,
+        "protein_g": 0,
+        "carbohydrate_g": 0.5,
+        "fat_g": 0
+      },
+      "sourceNote": "تقدير لمشروب القشر دون سكر أو عسل؛ أضف المحليات بصورة منفصلة.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_aden_tea",
+      "name": "شاي عدني بالحليب والسكر",
+      "category": "yemeni",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 55,
+        "protein_g": 1.5,
+        "carbohydrate_g": 8,
+        "fat_g": 1.5
+      },
+      "sourceNote": "تقدير تقريبي؛ يتغير حسب نوع الحليب وكمية السكر.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_fish_mifa",
+      "name": "سمك ميفا حضرمي",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 170,
+        "protein_g": 22,
+        "carbohydrate_g": 1,
+        "fat_g": 8
+      },
+      "sourceNote": "تقدير للسمك المشوي؛ يتغير حسب نوع السمك والدهون المضافة.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_sayadiah",
+      "name": "صيادية سمك يمنية",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 165,
+        "protein_g": 13,
+        "carbohydrate_g": 18,
+        "fat_g": 4
+      },
+      "sourceNote": "تقدير للطبق مع الأرز؛ يتغير حسب نسبة السمك والأرز والزيت.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_tamr_hindi",
+      "name": "تمر هندي محلى",
+      "category": "yemeni",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 50,
+        "protein_g": 0,
+        "carbohydrate_g": 13,
+        "fat_g": 0
+      },
+      "sourceNote": "تقدير لمشروب محلى؛ يعتمد على تركيز التمر الهندي وكمية السكر.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_oats",
+      "name": "شوفان مطبوخ بالماء",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 71,
+        "protein_g": 2.5,
+        "carbohydrate_g": 12,
+        "fat_g": 1.5
+      },
+      "sourceNote": "قيمة تقديرية؛ دون حليب أو سكر.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_bulgur",
+      "name": "برغل مطبوخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 83,
+        "protein_g": 3.1,
+        "carbohydrate_g": 18.6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "مطبوخ دون زيت — قيمة مرجعية تقريبية.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_potato",
+      "name": "بطاطس مسلوقة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 87,
+        "protein_g": 1.9,
+        "carbohydrate_g": 20.1,
+        "fat_g": 0.1
+      },
+      "sourceNote": "دون زيت أو إضافات.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_sweetpotato",
+      "name": "بطاطا حلوة مشوية",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 90,
+        "protein_g": 2,
+        "carbohydrate_g": 20.7,
+        "fat_g": 0.2
+      },
+      "sourceNote": "دون إضافات.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_pasta",
+      "name": "مكرونة مسلوقة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 158,
+        "protein_g": 5.8,
+        "carbohydrate_g": 30.9,
+        "fat_g": 0.9
+      },
+      "sourceNote": "مطبوخة ومصفاة.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_corn",
+      "name": "ذرة حلوة مسلوقة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 96,
+        "protein_g": 3.4,
+        "carbohydrate_g": 21,
+        "fat_g": 1.5
+      },
+      "sourceNote": "حبوب مسلوقة.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_tuna",
+      "name": "تونة بالماء مصفاة",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 116,
+        "protein_g": 25.5,
+        "carbohydrate_g": 0,
+        "fat_g": 0.8
+      },
+      "sourceNote": "مصفاة؛ راجع الصوديوم على العبوة.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_beef",
+      "name": "لحم بقري قليل الدهن مطهو",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 217,
+        "protein_g": 26,
+        "carbohydrate_g": 0,
+        "fat_g": 12
+      },
+      "sourceNote": "تقدير يعتمد على قطعة اللحم ونسبة الدهن.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_lentil",
+      "name": "عدس مطبوخ",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 116,
+        "protein_g": 9,
+        "carbohydrate_g": 20,
+        "fat_g": 0.4
+      },
+      "sourceNote": "مطبوخ دون زيت؛ يحتوي أليافاً وكربوهيدرات.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_chickpea",
+      "name": "حمص مسلوق",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 164,
+        "protein_g": 8.9,
+        "carbohydrate_g": 27.4,
+        "fat_g": 2.6
+      },
+      "sourceNote": "مسلوق دون إضافات.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_beans",
+      "name": "فاصوليا حمراء مطبوخة",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 127,
+        "protein_g": 8.7,
+        "carbohydrate_g": 22.8,
+        "fat_g": 0.5
+      },
+      "sourceNote": "مسلوقة دون ملح مضاف.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_cottage",
+      "name": "جبن قريش قليل الدسم",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 98,
+        "protein_g": 11.1,
+        "carbohydrate_g": 3.4,
+        "fat_g": 4.3
+      },
+      "sourceNote": "تختلف القيم حسب نسبة الدسم والملح.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_milk",
+      "name": "حليب بقري قليل الدسم",
+      "category": "dairy",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 47,
+        "protein_g": 3.4,
+        "carbohydrate_g": 4.9,
+        "fat_g": 1.5
+      },
+      "sourceNote": "1.5% دهون تقريباً.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_labneh",
+      "name": "لبنة قليلة الدسم",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 8,
+        "carbohydrate_g": 6,
+        "fat_g": 6
+      },
+      "sourceNote": "قيمة تقديرية؛ تختلف حسب التصنيع.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_apple",
+      "name": "تفاح طازج",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 52,
+        "protein_g": 0.3,
+        "carbohydrate_g": 13.8,
+        "fat_g": 0.2
+      },
+      "sourceNote": "بالقشر.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_banana",
+      "name": "موز طازج",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 89,
+        "protein_g": 1.1,
+        "carbohydrate_g": 22.8,
+        "fat_g": 0.3
+      },
+      "sourceNote": "لب الثمرة.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_orange",
+      "name": "برتقال طازج",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 47,
+        "protein_g": 0.9,
+        "carbohydrate_g": 11.8,
+        "fat_g": 0.1
+      },
+      "sourceNote": "الجزء المأكول.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_guava",
+      "name": "جوافة طازجة",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 68,
+        "protein_g": 2.6,
+        "carbohydrate_g": 14.3,
+        "fat_g": 1
+      },
+      "sourceNote": "قيمة تقريبية؛ غنية بفيتامين C.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_cucumber",
+      "name": "خيار طازج",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 15,
+        "protein_g": 0.7,
+        "carbohydrate_g": 3.6,
+        "fat_g": 0.1
+      },
+      "sourceNote": "طازج.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_tomato",
+      "name": "طماطم طازجة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 18,
+        "protein_g": 0.9,
+        "carbohydrate_g": 3.9,
+        "fat_g": 0.2
+      },
+      "sourceNote": "طازج.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_carrot",
+      "name": "جزر طازج",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 41,
+        "protein_g": 0.9,
+        "carbohydrate_g": 9.6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "طازج.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_broccoli",
+      "name": "بروكلي مطهو بالبخار",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 2.4,
+        "carbohydrate_g": 7.2,
+        "fat_g": 0.4
+      },
+      "sourceNote": "دون زيت.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_avocado",
+      "name": "أفوكادو",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 160,
+        "protein_g": 2,
+        "carbohydrate_g": 8.5,
+        "fat_g": 14.7
+      },
+      "sourceNote": "دهون غير مشبعة؛ يحسب ضمن الطاقة.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_almond",
+      "name": "لوز",
+      "category": "fats",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 174,
+        "protein_g": 6.4,
+        "carbohydrate_g": 6.5,
+        "fat_g": 15
+      },
+      "sourceNote": "مكسرات؛ انتبه للحساسية وحجم الحصة.",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "na_tahini",
+      "name": "طحينة سمسم",
+      "category": "fats",
+      "portion": "ملعقة كبيرة (15 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 89,
+        "protein_g": 2.6,
+        "carbohydrate_g": 3.2,
+        "fat_g": 8
+      },
+      "sourceNote": "تختلف حسب المنتج.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_yemeni_saltah",
+      "name": "سلتة يمنية",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 92,
+        "protein_g": 4.1,
+        "carbohydrate_g": 7.4,
+        "fat_g": 5.3
+      },
+      "sourceNote": "تقدير لوصفة منزلية؛ تتغير حسب اللحم والحلبة والزيت.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_yemeni_shafout",
+      "name": "شفوت يمني",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 111,
+        "protein_g": 5,
+        "carbohydrate_g": 13,
+        "fat_g": 4
+      },
+      "sourceNote": "تقدير تقريبي؛ يعتمد على اللحوح واللبن والإضافات.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_yemeni_areeka",
+      "name": "عريكة يمنية",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 290,
+        "protein_g": 5,
+        "carbohydrate_g": 43,
+        "fat_g": 11
+      },
+      "sourceNote": "تقدير وصفي؛ العسل والسمن يغيران الطاقة بشكل واضح.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_yemeni_malawah",
+      "name": "ملوّح يمني",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 346,
+        "protein_g": 7,
+        "carbohydrate_g": 43,
+        "fat_g": 17
+      },
+      "sourceNote": "تقدير؛ يعتمد على كمية الزيت أو السمن.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_yemeni_mandi",
+      "name": "مندي دجاج مع الأرز",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 175,
+        "protein_g": 12,
+        "carbohydrate_g": 19,
+        "fat_g": 5
+      },
+      "sourceNote": "تقدير للطبق المركب؛ تختلف النسبة بين الأرز والدجاج.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "na_yemeni_zurbian",
+      "name": "زربيان يمني بالدجاج",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 185,
+        "protein_g": 12,
+        "carbohydrate_g": 20,
+        "fat_g": 6
+      },
+      "sourceNote": "تقدير للطبق المركب؛ يعتمد على الوصفة.",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "fruit_grapes",
+      "name": "عنب طازج",
+      "category": "fruits",
+      "portion": "100 جم (نحو 15 حبة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 69,
+        "protein_g": 0.7,
+        "carbohydrate_g": 18.1,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_mango",
+      "name": "مانجو طازجة",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0.8,
+        "carbohydrate_g": 15,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_watermelon",
+      "name": "بطيخ أحمر",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 30,
+        "protein_g": 0.6,
+        "carbohydrate_g": 7.6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_cantaloupe",
+      "name": "شمام",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 34,
+        "protein_g": 0.8,
+        "carbohydrate_g": 8.2,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_pomegranate",
+      "name": "رمان حب",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 83,
+        "protein_g": 1.7,
+        "carbohydrate_g": 18.7,
+        "fat_g": 1.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_pear",
+      "name": "كمثرى",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 57,
+        "protein_g": 0.4,
+        "carbohydrate_g": 15.2,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_peach",
+      "name": "خوخ",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 39,
+        "protein_g": 0.9,
+        "carbohydrate_g": 9.5,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_strawberry",
+      "name": "فراولة",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 32,
+        "protein_g": 0.7,
+        "carbohydrate_g": 7.7,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_kiwi",
+      "name": "كيوي",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 61,
+        "protein_g": 1.1,
+        "carbohydrate_g": 14.7,
+        "fat_g": 0.5
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_pineapple",
+      "name": "أناناس",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 50,
+        "protein_g": 0.5,
+        "carbohydrate_g": 13.1,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_fig",
+      "name": "تين طازج",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 74,
+        "protein_g": 0.8,
+        "carbohydrate_g": 19.2,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_dates_dry",
+      "name": "تمر مجفف",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 282,
+        "protein_g": 2.5,
+        "carbohydrate_g": 75,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central؛ يختلف حسب الصنف",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_apricot",
+      "name": "مشمش",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 48,
+        "protein_g": 1.4,
+        "carbohydrate_g": 11.1,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_plum",
+      "name": "برقوق",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 46,
+        "protein_g": 0.7,
+        "carbohydrate_g": 11.4,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_cherries",
+      "name": "كرز",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 63,
+        "protein_g": 1.1,
+        "carbohydrate_g": 16,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_raisins",
+      "name": "زبيب",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 299,
+        "protein_g": 3.1,
+        "carbohydrate_g": 79.2,
+        "fat_g": 0.5
+      },
+      "sourceNote": "USDA FoodData Central؛ كثيف الطاقة",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fruit_guava2",
+      "name": "جوافة",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 68,
+        "protein_g": 2.6,
+        "carbohydrate_g": 14.3,
+        "fat_g": 1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_lettuce",
+      "name": "خس",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 15,
+        "protein_g": 1.4,
+        "carbohydrate_g": 2.9,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_spinach",
+      "name": "سبانخ طازجة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 23,
+        "protein_g": 2.9,
+        "carbohydrate_g": 3.6,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_onion",
+      "name": "بصل",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 40,
+        "protein_g": 1.1,
+        "carbohydrate_g": 9.3,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_zucchini",
+      "name": "كوسة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 17,
+        "protein_g": 1.2,
+        "carbohydrate_g": 3.1,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_eggplant",
+      "name": "باذنجان",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 1,
+        "carbohydrate_g": 5.9,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ دون زيت",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_okra",
+      "name": "بامية مطبوخة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 22,
+        "protein_g": 1.9,
+        "carbohydrate_g": 4.3,
+        "fat_g": 0.2
+      },
+      "sourceNote": "قيمة مرجعية تقريبية",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "veg_cauliflower",
+      "name": "قرنبيط مطهو",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 23,
+        "protein_g": 1.8,
+        "carbohydrate_g": 4.1,
+        "fat_g": 0.5
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_cabbage",
+      "name": "ملفوف",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 1.3,
+        "carbohydrate_g": 5.8,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_redpepper",
+      "name": "فلفل رومي أحمر",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 31,
+        "protein_g": 1,
+        "carbohydrate_g": 6,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_greenbeans",
+      "name": "فاصوليا خضراء مطبوخة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 1.9,
+        "carbohydrate_g": 7.9,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_beet",
+      "name": "شمندر مسلوق",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 44,
+        "protein_g": 1.7,
+        "carbohydrate_g": 10,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_pumpkin",
+      "name": "يقطين مطبوخ",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 20,
+        "protein_g": 0.7,
+        "carbohydrate_g": 4.9,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_molokhia",
+      "name": "ملوخية مطبوخة دون زيت",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 37,
+        "protein_g": 4.4,
+        "carbohydrate_g": 6.3,
+        "fat_g": 0.3
+      },
+      "sourceNote": "تقدير مرجعي؛ تختلف الوصفة",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "veg_radish",
+      "name": "فجل",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 16,
+        "protein_g": 0.7,
+        "carbohydrate_g": 3.4,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_celery",
+      "name": "كرفس",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 14,
+        "protein_g": 0.7,
+        "carbohydrate_g": 3,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_garlic",
+      "name": "ثوم",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 149,
+        "protein_g": 6.4,
+        "carbohydrate_g": 33.1,
+        "fat_g": 0.5
+      },
+      "sourceNote": "USDA FoodData Central؛ الكمية المعتادة صغيرة",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "veg_mushroom",
+      "name": "فطر",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 22,
+        "protein_g": 3.1,
+        "carbohydrate_g": 3.3,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_rice_brown",
+      "name": "أرز بني مطبوخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 123,
+        "protein_g": 2.7,
+        "carbohydrate_g": 25.6,
+        "fat_g": 1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_bread_white",
+      "name": "خبز أبيض",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 266,
+        "protein_g": 8.9,
+        "carbohydrate_g": 49.4,
+        "fat_g": 3.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_pita",
+      "name": "خبز عربي أبيض",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 275,
+        "protein_g": 9.1,
+        "carbohydrate_g": 55.7,
+        "fat_g": 1.2
+      },
+      "sourceNote": "قيمة مرجعية؛ يختلف وزن الرغيف",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "st_wholebread",
+      "name": "خبز قمح كامل",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 247,
+        "protein_g": 13,
+        "carbohydrate_g": 41.3,
+        "fat_g": 3.4
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_bulgur_dry",
+      "name": "برغل جاف قبل الطبخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 342,
+        "protein_g": 12.3,
+        "carbohydrate_g": 75.9,
+        "fat_g": 1.3
+      },
+      "sourceNote": "USDA FoodData Central؛ لا يخلط بالمطبوخ",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_barley",
+      "name": "شعير مطبوخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 123,
+        "protein_g": 2.3,
+        "carbohydrate_g": 28.2,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_couscous",
+      "name": "كسكس مطبوخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 112,
+        "protein_g": 3.8,
+        "carbohydrate_g": 23.2,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_quinoa",
+      "name": "كينوا مطبوخة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 4.4,
+        "carbohydrate_g": 21.3,
+        "fat_g": 1.9
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_noodles",
+      "name": "شعيرية مطبوخة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 138,
+        "protein_g": 4.5,
+        "carbohydrate_g": 25.2,
+        "fat_g": 2.1
+      },
+      "sourceNote": "قيمة مرجعية تقريبية",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "st_taro",
+      "name": "قلقاس مطبوخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 142,
+        "protein_g": 0.5,
+        "carbohydrate_g": 34.6,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_cassava",
+      "name": "كسافا مسلوقة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 112,
+        "protein_g": 1.4,
+        "carbohydrate_g": 27.8,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_buckwheat",
+      "name": "حنطة سوداء مطبوخة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 92,
+        "protein_g": 3.4,
+        "carbohydrate_g": 19.9,
+        "fat_g": 0.6
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_cornmeal",
+      "name": "عصيدة ذرة مطبوخة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 85,
+        "protein_g": 2,
+        "carbohydrate_g": 18.6,
+        "fat_g": 0.8
+      },
+      "sourceNote": "تقدير؛ يعتمد على نسبة الماء",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "st_crackers",
+      "name": "بسكويت مالح سادة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 421,
+        "protein_g": 9,
+        "carbohydrate_g": 71,
+        "fat_g": 10
+      },
+      "sourceNote": "قيمة تقريبية؛ راجع ملصق المنتج",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "st_potato_baked",
+      "name": "بطاطس مشوية بالقشر",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 93,
+        "protein_g": 2.5,
+        "carbohydrate_g": 21.2,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "st_yam",
+      "name": "يام مطبوخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 116,
+        "protein_g": 1.5,
+        "carbohydrate_g": 27.5,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_chicken_thigh",
+      "name": "فخذ دجاج مشوي دون جلد",
+      "category": "proteins",
+      "portion": "100 جم مطهو",
+      "nutrientsPerListedPortion": {
+        "kcal": 209,
+        "protein_g": 26,
+        "carbohydrate_g": 0,
+        "fat_g": 10.9
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_turkey",
+      "name": "صدر ديك رومي مشوي",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 135,
+        "protein_g": 29,
+        "carbohydrate_g": 0,
+        "fat_g": 1.8
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_lamb_lean",
+      "name": "لحم ضأن قليل الدهن مطهو",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 250,
+        "protein_g": 25,
+        "carbohydrate_g": 0,
+        "fat_g": 16
+      },
+      "sourceNote": "تقدير مرجعي؛ تختلف القطعة والدهن",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "pro_salmon",
+      "name": "سلمون مطهو",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 206,
+        "protein_g": 22.1,
+        "carbohydrate_g": 0,
+        "fat_g": 12.4
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_sardines",
+      "name": "سردين معلب بالزيت مصفى",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 208,
+        "protein_g": 24.6,
+        "carbohydrate_g": 0,
+        "fat_g": 11.5
+      },
+      "sourceNote": "USDA FoodData Central؛ يختلف الصوديوم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_shrimp",
+      "name": "روبيان مطبوخ",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 99,
+        "protein_g": 24,
+        "carbohydrate_g": 0.2,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_whitefish",
+      "name": "سمك أبيض مطهو",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 105,
+        "protein_g": 23,
+        "carbohydrate_g": 0,
+        "fat_g": 0.9
+      },
+      "sourceNote": "قيمة مرجعية لنوع قليل الدهن",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "pro_eggwhite",
+      "name": "بياض بيض مطهو",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 52,
+        "protein_g": 10.9,
+        "carbohydrate_g": 0.7,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_lentil_red",
+      "name": "عدس أحمر مطبوخ",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 116,
+        "protein_g": 9,
+        "carbohydrate_g": 20,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central؛ يشمل الكربوهيدرات",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_peas",
+      "name": "بازلاء خضراء مطبوخة",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 84,
+        "protein_g": 5.4,
+        "carbohydrate_g": 15.6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_blackbeans",
+      "name": "فاصوليا سوداء مطبوخة",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 132,
+        "protein_g": 8.9,
+        "carbohydrate_g": 23.7,
+        "fat_g": 0.5
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_soybeans",
+      "name": "فول صويا مطبوخ",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 172,
+        "protein_g": 18.2,
+        "carbohydrate_g": 8.4,
+        "fat_g": 9
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "pro_hummus",
+      "name": "حمص بالطحينة",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 166,
+        "protein_g": 7.9,
+        "carbohydrate_g": 14.3,
+        "fat_g": 9.6
+      },
+      "sourceNote": "قيمة مرجعية؛ تختلف كمية الطحينة",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "dairy_milk_whole",
+      "name": "حليب كامل الدسم",
+      "category": "dairy",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 61,
+        "protein_g": 3.2,
+        "carbohydrate_g": 4.8,
+        "fat_g": 3.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "dairy_milk_skim",
+      "name": "حليب خالي الدسم",
+      "category": "dairy",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 34,
+        "protein_g": 3.4,
+        "carbohydrate_g": 5,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "dairy_yogurt_plain",
+      "name": "زبادي سادة كامل الدسم",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 61,
+        "protein_g": 3.5,
+        "carbohydrate_g": 4.7,
+        "fat_g": 3.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "dairy_laban",
+      "name": "لبن رائب",
+      "category": "dairy",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 40,
+        "protein_g": 3.3,
+        "carbohydrate_g": 4.8,
+        "fat_g": 1
+      },
+      "sourceNote": "تقدير مرجعي؛ تختلف نسبة الدسم",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "dairy_kefir",
+      "name": "كفير سادة",
+      "category": "dairy",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 55,
+        "protein_g": 3.3,
+        "carbohydrate_g": 4.8,
+        "fat_g": 2
+      },
+      "sourceNote": "تقدير مرجعي؛ راجع ملصق المنتج",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "dairy_feta",
+      "name": "جبنة فيتا",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 265,
+        "protein_g": 14.2,
+        "carbohydrate_g": 3.9,
+        "fat_g": 21.5
+      },
+      "sourceNote": "USDA FoodData Central؛ الصوديوم مرتفع",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "dairy_mozzarella",
+      "name": "موزاريلا",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 300,
+        "protein_g": 22.2,
+        "carbohydrate_g": 2.2,
+        "fat_g": 22.4
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "dairy_cheddar",
+      "name": "جبنة شيدر",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 403,
+        "protein_g": 24.9,
+        "carbohydrate_g": 1.3,
+        "fat_g": 33.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "dairy_labneh_full",
+      "name": "لبنة كاملة الدسم",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 180,
+        "protein_g": 8,
+        "carbohydrate_g": 6,
+        "fat_g": 14
+      },
+      "sourceNote": "تقدير؛ تختلف حسب التصفية والدسم",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "fat_ghee",
+      "name": "سمن بلدي",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 900,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 100
+      },
+      "sourceNote": "قيمة محسوبة من الدهون",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "fat_butter",
+      "name": "زبدة",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 717,
+        "protein_g": 0.9,
+        "carbohydrate_g": 0.1,
+        "fat_g": 81.1
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fat_sunflower",
+      "name": "زيت دوار الشمس",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 884,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 100
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fat_sesame",
+      "name": "سمسم",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 573,
+        "protein_g": 17.7,
+        "carbohydrate_g": 23.4,
+        "fat_g": 49.7
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fat_walnut",
+      "name": "جوز عين الجمل",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 654,
+        "protein_g": 15.2,
+        "carbohydrate_g": 13.7,
+        "fat_g": 65.2
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fat_pistachio",
+      "name": "فستق حلبي",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 560,
+        "protein_g": 20.2,
+        "carbohydrate_g": 27.2,
+        "fat_g": 45.3
+      },
+      "sourceNote": "USDA FoodData Central",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "fat_peanutbutter",
+      "name": "زبدة فول سوداني",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 588,
+        "protein_g": 25.1,
+        "carbohydrate_g": 20,
+        "fat_g": 50.4
+      },
+      "sourceNote": "USDA FoodData Central؛ راجع السكر والملح",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "jo_falafel",
+      "name": "فلافل أردنية",
+      "category": "jordanian",
+      "portion": "45 جم (نحو قطعتين)",
+      "nutrientsPerListedPortion": {
+        "kcal": 137,
+        "protein_g": 4.9,
+        "carbohydrate_g": 11.6,
+        "fat_g": 7.9
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 45 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_foul",
+      "name": "فول مدمس أردني",
+      "category": "jordanian",
+      "portion": "115 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 170,
+        "protein_g": 9.7,
+        "carbohydrate_g": 13.8,
+        "fat_g": 8.4
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 115 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_fattoush",
+      "name": "فتوش أردني",
+      "category": "jordanian",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 152,
+        "protein_g": 3.1,
+        "carbohydrate_g": 15.5,
+        "fat_g": 8.6
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ يتغير بالخبز والزيت",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "jo_baba",
+      "name": "بابا غنوج",
+      "category": "jordanian",
+      "portion": "85 جم (ثلث كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 79,
+        "protein_g": 3.7,
+        "carbohydrate_g": 5.7,
+        "fat_g": 4.6
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 85 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_fatayer_spinach",
+      "name": "فطيرة سبانخ",
+      "category": "jordanian",
+      "portion": "90 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 195,
+        "protein_g": 5.8,
+        "carbohydrate_g": 27.3,
+        "fat_g": 6.9
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 90 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_fatayer_meat",
+      "name": "فطيرة لحم",
+      "category": "jordanian",
+      "portion": "60 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 176,
+        "protein_g": 8.2,
+        "carbohydrate_g": 22.7,
+        "fat_g": 5.8
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 60 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_fatayer_cheese",
+      "name": "فطيرة جبن",
+      "category": "jordanian",
+      "portion": "60 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 176,
+        "protein_g": 9.2,
+        "carbohydrate_g": 20.7,
+        "fat_g": 6.3
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 60 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_knafeh",
+      "name": "كنافة",
+      "category": "jordanian",
+      "portion": "50 جم (قطعة صغيرة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 184,
+        "protein_g": 5.1,
+        "carbohydrate_g": 16.5,
+        "fat_g": 10.8
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 50 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_baklava",
+      "name": "بقلاوة",
+      "category": "jordanian",
+      "portion": "40 جم (قطعتان صغيرتان)",
+      "nutrientsPerListedPortion": {
+        "kcal": 198,
+        "protein_g": 3.9,
+        "carbohydrate_g": 19.8,
+        "fat_g": 11.5
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 40 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_basbousa",
+      "name": "بسبوسة",
+      "category": "jordanian",
+      "portion": "60 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 168,
+        "protein_g": 2.7,
+        "carbohydrate_g": 29.3,
+        "fat_g": 4.4
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 60 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_hareeseh",
+      "name": "هريسة أردنية",
+      "category": "jordanian",
+      "portion": "55 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 153,
+        "protein_g": 2.5,
+        "carbohydrate_g": 31.3,
+        "fat_g": 2
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 55 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_rice_milk",
+      "name": "رز بحليب",
+      "category": "jordanian",
+      "portion": "130 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 210,
+        "protein_g": 10.6,
+        "carbohydrate_g": 33.1,
+        "fat_g": 3.9
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 130 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_muhallabia",
+      "name": "مهلبية",
+      "category": "jordanian",
+      "portion": "145 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 178,
+        "protein_g": 4.8,
+        "carbohydrate_g": 33,
+        "fat_g": 3
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 145 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "jo_sahlab",
+      "name": "سحلب",
+      "category": "jordanian",
+      "portion": "125 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 113,
+        "protein_g": 2.3,
+        "carbohydrate_g": 22.5,
+        "fat_g": 1.5
+      },
+      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 125 جم",
+      "triageStatus": "unverified"
+    },
+    {
+      "id": "ye_mandi_lamb",
+      "name": "مندي لحم يمني مع الأرز",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 190,
+        "protein_g": 12,
+        "carbohydrate_g": 20,
+        "fat_g": 7
+      },
+      "sourceNote": "تقدير وصفة مركبة؛ تختلف نسبة اللحم والأرز والسمن",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_maraq",
+      "name": "مرق لحم يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 4,
+        "carbohydrate_g": 2,
+        "fat_g": 2
+      },
+      "sourceNote": "تقدير وصفة منزلية؛ يتغير حسب الدهن",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_mutabbaq",
+      "name": "مطابق يمني بالبيض والخضار",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 230,
+        "protein_g": 9,
+        "carbohydrate_g": 27,
+        "fat_g": 9
+      },
+      "sourceNote": "تقدير وصفة مطعم؛ يختلف حسب الزيت والحشوة",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_masoub",
+      "name": "معصوب يمني",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 240,
+        "protein_g": 5,
+        "carbohydrate_g": 38,
+        "fat_g": 8
+      },
+      "sourceNote": "تقدير وصفة بالموز والخبز والقشطة والعسل",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_balah_sahn",
+      "name": "بنت الصحن دون عسل",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 390,
+        "protein_g": 6,
+        "carbohydrate_g": 35,
+        "fat_g": 25
+      },
+      "sourceNote": "تقدير وصفي؛ يعتمد على السمن وعدد الطبقات",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_hilbah",
+      "name": "حلبة يمنية (صلصة)",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 115,
+        "protein_g": 4,
+        "carbohydrate_g": 8,
+        "fat_g": 7
+      },
+      "sourceNote": "تقدير وصفي؛ لا يشمل الخبز المرافق",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "ye_saltah_meat",
+      "name": "سلتة باللحم والبطاطس",
+      "category": "yemeni",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 125,
+        "protein_g": 6,
+        "carbohydrate_g": 8,
+        "fat_g": 7
+      },
+      "sourceNote": "تقدير وصفة؛ تتغير حسب اللحم والبطاطس والسمن",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "jo_asabe_zainab",
+      "name": "أصابع زينب",
+      "category": "jordanian",
+      "portion": "30 جم (3 قطع)",
+      "nutrientsPerListedPortion": {
+        "kcal": 111,
+        "protein_g": 2.4,
+        "carbohydrate_g": 15.3,
+        "fat_g": 4.5
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_awamah",
+      "name": "عوامة",
+      "category": "jordanian",
+      "portion": "40 جم (4 قطع)",
+      "nutrientsPerListedPortion": {
+        "kcal": 105,
+        "protein_g": 2.3,
+        "carbohydrate_g": 17.6,
+        "fat_g": 2.8
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_bain_narain",
+      "name": "بين نارين",
+      "category": "jordanian",
+      "portion": "40 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 132,
+        "protein_g": 3.4,
+        "carbohydrate_g": 15.3,
+        "fat_g": 6.3
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_barazek",
+      "name": "برازق",
+      "category": "jordanian",
+      "portion": "30 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 169,
+        "protein_g": 3.5,
+        "carbohydrate_g": 15.3,
+        "fat_g": 10.4
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_gatayef_dates",
+      "name": "قطايف بالجوز/العجوة",
+      "category": "jordanian",
+      "portion": "45 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 121,
+        "protein_g": 2,
+        "carbohydrate_g": 24.7,
+        "fat_g": 1.6
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_gatayef_asafiri",
+      "name": "قطايف عصافيري",
+      "category": "jordanian",
+      "portion": "60 جم (قطعتان)",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 3.5,
+        "carbohydrate_g": 16.8,
+        "fat_g": 4.3
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 60 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_gatayef_cheese",
+      "name": "قطايف بالجبن",
+      "category": "jordanian",
+      "portion": "40 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 100,
+        "protein_g": 3.5,
+        "carbohydrate_g": 14.6,
+        "fat_g": 3.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_gatayef_walnut",
+      "name": "قطايف بالجوز",
+      "category": "jordanian",
+      "portion": "45 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 133,
+        "protein_g": 2.8,
+        "carbohydrate_g": 22.7,
+        "fat_g": 3.4
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_ghraybeh",
+      "name": "غريبة",
+      "category": "jordanian",
+      "portion": "20 جم (قطعتان)",
+      "nutrientsPerListedPortion": {
+        "kcal": 107,
+        "protein_g": 1.5,
+        "carbohydrate_g": 12.6,
+        "fat_g": 5.6
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 20 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_helbeh",
+      "name": "حلبة حلوى أردنية",
+      "category": "jordanian",
+      "portion": "60 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 188,
+        "protein_g": 4.7,
+        "carbohydrate_g": 29.6,
+        "fat_g": 5.6
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 60 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_khaliet",
+      "name": "خلية النحل",
+      "category": "jordanian",
+      "portion": "30 جم (6 قطع صغيرة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 111,
+        "protein_g": 2.9,
+        "carbohydrate_g": 14.6,
+        "fat_g": 4.5
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_knafeh_maghshousheh",
+      "name": "كنافة مغشوشة",
+      "category": "jordanian",
+      "portion": "130 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 271,
+        "protein_g": 5.5,
+        "carbohydrate_g": 48.6,
+        "fat_g": 6.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 130 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_kollaj_pistachio",
+      "name": "كلاج بالفستق الحلبي",
+      "category": "jordanian",
+      "portion": "45 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 238,
+        "protein_g": 5.2,
+        "carbohydrate_g": 15.7,
+        "fat_g": 17.2
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_kollaj_cheese",
+      "name": "كلاج بالجبن",
+      "category": "jordanian",
+      "portion": "50 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 194,
+        "protein_g": 4.9,
+        "carbohydrate_g": 14.6,
+        "fat_g": 12.9
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 50 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_kollaj_walnut",
+      "name": "كلاج بالجوز",
+      "category": "jordanian",
+      "portion": "45 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 231,
+        "protein_g": 4.3,
+        "carbohydrate_g": 17.1,
+        "fat_g": 16.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_maamoul_dates",
+      "name": "معمول بالعجوة",
+      "category": "jordanian",
+      "portion": "30 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 123,
+        "protein_g": 2.4,
+        "carbohydrate_g": 17.3,
+        "fat_g": 4.9
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_maamoul_pistachio",
+      "name": "معمول بالفستق",
+      "category": "jordanian",
+      "portion": "30 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 129,
+        "protein_g": 3.3,
+        "carbohydrate_g": 16,
+        "fat_g": 5.8
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_maamoul_walnut",
+      "name": "معمول بالجوز",
+      "category": "jordanian",
+      "portion": "30 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 143,
+        "protein_g": 3.2,
+        "carbohydrate_g": 14.2,
+        "fat_g": 8.2
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_nammoura",
+      "name": "نمورة",
+      "category": "jordanian",
+      "portion": "50 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 155,
+        "protein_g": 3.1,
+        "carbohydrate_g": 14.9,
+        "fat_g": 9.2
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 50 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_zalabia",
+      "name": "زلابية",
+      "category": "jordanian",
+      "portion": "55 جم (نصف قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 192,
+        "protein_g": 5.8,
+        "carbohydrate_g": 24.2,
+        "fat_g": 8
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_bagdonseeh",
+      "name": "بقدونسية",
+      "category": "jordanian",
+      "portion": "25 جم (ملعقتان كبيرتان)",
+      "nutrientsPerListedPortion": {
+        "kcal": 57,
+        "protein_g": 2.6,
+        "carbohydrate_g": 1.3,
+        "fat_g": 4.6
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 25 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_fareem",
+      "name": "فريم",
+      "category": "jordanian",
+      "portion": "80 جم (ربع كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 244,
+        "protein_g": 5.8,
+        "carbohydrate_g": 38.6,
+        "fat_g": 7.4
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 80 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_fatayer_potato",
+      "name": "فطيرة بطاطا",
+      "category": "jordanian",
+      "portion": "70 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 139,
+        "protein_g": 4.7,
+        "carbohydrate_g": 24.9,
+        "fat_g": 2.3
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 70 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_fatayer_hummad",
+      "name": "فطيرة حماض",
+      "category": "jordanian",
+      "portion": "115 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 254,
+        "protein_g": 7.8,
+        "carbohydrate_g": 33.9,
+        "fat_g": 9.7
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 115 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_fatayer_kishk",
+      "name": "فطيرة كشك",
+      "category": "jordanian",
+      "portion": "75 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 223,
+        "protein_g": 9.3,
+        "carbohydrate_g": 27.2,
+        "fat_g": 8.5
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 75 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_fatayer_zaatar",
+      "name": "فطيرة زعتر أخضر",
+      "category": "jordanian",
+      "portion": "55 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 164,
+        "protein_g": 4.7,
+        "carbohydrate_g": 22.5,
+        "fat_g": 6.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_ijjeh",
+      "name": "عجة أردنية",
+      "category": "jordanian",
+      "portion": "70 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 209,
+        "protein_g": 7.4,
+        "carbohydrate_g": 13.1,
+        "fat_g": 14.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 70 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_white_cheese",
+      "name": "جبنة بيضاء منزلية",
+      "category": "jordanian",
+      "portion": "35 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 86,
+        "protein_g": 6.7,
+        "carbohydrate_g": 0.8,
+        "fat_g": 6.2
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 35 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_labaneh_balls",
+      "name": "لبنة مكعزلة",
+      "category": "jordanian",
+      "portion": "45 جم (كرتان)",
+      "nutrientsPerListedPortion": {
+        "kcal": 94,
+        "protein_g": 6.9,
+        "carbohydrate_g": 1.3,
+        "fat_g": 6.8
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_manakish_egg",
+      "name": "مناقيش بالبيض",
+      "category": "jordanian",
+      "portion": "140 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 295,
+        "protein_g": 16.1,
+        "carbohydrate_g": 37.9,
+        "fat_g": 8.8
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 140 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_manakish_zaatar",
+      "name": "منقوشة زعتر وزيت",
+      "category": "jordanian",
+      "portion": "110 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 315,
+        "protein_g": 10.1,
+        "carbohydrate_g": 39,
+        "fat_g": 13.2
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 110 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_mshawasheh",
+      "name": "مشوشة",
+      "category": "jordanian",
+      "portion": "105 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 179,
+        "protein_g": 8.8,
+        "carbohydrate_g": 13.3,
+        "fat_g": 10.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 105 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_qudsieh",
+      "name": "قدسية حمص",
+      "category": "jordanian",
+      "portion": "120 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 223,
+        "protein_g": 11.5,
+        "carbohydrate_g": 16.6,
+        "fat_g": 12.3
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 120 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_tomato_onion",
+      "name": "سلطة بندورة وبصل",
+      "category": "jordanian",
+      "portion": "100 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 65,
+        "protein_g": 1.4,
+        "carbohydrate_g": 5.5,
+        "fat_g": 4.2
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 100 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_tomato_yogurt",
+      "name": "سلطة بندورة باللبن",
+      "category": "jordanian",
+      "portion": "120 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 59,
+        "protein_g": 4,
+        "carbohydrate_g": 4.3,
+        "fat_g": 2.9
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 120 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_tomato_tahini",
+      "name": "سلطة بندورة بالطحينة",
+      "category": "jordanian",
+      "portion": "105 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 86,
+        "protein_g": 4.3,
+        "carbohydrate_g": 6.7,
+        "fat_g": 4.7
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 105 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_potato_salad",
+      "name": "سلطة بطاطا",
+      "category": "jordanian",
+      "portion": "140 جم (كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 109,
+        "protein_g": 5.1,
+        "carbohydrate_g": 19.4,
+        "fat_g": 1.2
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 140 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_cabbage_salad",
+      "name": "سلطة ملفوف",
+      "category": "jordanian",
+      "portion": "95 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 141,
+        "protein_g": 1.2,
+        "carbohydrate_g": 6,
+        "fat_g": 12.5
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 95 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_cucumber_yogurt",
+      "name": "سلطة خيار باللبن",
+      "category": "jordanian",
+      "portion": "110 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 39,
+        "protein_g": 2.6,
+        "carbohydrate_g": 5,
+        "fat_g": 0.9
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 110 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_mixed_salad",
+      "name": "سلطة خضار مشكلة",
+      "category": "jordanian",
+      "portion": "180 جم (كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 59,
+        "protein_g": 2.2,
+        "carbohydrate_g": 5.5,
+        "fat_g": 3.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 180 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_sambousek_cheese",
+      "name": "سمبوسك جبن",
+      "category": "jordanian",
+      "portion": "40 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 136,
+        "protein_g": 5.1,
+        "carbohydrate_g": 14.6,
+        "fat_g": 6.3
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_sambousek_meat",
+      "name": "سمبوسك لحم",
+      "category": "jordanian",
+      "portion": "40 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 134,
+        "protein_g": 5.2,
+        "carbohydrate_g": 15,
+        "fat_g": 5.9
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_shawarma_chicken",
+      "name": "شاورما دجاج",
+      "category": "jordanian",
+      "portion": "55 جم (ثلث ساندويتش)",
+      "nutrientsPerListedPortion": {
+        "kcal": 179,
+        "protein_g": 10.2,
+        "carbohydrate_g": 14.1,
+        "fat_g": 9.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_shawarma_beef",
+      "name": "شاورما لحم",
+      "category": "jordanian",
+      "portion": "55 جم (ثلث ساندويتش)",
+      "nutrientsPerListedPortion": {
+        "kcal": 170,
+        "protein_g": 12.8,
+        "carbohydrate_g": 11.5,
+        "fat_g": 8.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_tabbouleh",
+      "name": "تبولة",
+      "category": "jordanian",
+      "portion": "65 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 39,
+        "protein_g": 1.3,
+        "carbohydrate_g": 4.5,
+        "fat_g": 1.7
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 65 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_zaatar_baladi",
+      "name": "زعتر بلدي بالسمسم",
+      "category": "jordanian",
+      "portion": "18 جم (3 ملاعق كبيرة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 91,
+        "protein_g": 3.5,
+        "carbohydrate_g": 5.6,
+        "fat_g": 6.1
+      },
+      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 18 جم",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "usda_apple_raw",
+      "name": "تفاح طازج بالقشر",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 52,
+        "protein_g": 0.3,
+        "carbohydrate_g": 13.8,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 171688؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_banana_raw",
+      "name": "موز طازج",
+      "category": "fruits",
+      "portion": "100 جم بدون قشر",
+      "nutrientsPerListedPortion": {
+        "kcal": 89,
+        "protein_g": 1.1,
+        "carbohydrate_g": 22.8,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 173944؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_orange_raw",
+      "name": "برتقال طازج",
+      "category": "fruits",
+      "portion": "100 جم الجزء المأكول",
+      "nutrientsPerListedPortion": {
+        "kcal": 47,
+        "protein_g": 0.9,
+        "carbohydrate_g": 11.8,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 169097؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_watermelon",
+      "name": "بطيخ أحمر",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 30,
+        "protein_g": 0.6,
+        "carbohydrate_g": 7.6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ قيمة مرجعية للجزء المأكول",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_grapes",
+      "name": "عنب طازج",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 69,
+        "protein_g": 0.7,
+        "carbohydrate_g": 18.1,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_mango",
+      "name": "مانجو طازجة",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0.8,
+        "carbohydrate_g": 15,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئة، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_pomegranate",
+      "name": "رمان",
+      "category": "fruits",
+      "portion": "100 جم حب",
+      "nutrientsPerListedPortion": {
+        "kcal": 83,
+        "protein_g": 1.7,
+        "carbohydrate_g": 18.7,
+        "fat_g": 1.2
+      },
+      "sourceNote": "USDA FoodData Central؛ الجزء المأكول، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_medjool_dates",
+      "name": "تمر مجدول",
+      "category": "fruits",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 277,
+        "protein_g": 1.8,
+        "carbohydrate_g": 75,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ تمر مجدول، لكل 100 جم؛ يختلف عن أصناف التمر المحلية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_tomato",
+      "name": "طماطم طازجة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 18,
+        "protein_g": 0.9,
+        "carbohydrate_g": 3.9,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 170457؛ نيئة، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_cucumber",
+      "name": "خيار بالقشر",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 15,
+        "protein_g": 0.7,
+        "carbohydrate_g": 3.6,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 168409؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_carrot",
+      "name": "جزر طازج",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 41,
+        "protein_g": 0.9,
+        "carbohydrate_g": 9.6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_spinach",
+      "name": "سبانخ طازجة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 23,
+        "protein_g": 2.9,
+        "carbohydrate_g": 3.6,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 168462؛ نيئة، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_broccoli",
+      "name": "بروكلي",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 34,
+        "protein_g": 2.8,
+        "carbohydrate_g": 6.6,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_zucchini",
+      "name": "كوسة طازجة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 17,
+        "protein_g": 1.2,
+        "carbohydrate_g": 3.1,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئة، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_eggplant",
+      "name": "باذنجان طازج",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 1,
+        "carbohydrate_g": 6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_onion",
+      "name": "بصل طازج",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 40,
+        "protein_g": 1.1,
+        "carbohydrate_g": 9.3,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 170000؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_cabbage",
+      "name": "ملفوف أبيض",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 1.3,
+        "carbohydrate_g": 5.8,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_potato",
+      "name": "بطاطس مسلوقة",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 87,
+        "protein_g": 1.9,
+        "carbohydrate_g": 20.1,
+        "fat_g": 0.1
+      },
+      "sourceNote": "USDA FoodData Central؛ مسلوقة، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_cauliflower",
+      "name": "قرنبيط",
+      "category": "vegetables",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 1.9,
+        "carbohydrate_g": 5,
+        "fat_g": 0.3
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_lowfat_milk",
+      "name": "حليب قليل الدسم 1%",
+      "category": "dairy",
+      "portion": "100 مل تقريباً",
+      "nutrientsPerListedPortion": {
+        "kcal": 42,
+        "protein_g": 3.4,
+        "carbohydrate_g": 5,
+        "fat_g": 1
+      },
+      "sourceNote": "USDA FoodData Central؛ مرجع عام، تحقق من بطاقة المنتج المحلي",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_plain_yogurt",
+      "name": "زبادي طبيعي كامل الدسم",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 69,
+        "protein_g": 4.5,
+        "carbohydrate_g": 4.2,
+        "fat_g": 3.8
+      },
+      "sourceNote": "مرجع تركيب غذائي عام؛ تختلف القيم حسب المنتج والتخمير",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "usda_ayran",
+      "name": "شنينة / عيران",
+      "category": "dairy",
+      "portion": "100 مل",
+      "nutrientsPerListedPortion": {
+        "kcal": 37,
+        "protein_g": 2,
+        "carbohydrate_g": 2.7,
+        "fat_g": 2
+      },
+      "sourceNote": "قيمة مرجعية لمشروب لبن رائب؛ تختلف حسب تخفيفه وملحه",
+      "triageStatus": "estimated"
+    },
+    {
+      "id": "usda_cottage_cheese",
+      "name": "جبن قريش قليل الدسم",
+      "category": "dairy",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 74,
+        "protein_g": 12.4,
+        "carbohydrate_g": 3.2,
+        "fat_g": 1
+      },
+      "sourceNote": "USDA FoodData Central؛ مرجع جبن قريش قليل الدسم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_oats",
+      "name": "شوفان جاف",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 379,
+        "protein_g": 13.2,
+        "carbohydrate_g": 67.7,
+        "fat_g": 6.5
+      },
+      "sourceNote": "USDA FoodData Central؛ شوفان ملفوف جاف، FDC 173904",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_brown_rice",
+      "name": "أرز بني مطبوخ",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 112,
+        "protein_g": 2.3,
+        "carbohydrate_g": 23.5,
+        "fat_g": 0.8
+      },
+      "sourceNote": "USDA FoodData Central؛ مطبوخ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_pasta",
+      "name": "مكرونة مسلوقة",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 158,
+        "protein_g": 5.8,
+        "carbohydrate_g": 30.9,
+        "fat_g": 0.9
+      },
+      "sourceNote": "USDA FoodData Central؛ مطبوخة، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_lentils",
+      "name": "عدس مطبوخ",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 116,
+        "protein_g": 9,
+        "carbohydrate_g": 20.1,
+        "fat_g": 0.4
+      },
+      "sourceNote": "USDA FoodData Central؛ مطبوخ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_chickpeas",
+      "name": "حمص مسلوق",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 164,
+        "protein_g": 8.9,
+        "carbohydrate_g": 27.4,
+        "fat_g": 2.6
+      },
+      "sourceNote": "USDA FoodData Central؛ مسلوق، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_tuna",
+      "name": "تونة معلبة بالماء مصفاة",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 116,
+        "protein_g": 25.5,
+        "carbohydrate_g": 0,
+        "fat_g": 0.8
+      },
+      "sourceNote": "USDA FoodData Central؛ مصفاة، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_salmon",
+      "name": "سلمون مطهو",
+      "category": "proteins",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 182,
+        "protein_g": 25.4,
+        "carbohydrate_g": 0,
+        "fat_g": 8.1
+      },
+      "sourceNote": "USDA FoodData Central؛ مطهو، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_walnuts",
+      "name": "جوز عين الجمل",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 654,
+        "protein_g": 15.2,
+        "carbohydrate_g": 13.7,
+        "fat_g": 65.2
+      },
+      "sourceNote": "USDA FoodData Central؛ FDC 170187، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_almonds",
+      "name": "لوز",
+      "category": "fats",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 579,
+        "protein_g": 21.2,
+        "carbohydrate_g": 21.6,
+        "fat_g": 49.9
+      },
+      "sourceNote": "USDA FoodData Central؛ نيئ، لكل 100 جم",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "jo_2009_asabe",
+      "name": "أصابع زينب الأردنية",
+      "category": "jordanian",
+      "portion": "3 قطع (30 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 111,
+        "protein_g": 2.4,
+        "carbohydrate_g": 15.3,
+        "fat_g": 4.5
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_awameh",
+      "name": "عوامة أردنية",
+      "category": "jordanian",
+      "portion": "4 قطع (40 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 105,
+        "protein_g": 2.3,
+        "carbohydrate_g": 17.6,
+        "fat_g": 2.8
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_baklava",
+      "name": "بقلاوة",
+      "category": "jordanian",
+      "portion": "قطعتان (40 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 198,
+        "protein_g": 3.9,
+        "carbohydrate_g": 19.8,
+        "fat_g": 11.5
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_barazek",
+      "name": "برازق",
+      "category": "jordanian",
+      "portion": "قطعة (30 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 169,
+        "protein_g": 3.5,
+        "carbohydrate_g": 15.3,
+        "fat_g": 10.4
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_basbousa",
+      "name": "بسبوسة",
+      "category": "jordanian",
+      "portion": "قطعة (60 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 168,
+        "protein_g": 2.7,
+        "carbohydrate_g": 29.3,
+        "fat_g": 4.4
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_qatayef_date",
+      "name": "قطايف بالجوز/العجوة",
+      "category": "jordanian",
+      "portion": "قطعة (45 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 121,
+        "protein_g": 2,
+        "carbohydrate_g": 24.7,
+        "fat_g": 1.6
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_qatayef_cheese",
+      "name": "قطايف بالجبن",
+      "category": "jordanian",
+      "portion": "قطعة (40 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 100,
+        "protein_g": 3.5,
+        "carbohydrate_g": 14.6,
+        "fat_g": 3.1
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_ghraybeh",
+      "name": "غريبة",
+      "category": "jordanian",
+      "portion": "قطعتان (20 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 107,
+        "protein_g": 1.5,
+        "carbohydrate_g": 12.6,
+        "fat_g": 5.6
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_helbeh",
+      "name": "هريسة / هلبة",
+      "category": "jordanian",
+      "portion": "قطعة (60 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 188,
+        "protein_g": 4.7,
+        "carbohydrate_g": 29.6,
+        "fat_g": 5.6
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_kunafa",
+      "name": "كنافة",
+      "category": "jordanian",
+      "portion": "قطعة (50 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 184,
+        "protein_g": 5.1,
+        "carbohydrate_g": 16.5,
+        "fat_g": 10.8
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_falafel",
+      "name": "فلافل أردنية",
+      "category": "jordanian",
+      "portion": "حصتان (45 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 137,
+        "protein_g": 4.9,
+        "carbohydrate_g": 11.6,
+        "fat_g": 7.9
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_fattoush",
+      "name": "فتوش",
+      "category": "jordanian",
+      "portion": "طبق صغير (100 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 152,
+        "protein_g": 3.1,
+        "carbohydrate_g": 15.5,
+        "fat_g": 8.6
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_foul",
+      "name": "فول مدمس أردني",
+      "category": "jordanian",
+      "portion": "نصف كوب (115 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 170,
+        "protein_g": 9.7,
+        "carbohydrate_g": 13.8,
+        "fat_g": 8.4
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_baba",
+      "name": "بابا غنوج",
+      "category": "jordanian",
+      "portion": "ثلث كوب (85 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 79,
+        "protein_g": 3.7,
+        "carbohydrate_g": 5.7,
+        "fat_g": 4.6
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_2009_bread",
+      "name": "خبز أبيض أردني",
+      "category": "jordanian",
+      "portion": "قطعة (30 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 74,
+        "protein_g": 2.8,
+        "carbohydrate_g": 15.4,
+        "fat_g": 0.1
+      },
+      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "usda_blueberries_raw",
+      "name": "توت أزرق طازج",
+      "category": "fruits",
+      "portion": "كوب (148 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 84,
+        "protein_g": 1.1,
+        "carbohydrate_g": 21.4,
+        "fat_g": 0.5
+      },
+      "sourceNote": "توت أزرق نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_raspberries_raw",
+      "name": "توت العليق الطازج",
+      "category": "fruits",
+      "portion": "كوب (123 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 64,
+        "protein_g": 1.5,
+        "carbohydrate_g": 14.6,
+        "fat_g": 0.8
+      },
+      "sourceNote": "توت عليق نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_edamame_cooked",
+      "name": "إدامامي (فول صويا أخضر) مطبوخ",
+      "category": "legumes",
+      "portion": "نصف كوب (78 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 94,
+        "protein_g": 9.3,
+        "carbohydrate_g": 6.9,
+        "fat_g": 4.1
+      },
+      "sourceNote": "فول صويا أخضر مطبوخ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_tofu_firm",
+      "name": "توفو صلب",
+      "category": "legumes",
+      "portion": "نصف كوب (126 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 181,
+        "protein_g": 21.8,
+        "carbohydrate_g": 3.5,
+        "fat_g": 11
+      },
+      "sourceNote": "USDA FoodData Central SR Legacy FDC 172475؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_kale_raw",
+      "name": "كرنب أجعد (كيل)",
+      "category": "vegetables",
+      "portion": "كوب مفروم (21 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 10,
+        "protein_g": 0.9,
+        "carbohydrate_g": 1.8,
+        "fat_g": 0.2
+      },
+      "sourceNote": "كرنب أجعد نيئ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_asparagus_cooked",
+      "name": "هليون مطبوخ",
+      "category": "vegetables",
+      "portion": "نصف كوب (90 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 18,
+        "protein_g": 2,
+        "carbohydrate_g": 3.5,
+        "fat_g": 0.2
+      },
+      "sourceNote": "هليون مطبوخ؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_chia_dried",
+      "name": "بذور الشيا",
+      "category": "nuts",
+      "portion": "ملعقة كبيرة (12 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 58,
+        "protein_g": 2,
+        "carbohydrate_g": 5.1,
+        "fat_g": 3.7
+      },
+      "sourceNote": "بذور شيا مجففة؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_flaxseed",
+      "name": "بذور الكتان",
+      "category": "nuts",
+      "portion": "ملعقة كبيرة (10 جم)",
+      "nutrientsPerListedPortion": {
+        "kcal": 53,
+        "protein_g": 1.8,
+        "carbohydrate_g": 2.9,
+        "fat_g": 4.2
+      },
+      "sourceNote": "بذور كتان؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    },
+    {
+      "id": "usda_coconut_water",
+      "name": "ماء جوز الهند دون سكر",
+      "category": "beverages",
+      "portion": "كوب (240 مل)",
+      "nutrientsPerListedPortion": {
+        "kcal": 46,
+        "protein_g": 1.7,
+        "carbohydrate_g": 8.9,
+        "fat_g": 0.5
+      },
+      "sourceNote": "ماء جوز الهند دون سكر مضاف؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
+      "triageStatus": "reference-listed"
+    }
+  ]
+}
