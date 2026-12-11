@@ -229,15 +229,15 @@ const exchangeSandbox = {
   nasaqExchangePlan: { retained: { breakfast: 1 } },
   NASAQ_EXCHANGE_MEALS: [{id:"breakfast",label:"الإفطار",weight:100},{id:"snack3",label:"سناك 3",weight:0}],
   NASAQ_EXCHANGE_PLAN_GROUPS: ["starches","fruits"],
-  getNasaqExchangeTargets(){ return {cal:consult.calories,c:consult.macros.cG,p:consult.macros.pG,f:consult.macros.fG}; },
+  getNasaqExchangeTargets(){ return {cal:exchangeSandbox.consult.calories,c:exchangeSandbox.consult.macros.cG,p:exchangeSandbox.consult.macros.pG,f:exchangeSandbox.consult.macros.fG}; },
   getNasaqExchangeNutrients(group){ return group.nutrients; },
-  getNasaqExchangeGroup(id){ return groups[id]; },
+  getNasaqExchangeGroup(id){ return exchangeSandbox.groups[id]; },
   groups: {
     starches: {nutrients:{cal:80,c:15,p:3,f:0,missing:[],ranges:false}},
     fruits: {nutrients:{cal:60,c:15,p:0,f:0,missing:["p"],ranges:false}}
   },
-  renderNasaqExchangePlanner(){ globalThis.rendered = true; },
-  showToast(message,kind){ globalThis.toast={message,kind}; }
+  renderNasaqExchangePlanner(){ exchangeSandbox.rendered = true; },
+  showToast(message,kind){ exchangeSandbox.toast={message,kind}; }
 };
 vm.createContext(exchangeSandbox);
 vm.runInContext(exchangeSuggestSource + "\nthis.runSuggest=suggestNasaqExchangePlan;", exchangeSandbox);
