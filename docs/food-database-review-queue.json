@@ -4,8 +4,8 @@
   "recordCount": 270,
   "warning": "This is a provenance triage manifest, not proof of independent scientific verification. Only records with a matching food form and explicit USDA FDC identifier are candidates for the experimental meal-draft selector; all clinical use still requires dietitian review.",
   "statusCounts": {
-    "usda-fdc-id-listed": 17,
-    "unverified": 40,
+    "usda-fdc-id-listed": 18,
+    "unverified": 39,
     "claimed-lab-analysis": 5,
     "estimated": 54,
     "usda-source-label-no-fdc-id": 93,
@@ -170,15 +170,15 @@
       "id": "f12",
       "name": "زيت زيتون بكر ممتاز",
       "category": "fats",
-      "portion": "ملعقة كبيرة (14 مل)",
+      "portion": "ملعقة كبيرة (14 مل؛ نحو 12.7 جم)",
       "nutrientsPerListedPortion": {
-        "kcal": 119,
+        "kcal": 112.3,
         "protein_g": 0,
         "carbohydrate_g": 0,
-        "fat_g": 13.5
+        "fat_g": 12.7
       },
-      "sourceNote": "دهون أحادية غير مشبعة",
-      "triageStatus": "unverified"
+      "sourceNote": "Oil, olive, salad or cooking؛ USDA FoodData Central؛ FDC 171413؛ تم التحويل من 100 جم إلى نحو 12.7 جم للملعقة",
+      "triageStatus": "usda-fdc-id-listed"
     },
     {
       "id": "ye_fahsa",
