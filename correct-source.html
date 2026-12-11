@@ -2875,18 +2875,18 @@ body{letter-spacing:0!important}
         ];
 
         const DEFAULT_FOODS = [
-            { id: 'f1', title: '2 بيضة مسلوقة متوسطة', portion: '100 جم (حبتان)', cal: 155, p: 13, c: 1.1, f: 11, notes: 'مطبوخ — مصدر بروتين مرجعي' },
-            { id: 'f2', title: 'صدر دجاج مشوي بدون جلد', portion: '150 جم مطهو', cal: 248, p: 46, c: 0, f: 5.4, notes: 'مطبوخ — بروتين صافي قليل الدهون' },
-            { id: 'f3', title: 'أرز مطهو', portion: '6 ملاعق طعام (100 جم)', cal: 130, p: 2.7, c: 28, f: 0.3, notes: 'مطبوخ — حصة نشويات' },
-            { id: 'f4', title: 'خبز بر (قمح كامل)', portion: 'نصف رغيف متوسط (50 جم)', cal: 125, p: 4.5, c: 24, f: 1.2, notes: 'مخبوز — غني بالألياف' },
-            { id: 'f5', title: 'عصيدة بر بلدي', portion: 'طبق متوسط (200 جم)', cal: 210, p: 6.5, c: 42, f: 1.5, notes: 'طعام تقليدي مطبوخ' },
-            { id: 'f6', title: 'فول مدمس مطبوخ', portion: 'نصف كوب (100 جم)', cal: 110, p: 7.6, c: 19.6, f: 0.4, notes: 'مطبوخ — بروتين نباتي وألياف' },
-            { id: 'f7', title: 'زبادي يوناني قليل الدسم', portion: 'عبوة (170 جم)', cal: 100, p: 17, c: 6, f: 0.7, notes: 'غني بالكالسيوم والبروبيوتيك' },
-            { id: 'f8', title: 'فيليه سمك مشوي', portion: '150 جم مطهو', cal: 240, p: 34, c: 0, f: 11, notes: 'مطبوخ — غني بأوميغا-3' },
-            { id: 'f9', title: 'شوفان كامل الحبة', portion: '4 ملاعق كبيرة (40 جم)', cal: 152, p: 5.3, c: 27, f: 2.7, notes: 'وزن جاف — ألياف بيتا جلوكان' },
-            { id: 'f10', title: 'سلطة خضراء مشكلة', portion: 'طبق متوسط (200 جم)', cal: 45, p: 2, c: 9, f: 0.4, notes: 'طازج — فيتامينات ومعادن' },
-            { id: 'f11', title: 'تمر', portion: '3 حبات متوسطة (24 جم)', cal: 68, p: 0.6, c: 18, f: 0.1, notes: 'حصة فاكهة واحدة' },
-            { id: 'f12', title: 'زيت زيتون بكر ممتاز', portion: 'ملعقة كبيرة (14 مل)', cal: 119, p: 0, c: 0, f: 13.5, notes: 'دهون أحادية غير مشبعة' },
+            { id: 'f1', category: 'proteins', title: '2 بيضة مسلوقة متوسطة', portion: '100 جم (حبتان)', cal: 155, p: 13, c: 1.1, f: 11, notes: 'مطبوخ — مصدر بروتين مرجعي' },
+            { id: 'f2', category: 'proteins', title: 'صدر دجاج مشوي بدون جلد', portion: '150 جم مطهو', cal: 248, p: 46, c: 0, f: 5.4, notes: 'مطبوخ — بروتين صافي قليل الدهون' },
+            { id: 'f3', category: 'starches', title: 'أرز مطهو', portion: '6 ملاعق طعام (100 جم)', cal: 130, p: 2.7, c: 28, f: 0.3, notes: 'مطبوخ — حصة نشويات' },
+            { id: 'f4', category: 'starches', title: 'خبز بر (قمح كامل)', portion: 'نصف رغيف متوسط (50 جم)', cal: 125, p: 4.5, c: 24, f: 1.2, notes: 'مخبوز — غني بالألياف' },
+            { id: 'f5', category: 'starches', title: 'عصيدة بر بلدي', portion: 'طبق متوسط (200 جم)', cal: 210, p: 6.5, c: 42, f: 1.5, notes: 'طعام تقليدي مطبوخ' },
+            { id: 'f6', category: 'legumes', title: 'فول مدمس مطبوخ', portion: 'نصف كوب (100 جم)', cal: 110, p: 7.6, c: 19.6, f: 0.4, notes: 'مطبوخ — بروتين نباتي وألياف' },
+            { id: 'f7', category: 'dairy', title: 'زبادي يوناني قليل الدسم', portion: 'عبوة (170 جم)', cal: 100, p: 17, c: 6, f: 0.7, notes: 'غني بالكالسيوم والبروبيوتيك' },
+            { id: 'f8', category: 'proteins', title: 'فيليه سمك مشوي', portion: '150 جم مطهو', cal: 240, p: 34, c: 0, f: 11, notes: 'مطبوخ — غني بأوميغا-3' },
+            { id: 'f9', category: 'starches', title: 'شوفان كامل الحبة', portion: '4 ملاعق كبيرة (40 جم)', cal: 152, p: 5.3, c: 27, f: 2.7, notes: 'وزن جاف — ألياف بيتا جلوكان' },
+            { id: 'f10', category: 'vegetables', title: 'سلطة خضراء مشكلة', portion: 'طبق متوسط (200 جم)', cal: 45, p: 2, c: 9, f: 0.4, notes: 'طازج — فيتامينات ومعادن' },
+            { id: 'f11', category: 'fruits', title: 'تمر', portion: '3 حبات متوسطة (24 جم)', cal: 68, p: 0.6, c: 18, f: 0.1, notes: 'حصة فاكهة واحدة' },
+            { id: 'f12', category: 'fats', title: 'زيت زيتون بكر ممتاز', portion: 'ملعقة كبيرة (14 مل)', cal: 119, p: 0, c: 0, f: 13.5, notes: 'دهون أحادية غير مشبعة' },
 
           {
                     "id": "ye_fahsa","category":"yemeni",
@@ -3256,7 +3256,14 @@ body{letter-spacing:0!important}
             {"id":"usda_flaxseed","category":"nuts","title":"بذور الكتان","portion":"ملعقة كبيرة (10 جم)","cal":53,"p":1.8,"c":2.9,"f":4.2,"notes":"بذور كتان؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"},
             {"id":"usda_coconut_water","category":"beverages","title":"ماء جوز الهند دون سكر","portion":"كوب (240 مل)","cal":46,"p":1.7,"c":8.9,"f":0.5,"notes":"ماء جوز الهند دون سكر مضاف؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية"}];
 
-
+        // Provenance classification is explicit: a citation string is not treated as independent scientific verification.
+        DEFAULT_FOODS.forEach(food => {
+            const note=String(food.notes||'');
+            food.sourceStatus=/USDA FoodData Central/i.test(note)?'reference-listed':
+                /Bawadi|قائمة بدائل الأطباق الأردنية المنشورة 2009/i.test(note)?'published-study-listed':
+                /تحليل مخبري منشور/i.test(note)?'claimed-lab-analysis':
+                /تقدير|تقريب|يتغير|تختلف|يعتمد/i.test(note)?'estimated':'unverified';
+        });
 
         const MEAL_SLOTS = [
             { id: 'breakfast', label: 'وجبة الإفطار', icon: 'sunrise' },
@@ -5914,7 +5921,7 @@ function getFoodPatientPortion(food) {
             renderMealsList();
         }
 
-        function buildNasaqDraftMealPlan({targets,exchangePlan,foods,activeSlots,groupData,classifyFood,getPortion}) {
+        function buildNasaqDraftMealPlan({targets,exchangePlan,foods,activeSlots,groupData,classifyFood,getPortion,isSourceVerified}) {
             const fail = reason => ({ok:false,reason});
             if (!targets || !['cal','p','c','f'].every(k=>Number.isFinite(Number(targets[k])) && Number(targets[k])>0)) return fail('أهداف الطاقة والبروتين والكربوهيدرات والدهون غير مكتملة.');
             const macroEnergy=4*Number(targets.p)+4*Number(targets.c)+9*Number(targets.f);
@@ -5934,10 +5941,10 @@ function getFoodPatientPortion(food) {
                 rangesUsed=rangesUsed||!!n.ranges;
                 const categories=Array.isArray(group.categories)?group.categories:[group.categories];
                 const pool=foods.filter(food=>{
-                    if(!food || !food.title || ![food.cal,food.p,food.c,food.f].every(v=>Number.isFinite(Number(v))) || Number(food.cal)<=0 || [food.p,food.c,food.f].some(v=>Number(v)<0)) return false;
+                    if(!food || !food.title || typeof isSourceVerified!=='function' || !isSourceVerified(food) || ![food.cal,food.p,food.c,food.f].every(v=>Number.isFinite(Number(v))) || Number(food.cal)<=0 || [food.p,food.c,food.f].some(v=>Number(v)<0)) return false;
                     return categories.includes(classifyFood(food)) && String(getPortion(food)||'').trim().length>0;
                 });
-                if(!pool.length) return fail('لا توجد أغذية مكتملة البيانات ضمن مجموعة '+group.name+'.');
+                if(!pool.length) return fail('لا توجد أغذية ذات مصدر USDA موثق في مجموعة '+group.name+'؛ استُبعدت الأصناف التقديرية أو غير الموثقة.');
                 for (const {slot,count} of counts) {
                     const exchangeKcal=Number(n.cal)*count;
                     const expected={p:Number(n.p)*count,c:Number(n.c)*count,f:Number(n.f)*count};
@@ -5992,7 +5999,7 @@ function getFoodPatientPortion(food) {
             });
             const draft=buildNasaqDraftMealPlan({
                 targets,exchangePlan:nasaqExchangePlan,foods:foodsDB,activeSlots:active,groupData,
-                classifyFood:getFoodCategory,getPortion:getFoodPatientPortion
+                classifyFood:getFoodCategory,getPortion:getFoodPatientPortion,isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||''))
             });
             if(!draft.ok){showToast(draft.reason,'warning');return;}
             openConfirmDialog(
