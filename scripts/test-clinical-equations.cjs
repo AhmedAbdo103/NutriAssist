@@ -290,7 +290,7 @@ const exchangeSandbox = { consult: { calories: 2000, macros: { cG: 250, pG: 100,
   {id:"fats",name:"دهون",carbs:"0",protein:"0",fat:"5",cal:"45"}
 ] };
 vm.createContext(exchangeSandbox);
-vm.runInContext(source.slice(exchangeBlockStart, exchangeBlockEnd) + "\\nthis.exchangeNumericValue=exchangeNumericValue;this.getNasaqExchangeNutrients=getNasaqExchangeNutrients;this.initializeNasaqExchangePlan=initializeNasaqExchangePlan;this.calculateNasaqExchangeTotals=calculateNasaqExchangeTotals;", exchangeSandbox);
+vm.runInContext(source.slice(exchangeBlockStart, exchangeBlockEnd) + "\nthis.exchangeNumericValue=exchangeNumericValue;this.getNasaqExchangeNutrients=getNasaqExchangeNutrients;this.initializeNasaqExchangePlan=initializeNasaqExchangePlan;this.calculateNasaqExchangeTotals=calculateNasaqExchangeTotals;", exchangeSandbox);
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("1,5"))), {value:1.5,reported:true,range:false}, "Decimal comma must be parsed as a decimal, not two values");
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("١٥٫٥"))), {value:15.5,reported:true,range:false}, "Arabic-Indic digits and decimal separator must parse");
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.exchangeNumericValue("1,5–2,5"))), {value:2,reported:true,range:true}, "Decimal-comma ranges must average correctly");
