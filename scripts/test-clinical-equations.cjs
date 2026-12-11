@@ -207,6 +207,40 @@ for (const fn of ["exchangeNumericValue","getNasaqExchangeTargets","renderNasaqE
 assert(source.includes("FOOD_EXCHANGE_DB.find(g=>g.id===id)") && source.includes("milk_lowfat") && source.includes("meat_lean"), "Exchange planner must reuse existing reference exchange groups");
 assert(source.includes("nasaq-exchange-meal-body") && source.includes("onchange=\"updateNasaqExchangePortion"), "Exchange portions must be editable for each meal");
 assert(source.includes("تم اقتراح حصص أولية للمجموعات ذات القيم المكتملة") && source.includes("مقارنة حسابية فقط"), "Exchange suggestions must be presented as editable arithmetic estimates, not clinical approval");
+
+const exchangeSuggestStart = source.indexOf("function suggestNasaqExchangePlan()");
+const exchangeSuggestEnd = source.indexOf("\n        function renderMealsList()", exchangeSuggestStart);
+assert(exchangeSuggestStart >= 0 && exchangeSuggestEnd > exchangeSuggestStart, "Exchange suggestion function boundaries missing");
+const exchangeSuggestSource = source.slice(exchangeSuggestStart, exchangeSuggestEnd);
+const exchangeSandbox = {
+  consult: { calories: 0, macros: { cG: 0, pG: 0, fG: 0 }, mealSlotEnabled: { breakfast: true, snack3: true } },
+  nasaqExchangePlan: { retained: { breakfast: 1 } },
+  NASAQ_EXCHANGE_MEALS: [{id:"breakfast",label:"الإفطار",weight:100},{id:"snack3",label:"سناك 3",weight:0}],
+  NASAQ_EXCHANGE_PLAN_GROUPS: ["starches","fruits"],
+  getNasaqExchangeTargets(){ return {cal:this.consult.calories,c:this.consult.macros.cG,p:this.consult.macros.pG,f:this.consult.macros.fG}; },
+  getNasaqExchangeNutrients(group){ return group.nutrients; },
+  getNasaqExchangeGroup(id){ return this.groups[id]; },
+  groups: {
+    starches: {nutrients:{cal:80,c:15,p:3,f:0,missing:[],ranges:false}},
+    fruits: {nutrients:{cal:60,c:15,p:0,f:0,missing:["p"],ranges:false}}
+  },
+  renderNasaqExchangePlanner(){ this.rendered = true; },
+  showToast(message,kind){ this.toast={message,kind}; }
+};
+vm.createContext(exchangeSandbox);
+vm.runInContext(exchangeSuggestSource + "\nthis.runSuggest=suggestNasaqExchangePlan;", exchangeSandbox);
+exchangeSandbox.runSuggest();
+assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.nasaqExchangePlan)), {retained:{breakfast:1}}, "Missing energy/macronutrient targets must not overwrite an existing exchange plan");
+assert.equal(exchangeSandbox.toast.kind, "warning", "Incomplete targets must produce a warning");
+exchangeSandbox.consult.calories=80;
+exchangeSandbox.consult.macros={cG:15,pG:3,fG:0};
+exchangeSandbox.runSuggest();
+assert.equal(exchangeSandbox.rendered, true, "A valid exchange suggestion must refresh the planner");
+assert.equal(Object.prototype.hasOwnProperty.call(exchangeSandbox.nasaqExchangePlan,"fruits"), false, "Groups with missing nutrient data must be excluded from suggested portions");
+const starchTotal=Object.values(exchangeSandbox.nasaqExchangePlan.starches).reduce((sum,value)=>sum+value,0);
+assert.ok(starchTotal > 0, "A complete exchange group should receive a nonzero suggested quantity");
+assert.equal(exchangeSandbox.nasaqExchangePlan.starches.snack3, 0, "Zero-weight snack slots must not receive the residual exchange allocation");
+
 assert(source.includes("nasaqExchangePlan = null;"), "Exchange plan must reset for a new patient");
 
 console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
