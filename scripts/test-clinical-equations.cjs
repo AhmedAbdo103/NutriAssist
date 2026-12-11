@@ -314,6 +314,7 @@ assert.equal(currentPlan.starches.snack1,0,"New meal slots must be initialized w
 exchangeSandbox.FOOD_EXCHANGE_DB[0].protein="";
 exchangeSandbox.setNasaqExchangePlan(currentPlan);
 currentPlan.starches={breakfast:1,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
+currentPlan.fruits={breakfast:0,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
 const incompleteTotals=exchangeSandbox.calculateNasaqExchangeTotals();
 assert(incompleteTotals.missingByMetric.p.includes("نشويات"),"Missing protein value must be tracked against the affected metric");
 assert.equal(incompleteTotals.p,0,"Missing protein must not be silently added as zero while appearing complete");
