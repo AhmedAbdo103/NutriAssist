@@ -18,6 +18,13 @@ assert(app.includes("Number.isFinite(startDate.getTime())"), "Invalid activation
 assert(app.includes("showToast(activationMessage, 'success')"), "Successful activation must use the success notification style");
 assert(app.includes("resize:none!important"), "Form textareas must not expose browser resize handles");
 assert(app.includes("height:92px;min-height:92px;max-height:92px"), "Activation code field must retain a consistent fixed height");
+assert(app.includes("function normalizeLicenseMessage(payload)"), "Signed license payload must support structured admin messages");
+assert(app.includes("payload?.message ?? payload?.userMessage ?? payload?.note ?? ''"), "Admin messages must support message fields and legacy note compatibility");
+assert(app.includes("function showPendingAdminMessage()"), "User message must be displayed after entering the app");
+assert(app.includes("رسالة خاصة من إدارة نَسَق"), "Admin message modal must be clearly identified");
+assert(app.includes("nasaq_admin_message_seen_v1_"), "Admin message must be shown once per message identifier");
+assert(app.includes("modal.classList.remove('hidden');modal.classList.add('flex')"), "Admin message modal must open when an unseen message exists");
+assert(app.includes("if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen'))"), "Tutorial must not overlap the admin message modal");
 
 const start = app.indexOf("        function renderVerifiedLicenseNote()");
 const end = app.indexOf("\n        function showDeveloperWelcome", start);
