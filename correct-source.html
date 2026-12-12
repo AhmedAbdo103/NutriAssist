@@ -4734,6 +4734,10 @@ body{letter-spacing:0!important}
             const label=document.getElementById('na-workspace-status-label');
             if(banner){banner.style.display='flex';}
             if(label)label.textContent=student?'مساحة الطالب — يمكنك تسجيل المرضى وإدارة ملفاتهم':'مساحة الأخصائي — إدارة الحالات والتوثيق السريري';
+            const clinicEntry=document.getElementById('nasaq-clinic-management-entry');
+            const financePanel=document.getElementById('nasaq-finance-dashboard');
+            if(clinicEntry)clinicEntry.hidden=student;
+            if(student&&financePanel){financePanel.classList.add('hidden');document.getElementById('nasaq-clinic-management-toggle')?.setAttribute('aria-expanded','false');}
             const aboutLabel=document.querySelector('[data-nav="about"]');
             if(student && document.querySelector('#screen-profile:not(.hidden)'))switchScreen('home');
             if(window.lucide)lucide.createIcons();
@@ -5922,6 +5926,16 @@ body{letter-spacing:0!important}
             return 'starches';
         }
         // Display household portions to patients while keeping the original serving basis and nutrient values unchanged.
+        function toggleNasaqClinicManagement(){
+            if(document.body.classList.contains('na-workspace-student')){showToast('إدارة العيادة متاحة في مساحة الأخصائي فقط.','warning');return;}
+            const panel=document.getElementById('nasaq-finance-dashboard');
+            const trigger=document.getElementById('nasaq-clinic-management-toggle');
+            if(!panel||!trigger)return;
+            const opening=panel.classList.contains('hidden');
+            panel.classList.toggle('hidden',!opening);
+            trigger.setAttribute('aria-expanded',String(opening));
+            if(opening){panel.scrollIntoView({behavior:'smooth',block:'nearest'});renderNasaqFinanceDashboard();}
+        }
         function openNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.add("is-open");d.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";if(window.lucide)lucide.createIcons();}
 function closeNaDrawer(){const d=document.getElementById("na-side-drawer");if(!d)return;d.classList.remove("is-open");d.setAttribute("aria-hidden","true");document.body.style.overflow="";}
 document.addEventListener("keydown",e=>{if(e.key==="Escape")closeNaDrawer();});
@@ -5973,12 +5987,13 @@ function getFoodPatientPortion(food) {
                 const complete=Number.isFinite(item.cal)&&[item.p,item.c,item.f].every(Number.isFinite);
                 const shown=value=>Number.isFinite(value)?value:'غير متوفر';
                 const safeId=escapeReportHtml(item.id);
+                const foodSource=String(item.source|| (item.id.startsWith('usda_')?'USDA FoodData Central':'غير موثق داخل قاعدة البيانات'));
                 return `<div class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="inline-flex items-center gap-1.5 text-[10px] text-brand-600 font-bold"><i data-lucide="${category?.icon||'utensils'}" class="w-3.5 h-3.5"></i>${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
                         <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
                         <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(String(item.notes||'').replace(/المصدر:\s*[^.]+\.?/g,'').trim())}</p>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(String(item.notes||'').replace(/المصدر:\s*[^.]+\.?/g,'').trim())}</p><span class="sr-only" aria-hidden="true">المصدر: ${escapeReportHtml(foodSource)}</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
