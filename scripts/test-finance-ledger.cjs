@@ -113,11 +113,17 @@ assert.equal(state.printCalls, 2, 'First USD payment should also trigger receipt
 ctx.saveNasaqExpense({ preventDefault() {} });
 assert.equal(ctx.clinicDB.expenses.length, 1, 'Expense should be recorded');
 assert.ok(storage.value.includes('مواصلات'), 'Expense should be persisted in the patient database object');
+assert.equal(ctx.clinicDB.expenses[0].voucherNo, 'EX-20261212-0001', 'Expense voucher should receive a sequential number');
+ctx.printNasaqExpenseVoucher(ctx.clinicDB.expenses[0].id);
+assert.equal(state.printCalls, 3, 'Expense voucher should invoke the print pipeline');
 
 ctx.printNasaqPatientStatement(patient.id);
-assert.equal(state.printCalls, 3, 'Patient statement should invoke the print pipeline');
+assert.equal(state.printCalls, 4, 'Patient statement should invoke the print pipeline');
 ctx.printNasaqFinanceSummary();
-assert.equal(state.printCalls, 4, 'Financial summary should invoke the print pipeline');
+assert.equal(state.printCalls, 5, 'Financial summary should invoke the print pipeline');
+ctx.printNasaqTransactionsReport();
+assert.equal(state.printCalls, 6, 'Complete transaction report should invoke the print pipeline');
+assert.match(reportArea.innerHTML, /مواصلات|سند صرف/, 'Complete transaction report should include expenses');
 
 const beforeFailedWrite = patient.billing.entries.length;
 storage.fail = true;
