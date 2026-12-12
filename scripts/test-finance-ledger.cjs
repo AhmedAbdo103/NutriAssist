@@ -93,10 +93,11 @@ ctx.clinicDB.patients.push(second);
 ctx.nasaqFinanceEnsureLedger(second);
 second.billing.entries.push({ id: 'P-OTHER', type: 'payment', amount: 20, currency: 'YER', date: '2026-12-12' });
 setEntry('payment', 100);
+const expectedReceiptSequence = ctx.nasaqFinanceAllEntries().filter(e => e.type === 'payment' && e.date === '2026-12-12').length + 1;
 ctx.saveNasaqLedgerEntry({ preventDefault() {} }, patient.id);
 const newPayment = patient.billing.entries.find(e => e.type === 'payment' && e.amount === 100);
 assert.ok(newPayment, 'Payment should be recorded');
-assert.equal(newPayment.receiptNo, 'RC-20261212-0002', 'Receipt number must be sequential across patients');
+assert.equal(newPayment.receiptNo, 'RC-20261212-' + String(expectedReceiptSequence).padStart(4, '0'), 'Receipt number must be sequential across patients');
 assert.ok(storage.value.includes('"expenses":[]'), 'Patient DB should persist with expense ledger');
 assert.equal(state.printCalls, 1, 'New payment should trigger receipt printing');
 
