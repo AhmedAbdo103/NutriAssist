@@ -774,7 +774,7 @@ html:not(.dark) .app-screen :is(a,button,li,td,th).text-gray-300{color:#475569!i
 #confirm-dialog #confirm-accept-btn.bg-brand-600{background:rgb(var(--brand-600))!important;box-shadow:0 8px 20px rgb(var(--brand-600)/.22)}
 #confirm-dialog #confirm-accept-btn.bg-brand-600:hover{background:rgb(var(--brand-700))!important}
 #activation-screen .na-activation-card{border-color:rgb(var(--brand-200)/.75)}
-#activation-screen .na-activation-field{border:1px solid #dbe5e8!important;border-radius:16px!important;background:#f8fafc!important;box-shadow:inset 0 1px 2px rgba(15,23,42,.025);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
+#activation-screen .na-activation-field{display:block!important;width:100%!important;height:92px!important;min-height:92px!important;max-height:92px!important;box-sizing:border-box!important;resize:none!important;overflow:auto!important;border:1px solid #dbe5e8!important;border-radius:16px!important;background:#f8fafc!important;box-shadow:inset 0 1px 2px rgba(15,23,42,.025);transition:border-color .18s ease,box-shadow .18s ease,background .18s ease}
 #activation-screen .na-activation-field:focus{outline:none!important;border-color:rgb(var(--brand-500))!important;box-shadow:0 0 0 4px rgb(var(--brand-500)/.13)!important;background:#fff!important}
 html.dark #activation-screen .na-activation-field{background:#101d2b!important;border-color:#334155!important;color:#f1f5f9!important}
 html.dark #activation-screen .na-activation-field:focus{background:#142235!important;border-color:rgb(var(--brand-400))!important;box-shadow:0 0 0 4px rgb(var(--brand-400)/.16)!important}
@@ -2526,6 +2526,11 @@ body{letter-spacing:0!important}
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">الاسم</label>
                     <input type="text" id="set-input-name" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
                 </div>
+                <div>
+                    <label for="set-clinic-name" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">اسم الجهة / العيادة / المستشفى (اختياري)</label>
+                    <input type="text" id="set-clinic-name" maxlength="100" placeholder="اكتب اسم جهة العمل إن رغبت" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
+                    <p class="text-[10px] text-slate-500 mt-1">يظهر الاسم في ترويسة التقارير فقط عند إدخاله.</p>
+                </div>
 
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">تاريخ الميلاد</label>
@@ -3720,9 +3725,9 @@ body{letter-spacing:0!important}
                 if (payload.licenseType === 'lifetime') {
                     showToast('تم تفعيل نَسَق بنجاح — الترخيص مدى الحياة');
                 } else {
-                    const startValue = period.startedAt ?? period.startsAt ?? payload.validFrom ?? null;
-                    const startDate = startValue == null ? null : new Date(startValue);
-                    const endDate = period.expiresAt == null ? null : new Date(period.expiresAt);
+                    const validDate = value => { if (value == null || value === '') return null; const d = new Date(value); return Number.isFinite(d.getTime()) ? d : null; };
+                    const startDate = validDate(period.startedAt) || validDate(period.startsAt) || validDate(payload.validFrom);
+                    const endDate = validDate(period.expiresAt);
                     const startText = startDate && Number.isFinite(startDate.getTime()) ? startDate.toLocaleDateString('ar') : '';
                     const endText = endDate && Number.isFinite(endDate.getTime()) ? endDate.toLocaleDateString('ar') : '';
                     const activationMessage = startText && endText
@@ -4485,6 +4490,8 @@ body{letter-spacing:0!important}
 
         function openProfileSettingsModal() {
             document.getElementById('set-input-name').value = userProfile?.name || '';
+            const clinicField=document.getElementById('set-clinic-name');
+            if(clinicField)clinicField.value=userProfile?.clinicName||'';
             ['logo','signature'].forEach(kind=>{const img=document.getElementById(kind==='logo'?'set-doctor-logo-preview':'set-doctor-signature-preview');const val=userProfile?.[kind==='logo'?'doctorLogo':'doctorSignature']||'';if(img){img.src=val;img.hidden=!val;}});
             modalGender = userProfile?.gender || 'female';
             selectModalGender(modalGender);
@@ -4592,10 +4599,12 @@ body{letter-spacing:0!important}
             const hijriOffset = Number(document.getElementById('set-hijri-day-offset')?.value || 0);
             if(![-1,0,1].includes(hijriOffset)){showToast('قيمة تعديل التاريخ الهجري غير صحيحة.','warning');return;}
             localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(hijriOffset));
+            const clinicName=String(document.getElementById('set-clinic-name')?.value||'').trim().slice(0,100);
             userProfile = {
                 ...userProfile,
                 name: val, gender: modalGender,
-                dob: dob, accent: currentAccent
+                dob: dob, accent: currentAccent,
+                clinicName
             };
             localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
             renderSmartGreeting();
@@ -6337,7 +6346,9 @@ function getFoodPatientPortion(food) {
                 : '<div class="na-report-logo-placeholder" aria-label="مساحة شعار الطبيب"><span>شعار الطبيب</span></div>';
             const reportNo='MED-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14);
             const reportDate=escapeReportHtml(new Date().toLocaleDateString('en-CA'));const clinicianName=escapeReportHtml(getUserDisplayTitle(userProfile)||'—');
-            header.innerHTML='<div class="na-report-topline"><div class="na-report-brand-wrap"><div class="na-report-clinic-title">التغذية العلاجية</div><div class="na-report-clinic">الاستشارات التغذوية والعلاجية</div></div>'+logo+'</div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+reportDate+'</span><span><b>إعداد:</b> '+clinicianName+'</span></div>';
+            const clinicName=escapeReportHtml(String(userProfile?.clinicName||'').trim());
+            const clinicBrand=clinicName?'<div class="na-report-brand-wrap"><div class="na-report-clinic-title">'+clinicName+'</div></div>':'';
+            header.innerHTML='<div class="na-report-topline">'+clinicBrand+logo+'</div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+reportDate+'</span><span><b>إعداد:</b> '+clinicianName+'</span></div>';
             report.dataset.reportTemplate=template;
             report.insertBefore(header,report.firstChild);
             if(retained.length){const details=document.createElement('section');details.className='na-report-patient-details';retained.forEach(el=>details.appendChild(el));header.insertAdjacentElement('afterend',details);}
