@@ -30,6 +30,11 @@ assert(app.includes("height:92px!important;min-height:92px!important;max-height:
 assert(app.includes('id="set-clinic-name"'), "Profile settings must allow an optional organization name");
 assert(app.includes("clinicName?'<div class=\"na-report-brand-wrap\"><div class=\"na-report-clinic-title\">'+clinicName"), "Report header must show only the organization name supplied by the user");
 assert(!app.includes('na-report-clinic">الاستشارات التغذوية والعلاجية</div>'), "Report must not force a generic clinic tagline when no organization is configured");
+assert(app.includes('id="weight-source" onchange="toggleWeightSource()"'), "Weight entry must offer a measured or estimated mode selector");
+assert(app.includes('id="weight-direct-field"'), "Direct weight field must be grouped for conditional display");
+assert(app.includes('id="weight-estimation-panel" class="col-span-2 hidden'), "Estimated-weight inputs must stay hidden until the estimated mode is selected");
+assert(app.includes("function toggleWeightSource()"), "Weight source selector must toggle the corresponding input group");
+assert(app.includes("if(document.getElementById('weight-source')?.value!=='estimated')"), "Estimated weight calculation must require selecting the estimated mode first");
 
 const start = app.indexOf("        function renderVerifiedLicenseNote()");
 const end = app.indexOf("\n        function showDeveloperWelcome", start);
