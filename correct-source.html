@@ -6286,11 +6286,34 @@ function getFoodPatientPortion(food) {
             prepareNutriAssistReportLayout(jobName);
             const reportAccent = (getComputedStyle(document.documentElement).getPropertyValue('--brand-700') || '4 120 87').trim();
             const plugin = NUTRIASSIST_FILES_PLUGIN();
+            // Embed the app's actual Cairo font files into the print document.
+            // Android's native print WebView is isolated and may not resolve relative font URLs.
+            const embedPrintFont = async (fontPath) => {
+                try {
+                    const response = await fetch(new URL(fontPath, document.baseURI).href);
+                    if (!response.ok) throw new Error('تعذر تحميل ملف الخط: ' + fontPath);
+                    const bytes = new Uint8Array(await response.arrayBuffer());
+                    let binary = '';
+                    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+                        binary += String.fromCharCode(...bytes.subarray(offset, Math.min(offset + 0x8000, bytes.length)));
+                    }
+                    return 'data:font/woff2;base64,' + btoa(binary);
+                } catch (error) {
+                    console.warn('Cairo print font could not be embedded:', fontPath, error);
+                    return '';
+                }
+            };
+            const [cairoRegular, cairoBold] = await Promise.all([
+                embedPrintFont('fonts/cairo-arabic-400-normal.woff2'),
+                embedPrintFont('fonts/cairo-arabic-700-normal.woff2')
+            ]);
+            const cairoRegularSource = cairoRegular || new URL('fonts/cairo-arabic-400-normal.woff2', document.baseURI).href;
+            const cairoBoldSource = cairoBold || new URL('fonts/cairo-arabic-700-normal.woff2', document.baseURI).href;
             // Self-contained branded A4 styles: Android's native print WebView
             // does not inherit the main application's CSS.
             const reportStyles = `
-                @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-400-normal.woff2') format('woff2');font-weight:400;font-display:swap}
-                @font-face{font-family:NutriCairo;src:url('fonts/cairo-arabic-700-normal.woff2') format('woff2');font-weight:700;font-display:swap}
+                @font-face{font-family:'NutriCairo';src:url('${cairoRegularSource}') format('woff2');font-weight:400;font-style:normal;font-display:block}
+                @font-face{font-family:'NutriCairo';src:url('${cairoBoldSource}') format('woff2');font-weight:700 900;font-style:normal;font-display:block}
                 
                 .na-report-classic-top{display:flex;justify-content:space-between;border-bottom:3px double #1f3b57;padding:4px 2px 9px;font-weight:900;color:#1f3b57;font-size:11pt}
                 .na-report-classic-title{text-align:center;font-size:18pt;font-weight:900;color:#1f3b57;padding:16px 5px 11px;border-bottom:1px solid #b89b5e}
