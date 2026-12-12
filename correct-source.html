@@ -7590,6 +7590,54 @@ function getFoodPatientPortion(food) {
         function savePatientBilling(){showToast('أضف الأتعاب أو الدفعات من كشف الحساب حتى تبقى كل حركة موثقة.','warning');}
 </script>
 <!-- Nasaq brand asset: assets/nutriassist-logo.svg -->
+
+<!-- Nasaq focused workspace refinement v1 -->
+<style id="nasaq-focused-workspace-refinement">
+/* واجهة أخف: نقل الاختصارات العلوية للأسفل قليلاً دون تغيير وظائفها */
+#nasaq-header-shortcuts{display:flex;align-items:center;gap:8px;transform:translateY(9px);position:relative;z-index:2}
+#nasaq-theme-shortcut,#nasaq-help-shortcut{flex:0 0 42px}
+#main-app-shell>header{padding-top:9px!important;padding-bottom:12px!important}
+#main-app-shell>header #license-status{font-size:9px!important;line-height:1.4!important;padding-top:0!important}
+#screen-home #greeting-subtitle{font-size:12px!important;line-height:1.6!important;max-width:34rem}
+#screen-home #nasaq-appointment-dashboard{padding:12px 14px!important}
+#screen-home #nasaq-appointment-dashboard p{display:none}
+#screen-home .grid:has(>#kpi-patients){grid-template-columns:repeat(2,minmax(0,1fr))!important}
+#screen-home .grid:has(>#kpi-patients)>:nth-child(2),
+#screen-home .grid:has(>#kpi-patients)>:nth-child(3){display:none!important}
+#screen-home .grid:has(>#kpi-patients)>div{padding:11px!important;min-height:66px}
+#screen-home .grid:has(>#kpi-patients) p{font-size:11px!important}
+#screen-home .grid:has(>#kpi-patients) p[id]{font-size:19px!important}
+#norm-res-source{display:none!important}
+.na-source-note,.na-report-source,.na-inline-source{display:none!important}
+.na-report-modern-header{font-family:'NutriCairo',Cairo,Tahoma,Arial,sans-serif!important}
+@media(max-width:767px){
+ #main-app-shell>header{padding-inline:12px!important}
+ #nasaq-header-shortcuts{transform:translateY(7px);gap:7px}
+ #screen-home #hero-greeting-card{padding:16px!important}
+ #screen-home .grid:has(>#kpi-patients){gap:9px!important}
+ #screen-home .grid:has(>#kpi-patients)>div{border-radius:17px!important}
+}
+@media(prefers-reduced-motion:no-preference){
+ #screen-home .card-3d{transition:transform .22s ease,box-shadow .22s ease}
+ #screen-home .card-3d:active{transform:scale(.985)}
+}
+</style>
+<script id="nasaq-focused-workspace-refinement-script">
+(function(){
+ const conciseHomeCopy=()=>{const p=document.getElementById('greeting-subtitle');if(p)p.textContent='ابدأ بتقييم الحالة أو متابعة المريض.';};
+ const removeVisibleSourceLabels=()=>{
+  document.querySelectorAll('#main-app-shell p,#main-app-shell small,#main-app-shell li').forEach(el=>{
+   const t=(el.textContent||'').trim();
+   if(/^(المصدر|المرجع)\s*[:：]/.test(t))el.classList.add('na-source-note');
+  });
+ };
+ const refresh=()=>{conciseHomeCopy();removeVisibleSourceLabels();};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',refresh,{once:true});else refresh();
+ const observer=new MutationObserver(()=>refresh());
+ observer.observe(document.documentElement,{childList:true,subtree:true});
+ setTimeout(()=>observer.disconnect(),12000);
+})();
+</script>
 </body>
 <!-- Build marker: For You and occasion greetings verified -->
 </html>
