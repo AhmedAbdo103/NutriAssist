@@ -40,6 +40,32 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Configure Maven Central mirror and limit Gradle concurrency
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("android")
+          changed = 0
+          for path in root.rglob("*.gradle"):
+              source = path.read_text()
+              updated = source.replace(
+                  "mavenCentral()",
+                  'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }; mavenCentral()'
+              )
+              if updated != source:
+                  path.write_text(updated)
+                  changed += 1
+          if changed == 0:
+              raise SystemExit("No Gradle Maven Central repository declarations were found")
+          props = root / "gradle.properties"
+          current = props.read_text() if props.exists() else ""
+          for line in ("org.gradle.parallel=false", "org.gradle.workers.max=2"):
+              if line not in current:
+                  current += ("\n" if current and not current.endswith("\n") else "") + line + "\n"
+          props.write_text(current)
+          print(f"Configured Google-hosted Maven Central mirror in {changed} Gradle files; limited workers to 2.")
+          PY
+
       - name: Harden Android app data backup defaults
         run: |
           python3 - <<'PY'
