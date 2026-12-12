@@ -101,14 +101,23 @@ assert.equal(newPayment.receiptNo, 'RC-20261212-' + String(expectedReceiptSequen
 assert.ok(storage.value.includes('"expenses":[]'), 'Patient DB should persist with expense ledger');
 assert.equal(state.printCalls, 1, 'New payment should trigger receipt printing');
 
+const usdPatient = { id: 'P-USD', name: 'مريض بالدولار', billing: { totalFee: 0, paidAmount: 0, currency: 'YER' } };
+ctx.clinicDB.patients.push(usdPatient);
+ctx.nasaqFinanceEnsureLedger(usdPatient);
+setEntry('payment', 25, 'USD');
+ctx.saveNasaqLedgerEntry({ preventDefault() {} }, usdPatient.id);
+assert.equal(usdPatient.billing.currency, 'USD', 'First transaction must set the patient ledger currency');
+assert.equal(usdPatient.billing.entries[0].currency, 'USD', 'First USD payment must remain denominated in USD');
+assert.equal(state.printCalls, 2, 'First USD payment should also trigger receipt printing');
+
 ctx.saveNasaqExpense({ preventDefault() {} });
 assert.equal(ctx.clinicDB.expenses.length, 1, 'Expense should be recorded');
 assert.ok(storage.value.includes('مواصلات'), 'Expense should be persisted in the patient database object');
 
 ctx.printNasaqPatientStatement(patient.id);
-assert.equal(state.printCalls, 2, 'Patient statement should invoke the print pipeline');
+assert.equal(state.printCalls, 3, 'Patient statement should invoke the print pipeline');
 ctx.printNasaqFinanceSummary();
-assert.equal(state.printCalls, 3, 'Financial summary should invoke the print pipeline');
+assert.equal(state.printCalls, 4, 'Financial summary should invoke the print pipeline');
 
 const beforeFailedWrite = patient.billing.entries.length;
 storage.fail = true;
