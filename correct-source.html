@@ -47,6 +47,47 @@
 @media print{.na-print-report .na-report-sign,.na-report-signature-line{break-inside:avoid!important;page-break-inside:avoid!important}}
 </style>
 
+
+    <style id="nasaq-redesign-phase1">
+      /* واجهة رئيسية أخف: الوظائف باقية، والازدحام البصري فقط هو الذي يُخفى */
+      #main-app-shell>header #nasaq-header-shortcuts{transform:translateY(7px);align-self:flex-start}
+      #main-app-shell>header #nasaq-theme-shortcut{position:relative;top:2px}
+      #main-app-shell>nav [data-nav="normals"],#main-app-shell>nav [data-nav="adime"],#main-app-shell>nav [data-nav="about"],
+      #main-app-shell>nav.md\\:hidden [data-nav="normals"],#main-app-shell>nav.md\\:hidden [data-nav="adime"],#main-app-shell>nav.md\\:hidden [data-nav="about"]{display:none!important}
+      #main-app-shell nav.md\\:hidden{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+      #main-app-shell nav.md\\:hidden .mobile-nav-btn{min-height:49px}
+      #screen-home>.grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6{display:none!important}
+      #screen-home #nasaq-appointment-dashboard{padding:13px!important;margin-top:0!important}
+      #screen-home #nasaq-appointment-dashboard>p{display:none!important}
+      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3{gap:10px!important}
+      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button{min-height:78px!important;padding:13px!important;align-items:center!important}
+      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button p{display:none!important}
+      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button span{font-size:12px!important;line-height:1.55}
+      #screen-home #hero-greeting-card{margin-bottom:12px!important}
+      #screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:92px!important}
+      #screen-home .card-3d{box-shadow:0 4px 14px rgba(15,45,52,.045)!important}
+      #nasaq-clinic-management-entry{margin-top:14px}
+      body.na-workspace-student #nasaq-clinic-management-entry,
+      body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
+      body.na-workspace-student #screen-profile .na-finance-entry,
+      body.na-workspace-student [data-specialist-only="true"]{display:none!important}
+      @media(min-width:768px){
+        #main-app-shell>nav.md\\:flex [data-nav="normals"],
+        #main-app-shell>nav.md\\:flex [data-nav="adime"],
+        #main-app-shell>nav.md\\:flex [data-nav="about"]{display:none!important}
+      }
+      @media(max-width:767px){
+        #main-app-shell>header #nasaq-header-shortcuts{transform:translateY(5px)}
+        #screen-home #hero-greeting-card{padding:14px!important}
+        #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button{min-height:70px!important}
+      }
+      @media(prefers-reduced-motion:no-preference){
+        #main-app-shell .nav-pill,#main-app-shell .mobile-nav-btn{transition:background-color .2s ease,color .2s ease,transform .2s ease}
+        #main-app-shell .nav-pill:active,#main-app-shell .mobile-nav-btn:active{transform:scale(.96)}
+        #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button{animation:naScreenIn .32s ease both}
+      }
+    </style>
+
     <!-- Tailwind CSS -->
     <link rel="stylesheet" href="tailwind.css">
 
@@ -1354,13 +1395,13 @@ body{letter-spacing:0!important}
     <div id="main-app-shell" class="hidden max-w-6xl mx-auto min-h-screen flex flex-col pb-24 md:pb-10">
         <div id="na-side-drawer" aria-hidden="true"><button type="button" class="na-drawer-backdrop" aria-label="إغلاق القائمة" onclick="closeNaDrawer()" style="position:absolute;inset:0;background:transparent;border:0;padding:0;margin:0"></button><aside class="na-drawer-panel" role="dialog" aria-modal="true" aria-label="القائمة الرئيسية">
 <div class="na-drawer-heading"><div><div class="font-black text-lg">نَسَق</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" class="na-drawer-close" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
-<div class="na-drawer-section">أقسام العمل</div>
+<div class="na-drawer-section">التغذية والتقييم</div>
 <button type="button" onclick="closeNaDrawer();switchScreen('home')"><i data-lucide="layout-dashboard"></i> الرئيسية</button>
 <button type="button" onclick="closeNaDrawer();openNasaqForYou()"><i data-lucide="sparkles"></i> من أجلك</button>
-<button type="button" onclick="closeNaDrawer();switchScreen('wizard')"><i data-lucide="calculator"></i> التقييم والحسابات</button>
-<button type="button" onclick="closeNaDrawer();switchScreen('normals')"><i data-lucide="flask-conical"></i> التحاليل الطبية</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('wizard')"><i data-lucide="calculator"></i> التقييم والحسابات والمعادلات</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('normals')"><i data-lucide="flask-conical"></i> التحاليل والقيم المرجعية</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('foods')"><i data-lucide="salad"></i> الأغذية والبدائل</button>
-<button type="button" onclick="closeNaDrawer();switchScreen('adime')"><i data-lucide="clipboard-check"></i> التوثيق التغذوي</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('adime')"><i data-lucide="clipboard-check"></i> التوثيق والتدريب السريري</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('profile')"><i data-lucide="folder-heart"></i> ملفات المرضى</button>
 <div class="na-drawer-section">التطبيق والحساب</div>
 <button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> بيانات الحساب</button>
@@ -1438,7 +1479,7 @@ body{letter-spacing:0!important}
                 </button>
                 <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="calculator" class="w-4 h-4"></i>
-                    <span>التقييم والحسابات</span>
+                    <span>التقييم</span>
                 </button>
                 <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="flask-conical" class="w-4 h-4"></i>
@@ -1446,7 +1487,7 @@ body{letter-spacing:0!important}
                 </button>
                 <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="utensils" class="w-4 h-4"></i>
-                    <span>الأغذية والبدائل</span>
+                    <span>التغذية</span>
                 </button>
                 <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="clipboard-check" class="w-4 h-4"></i>
@@ -1454,12 +1495,9 @@ body{letter-spacing:0!important}
                 </button>
                 <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
                     <i data-lucide="folder-heart" class="w-4 h-4"></i>
-                    <span>ملفات المرضى</span>
+                    <span>المرضى</span>
                 </button>
-                <button type="button" onclick="switchScreen('about')" data-nav="about" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0">
-                    <i data-lucide="book-marked" class="w-4 h-4"></i>
-                    <span>عن التطبيق</span>
-                </button>
+                <button type="button" onclick="openNaDrawer()" class="nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0"><i data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span></button>
             </div>
         </nav>
 
@@ -2551,9 +2589,7 @@ body{letter-spacing:0!important}
             <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span>
             </button>
-            <button type="button" onclick="switchScreen('about')" data-nav="about" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="book-marked" class="w-4 h-4"></i><span>عن التطبيق</span>
-            </button>
+            <button type="button" onclick="openNaDrawer()" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition"><i data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span></button>
         </nav>
 
         <!-- نافذة إضافة صنف للوجبة -->
