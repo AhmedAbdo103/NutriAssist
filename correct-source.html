@@ -2352,6 +2352,12 @@ body{letter-spacing:0!important}
                     <input id="profile-patient-search" type="search" oninput="renderProfilePatientDirectory()" placeholder="ابحث باسم المريض..." class="w-full">
                     <div id="profile-patient-directory" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
                 </section>
+                <section id="nasaq-clinic-management-entry" class="mb-3 rounded-2xl border border-brand-200/70 dark:border-brand-800 bg-white dark:bg-darkbg-900 p-3">
+                    <button id="nasaq-clinic-management-toggle" type="button" aria-expanded="false" onclick="toggleNasaqClinicManagement()" class="w-full flex items-center justify-between gap-3 text-right">
+                        <span class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center"><i data-lucide="briefcase-business" class="w-5 h-5"></i></span><span><b class="block text-sm">إدارة عيادتي</b><small class="block text-[10px] text-slate-500 mt-0.5">الحسابات والسندات والتقارير المالية — قسم اختياري</small></span></span>
+                        <i data-lucide="chevron-down" class="w-4 h-4 text-slate-500"></i>
+                    </button>
+                </section>
                 <section id="nasaq-finance-dashboard" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
   <div class="flex items-center justify-between gap-2"><div><h2 class="font-black text-sm">الإدارة المالية</h2><p class="text-[10px] text-slate-500">ملخص التحصيل والمستحقات والمصروفات وكشف الحساب</p></div><button type="button" onclick="printNasaqFinanceSummary()" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 px-3 py-2 text-xs font-bold">طباعة التقرير المالي</button></div>
   <label class="block text-xs font-bold">فترة التقرير<input id="nasaq-finance-period" type="month" class="w-full mt-1" onchange="renderNasaqFinanceDashboard()"></label>
@@ -7621,9 +7627,26 @@ function getFoodPatientPortion(food) {
  #screen-home .card-3d{transition:transform .22s ease,box-shadow .22s ease}
  #screen-home .card-3d:active{transform:scale(.985)}
 }
+#nasaq-finance-dashboard.hidden{display:none!important}
+body.na-workspace-student #nasaq-clinic-management-entry,
+body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
+#nasaq-clinic-management-entry{transition:box-shadow .2s ease,border-color .2s ease}
+#nasaq-clinic-management-entry:active{transform:scale(.995)}
+@media(max-width:767px){#nasaq-clinic-management-entry{margin-top:4px}}
 </style>
 <script id="nasaq-focused-workspace-refinement-script">
 (function(){
+ window.toggleNasaqClinicManagement=function(){
+  if(document.body.classList.contains('na-workspace-student'))return;
+  const panel=document.getElementById('nasaq-finance-dashboard');
+  const button=document.getElementById('nasaq-clinic-management-toggle');
+  if(!panel||!button)return;
+  const opening=panel.classList.contains('hidden');
+  panel.classList.toggle('hidden',!opening);
+  button.setAttribute('aria-expanded',String(opening));
+  const icon=button.querySelector('[data-lucide="chevron-down"],[data-lucide="chevron-up"]');
+  if(icon){icon.setAttribute('data-lucide',opening?'chevron-up':'chevron-down');if(window.lucide)lucide.createIcons();}
+ };
  const conciseHomeCopy=()=>{const p=document.getElementById('greeting-subtitle');if(p)p.textContent='ابدأ بتقييم الحالة أو متابعة المريض.';};
  const removeVisibleSourceLabels=()=>{
   document.querySelectorAll('#main-app-shell p,#main-app-shell small,#main-app-shell li').forEach(el=>{
