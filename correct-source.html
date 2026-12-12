@@ -1330,7 +1330,23 @@ body{letter-spacing:0!important}
         background:#fff7f8!important;
       }
       html.dark #ob-name.na-field-invalid{background:#2a1820!important}
-    </style>
+    
+/* Nasaq visual simplification pass — preserve all clinical data and features */
+#main-app-shell #nasaq-appointment-dashboard{margin-top:2px}
+#main-app-shell main{gap:1rem!important}
+#main-app-shell #screen-home .grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6{display:none!important}
+#main-app-shell #screen-home .card-3d{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#main-app-shell #screen-home button.card-3d:active{transform:scale(.985)}
+#main-app-shell .nav-pill{transition:background-color .2s ease,color .2s ease,transform .2s ease}
+#main-app-shell .nav-pill:active{transform:scale(.97)}
+#main-app-shell .hero-animated-bg{isolation:isolate}
+#main-app-shell .hero-animated-bg:focus-visible,
+#main-app-shell button:focus-visible{outline:2px solid var(--brand-primary,#0f766e);outline-offset:3px}
+#main-app-shell header button[onclick="toggleTheme()"]{transform:translateY(5px);margin-top:5px}
+@media(prefers-reduced-motion:reduce){
+ #main-app-shell *,#main-app-shell *::before,#main-app-shell *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+}
+</style>
 
     <!-- ===================================================================== -->
     <!-- 2. واجهة التطبيق الرئيسية                                             -->
