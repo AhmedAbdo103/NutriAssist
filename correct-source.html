@@ -893,6 +893,7 @@ body{letter-spacing:0!important}
         .na-toast.is-warning .na-toast-panel{background:#f4c542;border-color:#ffe08a;color:#332500}
         .na-toast.is-warning .na-toast-icon{background:#ffffff70;color:#684600}
         .na-toast.is-error .na-toast-panel{background:#bd2945;border-color:#ff8295}
+        .na-toast.is-info .na-toast-panel{background:rgb(var(--brand-600));border-color:rgb(var(--brand-300))}
         @keyframes naCelebrationIn{0%{opacity:0;transform:translateY(22px) scale(.9)}70%{transform:translateY(-4px) scale(1.015)}100%{opacity:1;transform:translateY(0) scale(1)}}
         @keyframes naCelebrationGlow{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.85;transform:scale(1.12)}}
         @keyframes naCelebrationFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-12px) rotate(5deg)}}
@@ -4815,12 +4816,14 @@ body{letter-spacing:0!important}
             const inferred = type === 'auto'
                 ? (/(فشل|تعذر|خطأ|لم يتم|غير صحيح|غير متاح|لا يمكن)/i.test(message)
                     ? 'error'
-                    : (/^(تم|نجح|اكتمل|حُفظ|حفظ|جرى)/.test(message) ? 'success' : 'warning'))
-                : (['success','warning','error'].includes(type) ? type : 'warning');
+                    : (/^(تم|نجح|اكتمل|حُفظ|حفظ|جرى)/.test(message) ? 'success'
+                    : (/(تنبيه|تحذير|يرجى|انتبه|احذر)/i.test(message) ? 'warning' : 'info')))
+                : (['success','warning','error','info'].includes(type) ? type : 'info');
             const icons = {
                 success: '<path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
                 warning: '<path d="M12 3.5 2.9 19.2a1.2 1.2 0 0 0 1.04 1.8h16.12a1.2 1.2 0 0 0 1.04-1.8L12 3.5Z" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9v4.5m0 3h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
-                error: '<path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>'
+                error: '<path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
+                info: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
             };
             toast.classList.remove('is-success','is-warning','is-error');
             toast.classList.add('is-' + inferred);
