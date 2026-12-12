@@ -2622,6 +2622,18 @@ body{letter-spacing:0!important}
             <div class="grid grid-cols-2 gap-2"><button type="button" onclick="closeConfirmDialog(false)" class="rounded-xl py-3 bg-slate-100 dark:bg-darkbg-800 font-bold text-sm">إلغاء</button><button id="confirm-accept-btn" type="button" onclick="closeConfirmDialog(true)" class="rounded-xl py-3 bg-rose-600 text-white font-bold text-sm transition">نعم، احذف</button></div>
         </div>
     </div>
+    <div id="na-admin-message-modal" class="hidden fixed inset-0 z-[120] bg-slate-950/65 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="na-admin-message-title">
+        <div class="w-full max-w-md overflow-hidden rounded-3xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl">
+            <div class="h-1.5 w-full" style="background:linear-gradient(90deg,rgb(var(--brand-400)),rgb(var(--brand-600)))"></div>
+            <div class="p-5 sm:p-6 space-y-4 text-center">
+                <div class="mx-auto w-12 h-12 rounded-2xl flex items-center justify-center" style="background:rgb(var(--brand-500)/.12);color:rgb(var(--brand-600))"><i data-lucide="mail" class="w-6 h-6"></i></div>
+                <div class="space-y-2"><p class="text-[11px] font-extrabold tracking-wide" style="color:rgb(var(--brand-600))">رسالة خاصة من إدارة نَسَق</p><h2 id="na-admin-message-title" class="text-lg sm:text-xl font-black text-slate-900 dark:text-white"></h2></div>
+                <p id="na-admin-message-body" class="text-sm leading-8 whitespace-pre-wrap break-words text-slate-700 dark:text-slate-200 text-right"></p>
+                <p id="na-admin-message-sender" class="text-xs font-bold text-slate-500 dark:text-slate-400 text-left"></p>
+                <button type="button" onclick="closeAdminMessage()" class="w-full rounded-2xl py-3 text-sm font-black text-white shadow-md" style="background:rgb(var(--brand-600))">حسناً، متابعة</button>
+            </div>
+        </div>
+    </div>
     <div id="toast" class="na-toast" role="status" aria-live="polite" aria-atomic="true">
         <div id="toast-panel" class="na-toast-panel">
             <span id="toast-icon-wrap" class="na-toast-icon" aria-hidden="true">
@@ -3615,13 +3627,52 @@ body{letter-spacing:0!important}
             if (window.lucide) lucide.createIcons();
         }
         let verifiedLicenseNote = '';
+        function normalizeLicenseMessage(payload) {
+            let raw = payload?.message ?? payload?.userMessage ?? payload?.note ?? '';
+            if (typeof raw === 'string') {
+                const value = raw.trim();
+                if (!value) return null;
+                if (value.startsWith('{')) {
+                    try { raw = JSON.parse(value); } catch (_) { raw = { title: 'رسالة من إدارة نَسَق', body: value }; }
+                } else raw = { title: 'رسالة من إدارة نَسَق', body: value };
+            }
+            if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+            const title = String(raw.title || raw.subject || '').trim().slice(0,120);
+            const body = String(raw.body || raw.content || raw.text || '').trim().slice(0,3000);
+            if (!title && !body) return null;
+            return { id: String(raw.id || payload?.licenseId || '').trim().slice(0,100), title: title || 'رسالة من إدارة نَسَق', body, sender: String(raw.sender || 'إدارة نَسَق').trim().slice(0,80) };
+        }
         function renderVerifiedLicenseNote() {
             const note=String(verifiedLicenseNote||'').trim().slice(0,1000);
             const developer=isVerifiedDeveloperAccount();
             const developerNote=document.getElementById('developer-welcome-note');
             if(developerNote){developerNote.textContent=note;developerNote.classList.toggle('hidden',!note||!developer);}
             const userNote=document.getElementById('license-user-note');
-            if(userNote){userNote.textContent=note;userNote.classList.toggle('hidden',!note||developer);}
+            if(userNote){userNote.textContent='';userNote.classList.add('hidden');}
+        }
+        function closeAdminMessage() {
+            const modal=document.getElementById('na-admin-message-modal');
+            if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}
+        }
+        function showPendingAdminMessage() {
+            let message=null;
+            try { message=JSON.parse(localStorage.getItem('nasaq_admin_message_v1')||'null'); } catch (_) {}
+            if(!message?.body) return false;
+            const identity=String(message.id||'default');
+            const seenKey='nasaq_admin_message_seen_v1_'+identity;
+            if(localStorage.getItem(seenKey)==='1') return false;
+            const title=document.getElementById('na-admin-message-title');
+            const body=document.getElementById('na-admin-message-body');
+            const sender=document.getElementById('na-admin-message-sender');
+            const modal=document.getElementById('na-admin-message-modal');
+            if(!title||!body||!sender||!modal)return false;
+            title.textContent=message.title||'رسالة من إدارة نَسَق';
+            body.textContent=message.body;
+            sender.textContent=message.sender||'إدارة نَسَق';
+            localStorage.setItem(seenKey,'1');
+            modal.classList.remove('hidden');modal.classList.add('flex');
+            if(window.lucide)lucide.createIcons();
+            return true;
         }
         function showDeveloperWelcome(name) {
             const overlay=document.getElementById('developer-welcome');
@@ -3656,6 +3707,13 @@ body{letter-spacing:0!important}
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
                 restoreVerifiedDeveloperWorkspace(payload);
                 verifiedLicenseNote = String(payload.note || '').trim().slice(0,1000);
+                const adminMessage = payload.accountType === 'developer' ? null : normalizeLicenseMessage(payload);
+                if (adminMessage) {
+                    if (!adminMessage.id) adminMessage.id = String(payload.licenseId || token.slice(-16));
+                    localStorage.setItem('nasaq_admin_message_v1', JSON.stringify(adminMessage));
+                } else {
+                    localStorage.removeItem('nasaq_admin_message_v1');
+                }
                 document.getElementById('activation-screen').classList.add('hidden');
                 showOnboardingScreen();
                 if (payload.accountType === 'developer') showDeveloperWelcome(payload.accountName || payload.customer || 'شريكنا');
@@ -3897,7 +3955,8 @@ body{letter-spacing:0!important}
                 setTimeout(()=>showOccasionCelebration(currentOccasion),650);
             }
             if (window.lucide) lucide.createIcons();
-            if (!localStorage.getItem('nasaq_tutorial_v2_seen')) setTimeout(() => startNasaqTutorial(false), 650);
+            const hasAdminMessage = showPendingAdminMessage();
+            if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen')) setTimeout(() => startNasaqTutorial(false), 650);
         }
 
         function toggleTheme() {
