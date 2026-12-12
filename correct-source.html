@@ -2553,6 +2553,15 @@ body{letter-spacing:0!important}
                     <p class="text-[10px] text-amber-200 leading-6">الأداة مساعدة تعليمية ومهنية، ولا تستبدل التقييم السريري أو الحكم المهني. يجب مراجعة كل نتيجة وفق حالة المريض والمصدر العلمي المستخدم.</p>
                 </div>
 
+                <section id="nasaq-contact-us" class="rounded-2xl border border-brand-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+                    <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center"><i data-lucide="headset" class="w-5 h-5"></i></div><div><h3 class="text-sm font-black text-slate-900 dark:text-white">تواصل معنا</h3><p class="text-[11px] text-slate-500">للاستفسارات والدعم الفني وملاحظاتك حول التطبيق.</p></div></div>
+                    <div class="grid grid-cols-2 gap-2">
+                        <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D%D8%8C%20%D9%84%D8%AF%D9%8A%20%D8%A7%D8%B3%D8%AA%D9%81%D8%B3%D8%A7%D8%B1%20%D8%A8%D8%AE%D8%B5%D9%88%D8%B5%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D9%8E%D8%B3%D9%8E%D9%82." target="_blank" rel="noopener" class="rounded-xl bg-[#20bd69] text-white p-3 text-xs font-black flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> واتساب</a>
+                        <a href="tel:+967777076608" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 p-3 text-xs font-black flex items-center justify-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> اتصال مباشر</a>
+                    </div>
+                    <p class="text-[10px] text-slate-500 text-center" dir="ltr">+967 777 076 608</p>
+                </section>
+
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-900 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl flex items-center justify-between">
                     <div class="flex items-center gap-3">
                         <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-brand-400"><i data-lucide="code-2" class="w-5 h-5"></i></div>
@@ -2624,6 +2633,15 @@ body{letter-spacing:0!important}
                     <label for="set-clinic-name" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">اسم الجهة / العيادة / المستشفى (اختياري)</label>
                     <input type="text" id="set-clinic-name" maxlength="100" placeholder="اكتب اسم جهة العمل إن رغبت" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
                     <p class="text-[10px] text-slate-500 mt-1">يظهر الاسم في ترويسة التقارير فقط عند إدخاله.</p>
+                </div>
+
+                <div class="space-y-1.5">
+                    <label for="set-phone-number" class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">رقم هاتفك (اختياري)</label>
+                    <div class="grid grid-cols-[minmax(145px,45%)_1fr] gap-2" dir="ltr">
+                        <select id="set-phone-country" aria-label="دولة رقم الهاتف" class="min-w-0 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl"></select>
+                        <input id="set-phone-number" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="ltr">
+                    </div>
+                    <p id="set-phone-hint" class="text-[10px] text-slate-500">اختر الدولة ثم أدخل الرقم المحلي دون مفتاح الدولة.</p>
                 </div>
 
                 <div>
@@ -4586,6 +4604,14 @@ body{letter-spacing:0!important}
             document.getElementById('set-input-name').value = userProfile?.name || '';
             const clinicField=document.getElementById('set-clinic-name');
             if(clinicField)clinicField.value=userProfile?.clinicName||'';
+            initNasaqProfilePhonePicker();
+            const savedPhone=String(userProfile?.phoneNumber||'');
+            const savedCode=String(userProfile?.phoneCountryCode||'+967');
+            const phoneCountry=document.getElementById('set-phone-country');
+            const phoneNumber=document.getElementById('set-phone-number');
+            if(phoneCountry)phoneCountry.value=NASAQ_PHONE_COUNTRIES.some(c=>c[3]===savedCode)?savedCode:'+967';
+            if(phoneNumber)phoneNumber.value=savedPhone;
+            updateNasaqProfilePhoneHint();
             ['logo','signature'].forEach(kind=>{const img=document.getElementById(kind==='logo'?'set-doctor-logo-preview':'set-doctor-signature-preview');const val=userProfile?.[kind==='logo'?'doctorLogo':'doctorSignature']||'';if(img){img.src=val;img.hidden=!val;}});
             modalGender = userProfile?.gender || 'female';
             selectModalGender(modalGender);
@@ -4694,11 +4720,19 @@ body{letter-spacing:0!important}
             if(![-1,0,1].includes(hijriOffset)){showToast('قيمة تعديل التاريخ الهجري غير صحيحة.','warning');return;}
             localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(hijriOffset));
             const clinicName=String(document.getElementById('set-clinic-name')?.value||'').trim().slice(0,100);
+            const phoneCountryCode=String(document.getElementById('set-phone-country')?.value||'+967');
+            const phoneNumber=String(document.getElementById('set-phone-number')?.value||'').replace(/[\\s().-]/g,'').replace(/^\\+/, '').replace(/^0+/, '');
+            if(phoneNumber && !validateNasaqProfilePhone(phoneCountryCode,phoneNumber)){
+                showToast(getNasaqProfilePhoneError(phoneCountryCode),'warning');return;
+            }
             userProfile = {
                 ...userProfile,
                 name: val, gender: modalGender,
                 dob: dob, accent: currentAccent,
-                clinicName
+                clinicName,
+                phoneCountryCode,
+                phoneNumber,
+                phone: phoneNumber ? phoneCountryCode + phoneNumber : ''
             };
             localStorage.setItem(USER_KEY, JSON.stringify(userProfile));
             renderSmartGreeting();
@@ -7418,6 +7452,47 @@ function getFoodPatientPortion(food) {
           select.dataset.ready='1';updatePhoneCountryCode();
         }
         function updatePhoneCountryCode(){const select=document.getElementById('f-phone-country');if(select)select.dataset.callingCode=select.value;}
+        // رقم التواصل الشخصي: تحقق محلي حسب الدولة دون إرسال البيانات إلى أي خادم.
+        const NASAQ_PHONE_RULES={
+          '+967':{min:9,max:9,pattern:/^7\\d{8}$/,example:'9 أرقام تبدأ بالرقم 7'},
+          '+966':{min:9,max:9,pattern:/^5\\d{8}$/,example:'9 أرقام تبدأ بالرقم 5'},
+          '+971':{min:9,max:9,pattern:/^5\\d{8}$/,example:'9 أرقام تبدأ بالرقم 5'},
+          '+962':{min:9,max:9,pattern:/^7[789]\\d{7}$/,example:'9 أرقام تبدأ بـ 77 أو 78 أو 79'},
+          '+20':{min:10,max:10,pattern:/^1[0125]\\d{8}$/,example:'10 أرقام تبدأ بـ 10 أو 11 أو 12 أو 15'},
+          '+964':{min:10,max:10,pattern:/^7\\d{9}$/,example:'10 أرقام تبدأ بالرقم 7'},
+          '+968':{min:8,max:8,pattern:/^[79]\\d{7}$/,example:'8 أرقام تبدأ بـ 7 أو 9'},
+          '+974':{min:8,max:8,pattern:/^[3567]\\d{7}$/,example:'8 أرقام تبدأ بـ 3 أو 5 أو 6 أو 7'},
+          '+973':{min:8,max:8,pattern:/^3\\d{7}$/,example:'8 أرقام تبدأ بالرقم 3'},
+          '+965':{min:8,max:8,pattern:/^[569]\\d{7}$/,example:'8 أرقام تبدأ بـ 5 أو 6 أو 9'},
+          '+249':{min:9,max:9,pattern:/^9\\d{8}$/,example:'9 أرقام تبدأ بالرقم 9'},
+          '+252':{min:9,max:9,pattern:/^[67]\\d{8}$/,example:'9 أرقام تبدأ بـ 6 أو 7'},
+          '+1':{min:10,max:10,pattern:/^[2-9]\\d{9}$/,example:'10 أرقام'},
+          '+44':{min:10,max:10,example:'10 أرقام بعد حذف الصفر الأول'},
+          '+91':{min:10,max:10,pattern:/^[6-9]\\d{9}$/,example:'10 أرقام تبدأ من 6 إلى 9'}
+        };
+        function initNasaqProfilePhonePicker(){
+          const select=document.getElementById('set-phone-country');if(!select||select.dataset.ready)return;
+          select.innerHTML=NASAQ_PHONE_COUNTRIES.map(c=>'<option value="'+c[3]+'" '+(c[0]==='YE'?'selected':'')+'>'+c[1]+' '+c[2]+' '+c[3]+'</option>').join('');
+          select.dataset.ready='1';
+          select.addEventListener('change',updateNasaqProfilePhoneHint);
+        }
+        function updateNasaqProfilePhoneHint(){
+          const code=document.getElementById('set-phone-country')?.value||'+967';
+          const hint=document.getElementById('set-phone-hint');if(!hint)return;
+          const rule=NASAQ_PHONE_RULES[code];
+          hint.textContent=rule?'المطلوب: '+rule.example+'. أدخل الرقم المحلي دون مفتاح الدولة.':'أدخل الرقم المحلي دون مفتاح الدولة (من 7 إلى 15 رقماً حسب الدولة).';
+        }
+        function validateNasaqProfilePhone(code,number){
+          if(!/^\\d+$/.test(number))return false;
+          const rule=NASAQ_PHONE_RULES[code];
+          if(rule)return number.length>=rule.min&&number.length<=rule.max&&(!rule.pattern||rule.pattern.test(number));
+          return number.length>=7&&number.length<=15;
+        }
+        function getNasaqProfilePhoneError(code){
+          const rule=NASAQ_PHONE_RULES[code];
+          return rule?'رقم الهاتف غير مطابق لصيغة الدولة المختارة؛ المطلوب '+rule.example+'.':'رقم الهاتف غير صحيح؛ أدخل من 7 إلى 15 رقماً للدولة المختارة.';
+        }
+
         document.addEventListener('DOMContentLoaded',initNasaqPhonePicker);
         // Nasaq integrated patient continuity, weekly planning and education tools.
         function nasaqPersistClinic(){localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));saveAutomaticBackup();}
