@@ -35,7 +35,7 @@ assert(app.includes('id="weight-direct-field"'), "Direct weight field must be gr
 assert(app.includes('id="weight-estimation-panel" class="col-span-2 hidden'), "Estimated-weight inputs must stay hidden until the estimated mode is selected");
 assert(app.includes("function toggleWeightSource()"), "Weight source selector must toggle the corresponding input group");
 assert(app.includes("if(document.getElementById('weight-source')?.value!=='estimated')"), "Estimated weight calculation must require selecting the estimated mode first");
-assert(app.includes("'info' : 'info'"), "Neutral notifications must use the informational state when no status keyword is detected");
+assert(app.includes("تنبيه|تحذير|يرجى|انتبه|احذر") && app.includes(": 'info'"), "Neutral notifications must use the informational state when no status keyword is detected");
 assert(app.includes(".na-toast.is-info .na-toast-panel{background:rgb(var(--brand-600))"), "Informational notifications must use the selected app accent color");
 assert(app.includes("info: '<circle cx=\"12\" cy=\"12\""), "Informational notifications must use a formal information icon");
 
