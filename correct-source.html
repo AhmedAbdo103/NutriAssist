@@ -6319,7 +6319,27 @@ function getFoodPatientPortion(food) {
 \n                @page{size:A4;margin:11mm 12mm}
                 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
                 html,body{margin:0;padding:0;background:#fff;color:#20343a;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:9.5pt;line-height:1.65}
-                .na-print-report{width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#20343a;text-align:right}
+                .na-print-report{width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#20343a;text-align:center;direction:rtl}
+                /* Unified centered typography for every medical and financial printout */
+                .na-print-report h1,.na-print-report h2,.na-print-report h3,
+                .na-print-report p,.na-print-report label,.na-print-report small,
+                .na-print-report strong,.na-print-report b,.na-print-report span,
+                .na-print-report li,.na-print-report th,.na-print-report td,
+                .na-print-report .na-report-meta,.na-print-report .na-report-clinic,
+                .na-print-report .na-report-clinic-title,.na-print-report .na-report-sign,
+                .na-print-report .na-report-sign-content,.na-print-report .na-report-sign-label,
+                .na-print-report .na-report-cover,.na-print-report .na-receipt-box,
+                .na-print-report .na-report-patient-details,
+                .na-print-report .na-report-classic-top,.na-print-report .na-report-minimal-top{
+                    text-align:center!important;
+                }
+                .na-print-report table{direction:rtl}
+                .na-print-report th,.na-print-report td{vertical-align:middle;text-align:center!important}
+                .na-print-report .na-report-meta{justify-content:center}
+                .na-print-report .na-report-sign-content{justify-content:center;flex-wrap:wrap}
+                .na-print-report .na-report-signature-image{margin:5px auto;display:block}
+                .na-print-report .na-report-topline{justify-content:center;text-align:center}
+                .na-print-report .na-report-patient-details p{text-align:center!important}
                 .na-report-modern-header{border:1px solid #b9d4ca;border-radius:12px;overflow:hidden;margin:0 0 13px;break-inside:avoid;page-break-inside:avoid;background:#f2f8f5}
                 .na-print-report[data-report-template="classic"] .na-report-ribbon{background:#1f3b57;border-color:#b89b5e}
                 .na-print-report[data-report-template="minimal"] .na-report-modern-header{border-radius:4px;background:#fff;border-color:#d5dde2}
