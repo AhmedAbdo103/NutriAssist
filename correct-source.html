@@ -2339,6 +2339,28 @@ body{letter-spacing:0!important}
                     <div class="flex items-center justify-between gap-2"><div><h2 class="font-black text-sm">دليل المرضى</h2><p class="text-[10px] text-slate-500">ابحث عن المريض وافتح ملفه أو راجع ملخص حسابه</p></div><span id="profile-patient-count" class="text-xs font-black text-brand-600"></span></div>
                     <input id="profile-patient-search" type="search" oninput="renderProfilePatientDirectory()" placeholder="ابحث باسم المريض..." class="w-full">
                     <div id="profile-patient-directory" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                <section id="nasaq-finance-dashboard" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+  <div class="flex items-center justify-between gap-2"><div><h2 class="font-black text-sm">الإدارة المالية</h2><p class="text-[10px] text-slate-500">ملخص التحصيل والمستحقات والمصروفات وكشف الحساب</p></div><button type="button" onclick="printNasaqFinanceSummary()" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 px-3 py-2 text-xs font-bold">طباعة التقرير المالي</button></div>
+  <label class="block text-xs font-bold">فترة التقرير<input id="nasaq-finance-period" type="month" class="w-full mt-1" onchange="renderNasaqFinanceDashboard()"></label>
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+    <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><span class="block text-[10px] text-slate-500">إجمالي التحصيل</span><b id="nasaq-finance-income" class="text-sm">0</b></div>
+    <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><span class="block text-[10px] text-slate-500">المصروفات</span><b id="nasaq-finance-expenses" class="text-sm">0</b></div>
+    <div class="rounded-xl bg-emerald-500/10 p-3"><span class="block text-[10px] text-emerald-700 dark:text-emerald-300">صافي الحركة</span><b id="nasaq-finance-net" class="text-sm">0</b></div>
+    <div class="rounded-xl bg-amber-500/10 p-3"><span class="block text-[10px] text-amber-700 dark:text-amber-300">مستحقات المرضى</span><b id="nasaq-finance-receivables" class="text-sm">0</b></div>
+  </div>
+  <div class="flex flex-wrap gap-2"><button type="button" onclick="printNasaqReceivablesReport()" class="rounded-xl border px-3 py-2 text-xs font-bold">كشف المديونيات</button><button type="button" onclick="printNasaqTransactionsReport()" class="rounded-xl border px-3 py-2 text-xs font-bold">سجل الحركات</button></div>
+  <details class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"><summary class="cursor-pointer text-xs font-black">تسجيل مصروف جديد</summary>
+    <form class="grid grid-cols-1 sm:grid-cols-2 gap-2 mt-3" onsubmit="saveNasaqExpense(event)">
+      <label class="text-xs font-bold">بند المصروف<input id="nasaq-expense-title" required maxlength="100" placeholder="إيجار، أدوات، مواصلات..." class="w-full mt-1"></label>
+      <label class="text-xs font-bold">المبلغ<input id="nasaq-expense-amount" type="number" min="0.01" step="0.01" required class="w-full mt-1"></label>
+      <label class="text-xs font-bold">العملة<select id="nasaq-expense-currency" class="w-full mt-1"><option value="YER">ريال يمني</option><option value="USD">دولار أمريكي</option></select></label>
+      <label class="text-xs font-bold">التاريخ<input id="nasaq-expense-date" type="date" required class="w-full mt-1"></label>
+      <label class="text-xs font-bold sm:col-span-2">ملاحظة<input id="nasaq-expense-note" maxlength="240" class="w-full mt-1"></label>
+      <button class="sm:col-span-2 rounded-xl bg-brand-600 text-white py-2.5 text-xs font-black" type="submit">حفظ المصروف</button>
+    </form>
+  </details>
+  <div id="nasaq-finance-recent" class="space-y-2"></div>
+</section>
                 </section>
                 <div id="prof-no-selection" class="bg-white dark:bg-darkbg-900 rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800 text-center space-y-3">
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">اختر مريضاً من الرئيسية لعرض ملفه</h3>
@@ -2361,6 +2383,7 @@ body{letter-spacing:0!important}
                         <div class="flex items-center justify-between gap-2"><h3 class="font-black text-sm">الحساب المالي للمريض</h3><button type="button" onclick="openPatientBillingEditor(consult.patientId)" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-black">تحديث الحساب</button></div>
                         <div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المطلوب</div><strong id="p-billing-total">0</strong></div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المدفوع</div><strong id="p-billing-paid">0</strong></div><div class="rounded-xl bg-emerald-500/10 p-3"><div class="text-emerald-700 dark:text-emerald-300">المتبقي</div><strong id="p-billing-balance">0</strong></div></div>
                     </section>
+                    <section id="p-finance-ledger" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-black text-sm">كشف حساب المريض</h3><p class="text-[10px] text-slate-500">الأتعاب والخصومات والدفعات والرصيد بالتواريخ</p></div><button type="button" onclick="openNasaqLedgerEntry(consult.patientId)" class="rounded-xl bg-brand-600 text-white px-3 py-2 text-xs font-black">إضافة حركة</button></div><div id="p-finance-ledger-content"></div><div class="flex flex-wrap gap-2"><button type="button" onclick="printNasaqPatientStatement(consult.patientId)" class="rounded-xl border px-3 py-2 text-xs font-bold">طباعة كشف الحساب</button><button type="button" onclick="openNasaqLedgerEntry(consult.patientId,'payment')" class="rounded-xl border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 px-3 py-2 text-xs font-bold">تسجيل دفعة / سند قبض</button></div></section>
                     <div id="p-visits-timeline" class="space-y-2.5"></div>
 <section id="nasaq-patient-continuity" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
   <div class="flex items-center justify-between gap-2"><div><h3 class="font-black text-sm">متابعة الحالة والتطور</h3><p class="text-[10px] text-slate-500">الالتزام، المراجعة القادمة، التقييم الغذائي ومقارنة الزيارات</p></div><span class="text-[10px] font-bold text-emerald-700 dark:text-emerald-300">ملف مستمر</span></div>
@@ -6759,6 +6782,7 @@ function getFoodPatientPortion(food) {
             const all=Array.isArray(clinicDB.patients)?clinicDB.patients:[];
             const list=all.filter(p=>String(p.name||'').toLocaleLowerCase().includes(q));
             const count=document.getElementById('profile-patient-count');if(count)count.textContent=all.length+' مريض';
+            renderNasaqFinanceDashboard();
             if(!list.length){host.innerHTML='<p class="col-span-full text-xs text-slate-400 text-center py-4">'+(all.length?'لا توجد نتيجة مطابقة':'لا توجد ملفات مرضى مسجلة بعد')+'</p>';return;}
             host.innerHTML=list.map(p=>{
                 const b=p.billing||{},due=Number(b.totalFee)||0,paid=Number(b.paidAmount)||0,bal=due-paid;
@@ -6799,6 +6823,7 @@ function getFoodPatientPortion(food) {
             document.getElementById('p-view-meta').textContent = `العمر: ${p.age} ${p.ageUnit === 'months' ? 'شهر' : 'سنة'} • الطول: ${p.height} سم • الجنس: ${p.gender === 'male' ? 'ذكر' : 'أنثى'}`;
             const billing=p.billing||{totalFee:0,paidAmount:0,currency:'YER'};const due=Number(billing.totalFee)||0;const paid=Number(billing.paidAmount)||0;const balance=due-paid;const money=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n)+' '+(billing.currency==='USD'?'USD':'ر.ي');
             document.getElementById('p-billing-total').textContent=money(due);document.getElementById('p-billing-paid').textContent=money(paid);document.getElementById('p-billing-balance').textContent=balance>=0?money(balance):'رصيد زائد '+money(Math.abs(balance));
+            renderNasaqPatientLedger(p);
             renderNasaqPatientContinuity(p);
             const patientActions = document.getElementById('p-view-name').parentElement.parentElement.querySelector('.flex.flex-wrap');
             if (patientActions && !document.getElementById('p-edit-file-btn')) {
@@ -7240,6 +7265,131 @@ function getFoodPatientPortion(food) {
         function renderNasaqReportPreview(){const box=document.getElementById('nasaq-report-template-preview');if(!box)return;const v=getNasaqReportTemplate();const samples={modern:{name:'طبي حديث',desc:'رأس ملون بارز، عنوان التقرير في شريط مستقل، بيانات التقرير أسفل الرأس، وأقسام طبية واضحة.'},classic:{name:'كلاسيكي رسمي',desc:'ترويسة رسمية بخطوط فاصلة، عنوان في المنتصف، بيانات المراجع في جدول منظم، وطابع تقليدي للطباعة.'},minimal:{name:'بسيط وأنيق',desc:'ترويسة مختصرة بلا مساحات زخرفية، عنوان واضح، حدود خفيفة، وجداول مضغوطة لتقليل عدد الصفحات.'}};const x=samples[v];box.dataset.previewTemplate=v;box.innerHTML='<div class="nasaq-template-preview nasaq-preview-'+v+'"><div class="preview-head"><b>التغذية العلاجية</b><span>'+x.name+'</span></div><h4>تقرير التقييم التغذوي</h4><div class="preview-meta"><span>التاريخ: 10/12/2026</span><span>رقم التقرير: MED-001</span></div><div class="preview-line"></div><p>بيانات الحالة • القياسات • التقييم • الخطة والمتابعة</p><table><tr><th>المؤشر</th><th>النتيجة</th></tr><tr><td>الوزن</td><td>70 كجم</td></tr><tr><td>الطول</td><td>170 سم</td></tr></table></div><p class="text-[10px] mt-2 text-slate-500">'+x.desc+'</p>';}
         function saveNasaqReportTemplate(){const value=getNasaqReportTemplate();localStorage.setItem('nasaq_report_template_v1',value);renderNasaqReportPreview();showToast('تم حفظ قالب التقارير','success');}
         (function initNasaqReportTemplate(){const select=document.getElementById('nasaq-report-template');if(select){select.value=['modern','classic','minimal'].includes(localStorage.getItem('nasaq_report_template_v1'))?localStorage.getItem('nasaq_report_template_v1'):'modern';renderNasaqReportPreview();}})();
+
+        // =====================================================================
+        // Nasaq Finance v1 — patient ledgers, receipts, expenses and statements
+        // All finance data stays in the existing local patient database so it
+        // is included in the app's existing patient backup/restore flow.
+        // =====================================================================
+        const NASAQ_FINANCE_VERSION = 1;
+        function nasaqFinanceId(prefix){return prefix+'-'+Date.now().toString(36)+'-'+Math.floor(Math.random()*100000).toString(36);}
+        function nasaqFinanceToday(){return new Date().toISOString().slice(0,10);}
+        function nasaqFinanceEscape(v){return escapeReportHtml(v==null?'':String(v));}
+        function nasaqFinanceMoney(v,currency){return new Intl.NumberFormat('en-US',{minimumFractionDigits:0,maximumFractionDigits:2}).format(Number(v)||0)+' '+(currency==='USD'?'USD':'ر.ي');}
+        function nasaqFinanceEnsureDB(){if(!clinicDB||typeof clinicDB!=='object')clinicDB={patients:[]};if(!Array.isArray(clinicDB.patients))clinicDB.patients=[];if(!Array.isArray(clinicDB.expenses))clinicDB.expenses=[];clinicDB.financeVersion=NASAQ_FINANCE_VERSION;}
+        function nasaqFinanceEnsureLedger(patient){
+            if(!patient||typeof patient!=='object')return null;
+            const old=patient.billing&&typeof patient.billing==='object'?patient.billing:{};
+            if(!Array.isArray(old.entries)){
+                const entries=[],legacyFee=Math.max(0,Number(old.totalFee)||0),legacyPaid=Math.max(0,Number(old.paidAmount)||0),currency=old.currency==='USD'?'USD':'YER';
+                if(legacyFee>0)entries.push({id:'legacy-fee-'+patient.id,type:'charge',amount:legacyFee,currency,date:old.updatedAt?String(old.updatedAt).slice(0,10):nasaqFinanceToday(),note:'رصيد أتعاب سابق قبل تفعيل سجل الحركات',createdAt:old.updatedAt||new Date().toISOString(),legacy:true});
+                if(legacyPaid>0)entries.push({id:'legacy-payment-'+patient.id,type:'payment',amount:legacyPaid,currency,date:old.updatedAt?String(old.updatedAt).slice(0,10):nasaqFinanceToday(),method:'غير محدد',note:'مبلغ مدفوع سابق قبل تفعيل سجل الحركات',receiptNo:'OLD-'+String(patient.id).slice(-6),createdAt:old.updatedAt||new Date().toISOString(),legacy:true});
+                patient.billing={...old,currency,entries,ledgerVersion:NASAQ_FINANCE_VERSION};
+            }else{patient.billing={...old,entries:old.entries.filter(x=>x&&['charge','payment','discount'].includes(x.type)&&Number.isFinite(Number(x.amount))&&Number(x.amount)>=0),ledgerVersion:NASAQ_FINANCE_VERSION};}
+            const t=nasaqFinanceTotals(patient);
+            patient.billing.totalFee=t.charges;
+            patient.billing.paidAmount=t.payments;
+            patient.billing.currency=patient.billing.currency==='USD'?'USD':'YER';
+            return patient.billing;
+        }
+        function nasaqFinanceTotals(patient){
+            const entries=Array.isArray(patient?.billing?.entries)?patient.billing.entries:[];
+            return entries.reduce((a,x)=>{const n=Math.max(0,Number(x.amount)||0);if(x.type==='charge')a.charges+=n;else if(x.type==='payment')a.payments+=n;else if(x.type==='discount')a.discounts+=n;return a;},{charges:0,payments:0,discounts:0});
+        }
+        function nasaqFinanceBalance(patient){const t=nasaqFinanceTotals(patient);return { ...t,netDue:t.charges-t.discounts,balance:t.charges-t.discounts-t.payments};}
+        function nasaqFinancePersist(message){
+            try{localStorage.setItem(DB_KEY,JSON.stringify(clinicDB));Promise.resolve(saveAutomaticBackup()).catch(()=>{});if(message)showToast(message,'success');return true;}
+            catch(e){showToast('تعذر حفظ الحركة المالية. لم يتم اعتمادها. تحقق من مساحة التخزين.','error');return false;}
+        }
+        function nasaqFinancePatient(id){nasaqFinanceEnsureDB();return clinicDB.patients.find(p=>String(p.id)===String(id))||null;}
+        function nasaqFinancePeriod(){return document.getElementById('nasaq-finance-period')?.value||new Date().toISOString().slice(0,7);}
+        function nasaqFinanceInPeriod(date,period){return !period||String(date||'').slice(0,7)===period;}
+        function nasaqFinanceAllEntries(){
+            nasaqFinanceEnsureDB();const out=[];
+            clinicDB.patients.forEach(p=>{nasaqFinanceEnsureLedger(p);(p.billing.entries||[]).forEach(e=>out.push({...e,patientId:p.id,patientName:p.name}));});
+            return out.sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+        }
+        function renderNasaqPatientLedger(patient){
+            const host=document.getElementById('p-finance-ledger-content');if(!host||!patient)return;
+            nasaqFinanceEnsureLedger(patient);const t=nasaqFinanceBalance(patient),currency=patient.billing.currency||'YER';
+            const entries=[...(patient.billing.entries||[])].sort((a,b)=>String(b.date||'').localeCompare(String(a.date||''))||String(b.createdAt||'').localeCompare(String(a.createdAt||'')));
+            const label={charge:'أتعاب / إضافة',payment:'دفعة مستلمة',discount:'خصم'};
+            host.innerHTML='<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center text-[10px] mb-3"><div class="rounded-lg bg-slate-50 dark:bg-darkbg-800 p-2"><span class="block text-slate-500">إجمالي الأتعاب</span><b>'+nasaqFinanceMoney(t.charges,currency)+'</b></div><div class="rounded-lg bg-slate-50 dark:bg-darkbg-800 p-2"><span class="block text-slate-500">الخصومات</span><b>'+nasaqFinanceMoney(t.discounts,currency)+'</b></div><div class="rounded-lg bg-slate-50 dark:bg-darkbg-800 p-2"><span class="block text-slate-500">المقبوض</span><b>'+nasaqFinanceMoney(t.payments,currency)+'</b></div><div class="rounded-lg bg-amber-500/10 p-2"><span class="block text-amber-700 dark:text-amber-300">الرصيد</span><b>'+nasaqFinanceMoney(t.balance,currency)+'</b></div></div>'+
+            (entries.length?'<div class="overflow-x-auto"><table class="w-full text-[10px] border-collapse"><thead><tr class="bg-slate-50 dark:bg-darkbg-800"><th class="p-2 text-right">التاريخ</th><th class="p-2 text-right">الحركة</th><th class="p-2 text-right">المبلغ</th><th class="p-2 text-right">التفاصيل</th><th class="p-2">إجراء</th></tr></thead><tbody>'+entries.map(e=>'<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2">'+nasaqFinanceEscape(e.date)+'</td><td class="p-2">'+label[e.type]+'</td><td class="p-2 font-bold">'+nasaqFinanceMoney(e.amount,e.currency||currency)+'</td><td class="p-2">'+nasaqFinanceEscape(e.note||e.method||'—')+(e.receiptNo?'<br>سند: '+nasaqFinanceEscape(e.receiptNo):'')+'</td><td class="p-2">'+(e.type==='payment'?'<button type="button" class="text-emerald-700 font-bold" onclick="printNasaqReceipt(\\''+nasaqFinanceEscape(patient.id)+'\\',\\''+nasaqFinanceEscape(e.id)+'\\')">السند</button>':'—')+'</td></tr>').join('')+'</tbody></table></div>':'<p class="text-xs text-slate-400 text-center py-3">لا توجد حركات مالية مسجلة بعد.</p>');
+        }
+        function openNasaqLedgerEntry(patientId,defaultType){
+            const p=nasaqFinancePatient(patientId);if(!p)return;nasaqFinanceEnsureLedger(p);
+            const overlay=document.createElement('div');overlay.id='nasaq-finance-entry-overlay';overlay.className='fixed inset-0 z-[110] bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4';
+            overlay.innerHTML='<form class="w-full max-w-md max-h-[90vh] overflow-y-auto bg-white dark:bg-darkbg-900 rounded-3xl p-5 space-y-3" onsubmit="saveNasaqLedgerEntry(event,\\''+nasaqFinanceEscape(p.id)+'\\')"><div class="flex items-center justify-between"><h3 class="font-black">إضافة حركة مالية</h3><button type="button" onclick="document.getElementById(\\'nasaq-finance-entry-overlay\\').remove()" class="rounded-lg bg-slate-100 px-3 py-2">×</button></div><p class="text-xs text-slate-500">'+nasaqFinanceEscape(p.name)+'</p><label class="block text-xs font-bold">نوع الحركة<select id="nasaq-ledger-type" class="w-full mt-1"><option value="payment" '+(defaultType==='payment'?'selected':'')+'>دفعة مستلمة — سند قبض</option><option value="charge" '+(defaultType==='charge'?'selected':'')+'>إضافة أتعاب / مبلغ مستحق</option><option value="discount">خصم</option></select></label><label class="block text-xs font-bold">المبلغ<input id="nasaq-ledger-amount" type="number" min="0.01" step="0.01" required class="w-full mt-1"></label><label class="block text-xs font-bold">العملة<select id="nasaq-ledger-currency" class="w-full mt-1"><option value="YER" '+(p.billing.currency!=='USD'?'selected':'')+'>ريال يمني</option><option value="USD" '+(p.billing.currency==='USD'?'selected':'')+'>دولار أمريكي</option></select></label><label class="block text-xs font-bold">التاريخ<input id="nasaq-ledger-date" type="date" value="'+nasaqFinanceToday()+'" required class="w-full mt-1"></label><label class="block text-xs font-bold">طريقة الدفع (للدفعات)<select id="nasaq-ledger-method" class="w-full mt-1"><option>نقداً</option><option>تحويل</option><option>محفظة إلكترونية</option><option>بطاقة</option><option>أخرى</option></select></label><label class="block text-xs font-bold">البيان / الملاحظة<input id="nasaq-ledger-note" maxlength="240" class="w-full mt-1" placeholder="تفاصيل الحركة"></label><button type="submit" class="w-full rounded-xl bg-brand-600 text-white py-3 text-sm font-black">حفظ الحركة</button></form>';
+            document.body.appendChild(overlay);
+        }
+        function saveNasaqLedgerEntry(event,patientId){
+            event.preventDefault();const p=nasaqFinancePatient(patientId);if(!p)return;nasaqFinanceEnsureLedger(p);
+            const type=document.getElementById('nasaq-ledger-type').value,amount=Number(document.getElementById('nasaq-ledger-amount').value),date=document.getElementById('nasaq-ledger-date').value,currency=document.getElementById('nasaq-ledger-currency').value;
+            if(!['payment','charge','discount'].includes(type)||!Number.isFinite(amount)||amount<=0||!date){showToast('تحقق من نوع الحركة والمبلغ والتاريخ.','warning');return;}
+            if(type==='discount'&&amount>nasaqFinanceBalance(p).charges){showToast('قيمة الخصم أكبر من إجمالي الأتعاب المسجلة.','warning');return;}
+            const entry={id:nasaqFinanceId('TXN'),type,amount,currency,date,method:document.getElementById('nasaq-ledger-method').value,note:document.getElementById('nasaq-ledger-note').value.trim(),createdAt:new Date().toISOString()};
+            if(type==='payment')entry.receiptNo='RC-'+date.replace(/-/g,'')+'-'+String((p.billing.entries||[]).filter(x=>x.type==='payment').length+1).padStart(3,'0');
+            p.billing.entries.push(entry);nasaqFinanceEnsureLedger(p);
+            if(!nasaqFinancePersist('تم حفظ الحركة المالية'))return;
+            document.getElementById('nasaq-finance-entry-overlay')?.remove();renderNasaqPatientLedger(p);renderNasaqFinanceDashboard();renderProfileView();
+            if(type==='payment')printNasaqReceipt(p.id,entry.id);
+        }
+        function saveNasaqExpense(event){
+            event.preventDefault();nasaqFinanceEnsureDB();const title=document.getElementById('nasaq-expense-title').value.trim(),amount=Number(document.getElementById('nasaq-expense-amount').value),currency=document.getElementById('nasaq-expense-currency').value,date=document.getElementById('nasaq-expense-date').value;
+            if(!title||!Number.isFinite(amount)||amount<=0||!date){showToast('أدخل بند المصروف والمبلغ والتاريخ بصورة صحيحة.','warning');return;}
+            clinicDB.expenses.push({id:nasaqFinanceId('EXP'),title,amount,currency,date,note:document.getElementById('nasaq-expense-note').value.trim(),createdAt:new Date().toISOString()});
+            if(!nasaqFinancePersist('تم حفظ المصروف'))return;
+            document.getElementById('nasaq-expense-title').value='';document.getElementById('nasaq-expense-amount').value='';document.getElementById('nasaq-expense-note').value='';renderNasaqFinanceDashboard();
+        }
+        function renderNasaqFinanceDashboard(){
+            const host=document.getElementById('nasaq-finance-recent');if(!host)return;nasaqFinanceEnsureDB();
+            const period=nasaqFinancePeriod(),entries=nasaqFinanceAllEntries(),payments=entries.filter(e=>e.type==='payment'&&nasaqFinanceInPeriod(e.date,period)),expenses=clinicDB.expenses.filter(e=>nasaqFinanceInPeriod(e.date,period));
+            const sum=(arr,currency,field='amount')=>arr.filter(x=>(x.currency||'YER')===currency).reduce((n,x)=>n+(Number(x[field])||0),0);
+            const allBalance=clinicDB.patients.reduce((n,p)=>n+nasaqFinanceBalance((nasaqFinanceEnsureLedger(p),p)).balance,0);
+            const currencies=['YER','USD'];const income=currencies.map(c=>nasaqFinanceMoney(sum(payments,c),c)).join(' / '),cost=currencies.map(c=>nasaqFinanceMoney(sum(expenses,c),c)).join(' / '),net=currencies.map(c=>nasaqFinanceMoney(sum(payments,c)-sum(expenses,c),c)).join(' / ');
+            const due=currencies.map(c=>{const v=clinicDB.patients.reduce((n,p)=>{const b=nasaqFinanceBalance(p);return n+((p.billing.currency||'YER')===c?b.balance:0);},0);return nasaqFinanceMoney(v,c);}).join(' / ');
+            const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};set('nasaq-finance-income',income);set('nasaq-finance-expenses',cost);set('nasaq-finance-net',net);set('nasaq-finance-receivables',due);
+            const recent=[...payments.map(e=>({...e,kind:'دفعة من '+e.patientName})),...expenses.map(e=>({...e,kind:'مصروف: '+e.title}))].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
+            host.innerHTML='<h3 class="text-xs font-black">آخر الحركات في الفترة</h3>'+(recent.length?recent.map(e=>'<div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2 text-[10px]"><span>'+nasaqFinanceEscape(e.date)+' · '+nasaqFinanceEscape(e.kind)+'</span><b>'+nasaqFinanceMoney(e.amount,e.currency)+'</b></div>').join(''):'<p class="text-xs text-slate-400">لا توجد حركات في الفترة المحددة.</p>');
+        }
+        function nasaqFinanceReportShell(title,subtitle,body){
+            const area=document.getElementById('print-area');if(!area)return false;
+            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>'+nasaqFinanceEscape(title)+'</h1><p>'+nasaqFinanceEscape(subtitle)+'</p></div>'+body+'</div>';
+            return printNutriAssistPDF('Nasaq-'+title);
+        }
+        function printNasaqPatientStatement(patientId){
+            const p=nasaqFinancePatient(patientId);if(!p)return;nasaqFinanceEnsureLedger(p);const t=nasaqFinanceBalance(p),currency=p.billing.currency||'YER',items=[...p.billing.entries].sort((a,b)=>String(a.date).localeCompare(String(b.date)));
+            const rows=items.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+({charge:'أتعاب',payment:'دفعة',discount:'خصم'}[e.type])+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency||currency)+'</td><td>'+nasaqFinanceEscape(e.method||'—')+'</td><td>'+nasaqFinanceEscape(e.note||'—')+'</td><td>'+nasaqFinanceEscape(e.receiptNo||'—')+'</td></tr>').join('');
+            const body='<h2>بيانات المريض</h2><p>اسم المريض: <b>'+nasaqFinanceEscape(p.name)+'</b> | الهاتف: '+nasaqFinanceEscape(p.phone||'—')+'</p><h2>ملخص الحساب</h2><table><tbody><tr><th>إجمالي الأتعاب</th><td>'+nasaqFinanceMoney(t.charges,currency)+'</td><th>الخصومات</th><td>'+nasaqFinanceMoney(t.discounts,currency)+'</td></tr><tr><th>إجمالي المدفوع</th><td>'+nasaqFinanceMoney(t.payments,currency)+'</td><th>الرصيد المستحق</th><td>'+nasaqFinanceMoney(t.balance,currency)+'</td></tr></tbody></table><h2>تفاصيل الحركات</h2><table><thead><tr><th>التاريخ</th><th>الحركة</th><th>المبلغ</th><th>الطريقة</th><th>البيان</th><th>رقم السند</th></tr></thead><tbody>'+(rows||'<tr><td colspan="6">لا توجد حركات</td></tr>')+'</tbody></table><p>تم إنشاء الكشف بتاريخ '+nasaqFinanceEscape(nasaqFinanceToday())+'.</p>';
+            nasaqFinanceReportShell('كشف حساب المريض',p.name,body);
+        }
+        function printNasaqReceipt(patientId,entryId){
+            const p=nasaqFinancePatient(patientId);if(!p)return;nasaqFinanceEnsureLedger(p);const e=p.billing.entries.find(x=>x.id===entryId&&x.type==='payment');if(!e){showToast('سند القبض غير موجود.','warning');return;}
+            const t=nasaqFinanceBalance(p),currency=e.currency||p.billing.currency||'YER',body='<div class="na-receipt-box"><h2 style="text-align:center">سند قبض</h2><p style="text-align:center">رقم السند: <b>'+nasaqFinanceEscape(e.receiptNo||e.id)+'</b></p><p>استلمنا من السيد/ة: <b>'+nasaqFinanceEscape(p.name)+'</b></p><p>مبلغاً وقدره: <b>'+nasaqFinanceMoney(e.amount,currency)+'</b></p><p>وذلك عن: '+nasaqFinanceEscape(e.note||'دفعة من أتعاب المتابعة')+'</p><p>طريقة الدفع: '+nasaqFinanceEscape(e.method||'غير محدد')+' | التاريخ: '+nasaqFinanceEscape(e.date)+'</p><table><tbody><tr><th>إجمالي الأتعاب</th><td>'+nasaqFinanceMoney(t.charges,currency)+'</td><th>المدفوع حتى الآن</th><td>'+nasaqFinanceMoney(t.payments,currency)+'</td></tr><tr><th>الخصومات</th><td>'+nasaqFinanceMoney(t.discounts,currency)+'</td><th>المتبقي</th><td>'+nasaqFinanceMoney(t.balance,currency)+'</td></tr></tbody></table><div class="na-report-sign"><b>المستلم: '+nasaqFinanceEscape(getUserDisplayTitle(userProfile)||'الأخصائي')+'</b><p>التوقيع والختم: '+(userProfile?.doctorSignature?'<img class="na-report-signature-image" src="'+nasaqFinanceEscape(userProfile.doctorSignature)+'">':'________________')+'</p></div></div>';
+            nasaqFinanceReportShell('سند قبض',p.name,body);
+        }
+        function printNasaqFinanceSummary(){
+            nasaqFinanceEnsureDB();const period=nasaqFinancePeriod(),entries=nasaqFinanceAllEntries().filter(e=>nasaqFinanceInPeriod(e.date,period)),payments=entries.filter(e=>e.type==='payment'),expenses=clinicDB.expenses.filter(e=>nasaqFinanceInPeriod(e.date,period));
+            const body='<h2>ملخص الفترة: '+nasaqFinanceEscape(period)+'</h2><table><thead><tr><th>البيان</th><th>العملة</th><th>المبلغ</th></tr></thead><tbody>'+['YER','USD'].map(c=>'<tr><td>التحصيل</td><td>'+c+'</td><td>'+nasaqFinanceMoney(payments.filter(x=>(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>المصروفات</td><td>'+c+'</td><td>'+nasaqFinanceMoney(expenses.filter(x=>x.currency===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>الصافي</td><td>'+c+'</td><td>'+nasaqFinanceMoney(payments.filter(x=>(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0)-expenses.filter(x=>x.currency===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr>').join('')+'</tbody></table><h2>تفاصيل التحصيل</h2><table><thead><tr><th>التاريخ</th><th>المريض</th><th>رقم السند</th><th>المبلغ</th></tr></thead><tbody>'+payments.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+nasaqFinanceEscape(e.patientName)+'</td><td>'+nasaqFinanceEscape(e.receiptNo||'—')+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency)+'</td></tr>').join('')+'</tbody></table><h2>تفاصيل المصروفات</h2><table><thead><tr><th>التاريخ</th><th>البند</th><th>الملاحظة</th><th>المبلغ</th></tr></thead><tbody>'+expenses.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+nasaqFinanceEscape(e.title)+'</td><td>'+nasaqFinanceEscape(e.note||'—')+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency)+'</td></tr>').join('')+'</tbody></table>';
+            nasaqFinanceReportShell('التقرير المالي',period,body);
+        }
+        function printNasaqReceivablesReport(){
+            nasaqFinanceEnsureDB();const rows=clinicDB.patients.map(p=>{nasaqFinanceEnsureLedger(p);return {p,b:nasaqFinanceBalance(p)};}).filter(x=>Math.abs(x.b.balance)>0.0001);
+            const body='<h2>المرضى ذوو الأرصدة غير المسددة أو الزائدة</h2><table><thead><tr><th>المريض</th><th>الهاتف</th><th>الأتعاب</th><th>الخصم</th><th>المدفوع</th><th>الرصيد</th><th>العملة</th></tr></thead><tbody>'+rows.map(x=>'<tr><td>'+nasaqFinanceEscape(x.p.name)+'</td><td>'+nasaqFinanceEscape(x.p.phone||'—')+'</td><td>'+x.b.charges+'</td><td>'+x.b.discounts+'</td><td>'+x.b.payments+'</td><td>'+x.b.balance+'</td><td>'+((x.p.billing.currency==='USD')?'USD':'ر.ي')+'</td></tr>').join('')+'</tbody></table>';
+            nasaqFinanceReportShell('كشف المديونيات','الأرصدة الحالية لجميع المرضى',body);
+        }
+        function printNasaqTransactionsReport(){
+            const rows=nasaqFinanceAllEntries(),body='<h2>سجل الحركات المالية الكامل</h2><table><thead><tr><th>التاريخ</th><th>المريض</th><th>الحركة</th><th>المبلغ</th><th>البيان</th><th>رقم السند</th></tr></thead><tbody>'+rows.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+nasaqFinanceEscape(e.patientName)+'</td><td>'+({charge:'أتعاب',payment:'دفعة',discount:'خصم'}[e.type])+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency)+'</td><td>'+nasaqFinanceEscape(e.note||'—')+'</td><td>'+nasaqFinanceEscape(e.receiptNo||'—')+'</td></tr>').join('')+'</tbody></table>';
+            nasaqFinanceReportShell('سجل الحركات المالية','جميع الحركات المسجلة على هذا الجهاز',body);
+        }
+        document.addEventListener('DOMContentLoaded',()=>{
+            nasaqFinanceEnsureDB();
+            const period=document.getElementById('nasaq-finance-period');if(period&&!period.value)period.value=new Date().toISOString().slice(0,7);
+            const expenseDate=document.getElementById('nasaq-expense-date');if(expenseDate&&!expenseDate.value)expenseDate.value=nasaqFinanceToday();
+            renderNasaqFinanceDashboard();
+        });
+
 </script>
 <!-- Nasaq brand asset: assets/nutriassist-logo.svg -->
 </body>
