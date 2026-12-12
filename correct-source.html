@@ -2342,7 +2342,9 @@ body{letter-spacing:0!important}
                 <section id="nasaq-finance-dashboard" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
   <div class="flex items-center justify-between gap-2"><div><h2 class="font-black text-sm">الإدارة المالية</h2><p class="text-[10px] text-slate-500">ملخص التحصيل والمستحقات والمصروفات وكشف الحساب</p></div><button type="button" onclick="printNasaqFinanceSummary()" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 px-3 py-2 text-xs font-bold">طباعة التقرير المالي</button></div>
   <label class="block text-xs font-bold">فترة التقرير<input id="nasaq-finance-period" type="month" class="w-full mt-1" onchange="renderNasaqFinanceDashboard()"></label>
-  <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
+  <div class="grid grid-cols-2 sm:grid-cols-3 gap-2 text-center">
+    <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><span class="block text-[10px] text-slate-500">الأتعاب المسجلة</span><b id="nasaq-finance-fees" class="text-sm">0</b></div>
+    <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><span class="block text-[10px] text-slate-500">الخصومات</span><b id="nasaq-finance-discounts" class="text-sm">0</b></div>
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><span class="block text-[10px] text-slate-500">إجمالي التحصيل</span><b id="nasaq-finance-income" class="text-sm">0</b></div>
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><span class="block text-[10px] text-slate-500">المصروفات</span><b id="nasaq-finance-expenses" class="text-sm">0</b></div>
     <div class="rounded-xl bg-emerald-500/10 p-3"><span class="block text-[10px] text-emerald-700 dark:text-emerald-300">صافي الحركة</span><b id="nasaq-finance-net" class="text-sm">0</b></div>
@@ -2380,7 +2382,7 @@ body{letter-spacing:0!important}
                         </div>
                     </div>
                     <section id="p-billing-summary" class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-emerald-500/30 space-y-3">
-                        <div class="flex items-center justify-between gap-2"><h3 class="font-black text-sm">الحساب المالي للمريض</h3><button type="button" onclick="openPatientBillingEditor(consult.patientId)" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-black">تحديث الحساب</button></div>
+                        <div class="flex items-center justify-between gap-2"><h3 class="font-black text-sm">الحساب المالي للمريض</h3><button type="button" onclick="openPatientBillingEditor(consult.patientId)" class="px-3 py-2 rounded-xl bg-brand-600 text-white text-xs font-black">إضافة حركة مالية</button></div>
                         <div class="grid grid-cols-3 gap-2 text-center text-xs"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المطلوب</div><strong id="p-billing-total">0</strong></div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><div class="text-slate-500">المدفوع</div><strong id="p-billing-paid">0</strong></div><div class="rounded-xl bg-emerald-500/10 p-3"><div class="text-emerald-700 dark:text-emerald-300">المتبقي</div><strong id="p-billing-balance">0</strong></div></div>
                     </section>
                     <section id="p-finance-ledger" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3"><div class="flex items-center justify-between gap-2"><div><h3 class="font-black text-sm">كشف حساب المريض</h3><p class="text-[10px] text-slate-500">الأتعاب والخصومات والدفعات والرصيد بالتواريخ</p></div><button type="button" onclick="openNasaqLedgerEntry(consult.patientId)" class="rounded-xl bg-brand-600 text-white px-3 py-2 text-xs font-black">إضافة حركة</button></div><div id="p-finance-ledger-content"></div><div class="flex flex-wrap gap-2"><button type="button" onclick="printNasaqPatientStatement(consult.patientId)" class="rounded-xl border px-3 py-2 text-xs font-bold">طباعة كشف الحساب</button><button type="button" onclick="openNasaqLedgerEntry(consult.patientId,'payment')" class="rounded-xl border border-emerald-500/40 text-emerald-700 dark:text-emerald-300 px-3 py-2 text-xs font-bold">تسجيل دفعة / سند قبض</button></div></section>
@@ -7330,17 +7332,17 @@ function getFoodPatientPortion(food) {
             const existingCurrency=p.billing.entries[0]?.currency||p.billing.currency||'YER';if(p.billing.entries.length&&currency!==existingCurrency){showToast('يجب توحيد عملة حساب المريض. أنشئ حساباً منفصلاً للعملة الأخرى.','warning');return;}
             if(type==='discount'&&amount>nasaqFinanceBalance(p).charges){showToast('قيمة الخصم أكبر من إجمالي الأتعاب المسجلة.','warning');return;}
             const entry={id:nasaqFinanceId('TXN'),type,amount,currency,date,method:document.getElementById('nasaq-ledger-method').value,note:document.getElementById('nasaq-ledger-note').value.trim(),createdAt:new Date().toISOString()};
-            if(type==='payment')entry.receiptNo='RC-'+date.replace(/-/g,'')+'-'+String((p.billing.entries||[]).filter(x=>x.type==='payment').length+1).padStart(3,'0');
-            p.billing.entries.push(entry);nasaqFinanceEnsureLedger(p);
-            if(!nasaqFinancePersist('تم حفظ الحركة المالية'))return;
+            if(type==='payment')entry.receiptNo='RC-'+date.replace(/-/g,'')+'-'+String(nasaqFinanceAllEntries().filter(x=>x.type==='payment'&&x.date===date).length+1).padStart(4,'0');
+            const previousEntries=[...p.billing.entries];p.billing.entries.push(entry);nasaqFinanceEnsureLedger(p);
+            if(!nasaqFinancePersist('تم حفظ الحركة المالية')){p.billing.entries=previousEntries;nasaqFinanceEnsureLedger(p);return;}
             document.getElementById('nasaq-finance-entry-overlay')?.remove();renderNasaqPatientLedger(p);renderNasaqFinanceDashboard();renderProfileView();
             if(type==='payment')printNasaqReceipt(p.id,entry.id);
         }
         function saveNasaqExpense(event){
             event.preventDefault();nasaqFinanceEnsureDB();const title=document.getElementById('nasaq-expense-title').value.trim(),amount=Number(document.getElementById('nasaq-expense-amount').value),currency=document.getElementById('nasaq-expense-currency').value,date=document.getElementById('nasaq-expense-date').value;
             if(!title||!Number.isFinite(amount)||amount<=0||!date){showToast('أدخل بند المصروف والمبلغ والتاريخ بصورة صحيحة.','warning');return;}
-            clinicDB.expenses.push({id:nasaqFinanceId('EXP'),title,amount,currency,date,note:document.getElementById('nasaq-expense-note').value.trim(),createdAt:new Date().toISOString()});
-            if(!nasaqFinancePersist('تم حفظ المصروف'))return;
+            const expense={id:nasaqFinanceId('EXP'),title,amount,currency,date,note:document.getElementById('nasaq-expense-note').value.trim(),createdAt:new Date().toISOString()};clinicDB.expenses.push(expense);
+            if(!nasaqFinancePersist('تم حفظ المصروف')){clinicDB.expenses=clinicDB.expenses.filter(x=>x.id!==expense.id);return;}
             document.getElementById('nasaq-expense-title').value='';document.getElementById('nasaq-expense-amount').value='';document.getElementById('nasaq-expense-note').value='';renderNasaqFinanceDashboard();
         }
         function renderNasaqFinanceDashboard(){
@@ -7348,9 +7350,9 @@ function getFoodPatientPortion(food) {
             const period=nasaqFinancePeriod(),entries=nasaqFinanceAllEntries(),payments=entries.filter(e=>e.type==='payment'&&nasaqFinanceInPeriod(e.date,period)),expenses=clinicDB.expenses.filter(e=>nasaqFinanceInPeriod(e.date,period));
             const sum=(arr,currency,field='amount')=>arr.filter(x=>(x.currency||'YER')===currency).reduce((n,x)=>n+(Number(x[field])||0),0);
             const allBalance=clinicDB.patients.reduce((n,p)=>n+nasaqFinanceBalance((nasaqFinanceEnsureLedger(p),p)).balance,0);
-            const currencies=['YER','USD'];const income=currencies.map(c=>nasaqFinanceMoney(sum(payments,c),c)).join(' / '),cost=currencies.map(c=>nasaqFinanceMoney(sum(expenses,c),c)).join(' / '),net=currencies.map(c=>nasaqFinanceMoney(sum(payments,c)-sum(expenses,c),c)).join(' / ');
+            const currencies=['YER','USD'];const fees=currencies.map(c=>nasaqFinanceMoney(sum(entries.filter(e=>e.type==='charge'&&nasaqFinanceInPeriod(e.date,period)),c),c)).join(' / '),discounts=currencies.map(c=>nasaqFinanceMoney(sum(entries.filter(e=>e.type==='discount'&&nasaqFinanceInPeriod(e.date,period)),c),c)).join(' / '),income=currencies.map(c=>nasaqFinanceMoney(sum(payments,c),c)).join(' / '),cost=currencies.map(c=>nasaqFinanceMoney(sum(expenses,c),c)).join(' / '),net=currencies.map(c=>nasaqFinanceMoney(sum(payments,c)-sum(expenses,c),c)).join(' / ');
             const due=currencies.map(c=>{const v=clinicDB.patients.reduce((n,p)=>{const b=nasaqFinanceBalance(p);return n+((p.billing.currency||'YER')===c?b.balance:0);},0);return nasaqFinanceMoney(v,c);}).join(' / ');
-            const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};set('nasaq-finance-income',income);set('nasaq-finance-expenses',cost);set('nasaq-finance-net',net);set('nasaq-finance-receivables',due);
+            const set=(id,v)=>{const el=document.getElementById(id);if(el)el.textContent=v;};set('nasaq-finance-fees',fees);set('nasaq-finance-discounts',discounts);set('nasaq-finance-income',income);set('nasaq-finance-expenses',cost);set('nasaq-finance-net',net);set('nasaq-finance-receivables',due);
             const recent=[...payments.map(e=>({...e,kind:'دفعة من '+e.patientName})),...expenses.map(e=>({...e,kind:'مصروف: '+e.title}))].sort((a,b)=>String(b.date).localeCompare(String(a.date))).slice(0,8);
             host.innerHTML='<h3 class="text-xs font-black">آخر الحركات في الفترة</h3>'+(recent.length?recent.map(e=>'<div class="flex items-center justify-between gap-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2 text-[10px]"><span>'+nasaqFinanceEscape(e.date)+' · '+nasaqFinanceEscape(e.kind)+'</span><b>'+nasaqFinanceMoney(e.amount,e.currency)+'</b></div>').join(''):'<p class="text-xs text-slate-400">لا توجد حركات في الفترة المحددة.</p>');
         }
@@ -7372,7 +7374,7 @@ function getFoodPatientPortion(food) {
         }
         function printNasaqFinanceSummary(){
             nasaqFinanceEnsureDB();const period=nasaqFinancePeriod(),entries=nasaqFinanceAllEntries().filter(e=>nasaqFinanceInPeriod(e.date,period)),payments=entries.filter(e=>e.type==='payment'),expenses=clinicDB.expenses.filter(e=>nasaqFinanceInPeriod(e.date,period));
-            const body='<h2>ملخص الفترة: '+nasaqFinanceEscape(period)+'</h2><table><thead><tr><th>البيان</th><th>العملة</th><th>المبلغ</th></tr></thead><tbody>'+['YER','USD'].map(c=>'<tr><td>التحصيل</td><td>'+c+'</td><td>'+nasaqFinanceMoney(payments.filter(x=>(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>المصروفات</td><td>'+c+'</td><td>'+nasaqFinanceMoney(expenses.filter(x=>x.currency===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>الصافي</td><td>'+c+'</td><td>'+nasaqFinanceMoney(payments.filter(x=>(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0)-expenses.filter(x=>x.currency===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr>').join('')+'</tbody></table><h2>تفاصيل التحصيل</h2><table><thead><tr><th>التاريخ</th><th>المريض</th><th>رقم السند</th><th>المبلغ</th></tr></thead><tbody>'+payments.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+nasaqFinanceEscape(e.patientName)+'</td><td>'+nasaqFinanceEscape(e.receiptNo||'—')+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency)+'</td></tr>').join('')+'</tbody></table><h2>تفاصيل المصروفات</h2><table><thead><tr><th>التاريخ</th><th>البند</th><th>الملاحظة</th><th>المبلغ</th></tr></thead><tbody>'+expenses.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+nasaqFinanceEscape(e.title)+'</td><td>'+nasaqFinanceEscape(e.note||'—')+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency)+'</td></tr>').join('')+'</tbody></table>';
+            const body='<h2>ملخص الفترة: '+nasaqFinanceEscape(period)+'</h2><table><thead><tr><th>البيان</th><th>العملة</th><th>المبلغ</th></tr></thead><tbody>'+['YER','USD'].map(c=>'<tr><td>الأتعاب المسجلة</td><td>'+c+'</td><td>'+nasaqFinanceMoney(entries.filter(x=>x.type==='charge'&&(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>الخصومات</td><td>'+c+'</td><td>'+nasaqFinanceMoney(entries.filter(x=>x.type==='discount'&&(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>التحصيل</td><td>'+c+'</td><td>'+nasaqFinanceMoney(payments.filter(x=>(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>المصروفات</td><td>'+c+'</td><td>'+nasaqFinanceMoney(expenses.filter(x=>x.currency===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr><tr><td>الصافي</td><td>'+c+'</td><td>'+nasaqFinanceMoney(payments.filter(x=>(x.currency||'YER')===c).reduce((n,x)=>n+x.amount,0)-expenses.filter(x=>x.currency===c).reduce((n,x)=>n+x.amount,0),c)+'</td></tr>').join('')+'</tbody></table><h2>تفاصيل التحصيل</h2><table><thead><tr><th>التاريخ</th><th>المريض</th><th>رقم السند</th><th>المبلغ</th></tr></thead><tbody>'+payments.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+nasaqFinanceEscape(e.patientName)+'</td><td>'+nasaqFinanceEscape(e.receiptNo||'—')+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency)+'</td></tr>').join('')+'</tbody></table><h2>تفاصيل المصروفات</h2><table><thead><tr><th>التاريخ</th><th>البند</th><th>الملاحظة</th><th>المبلغ</th></tr></thead><tbody>'+expenses.map(e=>'<tr><td>'+nasaqFinanceEscape(e.date)+'</td><td>'+nasaqFinanceEscape(e.title)+'</td><td>'+nasaqFinanceEscape(e.note||'—')+'</td><td>'+nasaqFinanceMoney(e.amount,e.currency)+'</td></tr>').join('')+'</tbody></table>';
             nasaqFinanceReportShell('التقرير المالي',period,body);
         }
         function printNasaqReceivablesReport(){
@@ -7391,6 +7393,10 @@ function getFoodPatientPortion(food) {
             renderNasaqFinanceDashboard();
         });
 
+
+        // Keep the legacy billing shortcut aligned with the audited ledger.
+        function openPatientBillingEditor(patientId){openNasaqLedgerEntry(patientId,'charge');}
+        function savePatientBilling(){showToast('أضف الأتعاب أو الدفعات من كشف الحساب حتى تبقى كل حركة موثقة.','warning');}
 </script>
 <!-- Nasaq brand asset: assets/nutriassist-logo.svg -->
 </body>
