@@ -25,6 +25,11 @@ assert(app.includes("رسالة خاصة من إدارة نَسَق"), "Admin me
 assert(app.includes("nasaq_admin_message_seen_v1_"), "Admin message must be shown once per message identifier");
 assert(app.includes("modal.classList.remove('hidden');modal.classList.add('flex')"), "Admin message modal must open when an unseen message exists");
 assert(app.includes("if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen'))"), "Tutorial must not overlap the admin message modal");
+assert(app.includes("validDate(period.startedAt) || validDate(period.startsAt) || validDate(payload.validFrom)"), "Activation date selection must skip invalid date candidates");
+assert(app.includes("height:92px!important;min-height:92px!important;max-height:92px!important;box-sizing:border-box!important;resize:none!important"), "Activation code textarea must have fixed dimensions and no resize handle");
+assert(app.includes('id="set-clinic-name"'), "Profile settings must allow an optional organization name");
+assert(app.includes("clinicName?'<div class=\"na-report-brand-wrap\"><div class=\"na-report-clinic-title\">'+clinicName"), "Report header must show only the organization name supplied by the user");
+assert(!app.includes('na-report-clinic">الاستشارات التغذوية والعلاجية</div>'), "Report must not force a generic clinic tagline when no organization is configured");
 
 const start = app.indexOf("        function renderVerifiedLicenseNote()");
 const end = app.indexOf("\n        function showDeveloperWelcome", start);
