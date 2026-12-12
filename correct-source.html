@@ -53,16 +53,16 @@
       #main-app-shell>header #nasaq-header-shortcuts{transform:translateY(7px);align-self:flex-start}
       #main-app-shell>header #nasaq-theme-shortcut{position:relative;top:2px}
       #main-app-shell>nav [data-nav="normals"],#main-app-shell>nav [data-nav="adime"],#main-app-shell>nav [data-nav="about"],
-      #main-app-shell>nav.md\\:hidden [data-nav="normals"],#main-app-shell>nav.md\\:hidden [data-nav="adime"],#main-app-shell>nav.md\\:hidden [data-nav="about"]{display:none!important}
-      #main-app-shell nav.md\\:hidden{grid-template-columns:repeat(5,minmax(0,1fr))!important}
-      #main-app-shell nav.md\\:hidden .mobile-nav-btn{min-height:49px}
-      #screen-home>.grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6{display:none!important}
+      #main-app-shell>nav[class~="md:hidden"] [data-nav="normals"],#main-app-shell>nav[class~="md:hidden"] [data-nav="adime"],#main-app-shell>nav[class~="md:hidden"] [data-nav="about"]{display:none!important}
+      #main-app-shell nav[class~="md:hidden"]{grid-template-columns:repeat(5,minmax(0,1fr))!important}
+      #main-app-shell nav[class~="md:hidden"] .mobile-nav-btn{min-height:49px}
+      #screen-home>.grid.grid-cols-2{display:none!important}
       #screen-home #nasaq-appointment-dashboard{padding:13px!important;margin-top:0!important}
       #screen-home #nasaq-appointment-dashboard>p{display:none!important}
-      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3{gap:10px!important}
-      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button{min-height:78px!important;padding:13px!important;align-items:center!important}
-      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button p{display:none!important}
-      #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button span{font-size:12px!important;line-height:1.55}
+      #screen-home>.grid.grid-cols-1.grid-cols-2{gap:10px!important}
+      #screen-home>.grid.grid-cols-1.grid-cols-2>button{min-height:78px!important;padding:13px!important;align-items:center!important}
+      #screen-home>.grid.grid-cols-1.grid-cols-2>button p{display:none!important}
+      #screen-home>.grid.grid-cols-1.grid-cols-2>button span{font-size:12px!important;line-height:1.55}
       #screen-home #hero-greeting-card{margin-bottom:12px!important}
       #screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:92px!important}
       #screen-home .card-3d{box-shadow:0 4px 14px rgba(15,45,52,.045)!important}
@@ -72,19 +72,19 @@
       body.na-workspace-student #screen-profile .na-finance-entry,
       body.na-workspace-student [data-specialist-only="true"]{display:none!important}
       @media(min-width:768px){
-        #main-app-shell>nav.md\\:flex [data-nav="normals"],
-        #main-app-shell>nav.md\\:flex [data-nav="adime"],
-        #main-app-shell>nav.md\\:flex [data-nav="about"]{display:none!important}
+        #main-app-shell>nav[class~="md:flex"] [data-nav="normals"],
+        #main-app-shell>nav[class~="md:flex"] [data-nav="adime"],
+        #main-app-shell>nav[class~="md:flex"] [data-nav="about"]{display:none!important}
       }
       @media(max-width:767px){
         #main-app-shell>header #nasaq-header-shortcuts{transform:translateY(5px)}
         #screen-home #hero-greeting-card{padding:14px!important}
-        #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button{min-height:70px!important}
+        #screen-home>.grid.grid-cols-1.grid-cols-2>button{min-height:70px!important}
       }
       @media(prefers-reduced-motion:no-preference){
         #main-app-shell .nav-pill,#main-app-shell .mobile-nav-btn{transition:background-color .2s ease,color .2s ease,transform .2s ease}
         #main-app-shell .nav-pill:active,#main-app-shell .mobile-nav-btn:active{transform:scale(.96)}
-        #screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button{animation:naScreenIn .32s ease both}
+        #screen-home>.grid.grid-cols-1.grid-cols-2>button{animation:naScreenIn .32s ease both}
       }
     </style>
 
