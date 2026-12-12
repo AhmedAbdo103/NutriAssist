@@ -42,6 +42,7 @@ patient.billing.entries.push({ id: 'D-1', type: 'discount', amount: 100, currenc
 patient.billing.entries.push({ id: 'P-OLD', type: 'payment', amount: 200, currency: 'YER', date: '2026-12-12' });
 ctx.nasaqFinanceEnsureLedger(patient);
 assert.equal(ctx.nasaqFinanceBalance(patient).balance, 450, 'Discount and partial payment must calculate correctly');
+assert.equal(ctx.nasaqFinanceRunningEntries(patient).at(-1).runningBalance, 450, 'Running balance should reconcile after each ledger movement');
 
 ctx.clinicDB.patients.push(patient);
 const ledgerHost = { innerHTML: '' };
@@ -67,7 +68,8 @@ const values = {
 document.getElementById = id => values[id] || null;
 
 ctx.renderNasaqPatientLedger(patient);
-assert.match(ledgerHost.innerHTML, /كشف حساب|إجمالي الأتعاب|450/, 'Patient ledger should render its totals');
+assert.match(ledgerHost.innerHTML, /إجمالي الأتعاب|450/, 'Patient ledger should render its totals');
+assert.match(ledgerHost.innerHTML, /الرصيد بعد الحركة/, 'Patient ledger should show running balance per movement');
 
 function setEntry(type, amount, currency = 'YER') {
   values['nasaq-ledger-type'] = { value: type };
@@ -118,6 +120,7 @@ ctx.printNasaqExpenseVoucher(ctx.clinicDB.expenses[0].id);
 assert.equal(state.printCalls, 3, 'Expense voucher should invoke the print pipeline');
 
 ctx.printNasaqPatientStatement(patient.id);
+assert.match(reportArea.innerHTML, /الرصيد بعد الحركة/, 'Printed patient statement should include running balance');
 assert.equal(state.printCalls, 4, 'Patient statement should invoke the print pipeline');
 ctx.printNasaqFinanceSummary();
 assert.equal(state.printCalls, 5, 'Financial summary should invoke the print pipeline');
