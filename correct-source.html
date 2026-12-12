@@ -5216,6 +5216,7 @@ body{letter-spacing:0!important}
         }
 
         function applyEstimatedWeight() {
+            if(document.getElementById('weight-source')?.value!=='estimated'){showToast('اختر الوزن التقديري أولاً من طريقة إدخال الوزن.','warning');return;}
             const kh=Number(document.getElementById('weight-est-knee').value);
             const mac=Number(document.getElementById('weight-est-mac').value);
             const ageRaw=Number(document.getElementById('f-age').value);
@@ -5229,7 +5230,6 @@ body{letter-spacing:0!important}
             else{w=kh*1.09+mac*2.68-65.51;formula='(1.09 × الركبة) + (2.68 × MAC) − 65.51';}
             if(!Number.isFinite(w)||w<20||w>300){showToast('الوزن الناتج غير منطقي؛ تحقق من القياسات.');return;}
             w=Math.round(w*10)/10;document.getElementById('f-weight').value=w;
-            if(document.getElementById('weight-source')?.value!=='estimated'){showToast('اختر الوزن التقديري أولاً من طريقة إدخال الوزن.','warning');return;}
             document.getElementById('weight-est-result').textContent='الوزن التقديري: '+w+' كجم — '+formula+'. المصدر: محاضرة التقييم الغذائي، صفحة 5.';
             showToast('تم إدخال الوزن التقديري: '+w+' كجم');
         }
