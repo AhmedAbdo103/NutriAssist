@@ -4,7 +4,7 @@ const vm = require('node:vm');
 
 const source = fs.readFileSync('correct-source.html', 'utf8');
 const start = source.indexOf('// Nasaq Finance v1');
-const end = source.lastIndexOf('</script>');
+const end = source.indexOf('</script>', start);
 assert(start >= 0 && end > start, 'Finance module must be embedded in the app source');
 const financeCode = source.slice(start, end);
 
