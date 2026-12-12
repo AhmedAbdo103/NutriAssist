@@ -407,6 +407,8 @@ jobs:
 
       - name: Run clinical calculation and offline integrity tests
         run: node scripts/test-clinical-equations.cjs
+      - name: Test Nasaq finance ledger, receipts and statements
+        run: node scripts/test-finance-ledger.cjs
 
       - name: Test signed license notes and welcome rendering
         run: node scripts/test-license-notes.cjs
