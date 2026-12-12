@@ -959,6 +959,30 @@ body{letter-spacing:0!important}
 @keyframes nasaqBalloonFloat{0%,100%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-12px) rotate(5deg)}}
 @media(prefers-reduced-motion:reduce){.nasaq-for-you-overlay,.nasaq-for-you-card,.nasaq-for-you-icon,.nasaq-birthday-cake,.nasaq-birthday-balloon,.nasaq-cake-flame{animation:none!important;transition:none!important}}
 </style>
+
+<style id="nasaq-redesign-five-nav">
+/* تبسيط بصري مع الإبقاء على جميع الشاشات والبيانات والوظائف */
+#main-app-shell>nav.hidden.md\\:flex [data-nav="normals"],
+#main-app-shell>nav.hidden.md\\:flex [data-nav="about"],
+#main-app-shell>nav.md\\:hidden [data-nav="normals"],
+#main-app-shell>nav.md\\:hidden [data-nav="about"]{display:none!important}
+#screen-home #hero-greeting-card{padding:16px 18px!important}
+#screen-home #greeting-subtitle{max-width:38rem;font-size:12px;line-height:1.7}
+#screen-home>.grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6>div:nth-child(2),
+#screen-home>.grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6>div:nth-child(3){display:none!important}
+#screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button:nth-child(n+4){display:none!important}
+#screen-home .card-3d{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+#screen-home .card-3d:active{transform:scale(.985)}
+#screen-wizard .step-tab,#screen-foods .na-food-tab,.nav-pill,.mobile-nav-btn{transition:background-color .2s ease,color .2s ease,transform .2s ease}
+#screen-wizard .step-tab:active,#screen-foods .na-food-tab:active{transform:scale(.98)}
+@media(prefers-reduced-motion:no-preference){
+ #screen-home #hero-greeting-card{animation:naHomeCardIn .45s cubic-bezier(.2,.75,.25,1) both}
+ #screen-home .card-3d{animation:naHomeItemIn .35s ease both}
+ @keyframes naHomeCardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+ @keyframes naHomeItemIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+}
+@media(max-width:767px){#screen-home{padding-bottom:6px}#screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3{grid-template-columns:1fr}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -1456,7 +1480,7 @@ body{letter-spacing:0!important}
                                     أهلاً بك
                                 </h1>
                                 <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">
-                                    جاهزون لتقييم الحالات، حساب المعادلات المرجعية، وفحص النورملات المخبرية.
+                                    مساحة عملك لتقييم الحالات وبناء الخطط الغذائية ومتابعة المرضى.
                                 </p>
                             </div>
 
@@ -1584,6 +1608,12 @@ body{letter-spacing:0!important}
 
             <!-- الشاشة 2: التقييم السريري وتعدد الأمراض -->
             <section id="screen-wizard" class="app-screen hidden screen-enter space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 rounded-2xl bg-white dark:bg-darkbg-900 border border-slate-200/80 dark:border-slate-800 p-3">
+                    <div class="text-sm font-black">التقييم الغذائي</div>
+                    <button type="button" onclick="switchScreen('normals')" class="inline-flex items-center gap-2 rounded-xl bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 px-3 py-2 text-xs font-bold border border-brand-200/70 dark:border-brand-800">
+                        <i data-lucide="flask-conical" class="w-4 h-4"></i> التحاليل والقيم المرجعية
+                    </button>
+                </div>
                 <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-2 border border-slate-200/80 dark:border-slate-800">
                     <div class="grid grid-cols-3 gap-2">
                         <button type="button" onclick="goToWizardStep(1)" id="step-btn-1" class="step-tab py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
@@ -2486,7 +2516,7 @@ body{letter-spacing:0!important}
         </main>
 
         <!-- شريط التنقل السفلي للجوال -->
-        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-7 py-1.5 px-1">
+        <nav class="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border-t border-slate-200/80 dark:border-slate-800 grid grid-cols-5 py-1.5 px-2">
             <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span>
             </button>
@@ -4682,8 +4712,9 @@ body{letter-spacing:0!important}
             const target = document.getElementById(`screen-${screenId}`);
             if (target) target.classList.remove('hidden');
 
+            const activeNavScreen = screenId === 'normals' ? 'wizard' : screenId;
             document.querySelectorAll('.nav-pill').forEach(btn => {
-                btn.className = btn.dataset.nav === screenId
+                btn.className = btn.dataset.nav === activeNavScreen
                     ? 'nav-pill px-3 py-2 rounded-xl text-xs font-extrabold flex items-center gap-1.5 transition shrink-0 bg-brand-600 text-white shadow-sm'
                     : 'nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-darkbg-800';
             });
