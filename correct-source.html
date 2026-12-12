@@ -2339,6 +2339,7 @@ body{letter-spacing:0!important}
                     <div class="flex items-center justify-between gap-2"><div><h2 class="font-black text-sm">دليل المرضى</h2><p class="text-[10px] text-slate-500">ابحث عن المريض وافتح ملفه أو راجع ملخص حسابه</p></div><span id="profile-patient-count" class="text-xs font-black text-brand-600"></span></div>
                     <input id="profile-patient-search" type="search" oninput="renderProfilePatientDirectory()" placeholder="ابحث باسم المريض..." class="w-full">
                     <div id="profile-patient-directory" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+                </section>
                 <section id="nasaq-finance-dashboard" class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
   <div class="flex items-center justify-between gap-2"><div><h2 class="font-black text-sm">الإدارة المالية</h2><p class="text-[10px] text-slate-500">ملخص التحصيل والمستحقات والمصروفات وكشف الحساب</p></div><button type="button" onclick="printNasaqFinanceSummary()" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 px-3 py-2 text-xs font-bold">طباعة التقرير المالي</button></div>
   <label class="block text-xs font-bold">فترة التقرير<input id="nasaq-finance-period" type="month" class="w-full mt-1" onchange="renderNasaqFinanceDashboard()"></label>
@@ -2363,7 +2364,6 @@ body{letter-spacing:0!important}
   </details>
   <div id="nasaq-finance-recent" class="space-y-2"></div>
 </section>
-                </section>
                 <div id="prof-no-selection" class="bg-white dark:bg-darkbg-900 rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800 text-center space-y-3">
                     <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">اختر مريضاً من الرئيسية لعرض ملفه</h3>
                     <button type="button" onclick="switchScreen('home')" class="bg-brand-600 text-white text-xs font-bold px-4 py-2 rounded-xl">العودة للرئيسية</button>
