@@ -1,0 +1,117 @@
+const assert = require('node:assert/strict');
+const fs = require('node:fs');
+const vm = require('node:vm');
+
+const source = fs.readFileSync('correct-source.html', 'utf8');
+const start = source.indexOf('// Nasaq Finance v1');
+const end = source.lastIndexOf('</script>');
+assert(start >= 0 && end > start, 'Finance module must be embedded in the app source');
+const financeCode = source.slice(start, end);
+
+const elements = new Map();
+const storage = { value: '', fail: false, setItem(_key, value) { if (this.fail) throw new Error('quota'); this.value = value; }, getItem() { return null; } };
+const state = { toasts: [], printCalls: 0, backups: 0, profileRenders: 0 };
+const document = {
+  getElementById(id) { return elements.get(id) || null; },
+  addEventListener() {},
+  body: { appendChild() {} }
+};
+const ctx = {
+  clinicDB: { patients: [], expenses: [] },
+  DB_KEY: 'test-db',
+  localStorage: storage,
+  saveAutomaticBackup: async () => { state.backups++; return true; },
+  showToast: (message, type) => state.toasts.push({ message, type }),
+  escapeReportHtml: value => String(value ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),
+  document,
+  userProfile: {},
+  getUserDisplayTitle: () => 'أخصائي التغذية',
+  printNutriAssistPDF: () => { state.printCalls++; return true; },
+  renderProfileView: () => { state.profileRenders++; },
+  renderNasaqFinanceDashboard: () => {},
+  console,
+};
+vm.createContext(ctx);
+vm.runInContext(financeCode, ctx, { timeout: 3000 });
+
+const patient = { id: 'P-001', name: 'مريض اختبار', phone: '700000000', billing: { totalFee: 1000, paidAmount: 250, currency: 'YER' } };
+ctx.nasaqFinanceEnsureLedger(patient);
+assert.equal(patient.billing.entries.length, 2, 'Legacy billing must migrate to charge and payment entries');
+assert.equal(ctx.nasaqFinanceBalance(patient).balance, 750, 'Legacy balance must be preserved');
+patient.billing.entries.push({ id: 'D-1', type: 'discount', amount: 100, currency: 'YER', date: '2026-12-12' });
+patient.billing.entries.push({ id: 'P-OLD', type: 'payment', amount: 200, currency: 'YER', date: '2026-12-12' });
+ctx.nasaqFinanceEnsureLedger(patient);
+assert.equal(ctx.nasaqFinanceBalance(patient).balance, 450, 'Discount and partial payment must calculate correctly');
+
+ctx.clinicDB.patients.push(patient);
+const ledgerHost = { innerHTML: '' };
+const reportArea = { innerHTML: '' };
+const values = {
+  'p-finance-ledger-content': ledgerHost,
+  'print-area': reportArea,
+  'nasaq-finance-period': { value: '2026-12' },
+  'nasaq-finance-recent': { innerHTML: '' },
+  'nasaq-finance-income': { textContent: '' },
+  'nasaq-finance-expenses': { textContent: '' },
+  'nasaq-finance-net': { textContent: '' },
+  'nasaq-finance-fees': { textContent: '' },
+  'nasaq-finance-discounts': { textContent: '' },
+  'nasaq-finance-receivables': { textContent: '' },
+  'nasaq-expense-title': { value: 'مواصلات' },
+  'nasaq-expense-amount': { value: '30' },
+  'nasaq-expense-currency': { value: 'YER' },
+  'nasaq-expense-date': { value: '2026-12-12' },
+  'nasaq-expense-note': { value: 'اختبار مصروف' },
+  'nasaq-finance-entry-overlay': { remove() {} },
+};
+document.getElementById = id => values[id] || null;
+
+ctx.renderNasaqPatientLedger(patient);
+assert.match(ledgerHost.innerHTML, /كشف حساب|إجمالي الأتعاب|450/, 'Patient ledger should render its totals');
+
+function setEntry(type, amount, currency = 'YER') {
+  values['nasaq-ledger-type'] = { value: type };
+  values['nasaq-ledger-amount'] = { value: String(amount) };
+  values['nasaq-ledger-date'] = { value: '2026-12-12' };
+  values['nasaq-ledger-currency'] = { value: currency };
+  values['nasaq-ledger-method'] = { value: 'نقداً' };
+  values['nasaq-ledger-note'] = { value: 'اختبار' };
+}
+const countBeforeDiscount = patient.billing.entries.length;
+setEntry('discount', 901);
+ctx.saveNasaqLedgerEntry({ preventDefault() {} }, patient.id);
+assert.equal(patient.billing.entries.length, countBeforeDiscount, 'Discount above remaining fee must be rejected');
+assert.ok(state.toasts.some(t => t.type === 'warning'), 'Invalid transaction must show warning');
+
+setEntry('payment', 50, 'USD');
+const countBeforeCurrency = patient.billing.entries.length;
+ctx.saveNasaqLedgerEntry({ preventDefault() {} }, patient.id);
+assert.equal(patient.billing.entries.length, countBeforeCurrency, 'Mixed currencies within one patient ledger must be rejected');
+
+const second = { id: 'P-002', name: 'مريض ثان', billing: { totalFee: 200, paidAmount: 0, currency: 'YER' } };
+ctx.clinicDB.patients.push(second);
+ctx.nasaqFinanceEnsureLedger(second);
+second.billing.entries.push({ id: 'P-OTHER', type: 'payment', amount: 20, currency: 'YER', date: '2026-12-12' });
+setEntry('payment', 100);
+ctx.saveNasaqLedgerEntry({ preventDefault() {} }, patient.id);
+const newPayment = patient.billing.entries.find(e => e.type === 'payment' && e.amount === 100);
+assert.ok(newPayment, 'Payment should be recorded');
+assert.equal(newPayment.receiptNo, 'RC-20261212-0002', 'Receipt number must be sequential across patients');
+assert.ok(storage.value.includes('"expenses":[]'), 'Patient DB should persist with expense ledger');
+assert.equal(state.printCalls, 1, 'New payment should trigger receipt printing');
+
+ctx.saveNasaqExpense({ preventDefault() {} });
+assert.equal(ctx.clinicDB.expenses.length, 1, 'Expense should be recorded');
+assert.ok(storage.value.includes('مواصلات'), 'Expense should be persisted in the patient database object');
+
+ctx.printNasaqPatientStatement(patient.id);
+assert.equal(state.printCalls, 2, 'Patient statement should invoke the print pipeline');
+ctx.printNasaqFinanceSummary();
+assert.equal(state.printCalls, 3, 'Financial summary should invoke the print pipeline');
+
+const beforeFailedWrite = patient.billing.entries.length;
+storage.fail = true;
+setEntry('charge', 25);
+ctx.saveNasaqLedgerEntry({ preventDefault() {} }, patient.id);
+assert.equal(patient.billing.entries.length, beforeFailedWrite, 'Failed local write must roll back the in-memory transaction');
+console.log('PASS: finance syntax, legacy migration, ledger math, discount validation, currency consistency, sequential receipts, persistence, expenses, statement/summary print dispatch, and failed-write rollback.');
