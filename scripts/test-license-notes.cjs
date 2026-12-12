@@ -13,6 +13,11 @@ assert(app.includes('id="developer-welcome-note"'), "Developer welcome must incl
 assert(app.includes('id="license-user-note"'), "Other account types must see the note in onboarding");
 assert(app.includes("developerNote.textContent=note"), "Developer note must be inserted as literal text, not HTML");
 assert(app.includes("userNote.textContent=note"), "User note must be inserted as literal text, not HTML");
+assert(app.includes("period.startedAt ?? period.startsAt ?? payload.validFrom ?? null"), "Activation date must support both native and campaign period start field names");
+assert(app.includes("Number.isFinite(startDate.getTime())"), "Invalid activation start dates must never be displayed as Invalid Date");
+assert(app.includes("showToast(activationMessage, 'success')"), "Successful activation must use the success notification style");
+assert(app.includes("resize:none!important"), "Form textareas must not expose browser resize handles");
+assert(app.includes("height:92px;min-height:92px;max-height:92px"), "Activation code field must retain a consistent fixed height");
 
 const start = app.indexOf("        function renderVerifiedLicenseNote()");
 const end = app.indexOf("\n        function showDeveloperWelcome", start);
