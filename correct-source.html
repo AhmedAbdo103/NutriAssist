@@ -962,15 +962,15 @@ body{letter-spacing:0!important}
 
 <style id="nasaq-redesign-five-nav">
 /* تبسيط بصري مع الإبقاء على جميع الشاشات والبيانات والوظائف */
-#main-app-shell>nav.hidden.md\\:flex [data-nav="normals"],
-#main-app-shell>nav.hidden.md\\:flex [data-nav="about"],
-#main-app-shell>nav.md\\:hidden [data-nav="normals"],
-#main-app-shell>nav.md\\:hidden [data-nav="about"]{display:none!important}
+#main-app-shell nav[class*="md:flex"] [data-nav="normals"],
+#main-app-shell nav[class*="md:flex"] [data-nav="about"],
+#main-app-shell nav[class*="md:hidden"] [data-nav="normals"],
+#main-app-shell nav[class*="md:hidden"] [data-nav="about"]{display:none!important}
 #screen-home #hero-greeting-card{padding:16px 18px!important}
 #screen-home #greeting-subtitle{max-width:38rem;font-size:12px;line-height:1.7}
-#screen-home>.grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6>div:nth-child(2),
-#screen-home>.grid.grid-cols-2.sm\\:grid-cols-3.lg\\:grid-cols-6>div:nth-child(3){display:none!important}
-#screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3>button:nth-child(n+4){display:none!important}
+#screen-home > div.grid.grid-cols-2 > div:nth-child(2),
+#screen-home > div.grid.grid-cols-2 > div:nth-child(3){display:none!important}
+#screen-home > div.grid.grid-cols-1 > button:nth-child(n+4){display:none!important}
 #screen-home .card-3d{transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
 #screen-home .card-3d:active{transform:scale(.985)}
 #screen-wizard .step-tab,#screen-foods .na-food-tab,.nav-pill,.mobile-nav-btn{transition:background-color .2s ease,color .2s ease,transform .2s ease}
@@ -981,7 +981,7 @@ body{letter-spacing:0!important}
  @keyframes naHomeCardIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
  @keyframes naHomeItemIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
 }
-@media(max-width:767px){#screen-home{padding-bottom:6px}#screen-home>.grid.grid-cols-1.sm\\:grid-cols-2.lg\\:grid-cols-3{grid-template-columns:1fr}}
+@media(max-width:767px){#screen-home{padding-bottom:6px}#screen-home > div.grid.grid-cols-1{grid-template-columns:1fr}}
 </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -4720,7 +4720,7 @@ body{letter-spacing:0!important}
             });
 
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                btn.className = btn.dataset.nav === screenId
+                btn.className = btn.dataset.nav === activeNavScreen
                     ? 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-extrabold transition text-brand-600 dark:text-brand-400 bg-brand-500/10'
                     : 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition text-slate-500 dark:text-slate-400';
             });
