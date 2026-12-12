@@ -6260,10 +6260,15 @@ function getFoodPatientPortion(food) {
             const titleText=(titleNode?.textContent||String(jobName||'التقرير الطبي التغذوي').replace(/^NutriAssist[-_]?/i,'').replace(/^Nasaq[-_]?/i,'').replace(/[-_]/g,' ')).trim();
             const retained=oldCover?Array.from(oldCover.children).filter(el=>el.tagName!=='H1'&&!el.classList.contains('na-report-brand')&&!el.classList.contains('na-report-provider')&&!/^التاريخ[:：]/.test(el.textContent.trim())).map(el=>el.cloneNode(true)):[];
             if(oldCover)oldCover.remove();
-            const template=['modern','classic','minimal'].includes(localStorage.getItem('nasaq_report_template_v1'))?localStorage.getItem('nasaq_report_template_v1'):'modern';const header=document.createElement('header');header.className='na-report-modern-header na-report-header-'+template;
-            const logo=userProfile?.doctorLogo?'<img class="na-report-doctor-logo" src="'+escapeReportHtml(userProfile.doctorLogo)+'" alt="شعار العيادة">':'';
+            // Use one consistent branded medical report header; older template preferences
+            // previously allowed minimal/classic layouts to hide the clinic logo and agreed frame.
+            const template='modern';const header=document.createElement('header');header.className='na-report-modern-header na-report-header-modern';
+            const logo=userProfile?.doctorLogo
+                ? '<img class="na-report-doctor-logo" src="'+escapeReportHtml(userProfile.doctorLogo)+'" alt="شعار الطبيب">'
+                : '<div class="na-report-logo-placeholder" aria-label="مساحة شعار الطبيب"><span>شعار الطبيب</span></div>';
             const reportNo='MED-'+new Date().toISOString().replace(/[-:TZ.]/g,'').slice(0,14);
-            const reportDate=escapeReportHtml(new Date().toLocaleDateString('en-CA'));const clinicianName=escapeReportHtml(getUserDisplayTitle(userProfile)||'—');header.innerHTML=template==='classic'?'<div class="na-report-classic-top"><span>التغذية العلاجية</span><span>تقرير طبي</span></div><div class="na-report-classic-title">'+escapeReportHtml(titleText)+'</div><div class="na-report-classic-meta"><span>رقم التقرير: '+reportNo+'</span><span>التاريخ: '+reportDate+'</span><span>إعداد: '+clinicianName+'</span></div>':template==='minimal'?'<div class="na-report-minimal-top"><span>التغذية العلاجية</span><span>'+reportDate+'</span></div><div class="na-report-minimal-title">'+escapeReportHtml(titleText)+'</div><div class="na-report-minimal-meta">رقم التقرير '+reportNo+' · إعداد '+clinicianName+'</div>':'<div class="na-report-topline">'+logo+'<div class="na-report-brand-wrap"><div class="na-report-clinic-title">التغذية العلاجية</div><div class="na-report-clinic">تقرير طبي تغذوي</div></div></div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+reportDate+'</span><span><b>إعداد:</b> '+clinicianName+'</span></div>';
+            const reportDate=escapeReportHtml(new Date().toLocaleDateString('en-CA'));const clinicianName=escapeReportHtml(getUserDisplayTitle(userProfile)||'—');
+            header.innerHTML='<div class="na-report-topline"><div class="na-report-brand-wrap"><div class="na-report-clinic-title">التغذية العلاجية</div><div class="na-report-clinic">الاستشارات التغذوية والعلاجية</div></div>'+logo+'</div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+reportDate+'</span><span><b>إعداد:</b> '+clinicianName+'</span></div>';
             report.dataset.reportTemplate=template;
             report.insertBefore(header,report.firstChild);
             if(retained.length){const details=document.createElement('section');details.className='na-report-patient-details';retained.forEach(el=>details.appendChild(el));header.insertAdjacentElement('afterend',details);}
@@ -6341,6 +6346,20 @@ function getFoodPatientPortion(food) {
                 .nasaq-preview-minimal td,.nasaq-preview-minimal th{border-left:0;border-right:0}
 \n                @page{size:${/سند\s*(قبض|صرف)/.test(String(jobName||''))?'80mm 180mm':'A4'};margin:${/سند\s*(قبض|صرف)/.test(String(jobName||''))?'4mm':'12mm 13mm'}}
                 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+                /* A quiet, consistent frame is repeated by Chromium on every printed page. */
+                @media print{body::before{content:"";position:fixed;inset:3mm;border:1.2px solid #a9c9bb;border-radius:2mm;pointer-events:none;z-index:9999}}
+                body{position:relative}
+                .na-print-report{border:1px solid #c7d9d1;border-radius:9px;padding:5mm 4mm;min-height:100%;background:#fff}
+                .na-report-modern-header{border:1.4px solid #9fc4b4;border-radius:11px;overflow:hidden;margin:0 0 13px;break-inside:avoid;page-break-inside:avoid;background:#f3f8f5}
+                .na-report-topline{display:grid;grid-template-columns:1fr 58px;align-items:center;gap:12px;padding:12px 16px;min-height:76px}
+                .na-report-brand-wrap{text-align:center}
+                .na-report-logo-placeholder{width:52px;height:52px;border:1px dashed #79a895;border-radius:8px;display:flex;align-items:center;justify-content:center;color:#507568;font-size:7pt;background:#e8f2ed;text-align:center}
+                .na-report-doctor-logo{width:52px;height:52px;object-fit:contain;border:1px solid #c7d9d1;border-radius:8px;background:#fff;padding:3px}
+                .na-report-clinic-title{font-size:18pt;font-weight:900;color:#155743;line-height:1.3}
+                .na-report-clinic{font-size:9pt;color:#536b64;font-weight:700}
+                .na-report-ribbon{background:#176b52;color:#fff;text-align:center;font-size:17pt;font-weight:900;padding:9px 14px;border-top:2px solid #d7c47a;border-bottom:2px solid #d7c47a}
+                .na-report-meta{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#eaf3ee;font-size:9pt;color:#314c45}
+                .na-report-meta span{white-space:nowrap}
                 html,body{margin:0;padding:0;background:#fff;color:#20343a;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:${/سند\s*(قبض|صرف)/.test(String(jobName||''))?'10pt':'11pt'};line-height:1.75}
                 .na-print-report{width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#20343a;text-align:center;direction:rtl}
                 /* Unified centered typography for every medical and financial printout */
