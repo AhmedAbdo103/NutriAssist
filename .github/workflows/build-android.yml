@@ -287,6 +287,17 @@ jobs:
                       settings.setAllowFileAccess(true);
                       settings.setAllowContentAccess(true);
                       // Keep the default hardware renderer; forcing a software layer can blank complex WebView pages.
+                      // If the local page loads but Nasaq never completes its startup, replace the blank
+                      // WebView with a visible diagnostic report instead of leaving the user on white.
+                      webView.postDelayed(() -> webView.evaluateJavascript(
+                          "(function(){var e=document.getElementById('activation-error');return JSON.stringify({ready:document.readyState,title:document.title,boot:window.__NASAQ_BOOT_OK__===true,body:!!document.body,bodyText:document.body?document.body.innerText.length:0,activation:!!document.getElementById('activation-screen'),startupError:e?e.textContent:''});})()",
+                          result -> {
+                              if (!"true".equals(result)) {
+                                  String details = result == null ? "لم يصل رد من صفحة التطبيق" : android.text.TextUtils.htmlEncode(result);
+                                  String report = "<!doctype html><html lang='ar' dir='rtl'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><body style='margin:0;padding:28px;background:#f4f7f7;color:#18343a;font:16px sans-serif'><main style='max-width:520px;margin:8vh auto;padding:24px;background:white;border:1px solid #d8e4e3;border-radius:20px'><h2>نَسَق لم يكمل التشغيل</h2><p>تم إيقاف الشاشة البيضاء واستبدالها بتقرير تشخيصي. أرسل لقطة لهذه الشاشة للدعم.</p><pre style='direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f3;padding:12px;border-radius:12px;font-size:12px'>" + details + "</pre><p>بياناتك المحلية لم يتم حذفها.</p></main></body></html>";
+                                  webView.loadDataWithBaseURL("https://localhost/", report, "text/html", "UTF-8", null);
+                              }
+                          }), 15000);
                   }
                   getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                       @Override public void handleOnBackPressed() {
