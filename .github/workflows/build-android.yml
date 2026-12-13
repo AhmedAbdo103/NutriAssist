@@ -273,6 +273,14 @@ jobs:
                   registerPlugin(DeviceIdentityPlugin.class);
                   registerPlugin(NutriAssistFilesPlugin.class);
                   super.onCreate(savedInstanceState);
+                  // Avoid a black first frame on Android WebView devices while the local page is loading.
+                  getWindow().setBackgroundDrawableResource(android.R.color.white);
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      getBridge().getWebView().setBackgroundColor(android.graphics.Color.WHITE);
+                      getBridge().getWebView().setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+                      // Software composition is a compatibility fallback for devices that render the WebView surface black.
+                      getBridge().getWebView().setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null);
+                  }
                   getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                       @Override public void handleOnBackPressed() {
                           if (getBridge() != null) {
