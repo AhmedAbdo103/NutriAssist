@@ -12,7 +12,7 @@ assert(source.includes("function showStartupError(error)"), "Startup failures mu
 assert(source.includes("consult.phone = phone ? countryCode + phoneDigits.replace(/^0+/, '') : '';"), "Patient phone must retain the selected country code and normalized digits");
 assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw phone input must not overwrite the normalized international phone number");
 assert(source.includes("Promise.resolve(initApp()).catch(reportNasaqStartupFailure)"), "The single application startup path must catch async initialization failures");
-assert.equal((source.match(/Promise\\.resolve\\(initApp\\(\\)\\)/g) || []).length, 1, "Application initialization must run exactly once");
+assert.equal((source.match(/Promise\.resolve\(initApp\(\)\)/g) || []).length, 1, "Application initialization must run exactly once");
 assert(!source.includes("initApp().catch(showStartupError)"), "Navigation setup must not initialize the app a second time");
 assert(source.includes("addEventListener('unhandledrejection'"), "Unhandled startup promise failures must be reported");
 assert(source.includes(".hidden{display:none!important}"), "Initial hidden screens must not depend solely on generated CSS");
