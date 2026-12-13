@@ -28,6 +28,16 @@ jobs:
           mkdir -p www/fonts
           cp node_modules/@fontsource/cairo/files/cairo-arabic-400-normal.woff2 www/fonts/
           cp node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2 www/fonts/
+      - name: Validate embedded JavaScript
+        run: |
+          node <<'NODE'
+          const fs = require('fs');
+          const html = fs.readFileSync('www/index.html', 'utf8');
+          const scripts = [...html.matchAll(/<script(?:\\s[^>]*)?>([\\s\\S]*?)<\\/script>/gi)];
+          if (!scripts.length) throw new Error('No inline scripts found');
+          scripts.forEach((match, i) => fs.writeFileSync('/tmp/nasaq-admin-' + i + '.js', match[1]));
+          NODE
+          for file in /tmp/nasaq-admin-*.js; do node --check "$file"; done
       - name: Add Android platform
         run: npx cap add android
       - name: Generate launcher icon
