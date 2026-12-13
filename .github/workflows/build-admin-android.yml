@@ -55,7 +55,8 @@ jobs:
           for density,size in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
             p=Path(f'android/app/src/main/res/mipmap-{density}');p.mkdir(parents=True,exist_ok=True)
             icon=im.resize((size,size),Image.Resampling.LANCZOS)
-            icon.save(p/'ic_launcher.png');icon.save(p/'ic_launcher_round.png')          PY
+            icon.save(p/'ic_launcher.png');icon.save(p/'ic_launcher_round.png')
+          PY
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build APK
