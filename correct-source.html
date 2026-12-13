@@ -4722,7 +4722,7 @@ body{letter-spacing:0!important}
             localStorage.setItem(HIJRI_DAY_OFFSET_KEY,String(hijriOffset));
             const clinicName=String(document.getElementById('set-clinic-name')?.value||'').trim().slice(0,100);
             const phoneCountryCode=String(document.getElementById('set-phone-country')?.value||'+967');
-            const phoneNumber=String(document.getElementById('set-phone-number')?.value||'').replace(/[\\s().-]/g,'').replace(/^\\+/, '').replace(/^0+/, '');
+            const phoneNumber=normalizeNasaqProfilePhoneInput(document.getElementById('set-phone-number')?.value,phoneCountryCode);
             if(phoneNumber && !validateNasaqProfilePhone(phoneCountryCode,phoneNumber)){
                 showToast(getNasaqProfilePhoneError(phoneCountryCode),'warning');return;
             }
@@ -7482,6 +7482,17 @@ function getFoodPatientPortion(food) {
           const hint=document.getElementById('set-phone-hint');if(!hint)return;
           const rule=NASAQ_PHONE_RULES[code];
           hint.textContent=rule?'المطلوب: '+rule.example+'. أدخل الرقم المحلي دون مفتاح الدولة.':'أدخل الرقم المحلي دون مفتاح الدولة (من 7 إلى 15 رقماً حسب الدولة).';
+        }
+        function normalizeNasaqProfilePhoneInput(raw,code){
+          const arabicDigits='٠١٢٣٤٥٦٧٨٩';
+          const persianDigits='۰۱۲۳۴۵۶۷۸۹';
+          let value=String(raw||'').replace(/[٠-٩]/g,ch=>String(arabicDigits.indexOf(ch))).replace(/[۰-۹]/g,ch=>String(persianDigits.indexOf(ch)));
+          value=value.replace(/[\\s().-]/g,'');
+          if(value.startsWith('+'))value=value.slice(1);
+          if(value.startsWith('00'))value=value.slice(2);
+          const countryDigits=String(code||'+967').replace(/\\D/g,'');
+          if(countryDigits && value.startsWith(countryDigits) && value.length>countryDigits.length)value=value.slice(countryDigits.length);
+          return value.replace(/^0+/,'');
         }
         function validateNasaqProfilePhone(code,number){
           if(!/^\\d+$/.test(number))return false;
