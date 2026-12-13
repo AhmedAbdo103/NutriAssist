@@ -276,10 +276,17 @@ jobs:
                   // Avoid a black first frame on Android WebView devices while the local page is loading.
                   getWindow().setBackgroundDrawableResource(android.R.color.white);
                   if (getBridge() != null && getBridge().getWebView() != null) {
-                      getBridge().getWebView().setBackgroundColor(android.graphics.Color.WHITE);
-                      getBridge().getWebView().setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
-                      // Software composition is a compatibility fallback for devices that render the WebView surface black.
-                      getBridge().getWebView().setLayerType(android.view.View.LAYER_TYPE_SOFTWARE, null);
+                      android.webkit.WebView webView = getBridge().getWebView();
+                      webView.setBackgroundColor(android.graphics.Color.WHITE);
+                      webView.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+                      // Explicitly enable the browser capabilities required by the offline app.
+                      android.webkit.WebSettings settings = webView.getSettings();
+                      settings.setJavaScriptEnabled(true);
+                      settings.setDomStorageEnabled(true);
+                      settings.setDatabaseEnabled(true);
+                      settings.setAllowFileAccess(true);
+                      settings.setAllowContentAccess(true);
+                      // Keep the default hardware renderer; forcing a software layer can blank complex WebView pages.
                   }
                   getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
                       @Override public void handleOnBackPressed() {
