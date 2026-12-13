@@ -7855,7 +7855,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   const icon=button.querySelector('[data-lucide="chevron-down"],[data-lucide="chevron-up"]');
   if(icon){icon.setAttribute('data-lucide',opening?'chevron-up':'chevron-down');if(window.lucide)lucide.createIcons();}
  };
- const conciseHomeCopy=()=>{const p=document.getElementById('greeting-subtitle');if(p)p.textContent='ابدأ بتقييم الحالة أو متابعة المريض.';};
+ const conciseHomeCopy=()=>{const p=document.getElementById('greeting-subtitle');const copy='ابدأ بتقييم الحالة أو متابعة المريض.';if(p&&p.textContent!==copy)p.textContent=copy;};
  const removeVisibleSourceLabels=()=>{
   document.querySelectorAll('#main-app-shell p,#main-app-shell small,#main-app-shell li').forEach(el=>{
    const t=(el.textContent||'').trim();
