@@ -7439,9 +7439,9 @@ function getFoodPatientPortion(food) {
         window.addEventListener('keydown',event=>{if(event.key==='Escape')handleNasaqBack();});
 
         window.addEventListener('DOMContentLoaded', () => {
-            // Restore the startup sequence used by the previously working APK:
-            // prepare pickers/navigation first, then initialize the app with its
-            // original visible startup-error handler.
+            // Start the core app first; optional picker/navigation setup must
+            // never delay or prevent the primary activation screen from opening.
+            startNasaqApp();
             try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
             try {
                 history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
@@ -7470,7 +7470,6 @@ function getFoodPatientPortion(food) {
                 nativeApp?.addListener?.('backButton',()=>handleNasaqBack());
             } catch(error) { console.warn('Native back listener unavailable:',error); }
 
-            startNasaqApp();
         });;
         window.addEventListener('DOMContentLoaded', () => {
             const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
