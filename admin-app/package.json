@@ -1,0 +1,13 @@
+{
+  "name": "nasaq-admin-android",
+  "version": "1.0.0",
+  "private": true,
+  "dependencies": {
+    "@capacitor/android": "6.2.1",
+    "@capacitor/core": "6.2.1",
+    "@fontsource/cairo": "5.2.6"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "6.2.1"
+  }
+}
