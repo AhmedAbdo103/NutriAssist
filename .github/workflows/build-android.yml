@@ -487,10 +487,10 @@ jobs:
           import re
 
           html = Path("www/index.html").read_text(encoding="utf-8")
-          if html.count("Promise.resolve(initApp())") != 1:
-              raise SystemExit("Expected exactly one guarded initApp startup call")
-          if "initApp().catch(showStartupError)" in html:
-              raise SystemExit("Duplicate DOMContentLoaded initApp call detected")
+          if html.count("initApp().catch(showStartupError)") != 1:
+              raise SystemExit("Expected exactly one restored legacy initApp startup call")
+          if "reportNasaqStartupFailure" in html:
+              raise SystemExit("Unused replacement startup handler must be removed")
           required = ["activation-screen", "onboarding-screen", "main-app-shell", "activation-error"]
           missing = [item for item in required if f'id="{item}"' not in html]
           if missing:
