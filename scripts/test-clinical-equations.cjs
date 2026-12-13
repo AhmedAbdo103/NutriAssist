@@ -18,7 +18,8 @@ const navigationReadyStart = source.indexOf("window.addEventListener('DOMContent
 const navigationReadyEnd = source.indexOf("\n        });", navigationReadyStart);
 assert(navigationReadyStart >= 0 && navigationReadyEnd > navigationReadyStart, "Primary DOM-ready initialization handler must exist");
 const navigationReadyHandler = source.slice(navigationReadyStart, navigationReadyEnd);
-assert(navigationReadyHandler.indexOf("initNutriAssistPickers()") >= 0 && navigationReadyHandler.indexOf("initNutriAssistPickers()") < navigationReadyHandler.indexOf("startNasaqApp()"), "App startup must run after picker/navigation initialization");
+assert(navigationReadyHandler.indexOf("startNasaqApp()") >= 0 && navigationReadyHandler.indexOf("startNasaqApp()") < navigationReadyHandler.indexOf("initNutriAssistPickers()"), "Core app startup must run before optional picker/navigation initialization");
+assert(navigationReadyHandler.includes("history.replaceState") && navigationReadyHandler.includes("catch (error)"), "Optional navigation/history failures must be isolated from core app startup");
 assert(source.includes("addEventListener('unhandledrejection'"), "Unhandled startup promise failures must be reported");
 assert(source.includes(".hidden{display:none!important}"), "Initial hidden screens must not depend solely on generated CSS");
 assert(source.includes("foodsDB = mergeDefaultFoodsWithSavedFoods(foodsDB, DEFAULT_FOODS)"), "App upgrades must refresh built-in food reference records");
