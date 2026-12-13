@@ -11,15 +11,16 @@ for (const [index, match] of inlineScripts.entries()) {
 assert(source.includes("function showStartupError(error)"), "Startup failures must show a visible diagnostic instead of a blank screen");
 assert(source.includes("consult.phone = phone ? countryCode + phoneDigits.replace(/^0+/, '') : '';"), "Patient phone must retain the selected country code and normalized digits");
 assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw phone input must not overwrite the normalized international phone number");
-assert(source.includes("Promise.resolve(initApp()).catch(reportNasaqStartupFailure)"), "The single application startup path must catch async initialization failures");
-assert.equal(source.split("Promise.resolve(initApp())").length - 1, 1, "Application initialization must run exactly once");
-assert(!source.includes("initApp().catch(showStartupError)"), "Navigation setup must not initialize the app a second time");
+assert(source.includes("initApp().catch(showStartupError)"), "The previously working application startup path must be preserved");
+assert.equal(source.split("initApp().catch(showStartupError)").length - 1, 1, "Application initialization must run exactly once");
+assert(!source.includes("reportNasaqStartupFailure"), "The unused replacement startup handler must be removed");
 const navigationReadyStart = source.indexOf("window.addEventListener('DOMContentLoaded', () => {", source.indexOf("window.addEventListener('nasaqbackbutton'"));
 const navigationReadyEnd = source.indexOf("\n        });", navigationReadyStart);
 assert(navigationReadyStart >= 0 && navigationReadyEnd > navigationReadyStart, "Primary DOM-ready initialization handler must exist");
 const navigationReadyHandler = source.slice(navigationReadyStart, navigationReadyEnd);
-assert(navigationReadyHandler.indexOf("startNasaqApp()") >= 0 && navigationReadyHandler.indexOf("startNasaqApp()") < navigationReadyHandler.indexOf("initNutriAssistPickers()"), "Core app startup must run before optional picker/navigation initialization");
-assert(navigationReadyHandler.includes("history.replaceState") && navigationReadyHandler.includes("catch (error)"), "Optional navigation/history failures must be isolated from core app startup");
+assert(navigationReadyHandler.indexOf("initNutriAssistPickers()") >= 0 && navigationReadyHandler.indexOf("initNutriAssistPickers()") < navigationReadyHandler.indexOf("initApp().catch(showStartupError)"), "Picker initialization must retain the previously working order");
+assert(navigationReadyHandler.includes("history.replaceState") && navigationReadyHandler.includes("catch (error)"), "Optional navigation/history failures must be isolated");
+
 assert(source.includes("addEventListener('unhandledrejection'"), "Unhandled startup promise failures must be reported");
 assert(source.includes(".hidden{display:none!important}"), "Initial hidden screens must not depend solely on generated CSS");
 assert(source.includes("foodsDB = mergeDefaultFoodsWithSavedFoods(foodsDB, DEFAULT_FOODS)"), "App upgrades must refresh built-in food reference records");
