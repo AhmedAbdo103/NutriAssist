@@ -468,6 +468,51 @@ jobs:
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
           done
 
+      - name: Validate final HTML startup and JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          html = Path("www/index.html").read_text(encoding="utf-8")
+          if html.count("Promise.resolve(initApp())") != 1:
+              raise SystemExit("Expected exactly one guarded initApp startup call")
+          if "initApp().catch(showStartupError)" in html:
+              raise SystemExit("Duplicate DOMContentLoaded initApp call detected")
+          required = ["activation-screen", "onboarding-screen", "main-app-shell", "activation-error"]
+          missing = [item for item in required if f'id="{item}"' not in html]
+          if missing:
+              raise SystemExit("Missing startup UI elements: " + ", ".join(missing))
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.current = None
+                  self.items = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs = dict(attrs)
+                      if "src" not in attrs:
+                          self.current = []
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      self.items.append("".join(self.current))
+                      self.current = None
+
+          parser = Scripts()
+          parser.feed(html)
+          Path("/tmp/nasaq-inline-scripts").mkdir(exist_ok=True)
+          for index, script in enumerate(parser.items):
+              Path(f"/tmp/nasaq-inline-scripts/{index}.js").write_text(script, encoding="utf-8")
+          print(f"Validated startup markers; extracted {len(parser.items)} inline scripts for node --check.")
+          PY
+          for script in /tmp/nasaq-inline-scripts/*.js; do
+            node --check "$script"
+          done
       - name: Run clinical calculation and offline integrity tests
         run: node scripts/test-clinical-equations.cjs
       - name: Test Nasaq finance ledger, receipts and statements
