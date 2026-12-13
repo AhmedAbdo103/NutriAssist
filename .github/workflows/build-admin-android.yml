@@ -1,0 +1,59 @@
+name: Build Nasaq Admin Android APK
+on:
+  push:
+    branches: [feature/nasaq-admin-android]
+    paths: ['admin-app/**', '.github/workflows/build-admin-android.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: admin-app
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - name: Install dependencies
+        run: npm install
+      - name: Bundle Cairo font
+        run: |
+          mkdir -p www/fonts
+          cp node_modules/@fontsource/cairo/files/cairo-arabic-400-normal.woff2 www/fonts/
+          cp node_modules/@fontsource/cairo/files/cairo-arabic-700-normal.woff2 www/fonts/
+      - name: Add Android platform
+        run: npx cap add android
+      - name: Generate launcher icon
+        run: |
+          python3 -m pip install --quiet pillow
+          python3 - <<'PY'
+          from PIL import Image,ImageDraw
+          from pathlib import Path
+          im=Image.new('RGBA',(512,512),(16,49,60,255));d=ImageDraw.Draw(im)
+          d.rounded_rectangle((40,40,472,472),radius=112,fill=(225,243,236,255))
+          d.rounded_rectangle((92,92,420,420),radius=82,fill=(16,49,60,255))
+          d.line([(158,344),(256,151),(354,344)],fill=(225,244,235,255),width=28)
+          d.line([(196,274),(316,274)],fill=(225,244,235,255),width=23)
+          for density,size in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
+            p=Path(f'android/app/src/main/res/mipmap-{density}');p.mkdir(parents=True,exist_ok=True)
+            icon=im.resize((size,size),Image.Resampling.LANCZOS)
+            icon.save(p/'ic_launcher.png');icon.save(p/'ic_launcher_round.png')
+          PY
+      - name: Sync Capacitor
+        run: npx cap sync android
+      - name: Build APK
+        working-directory: admin-app/android
+        run: ./gradlew assembleDebug
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nasaq-Admin-debug-apk
+          path: admin-app/android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
