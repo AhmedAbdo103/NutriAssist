@@ -7470,11 +7470,7 @@ function getFoodPatientPortion(food) {
                 nativeApp?.addListener?.('backButton',()=>handleNasaqBack());
             } catch(error) { console.warn('Native back listener unavailable:',error); }
 
-            try {
-                initApp().catch(showStartupError);
-            } catch (error) {
-                showStartupError(error);
-            }
+            startNasaqApp();
         });;
         window.addEventListener('DOMContentLoaded', () => {
             const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
