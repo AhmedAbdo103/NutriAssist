@@ -15,7 +15,7 @@ assert(source.includes("Promise.resolve(initApp()).catch(reportNasaqStartupFailu
 assert.equal(source.split("Promise.resolve(initApp())").length - 1, 1, "Application initialization must run exactly once");
 assert(!source.includes("initApp().catch(showStartupError)"), "Navigation setup must not initialize the app a second time");
 const navigationReadyStart = source.indexOf("window.addEventListener('DOMContentLoaded', () => {", source.indexOf("window.addEventListener('nasaqbackbutton'"));
-const navigationReadyEnd = source.indexOf("\\n        });", navigationReadyStart);
+const navigationReadyEnd = source.indexOf("\n        });", navigationReadyStart);
 assert(navigationReadyStart >= 0 && navigationReadyEnd > navigationReadyStart, "Primary DOM-ready initialization handler must exist");
 const navigationReadyHandler = source.slice(navigationReadyStart, navigationReadyEnd);
 assert(navigationReadyHandler.indexOf("initNutriAssistPickers()") >= 0 && navigationReadyHandler.indexOf("initNutriAssistPickers()") < navigationReadyHandler.indexOf("startNasaqApp()"), "App startup must run after picker/navigation initialization");
