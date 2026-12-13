@@ -7455,21 +7455,21 @@ function getFoodPatientPortion(food) {
         function updatePhoneCountryCode(){const select=document.getElementById('f-phone-country');if(select)select.dataset.callingCode=select.value;}
         // رقم التواصل الشخصي: تحقق محلي حسب الدولة دون إرسال البيانات إلى أي خادم.
         const NASAQ_PHONE_RULES={
-          '+967':{min:9,max:9,pattern:/^7\\d{8}$/,example:'9 أرقام تبدأ بالرقم 7'},
-          '+966':{min:9,max:9,pattern:/^5\\d{8}$/,example:'9 أرقام تبدأ بالرقم 5'},
-          '+971':{min:9,max:9,pattern:/^5\\d{8}$/,example:'9 أرقام تبدأ بالرقم 5'},
-          '+962':{min:9,max:9,pattern:/^7[789]\\d{7}$/,example:'9 أرقام تبدأ بـ 77 أو 78 أو 79'},
-          '+20':{min:10,max:10,pattern:/^1[0125]\\d{8}$/,example:'10 أرقام تبدأ بـ 10 أو 11 أو 12 أو 15'},
-          '+964':{min:10,max:10,pattern:/^7\\d{9}$/,example:'10 أرقام تبدأ بالرقم 7'},
-          '+968':{min:8,max:8,pattern:/^[79]\\d{7}$/,example:'8 أرقام تبدأ بـ 7 أو 9'},
-          '+974':{min:8,max:8,pattern:/^[3567]\\d{7}$/,example:'8 أرقام تبدأ بـ 3 أو 5 أو 6 أو 7'},
-          '+973':{min:8,max:8,pattern:/^3\\d{7}$/,example:'8 أرقام تبدأ بالرقم 3'},
-          '+965':{min:8,max:8,pattern:/^[569]\\d{7}$/,example:'8 أرقام تبدأ بـ 5 أو 6 أو 9'},
-          '+249':{min:9,max:9,pattern:/^9\\d{8}$/,example:'9 أرقام تبدأ بالرقم 9'},
-          '+252':{min:9,max:9,pattern:/^[67]\\d{8}$/,example:'9 أرقام تبدأ بـ 6 أو 7'},
-          '+1':{min:10,max:10,pattern:/^[2-9]\\d{9}$/,example:'10 أرقام'},
+          '+967':{min:9,max:9,pattern:/^7\d{8}$/,example:'9 أرقام تبدأ بالرقم 7'},
+          '+966':{min:9,max:9,pattern:/^5\d{8}$/,example:'9 أرقام تبدأ بالرقم 5'},
+          '+971':{min:9,max:9,pattern:/^5\d{8}$/,example:'9 أرقام تبدأ بالرقم 5'},
+          '+962':{min:9,max:9,pattern:/^7[789]\d{7}$/,example:'9 أرقام تبدأ بـ 77 أو 78 أو 79'},
+          '+20':{min:10,max:10,pattern:/^1[0125]\d{8}$/,example:'10 أرقام تبدأ بـ 10 أو 11 أو 12 أو 15'},
+          '+964':{min:10,max:10,pattern:/^7\d{9}$/,example:'10 أرقام تبدأ بالرقم 7'},
+          '+968':{min:8,max:8,pattern:/^[79]\d{7}$/,example:'8 أرقام تبدأ بـ 7 أو 9'},
+          '+974':{min:8,max:8,pattern:/^[3567]\d{7}$/,example:'8 أرقام تبدأ بـ 3 أو 5 أو 6 أو 7'},
+          '+973':{min:8,max:8,pattern:/^3\d{7}$/,example:'8 أرقام تبدأ بالرقم 3'},
+          '+965':{min:8,max:8,pattern:/^[569]\d{7}$/,example:'8 أرقام تبدأ بـ 5 أو 6 أو 9'},
+          '+249':{min:9,max:9,pattern:/^9\d{8}$/,example:'9 أرقام تبدأ بالرقم 9'},
+          '+252':{min:9,max:9,pattern:/^[67]\d{8}$/,example:'9 أرقام تبدأ بـ 6 أو 7'},
+          '+1':{min:10,max:10,pattern:/^[2-9]\d{9}$/,example:'10 أرقام'},
           '+44':{min:10,max:10,example:'10 أرقام بعد حذف الصفر الأول'},
-          '+91':{min:10,max:10,pattern:/^[6-9]\\d{9}$/,example:'10 أرقام تبدأ من 6 إلى 9'}
+          '+91':{min:10,max:10,pattern:/^[6-9]\d{9}$/,example:'10 أرقام تبدأ من 6 إلى 9'}
         };
         function initNasaqProfilePhonePicker(){
           const select=document.getElementById('set-phone-country');if(!select||select.dataset.ready)return;
@@ -7487,15 +7487,15 @@ function getFoodPatientPortion(food) {
           const arabicDigits='٠١٢٣٤٥٦٧٨٩';
           const persianDigits='۰۱۲۳۴۵۶۷۸۹';
           let value=String(raw||'').replace(/[٠-٩]/g,ch=>String(arabicDigits.indexOf(ch))).replace(/[۰-۹]/g,ch=>String(persianDigits.indexOf(ch)));
-          value=value.replace(/[\\s().-]/g,'');
+          value=value.replace(/[\s().-]/g,'');
           if(value.startsWith('+'))value=value.slice(1);
           if(value.startsWith('00'))value=value.slice(2);
-          const countryDigits=String(code||'+967').replace(/\\D/g,'');
+          const countryDigits=String(code||'+967').replace(/\D/g,'');
           if(countryDigits && value.startsWith(countryDigits) && value.length>countryDigits.length)value=value.slice(countryDigits.length);
           return value.replace(/^0+/,'');
         }
         function validateNasaqProfilePhone(code,number){
-          if(!/^\\d+$/.test(number))return false;
+          if(!/^\d+$/.test(number))return false;
           const rule=NASAQ_PHONE_RULES[code];
           if(rule)return number.length>=rule.min&&number.length<=rule.max&&(!rule.pattern||rule.pattern.test(number));
           return number.length>=7&&number.length<=15;
