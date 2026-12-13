@@ -75,3 +75,34 @@ assert(message.textContent === 'تعذر الحفظ', 'Toast message was not upd
 assert(icon.innerHTML.includes('m7 7'), 'Error toast SVG X was not rendered');
 
 console.log('UI feedback tests passed: ' + checks.length + ' source checks, inline JS syntax, and success/warning/error toast behavior.');
+
+
+// Verify the profile phone field and in-app contact actions shipped to Android.
+for (const [label, needle] of [
+  ['profile phone country selector', 'id="set-phone-country"'],
+  ['profile phone input', 'id="set-phone-number"'],
+  ['profile phone persistence', 'phoneCountryCode,'],
+  ['contact us section', 'id="nasaq-contact-us"'],
+  ['WhatsApp contact action', 'https://wa.me/967777076608'],
+  ['direct call contact action', 'href="tel:+967777076608"']
+]) assert(html.includes(needle), 'Missing: ' + label);
+
+// Run the actual country-aware normalization and validation functions.
+const phoneStart = html.indexOf('const NASAQ_PHONE_RULES=');
+const phoneEnd = html.indexOf("document.addEventListener('DOMContentLoaded',initNasaqPhonePicker);", phoneStart);
+assert(phoneStart >= 0 && phoneEnd > phoneStart, 'Profile phone validation functions not found');
+const phoneCode = html.slice(phoneStart, phoneEnd);
+const phoneContext = {};
+vm.runInNewContext(phoneCode + '\nthis.normalizePhone=normalizeNasaqProfilePhoneInput; this.validatePhone=validateNasaqProfilePhone;', phoneContext);
+const normalizePhone = phoneContext.normalizePhone;
+const validatePhone = phoneContext.validatePhone;
+const yemenNumber = normalizePhone('٧٧٧٠٧٦٦٠٨', '+967');
+assert(yemenNumber === '777076608', 'Arabic-Indic digits were not normalized for Yemen');
+assert(validatePhone('+967', yemenNumber), 'Valid 9-digit Yemeni mobile number was rejected');
+assert(!validatePhone('+967', '77707660'), 'Short Yemeni phone number was accepted');
+assert(!validatePhone('+967', '877076608'), 'Yemeni number not starting with 7 was accepted');
+assert(normalizePhone('+967777076608', '+967') === '777076608', 'International format was not normalized');
+assert(validatePhone('+966', '501234567'), 'Valid Saudi mobile number was rejected');
+assert(!validatePhone('+966', '401234567'), 'Invalid Saudi mobile prefix was accepted');
+
+console.log('Profile phone/contact tests passed: country selector, persistence, WhatsApp/call actions, Arabic digits, international format, and country-specific validation.');
