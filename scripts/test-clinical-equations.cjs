@@ -14,6 +14,11 @@ assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw pho
 assert(source.includes("Promise.resolve(initApp()).catch(reportNasaqStartupFailure)"), "The single application startup path must catch async initialization failures");
 assert.equal(source.split("Promise.resolve(initApp())").length - 1, 1, "Application initialization must run exactly once");
 assert(!source.includes("initApp().catch(showStartupError)"), "Navigation setup must not initialize the app a second time");
+const navigationReadyStart = source.indexOf("window.addEventListener('DOMContentLoaded', () => {", source.indexOf("window.addEventListener('nasaqbackbutton'"));
+const navigationReadyEnd = source.indexOf("\\n        });", navigationReadyStart);
+assert(navigationReadyStart >= 0 && navigationReadyEnd > navigationReadyStart, "Primary DOM-ready initialization handler must exist");
+const navigationReadyHandler = source.slice(navigationReadyStart, navigationReadyEnd);
+assert(navigationReadyHandler.indexOf("initNutriAssistPickers()") >= 0 && navigationReadyHandler.indexOf("initNutriAssistPickers()") < navigationReadyHandler.indexOf("startNasaqApp()"), "App startup must run after picker/navigation initialization");
 assert(source.includes("addEventListener('unhandledrejection'"), "Unhandled startup promise failures must be reported");
 assert(source.includes(".hidden{display:none!important}"), "Initial hidden screens must not depend solely on generated CSS");
 assert(source.includes("foodsDB = mergeDefaultFoodsWithSavedFoods(foodsDB, DEFAULT_FOODS)"), "App upgrades must refresh built-in food reference records");
