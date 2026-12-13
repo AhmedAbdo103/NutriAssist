@@ -96,7 +96,7 @@ table{font-size:11px}th,td{padding:11px 8px}
 </nav>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
 <script>
-const K='nasaq-admin-v3',keys=['codes','income','promoters','expenses'];let db={};try{db=JSON.parse(localStorage.getItem(K)||'{}')}catch{}keys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});db.settings=db.settings||{};if(!Array.isArray(db.issuedCodes))db.issuedCodes=[];const $=id=>document.getElementById(id),n=x=>Number(x)||0;
+const K='nasaq-admin-v3',keys=['codes','income','promoters','expenses','issuedCodes'];let db={};try{db=JSON.parse(localStorage.getItem(K)||'{}')}catch{}keys.forEach(k=>{if(!Array.isArray(db[k]))db[k]=[]});db.settings=db.settings||{};if(!Array.isArray(db.issuedCodes))db.issuedCodes=[];const $=id=>document.getElementById(id),n=x=>Number(x)||0;
 function toast(msg,type='ok'){const t=$('toast');if(!t)return;t.textContent=(type==='ok'?'✓　':'!　')+msg;t.className='toast show '+type;clearTimeout(window.__toastTimer);window.__toastTimer=setTimeout(()=>t.className='toast',2600)}
 function setTheme(v){document.documentElement.dataset.theme=v==='light'?'light':v;localStorage.setItem('nasaq-admin-theme',v);const el=$('themeChoice');if(el)el.value=v;toast('تم تغيير مظهر التطبيق')}
 function save(){localStorage.setItem(K,JSON.stringify(db));render()}window.adminDB=db;window.adminRender=render;function esc(x){return String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
