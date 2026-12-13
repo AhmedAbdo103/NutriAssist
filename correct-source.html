@@ -3938,33 +3938,6 @@ body{letter-spacing:0!important}
             window.__NASAQ_BOOT_OK__ = true;
         }
 
-        function reportNasaqStartupFailure(error) {
-            console.error('[Nasaq startup]', error);
-            const activation = document.getElementById('activation-screen');
-            const onboarding = document.getElementById('onboarding-screen');
-            const main = document.getElementById('main-app-shell');
-            if (activation) activation.classList.remove('hidden');
-            if (onboarding) onboarding.classList.add('hidden');
-            if (main) main.classList.add('hidden');
-            const errorBox = document.getElementById('activation-error');
-            if (errorBox) {
-                const detail = error && (error.message || String(error));
-                errorBox.textContent = 'تعذر إكمال تشغيل نسق. أعد فتح التطبيق، وإذا تكررت المشكلة أرسل هذه الرسالة للدعم: ' + (detail || 'خطأ غير معروف');
-                errorBox.classList.remove('hidden');
-            }
-        }
-
-        function startNasaqApp() {
-            try {
-                Promise.resolve(initApp()).catch(reportNasaqStartupFailure);
-            } catch (error) {
-                reportNasaqStartupFailure(error);
-            }
-        }
-
-        // Startup is invoked from the primary DOMContentLoaded handler below,
-        // after the app's picker and navigation initialization has completed.
-
         function showOnboardingScreen() {
             document.getElementById('onboarding-screen').classList.remove('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
@@ -7439,9 +7412,7 @@ function getFoodPatientPortion(food) {
         window.addEventListener('keydown',event=>{if(event.key==='Escape')handleNasaqBack();});
 
         window.addEventListener('DOMContentLoaded', () => {
-            // Start the core app first; optional picker/navigation setup must
-            // never delay or prevent the primary activation screen from opening.
-            startNasaqApp();
+            // Restore the exact startup order from the previously working APK.
             try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
             try {
                 history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
@@ -7469,8 +7440,8 @@ function getFoodPatientPortion(food) {
                 const nativeApp=window.Capacitor?.Plugins?.App;
                 nativeApp?.addListener?.('backButton',()=>handleNasaqBack());
             } catch(error) { console.warn('Native back listener unavailable:',error); }
-
-        });;
+            initApp().catch(showStartupError);
+        });
         window.addEventListener('DOMContentLoaded', () => {
             const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
             ids.forEach(id => {
