@@ -434,6 +434,28 @@ jobs:
       - name: Sync latest source and bundled Arabic font
         run: |
           mkdir -p www/fonts
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("correct-source.html")
+          html = p.read_text(encoding="utf-8")
+          # Keep a real HTML screen visible even if WebView JavaScript startup fails.
+          old_activation = '<div id="activation-screen" class="hidden min-h-screen'
+          new_activation = '<div id="activation-screen" class="min-h-screen'
+          if old_activation not in html:
+              raise SystemExit("Activation screen markup not found; refusing unsafe patch")
+          html = html.replace(old_activation, new_activation, 1)
+          old_onboarding = "        function showOnboardingScreen() {\n            document.getElementById('onboarding-screen')"
+          new_onboarding = "        function showOnboardingScreen() {\n            document.getElementById('activation-screen').classList.add('hidden');\n            document.getElementById('onboarding-screen')"
+          if old_onboarding not in html:
+              raise SystemExit("Onboarding function anchor not found")
+          html = html.replace(old_onboarding, new_onboarding, 1)
+          old_main = "        function enterMainApp() {\n            try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}"
+          new_main = "        function enterMainApp() {\n            document.getElementById('activation-screen').classList.add('hidden');\n            try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}"
+          if old_main not in html:
+              raise SystemExit("Main app function anchor not found")
+          html = html.replace(old_main, new_main, 1)
+          p.write_text(html, encoding="utf-8")
+          PY
           cp correct-source.html www/index.html
           for weight in 400 500 600 700 800 900; do
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
