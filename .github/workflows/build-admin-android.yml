@@ -37,10 +37,10 @@ jobs:
           import cairosvg
           from PIL import Image
           from pathlib import Path
-          cairosvg.svg2png(url='admin-app/assets/nasaq-admin-icon.svg',write_to='/tmp/nasaq-icon.png',output_width=512,output_height=512)
+          cairosvg.svg2png(url='assets/nasaq-admin-icon.svg',write_to='/tmp/nasaq-icon.png',output_width=512,output_height=512)
           im=Image.open('/tmp/nasaq-icon.png').convert('RGBA')
           for density,size in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
-            p=Path(f'admin-app/android/app/src/main/res/mipmap-{density}');p.mkdir(parents=True,exist_ok=True)
+            p=Path(f'android/app/src/main/res/mipmap-{density}');p.mkdir(parents=True,exist_ok=True)
             icon=im.resize((size,size),Image.Resampling.LANCZOS)
             icon.save(p/'ic_launcher.png');icon.save(p/'ic_launcher_round.png')
           PY
