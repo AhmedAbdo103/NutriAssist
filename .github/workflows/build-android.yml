@@ -290,7 +290,7 @@ jobs:
                       // If the local page loads but Nasaq never completes its startup, replace the blank
                       // WebView with a visible diagnostic report instead of leaving the user on white.
                       webView.postDelayed(() -> webView.evaluateJavascript(
-                          "(function(){var e=document.getElementById('activation-error');return JSON.stringify({ready:document.readyState,title:document.title,boot:window.__NASAQ_BOOT_OK__===true,body:!!document.body,bodyText:document.body?document.body.innerText.length:0,activation:!!document.getElementById('activation-screen'),startupError:e?e.textContent:''});})()",
+                          "(function(){return window.__NASAQ_BOOT_OK__===true;})()",
                           result -> {
                               if (!"true".equals(result)) {
                                   String details = result == null ? "لم يصل رد من صفحة التطبيق" : android.text.TextUtils.htmlEncode(result);
