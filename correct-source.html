@@ -6507,7 +6507,9 @@ function getFoodPatientPortion(food) {
             const reportDate=escapeReportHtml(new Date().toLocaleDateString('en-CA'));const clinicianName=escapeReportHtml(getUserDisplayTitle(userProfile)||'—');
             const clinicName=escapeReportHtml(String(userProfile?.clinicName||'').trim());
             const clinicBrand=clinicName?'<div class="na-report-brand-wrap"><div class="na-report-clinic-title">'+clinicName+'</div></div>':'';
-            header.innerHTML='<div class="na-report-topline">'+clinicBrand+logo+'</div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+reportDate+'</span><span><b>إعداد:</b> '+clinicianName+'</span></div>';
+            const profilePhoneRaw=String(userProfile?.phone||((userProfile?.phoneCountryCode||'')+(userProfile?.phoneNumber||''))).trim();
+            const profilePhone=profilePhoneRaw?'<span><b>هاتف التواصل:</b> '+escapeReportHtml(profilePhoneRaw)+'</span>':'';
+            header.innerHTML='<div class="na-report-topline">'+clinicBrand+logo+'</div><div class="na-report-ribbon">'+escapeReportHtml(titleText)+'</div><div class="na-report-meta"><span><b>رقم التقرير:</b> '+reportNo+'</span><span><b>التاريخ:</b> '+reportDate+'</span><span><b>إعداد:</b> '+clinicianName+'</span>'+profilePhone+'</div>';
             report.dataset.reportTemplate=template;
             report.insertBefore(header,report.firstChild);
             if(retained.length){const details=document.createElement('section');details.className='na-report-patient-details';retained.forEach(el=>details.appendChild(el));header.insertAdjacentElement('afterend',details);}
