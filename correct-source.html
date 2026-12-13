@@ -7438,29 +7438,40 @@ function getFoodPatientPortion(food) {
         window.addEventListener('keydown',event=>{if(event.key==='Escape')handleNasaqBack();});
 
         window.addEventListener('DOMContentLoaded', () => {
-            try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
-            history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
-            naScreenHistoryReady = true;
-            window.addEventListener('popstate', (event) => {
-                const target=event.state?.nasaqScreen;
-                const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                if(target && document.getElementById('screen-'+target) && target!==shown){
-                    if(naScreenStack.length && naScreenStack[naScreenStack.length-1]===target)naScreenStack.pop();
-                    switchScreen(target,{fromPopstate:true,skipStack:true});
-                }else if(shown!=='home'){
-                    handleNasaqBack();
-                }else{
-                    handleNasaqBack();
-                }
-                const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
-                history.pushState({nasaqScreen:active,nasaqBackGuard:true},'','#'+active);
-            });
-            try{
-                const nativeApp=window.Capacitor?.Plugins?.App;
-                nativeApp?.addListener?.('backButton',()=>handleNasaqBack());
-            }catch(error){console.warn('Native back listener unavailable:',error);}
-            // Preserve the original startup order: prepare navigation/pickers before app initialization.
+            // Start the app independently of optional navigation/history setup.
+            // A WebView history failure must never leave every screen hidden.
             startNasaqApp();
+            try {
+                try { initNutriAssistPickers(); } catch (error) { console.warn('Picker initialization failed:', error); }
+                try {
+                    history.replaceState({nasaqScreen:'home'}, '', location.pathname + location.search + '#home');
+                    naScreenHistoryReady = true;
+                } catch (error) {
+                    console.warn('Navigation history initialization unavailable:', error);
+                }
+                window.addEventListener('popstate', (event) => {
+                    try {
+                        const target=event.state?.nasaqScreen;
+                        const shown=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+                        if(target && document.getElementById('screen-'+target) && target!==shown){
+                            if(naScreenStack.length && naScreenStack[naScreenStack.length-1]===target)naScreenStack.pop();
+                            switchScreen(target,{fromPopstate:true,skipStack:true});
+                        }else{
+                            handleNasaqBack();
+                        }
+                        const active=document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','')||'home';
+                        history.pushState({nasaqScreen:active,nasaqBackGuard:true},'','#'+active);
+                    } catch (error) {
+                        console.warn('Navigation history event failed:', error);
+                    }
+                });
+                try{
+                    const nativeApp=window.Capacitor?.Plugins?.App;
+                    nativeApp?.addListener?.('backButton',()=>handleNasaqBack());
+                }catch(error){console.warn('Native back listener unavailable:',error);}
+            } catch (error) {
+                console.error('Optional navigation setup failed:', error);
+            }
         });
         window.addEventListener('DOMContentLoaded', () => {
             const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
