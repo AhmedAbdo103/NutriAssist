@@ -3961,12 +3961,8 @@ body{letter-spacing:0!important}
             }
         }
 
-        // Critical boot hook: without this call every application screen remains hidden.
-        if (document.readyState === 'loading') {
-            document.addEventListener('DOMContentLoaded', startNasaqApp, { once: true });
-        } else {
-            startNasaqApp();
-        }
+        // Startup is invoked from the primary DOMContentLoaded handler below,
+        // after the app's picker and navigation initialization has completed.
 
         function showOnboardingScreen() {
             document.getElementById('onboarding-screen').classList.remove('hidden');
@@ -7463,8 +7459,8 @@ function getFoodPatientPortion(food) {
                 const nativeApp=window.Capacitor?.Plugins?.App;
                 nativeApp?.addListener?.('backButton',()=>handleNasaqBack());
             }catch(error){console.warn('Native back listener unavailable:',error);}
-            // App startup is owned by startNasaqApp() above. Do not call initApp() here:
-            // this DOMContentLoaded handler is only for navigation and native back setup.
+            // Preserve the original startup order: prepare navigation/pickers before app initialization.
+            startNasaqApp();
         });
         window.addEventListener('DOMContentLoaded', () => {
             const ids = ['f-name','f-age','f-age-unit','f-weight','f-height','f-prev-weight','f-waist','f-muac','f-activity','f-equation','f-tbsa','f-ireton-mode','f-ireton-trauma','f-ireton-burn'];
