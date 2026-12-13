@@ -1,0 +1,8 @@
+{
+  "appId": "com.ahmedabdo.nasaqadmin",
+  "appName": "إدارة نسق",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  }
+}
