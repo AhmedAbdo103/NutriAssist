@@ -36,16 +36,26 @@ jobs:
           python3 - <<'PY'
           from PIL import Image,ImageDraw
           from pathlib import Path
-          im=Image.new('RGBA',(512,512),(16,49,60,255));d=ImageDraw.Draw(im)
-          d.rounded_rectangle((40,40,472,472),radius=112,fill=(225,243,236,255))
-          d.rounded_rectangle((92,92,420,420),radius=82,fill=(16,49,60,255))
-          d.line([(158,344),(256,151),(354,344)],fill=(225,244,235,255),width=28)
-          d.line([(196,274),(316,274)],fill=(225,244,235,255),width=23)
+          S=512
+          im=Image.new('RGBA',(S,S),(10,43,51,255));d=ImageDraw.Draw(im)
+          # Soft layered brand field
+          d.ellipse((-150,-170,340,320),fill=(14,83,77,255))
+          d.ellipse((210,220,680,690),fill=(9,57,64,255))
+          # Rounded mint tile and dark inset
+          d.rounded_rectangle((36,36,476,476),radius=118,fill=(225,245,237,255))
+          d.rounded_rectangle((66,66,446,446),radius=100,fill=(13,48,59,255))
+          # Hexagonal emerald outline
+          pts=[(256,105),(379,176),(379,320),(256,391),(133,320),(133,176)]
+          d.line(pts+[pts[0]],fill=(39,196,155,255),width=17,joint='curve')
+          # Stylized A
+          d.line([(174,316),(256,166),(338,316)],fill=(236,250,244,255),width=29,joint='curve')
+          d.line([(211,265),(301,265)],fill=(236,250,244,255),width=23)
+          # Forward check/swoosh
+          d.line([(207,281),(246,320),(354,224)],fill=(34,207,151,255),width=27,joint='curve')
           for density,size in {'mdpi':48,'hdpi':72,'xhdpi':96,'xxhdpi':144,'xxxhdpi':192}.items():
             p=Path(f'android/app/src/main/res/mipmap-{density}');p.mkdir(parents=True,exist_ok=True)
             icon=im.resize((size,size),Image.Resampling.LANCZOS)
-            icon.save(p/'ic_launcher.png');icon.save(p/'ic_launcher_round.png')
-          PY
+            icon.save(p/'ic_launcher.png');icon.save(p/'ic_launcher_round.png')          PY
       - name: Sync Capacitor
         run: npx cap sync android
       - name: Build APK
