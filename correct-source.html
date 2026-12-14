@@ -1040,6 +1040,28 @@ body{letter-spacing:0!important}
 /* تبقى صفحة التحاليل متاحة من زرها داخل التقييم */
 #screen-wizard button[onclick*="switchScreen('normals')"]{display:inline-flex!important}
 </style>
+
+<style id="nasaq-navigation-tour-final-fix">
+/* إظهار التحاليل ومركز الاختبارات في الشريط السفلي بدلاً من إخفائهما بقواعد الواجهة القديمة */
+#main-app-shell>nav[class~="md:hidden"]{grid-template-columns:repeat(7,minmax(0,1fr))!important;gap:2px!important;padding-inline:5px!important}
+#main-app-shell>nav[class~="md:hidden"] [data-nav="normals"],
+#main-app-shell>nav[class~="md:hidden"] [data-nav="adime"]{display:flex!important}
+#main-app-shell>nav[class~="md:hidden"] .mobile-nav-btn{min-width:0!important;min-height:56px!important;padding:5px 1px!important;gap:4px!important}
+#main-app-shell>nav[class~="md:hidden"] .mobile-nav-btn span{font-size:8px!important;line-height:1.35!important;text-align:center!important;white-space:normal!important}
+#main-app-shell>nav[class~="md:hidden"] [data-nav="adime"] span{font-size:7.5px!important}
+#main-app-shell>header{min-height:112px!important;padding-top:13px!important;padding-bottom:16px!important}
+#main-app-shell>header>div{min-height:82px!important;align-items:center!important}
+#main-app-shell>header #nasaq-header-shortcuts{transform:translateY(3px)!important;gap:8px!important}
+#main-app-shell>header #nasaq-theme-shortcut,
+#main-app-shell>header #nasaq-help-shortcut{width:42px!important;height:42px!important;min-width:42px!important;min-height:42px!important}
+#nasaq-tutorial-modal{overscroll-behavior:contain}
+@media(max-width:520px){
+ #main-app-shell>header{min-height:116px!important;padding-top:14px!important;padding-bottom:17px!important}
+ #main-app-shell>header>div{min-height:84px!important}
+ #main-app-shell>header #nasaq-header-shortcuts{transform:translateY(2px)!important}
+ #main-app-shell>nav[class~="md:hidden"]{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -2595,7 +2617,7 @@ body{letter-spacing:0!important}
                 <i data-lucide="utensils" class="w-4 h-4"></i><span>الأغذية</span>
             </button>
             <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="clipboard-check" class="w-4 h-4"></i><span>الاختبارات والتدريب</span>
+                <i data-lucide="graduation-cap" class="w-4 h-4"></i><span class="leading-tight">مركز الاختبارات والتدريب</span>
             </button>
             <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span>
@@ -4832,16 +4854,18 @@ body{letter-spacing:0!important}
 
         // دليل تعريفي تفاعلي يُعرض مرة واحدة، ويمكن استدعاؤه لاحقاً من زر المساعدة.
         const NASAQ_TUTORIAL_STEPS = [
-            {icon:'layout-dashboard',title:'الرئيسية',text:'هذه واجهتك الرئيسية. منها تبدأ العمل وتصل إلى ملخصات التطبيق والاختصارات المهمة.',screen:'home',target:'[data-nav="home"]'},
-            {icon:'calculator',title:'التقييم السريري والمعادلات',text:'هنا تدخل بيانات الحالة وقياساتها، وتستخدم المعادلات لحساب الاحتياج الغذائي وتوزيع المغذيات.',screen:'wizard',target:'[data-nav="wizard"]'},
-            {icon:'flask-conical',title:'التحاليل المرجعية',text:'يعرض هذا القسم القيم المرجعية للتحاليل والمؤشرات المخبرية للمساعدة في قراءة النتائج.',screen:'normals',target:'[data-nav="normals"]'},
-            {icon:'salad',title:'الأغذية والبدائل',text:'هنا تجد قاعدة الأغذية وقيمها الغذائية، وجدول البدائل، وأدوات مراجعة التداخلات الغذائية.',screen:'foods',target:'[data-nav="foods"]'},
-            {icon:'clipboard-check',title:'التوثيق والتدريب',text:'هذا القسم لتنظيم التقييم والتشخيص والتدخل والمتابعة بصيغة التوثيق التغذوي ADIME.',screen:'adime',target:'[data-nav="adime"]'},
-            {icon:'folder-heart',title:'ملفات المرضى',text:'من هنا تفتح ملفات المرضى وتراجع الزيارات والقياسات والسجل المالي لكل مريض.',screen:'profile',target:'[data-nav="profile"]'},
-            {icon:'book-open',title:'عن التطبيق',text:'هنا تجد معلومات عامة عن نَسَق ومحتوى التطبيق.',screen:'about',target:'[data-nav="about"]'},
-            {icon:'user-round-cog',title:'تعديل بياناتك',text:'اضغط على اسم حسابك في الشريط العلوي لتعديل الاسم والبيانات الشخصية وإعدادات الحساب.',screen:'home',target:'#header-user-badge'},
-            {icon:'palette',title:'المظهر والألوان',text:'من القائمة الجانبية افتح خيار تغيير المظهر للتبديل بين الوضعين الليلي والنهاري، واختر اللون الأساسي من إعدادات الواجهة.',screen:'home',target:'#na-side-drawer button[onclick*="toggleTheme"]'}
-        ];
+            {icon:'layout-dashboard',title:'الرئيسية ولوحة المتابعة',text:'هذه نقطة البداية في نَسَق. منها تتابع ملخص العمل والمواعيد والمؤشرات والاختصارات الأساسية.',screen:'home',target:'[data-nav="home"]'},
+            {icon:'calculator',title:'التقييم السريري',text:'أدخل بيانات الحالة والقياسات ثم راجع تقدير الاحتياج الغذائي وتوزيع الطاقة والمغذيات باستخدام المعادلات المتاحة.',screen:'wizard',target:'[data-nav="wizard"]'},
+            {icon:'flask-conical',title:'التحاليل المرجعية',text:'ارجع إلى القيم المرجعية والمؤشرات المخبرية عند قراءة نتائج التحاليل، مع مراعاة السياق السريري وعدم اعتبار المجال المرجعي تشخيصاً منفرداً.',screen:'normals',target:'[data-nav="normals"]'},
+            {icon:'utensils',title:'قاعدة الأغذية والبدائل',text:'تصفح قاعدة الأغذية ومكوناتها، واستخدم جداول البدائل وأدوات مراجعة التداخلات الغذائية والغذائية الدوائية.',screen:'foods',target:'[data-nav="foods"]'},
+            {icon:'clipboard-check',title:'التوثيق السريري ADIME / PES',text:'أنشئ التشخيص التغذوي بصيغة PES، ووثّق التقييم والتدخل والمتابعة، ثم احفظ السجل أو صدّره عند الحاجة.',screen:'adime',target:'#pes-problem'},
+            {icon:'graduation-cap',title:'مركز الاختبارات والتدريب',text:'هنا تجد الاختبارات التعليمية ومراجعة المعادلات ومختبر الأدوات التعليمية. الاختبارات تعمل محلياً دون اتصال، ومحتواها للتعلم وليس بديلاً عن التقييم السريري.',screen:'adime',target:'#nasaq-learning-center'},
+            {icon:'stethoscope',title:'محاكي الحالات السريرية',text:'تدرّب على تحليل حالات افتراضية، وجرّب أدوات المختبر السريري مثل توليد الحالات ومراجعة الخطط. الحالات للتدريب ولا تمثل مرضى حقيقيين.',screen:'adime',target:'#sim-case-box'},
+            {icon:'folder-heart',title:'سجل المرضى والمتابعة',text:'افتح ملفات المرضى لمراجعة بياناتهم وزياراتهم وقياساتهم وخططهم وسجلهم المالي والتقارير المرتبطة بهم.',screen:'profile',target:'[data-nav="profile"]'},
+            {icon:'menu',title:'القائمة الجانبية والمزيد',text:'من زر المزيد تصل إلى التحاليل المرجعية والدليل التعريفي وعن نَسَق، إضافة إلى الخيارات التي لا تظهر في الشريط السفلي.',screen:'home',target:'#na-menu-trigger'},
+            {icon:'user-round-cog',title:'بيانات الحساب',text:'من اسم حسابك في الشريط العلوي افتح إعدادات الحساب لتحديث بياناتك وتفضيلاتك الشخصية.',screen:'home',target:'#header-user-badge'},
+            {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضعين الليلي والنهاري، وزر علامة الاستفهام يعيد تشغيل هذه الجولة في أي وقت.',screen:'home',target:'#nasaq-header-shortcuts'}
+        ];;
         let nasaqTutorialIndex=0;
         let nasaqTutorialLayoutTimer=null;
         function startNasaqTutorial(replay=false){
