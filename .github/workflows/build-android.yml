@@ -457,11 +457,15 @@ jobs:
           p = Path("correct-source.html")
           html = p.read_text(encoding="utf-8")
           # Keep a real HTML screen visible even if WebView JavaScript startup fails.
-          old_activation = '<div id="activation-screen" class="hidden min-h-screen'
-          new_activation = '<div id="activation-screen" class="hidden min-h-screen'
-          if old_activation not in html:
+          import re
+          activation_match = re.search(r'<div id="activation-screen" class="([^"]*)"', html)
+          if not activation_match:
               raise SystemExit("Activation screen markup not found; refusing unsafe patch")
-          html = html.replace(old_activation, new_activation, 1)
+          activation_classes = activation_match.group(1).split()
+          if "hidden" not in activation_classes:
+              activation_classes.insert(0, "hidden")
+              replacement = '<div id="activation-screen" class="' + " ".join(activation_classes) + '"'
+              html = html[:activation_match.start()] + replacement + html[activation_match.end():]
           old_onboarding = "        function showOnboardingScreen() {\n            document.getElementById('onboarding-screen')"
           new_onboarding = "        function showOnboardingScreen() {\n            document.getElementById('activation-screen').classList.add('hidden');\n            document.getElementById('onboarding-screen')"
           if old_onboarding not in html:
