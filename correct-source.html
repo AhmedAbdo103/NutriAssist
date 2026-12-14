@@ -1056,7 +1056,7 @@ body{letter-spacing:0!important}
       html.dark #activation-screen .na-activation-soft{background:#173a39;color:#a8f0dc}
       @media(prefers-reduced-motion:no-preference){#activation-screen .na-activation-card{animation:na-activate-in .45s cubic-bezier(.2,.8,.2,1) both}#activation-screen .na-activation-orb{animation:na-activate-float 8s ease-in-out infinite alternate}@keyframes na-activate-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes na-activate-float{to{transform:translate3d(18px,-16px,0) scale(1.08)}}}
     </style>
-    <div id="activation-screen" class="min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-emerald-50 to-slate-200 dark:from-darkbg-950 dark:via-[#092a2b] dark:to-darkbg-900">
+    <div id="activation-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-emerald-50 to-slate-200 dark:from-darkbg-950 dark:via-[#092a2b] dark:to-darkbg-900">
       <div class="na-activation-orb absolute -top-20 -right-16 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
       <div class="na-activation-orb absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-teal-500/15 blur-3xl pointer-events-none" style="animation-delay:-3s"></div>
       <section class="na-activation-card relative z-10 space-y-5">
@@ -1069,6 +1069,7 @@ body{letter-spacing:0!important}
           <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%B3%D9%82." target="_blank" rel="noopener" class="na-activation-action bg-[#20bd69] text-white shadow-md shadow-green-600/15"><i data-lucide="message-circle" class="w-5 h-5"></i> واتساب الدعم</a>
           <a href="tel:+967777076608" class="na-activation-action na-activation-soft"><i data-lucide="phone" class="w-5 h-5"></i> اتصال مباشر</a>
         </div>
+        <button type="button" onclick="requestSubscriptionRenewal()" class="na-activation-action na-activation-soft w-full"><i data-lucide="refresh-cw" class="w-5 h-5"></i> طلب تجديد الاشتراك</button>
         <div class="rounded-2xl border border-slate-200 dark:border-slate-700 p-3 space-y-3">
           <div class="flex items-center justify-between gap-2"><label for="activation-device-id" class="text-xs font-black">معرّف الجهاز</label><button type="button" onclick="copyActivationValue('activation-device-id')" class="text-xs font-extrabold text-emerald-700 dark:text-emerald-300 inline-flex items-center gap-1"><i data-lucide="copy" class="w-4 h-4"></i> نسخ</button></div>
           <input id="activation-device-id" readonly class="na-activation-field text-center font-en font-black tracking-widest" dir="ltr">
@@ -4892,6 +4893,7 @@ body{letter-spacing:0!important}
                     showToast('لا يوجد اشتراك مفعّل لطلب تجديده.', 'warning');
                     return;
                 }
+                const popup = window.open('about:blank', '_blank');
                 const identity = await getNativeDeviceIdentity();
                 const token = localStorage.getItem(LICENSE_CODE_KEY) || '';
                 const payload = await getVerifiedNutriAssistLicensePayload(token, identity);
@@ -4904,7 +4906,8 @@ body{letter-spacing:0!important}
                 const licenseId = String(payload.licenseId || 'غير متاح').slice(0,80);
                 const text = 'مرحباً، أريد طلب تجديد اشتراك تطبيق نَسَق.\nالاسم: '+name+'\nمعرّف الجهاز: '+identity.deviceId+'\nرقم الاشتراك: '+licenseId+'\nأرجو إرسال خطوات التجديد.';
                 const url = 'https://wa.me/967777076608?text=' + encodeURIComponent(text);
-                window.open(url, '_blank', 'noopener');
+                if (popup) popup.location.href = url;
+                else window.location.href = url;
                 showToast('تم تجهيز طلب التجديد؛ سيُراجع الدعم الطلب قبل إصدار كود جديد.', 'success');
             } catch (error) {
                 showToast(error?.message || 'تعذر تجهيز طلب التجديد.', 'error');
