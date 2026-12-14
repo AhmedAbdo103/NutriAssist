@@ -2449,14 +2449,7 @@ body{letter-spacing:0!important}
                     <p id="adime-save-status" class="text-[10px] text-slate-500">يرتبط التوثيق بملف المريض المحدد؛ وإلا يحفظ كسجل عام على هذا الجهاز.</p>
                 </div>
 
-                <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
-                    <div class="flex items-center justify-between">
-                        <h3 class="text-base font-black text-slate-900 dark:text-white">محاكي الحالات السريرية</h3>
-                        <button type="button" onclick="nextSimCase()" class="text-xs font-extrabold px-3 py-1.5 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">الحالة التالية</button>
-                    </div>
-                    <div id="sim-case-box" class="p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/80 border border-slate-200 dark:border-slate-700 space-y-3"></div>
-                </div>
-            </section>
+                            </section>
 
 
             <!-- الشاشة الجديدة: مركز الاختبارات والتدريب ومحاكي الحالات -->
@@ -2479,9 +2472,9 @@ body{letter-spacing:0!important}
     <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">٢. مدقق الخطة الغذائية</b><p class="text-[10px] text-slate-500">يفحص المجاميع والفروقات ونقص بيانات الوجبات، ولا يحكم على الملاءمة العلاجية.</p><button type="button" onclick="runNasaqAdvancedPlanAudit()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">فحص الخطة الحالية</button><div id="nasaq-advanced-plan-audit" class="text-xs leading-6" aria-live="polite">يعتمد على الوجبات المفتوحة في ملف العمل الحالي.</div></article>
     <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">٣. المريض الافتراضي المتطور</b><p class="text-[10px] text-slate-500">تدرّب على أخذ التاريخ الغذائي وتحديد المعلومات الناقصة قبل وضع أي خطة.</p><button type="button" onclick="startNasaqVirtualPatient()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">ابدأ مقابلة افتراضية</button><div id="nasaq-virtual-patient" class="text-xs leading-6" aria-live="polite">مريض افتراضي ينتظر بدء المقابلة.</div></article>
     <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">٤. مختبر المعادلات</b><p class="text-[10px] text-slate-500">قارن معادلات البالغين المتاحة مع إظهار الافتراضات وحدود الاستخدام.</p><div class="grid grid-cols-2 gap-2"><select id="nasaq-lab-sex" class="rounded-lg border bg-transparent p-2 text-xs"><option value="female">أنثى</option><option value="male">ذكر</option></select><input id="nasaq-lab-age" type="number" min="19" max="78" value="30" class="rounded-lg border bg-transparent p-2 text-xs" placeholder="العمر"></div><div class="grid grid-cols-2 gap-2"><input id="nasaq-lab-weight" type="number" min="30" max="250" value="65" class="rounded-lg border bg-transparent p-2 text-xs" placeholder="الوزن كجم"><input id="nasaq-lab-height" type="number" min="130" max="220" value="165" class="rounded-lg border bg-transparent p-2 text-xs" placeholder="الطول سم"></div><button type="button" onclick="runNasaqEquationLab()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">احسب وقارن</button><div id="nasaq-equation-lab-result" class="text-xs leading-6" aria-live="polite"></div></article>
-    <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">٥. مكتبة الأغذية المحلية الذكية</b><p class="text-[10px] text-slate-500">بحث سريع في قاعدة الأغذية المحفوظة على الجهاز مع القيم والحصة.</p><input id="nasaq-local-food-search" oninput="searchNasaqLocalFoods()" class="w-full rounded-lg border bg-transparent p-2 text-xs" placeholder="ابحث: سلتة، عصيد، أرز، عدس..."><div id="nasaq-local-food-results" class="space-y-2 text-xs" aria-live="polite">اكتب اسم صنف للبحث في قاعدة التطبيق.</div></article>
-    <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">٦. سجل تطور الحالة</b><p class="text-[10px] text-slate-500">يعرض المتابعة الموجودة في ملفات المرضى، ولا ينشئ ملفاً وهمياً.</p><button type="button" onclick="switchScreen('profile')" class="rounded-lg border px-3 py-2 text-xs font-bold">فتح ملفات المرضى والمتابعة</button><div class="text-[10px] text-slate-500">تسجيل الزيارات والوزن والمواعيد وسجل الإجراءات متاح من ملف المريض.</div></article>
-    <article class="rounded-xl border p-3 space-y-2 sm:col-span-2"><b class="text-xs">٧. وضع الأستاذ والمقيّم العلمي</b><p class="text-[10px] text-slate-500">نموذج تقييم تعليمي للمتدرب، لا يمنح اعتماداً مهنياً ولا يصادق على قرار علاجي.</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="nasaq-instructor-rubric"><label class="text-[10px]">جمع البيانات<select data-rubric="intake" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">لم يظهر</option><option value="1">جزئي</option><option value="2">مكتمل</option></select></label><label class="text-[10px]">الحسابات<select data-rubric="math" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">غير صحيح</option><option value="1">جزئي</option><option value="2">صحيح</option></select></label><label class="text-[10px]">التفكير النقدي<select data-rubric="reasoning" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">ضعيف</option><option value="1">متوسط</option><option value="2">جيد</option></select></label><label class="text-[10px]">السلامة<select data-rubric="safety" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">لم يذكرها</option><option value="1">جزئية</option><option value="2">واضحة</option></select></label></div><textarea id="nasaq-instructor-notes" rows="2" class="w-full rounded-lg border bg-transparent p-2 text-xs" placeholder="ملاحظات الأستاذ ونقاط التحسين..."></textarea><button type="button" onclick="saveNasaqInstructorAssessment()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">حفظ التقييم على هذا الجهاز</button><div id="nasaq-instructor-result" class="text-xs" aria-live="polite"></div></article>
+    
+    
+    
   </div>
 </section>
             </section>
@@ -2615,7 +2608,6 @@ body{letter-spacing:0!important}
 <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span></button>
 <button type="button" onclick="switchScreen('learning')" data-nav="learning" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span>التدريب</span></button>
 <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span></button>
-<button type="button" onclick="openNaDrawer()" data-nav="more" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span></button>
 </nav>
 
         <!-- نافذة إضافة صنف للوجبة -->
@@ -3801,8 +3793,8 @@ body{letter-spacing:0!important}
             title.textContent=message.title||'رسالة من إدارة نَسَق';
             body.textContent=message.body;
             sender.textContent=message.sender||'إدارة نَسَق';
-            localStorage.setItem(seenKey,'1');
             modal.classList.remove('hidden');modal.classList.add('flex');
+            localStorage.setItem(seenKey,'1');
             if(window.lucide)lucide.createIcons();
             return true;
         }
@@ -4091,8 +4083,10 @@ body{letter-spacing:0!important}
                 setTimeout(()=>showOccasionCelebration(currentOccasion),650);
             }
             if (window.lucide) lucide.createIcons();
-            const hasAdminMessage = showPendingAdminMessage();
-            if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen')) setTimeout(() => startNasaqTutorial(false), 650);
+            setTimeout(() => {
+                const hasAdminMessage = showPendingAdminMessage();
+                if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen')) startNasaqTutorial(false);
+            }, 450);
         }
 
         function toggleTheme() {
@@ -4873,6 +4867,7 @@ body{letter-spacing:0!important}
         }
         function renderNasaqTutorialStep(){
             const modal=document.getElementById('nasaq-tutorial-modal');if(!modal)return;
+            modal.style.zIndex='10100';
             const step=NASAQ_TUTORIAL_STEPS[nasaqTutorialIndex],last=nasaqTutorialIndex===NASAQ_TUTORIAL_STEPS.length-1;
             if(step.screen)switchScreen(step.screen,{tutorial:true});
             if(step.drawer)openNaDrawer();else closeNaDrawer();
@@ -6937,8 +6932,10 @@ function getFoodPatientPortion(food) {
         }
 
         function renderSimCase() {
+            const box = document.getElementById('sim-case-box');
+            if (!box) return;
             const c = SIMULATOR_CASES[currentSimIdx];
-            document.getElementById('sim-case-box').innerHTML = `
+            box.innerHTML = `
                 <div class="text-xs sm:text-sm font-black text-purple-700 dark:text-purple-300">${c.title}</div>
                 <p class="text-xs text-slate-700 dark:text-slate-200 leading-relaxed">${c.scenario}</p>
                 <div class="grid grid-cols-1 gap-2 pt-1">
@@ -7960,3 +7957,13 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 </body>
 <!-- Build marker: For You and occasion greetings verified -->
 </html>
+<style id="nasaq-user-navigation-and-tour-fixes">
+#main-app-shell>nav[class~="md:hidden"]{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#main-app-shell>nav[class~="md:hidden"] [data-nav="more"]{display:none!important}
+#main-app-shell>header #nasaq-header-shortcuts{transform:translateY(10px)!important;align-self:flex-start!important}
+#main-app-shell>header #nasaq-help-shortcut{margin-top:8px!important}
+#nasaq-tutorial-modal{z-index:10100!important}
+#nasaq-tutorial-modal #nasaq-tour-card{z-index:10103!important}
+#nasaq-tutorial-modal #nasaq-tour-tag{z-index:10102!important}
+#nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:10101!important}
+</style>
