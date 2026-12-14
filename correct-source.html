@@ -1062,6 +1062,13 @@ body{letter-spacing:0!important}
  #main-app-shell>nav[class~="md:hidden"]{grid-template-columns:repeat(7,minmax(0,1fr))!important}
 }
 </style>
+
+<style id="nasaq-requested-navigation-tour-fixes">
+#nasaq-mobile-nav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#nasaq-help-shortcut{transform:translateY(9px)!important}
+#na-side-drawer{z-index:10990!important}
+#nasaq-tutorial-modal{z-index:11000!important}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -2475,8 +2482,8 @@ body{letter-spacing:0!important}
     
     
     
-      <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">٥. مكتبة الأغذية المحلية الذكية</b><p class="text-[10px] text-slate-500">بحث سريع في قاعدة الأغذية المحفوظة على الجهاز مع القيم والحصة.</p><input id="nasaq-local-food-search" oninput="searchNasaqLocalFoods()" class="w-full rounded-lg border bg-transparent p-2 text-xs" placeholder="ابحث: سلتة، عصيد، أرز، عدس..."><div id="nasaq-local-food-results" class="space-y-2 text-xs" aria-live="polite">اكتب اسم صنف للبحث في قاعدة التطبيق.</div></article>
-    <article class="rounded-xl border p-3 space-y-2 sm:col-span-2"><b class="text-xs">٧. وضع الأستاذ والمقيّم العلمي</b><p class="text-[10px] text-slate-500">نموذج تقييم تعليمي للمتدرب، لا يمنح اعتماداً مهنياً ولا يصادق على قرار علاجي.</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="nasaq-instructor-rubric"><label class="text-[10px]">جمع البيانات<select data-rubric="intake" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">لم يظهر</option><option value="1">جزئي</option><option value="2">مكتمل</option></select></label><label class="text-[10px]">الحسابات<select data-rubric="math" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">غير صحيح</option><option value="1">جزئي</option><option value="2">صحيح</option></select></label><label class="text-[10px]">التفكير النقدي<select data-rubric="reasoning" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">ضعيف</option><option value="1">متوسط</option><option value="2">جيد</option></select></label><label class="text-[10px]">السلامة<select data-rubric="safety" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">لم يذكرها</option><option value="1">جزئية</option><option value="2">واضحة</option></select></label></div><textarea id="nasaq-instructor-notes" rows="2" class="w-full rounded-lg border bg-transparent p-2 text-xs" placeholder="ملاحظات الأستاذ ونقاط التحسين..."></textarea><button type="button" onclick="saveNasaqInstructorAssessment()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">حفظ التقييم على هذا الجهاز</button><div id="nasaq-instructor-result" class="text-xs" aria-live="polite"></div></article>
+      
+    
   </div>
 </section>
             </section>
@@ -2602,7 +2609,7 @@ body{letter-spacing:0!important}
         </main>
 
         <!-- شريط التنقل السفلي للجوال -->
-        <nav id="nasaq-mobile-nav" class="md:hidden fixed bottom-2 inset-x-2 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border border-slate-200/80 dark:border-slate-800 grid grid-cols-8 gap-0.5 py-2 px-1.5 rounded-[22px] shadow-[0_10px_35px_rgba(15,23,42,.16)]">
+        <nav id="nasaq-mobile-nav" class="md:hidden fixed bottom-2 inset-x-2 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border border-slate-200/80 dark:border-slate-800 grid grid-cols-7 gap-0.5 py-2 px-1.5 rounded-[22px] shadow-[0_10px_35px_rgba(15,23,42,.16)]">
 <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span></button>
 <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="calculator" class="w-4 h-4"></i><span>التقييم</span></button>
 <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="flask-conical" class="w-4 h-4"></i><span>التحاليل</span></button>
@@ -3754,7 +3761,7 @@ body{letter-spacing:0!important}
         }
         let verifiedLicenseNote = '';
         function normalizeLicenseMessage(payload) {
-            let raw = payload?.message ?? payload?.userMessage ?? payload?.note ?? '';
+            let raw = payload?.message ?? payload?.userMessage ?? payload?.adminMessage ?? payload?.admin_message ?? payload?.customMessage ?? payload?.custom_message ?? payload?.user_message ?? payload?.note ?? '';
             if (typeof raw === 'string') {
                 const value = raw.trim();
                 if (!value) return null;
@@ -3763,8 +3770,8 @@ body{letter-spacing:0!important}
                 } else raw = { title: 'رسالة من إدارة نَسَق', body: value };
             }
             if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
-            const title = String(raw.title || raw.subject || '').trim().slice(0,120);
-            const body = String(raw.body || raw.content || raw.text || '').trim().slice(0,3000);
+            const title = String(raw.title || raw.subject || raw.messageTitle || raw.message_title || '').trim().slice(0,120);
+            const body = String(raw.body || raw.content || raw.text || raw.message || raw.messageBody || raw.message_body || '').trim().slice(0,3000);
             if (!title && !body) return null;
             return { id: String(raw.id || payload?.licenseId || '').trim().slice(0,100), title: title || 'رسالة من إدارة نَسَق', body, sender: String(raw.sender || 'إدارة نَسَق').trim().slice(0,80) };
         }
@@ -4869,7 +4876,7 @@ body{letter-spacing:0!important}
         }
         function renderNasaqTutorialStep(){
             const modal=document.getElementById('nasaq-tutorial-modal');if(!modal)return;
-            modal.style.zIndex='10100';
+            modal.style.zIndex='11000';
             const step=NASAQ_TUTORIAL_STEPS[nasaqTutorialIndex],last=nasaqTutorialIndex===NASAQ_TUTORIAL_STEPS.length-1;
             if(step.screen)switchScreen(step.screen,{tutorial:true});
             if(step.drawer)openNaDrawer();else closeNaDrawer();
@@ -4893,9 +4900,10 @@ body{letter-spacing:0!important}
                     tag.style.display='block';
                     tag.style.left=Math.max(10,Math.min(window.innerWidth-110,r.left))+'px';
                     tag.style.top=Math.max(8,r.top-34)+'px';
-                    const cardH=card.offsetHeight||210,cardW=Math.min(390,window.innerWidth-24);
+                    if(step.drawer)card.style.maxHeight='34vh';else card.style.maxHeight='42vh';
+                    const cardH=Math.min(card.offsetHeight||210,window.innerHeight*.42),cardW=Math.min(390,window.innerWidth-24);
                     const below=window.innerHeight-r.bottom-18;
-                    const top=below>=cardH+12?Math.min(window.innerHeight-cardH-12,r.bottom+16):Math.max(12,r.top-cardH-16);
+                    const top=below>=cardH+12?Math.min(window.innerHeight-cardH-12,r.bottom+16):Math.max(12,Math.min(window.innerHeight-cardH-12,r.top-cardH-16));
                     card.style.left=Math.max(12,(window.innerWidth-cardW)/2)+'px';
                     card.style.top=top+'px';
                 }else{
