@@ -3761,7 +3761,8 @@ body{letter-spacing:0!important}
         }
         let verifiedLicenseNote = '';
         function normalizeLicenseMessage(payload) {
-            let raw = payload?.message ?? payload?.userMessage ?? payload?.adminMessage ?? payload?.admin_message ?? payload?.customMessage ?? payload?.custom_message ?? payload?.user_message ?? payload?.note ?? '';
+            let raw = payload?.message ?? payload?.userMessage ?? payload?.note ?? '';
+            if (raw == null || raw === '') raw = payload?.adminMessage ?? payload?.admin_message ?? payload?.customMessage ?? payload?.custom_message ?? payload?.user_message ?? '';
             if (typeof raw === 'string') {
                 const value = raw.trim();
                 if (!value) return null;
