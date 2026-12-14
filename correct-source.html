@@ -1416,7 +1416,8 @@ body{letter-spacing:0!important}
 <button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تغيير المظهر</button>
 <button type="button" onclick="closeNaDrawer();startNasaqTutorial(true)"><i data-lucide="circle-help"></i> الدليل التعريفي</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('about');document.getElementById('nasaq-contact-us')?.scrollIntoView({behavior:'smooth',block:'center'})"><i data-lucide="headset"></i> تواصل معنا</button>
-<button type="button" onclick="closeNaDrawer();switchScreen('about')"><i data-lucide="info"></i> من نحن · عن التطبيق · تواصل معنا</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('about')"><i data-lucide="info"></i> من نحن · عن التطبيق</button>
+<button type="button" onclick="closeNaDrawer();requestSubscriptionRenewal()"><i data-lucide="refresh-cw"></i> طلب تجديد الاشتراك</button>
 <button type="button" onclick="closeNaDrawer();requestLogout()" class="na-drawer-logout"><i data-lucide="log-out"></i> تسجيل الخروج</button>
 </aside></div><div id="na-workspace-status-banner" class="mx-3 sm:mx-6 mt-2 px-3 py-2 rounded-xl border border-brand-300 bg-brand-50 text-brand-900 dark:bg-brand-950/30 dark:text-brand-200 dark:border-brand-800 items-center justify-between gap-2 text-xs font-bold">
             <span id="na-workspace-status-label">مساحة المطور المفعّلة</span>
@@ -1440,7 +1441,7 @@ body{letter-spacing:0!important}
                 <!-- أدوات الشريط العلوي -->
                 <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
                     <div id="nasaq-header-shortcuts" aria-label="اختصارات سريعة">
-                        <button id="nasaq-theme-shortcut" type="button" onclick="toggleTheme()" style="display:none!important" title="الوضع الليلي/النهاري" aria-label="تبديل المظهر" class="w-10 h-10 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition border border-slate-200/70 dark:border-slate-700"><i data-lucide="moon" class="theme-icon-el w-4 h-4"></i></button>
+                        <button id="nasaq-theme-shortcut" type="button" onclick="toggleTheme()" title="الوضع الليلي/النهاري" aria-label="تبديل المظهر" class="w-10 h-10 shrink-0 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-darkbg-800 dark:hover:bg-darkbg-700 text-slate-700 dark:text-amber-400 flex items-center justify-center transition border border-slate-200/70 dark:border-slate-700"><i data-lucide="moon" class="theme-icon-el w-4 h-4"></i></button>
                         <button id="nasaq-help-shortcut" type="button" onclick="startNasaqTutorial(true)" title="إعادة الدليل التعريفي" aria-label="التعليمات والدليل التعريفي" class="w-10 h-10 shrink-0 rounded-xl border border-brand-300/70 dark:border-brand-700 bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center hover:bg-brand-100 dark:hover:bg-brand-500/20 active:scale-95 transition shadow-sm"><i data-lucide="circle-help" class="w-[18px] h-[18px]"></i></button>
                         <button id="nasaq-for-you-header" type="button" onclick="openNasaqForYou()" aria-label="من أجلك" title="من أجلك" class="w-10 h-10 shrink-0 rounded-xl border border-emerald-300/70 dark:border-emerald-700 bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-300 flex items-center justify-center shadow-sm active:scale-95 transition"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
                     </div>
@@ -2655,9 +2656,9 @@ body{letter-spacing:0!important}
                 </div>
 
 
-                <section class="rounded-2xl border border-brand-200/80 dark:border-brand-900/70 bg-brand-50/50 dark:bg-darkbg-800/50 p-3 space-y-3">
-                    <div><h4 class="text-sm font-black text-slate-800 dark:text-white">الهوية المهنية للتقارير</h4></div>
-                    <div class="grid grid-cols-2 gap-3">
+                <section class="na-branding-section rounded-2xl border border-brand-200/80 dark:border-brand-900/70 bg-brand-50/50 dark:bg-darkbg-800/50 p-4 space-y-4">
+                    <div><h4 class="text-sm font-black text-slate-800 dark:text-white">الهوية المهنية للتقارير</h4><p class="text-[11px] text-slate-500 mt-1">خصص الشعار والتوقيع اللذين يظهران في تقاريرك.</p></div>
+                    <div class="na-branding-grid grid grid-cols-2 gap-4">
                         <div class="space-y-2">
                             <label for="set-doctor-logo" class="block text-xs font-bold text-slate-700 dark:text-slate-200">شعار الطبيب / العيادة</label>
                             <img id="set-doctor-logo-preview" class="na-branding-preview" alt="معاينة الشعار" hidden>
@@ -2671,7 +2672,7 @@ body{letter-spacing:0!important}
                             <button type="button" onclick="clearDoctorBrandAsset('signature')" class="text-[10px] font-bold text-rose-600">إزالة التوقيع</button>
                         </div>
                     </div>
-                    <p class="text-[10px] leading-5 text-slate-500">تُحفظ الصور على هذا الجهاز فقط. استخدم صورة واضحة بخلفية شفافة للشعار أو التوقيع للحصول على أفضل طباعة.</p>
+                    
                 </section>
 
                 
@@ -3501,7 +3502,7 @@ body{letter-spacing:0!important}
             activity: 1.375, equation: 'mifflin', diseases: [], customDiseases: [],
             bmi: 0, bmiLabel: '', ibw: 0, abw: 0, bmr: 0,
             fluidsLiters: 2.5, calories: 1800, fiber: 28,
-            macros: { pPct: 20, cPct: 50, fPct: 30, pG: 90, cG: 225, fG: 60 },
+            macros: { pPct: 20, cPct: 50, fPct: 30, pG: 90, cG: 225, fG: 60, targetsSet: false },
             meals: { breakfast: [], snack1: [], lunch: [], snack2: [], dinner: [], snack3: [] },
             mealSlotEnabled: { breakfast:true, snack1:true, lunch:true, snack2:true, dinner:true, snack3:true }
         };
@@ -4885,6 +4886,31 @@ body{letter-spacing:0!important}
         function previousNasaqTutorialStep(){if(nasaqTutorialIndex>0){nasaqTutorialIndex--;renderNasaqTutorialStep();}}
         function finishNasaqTutorial(){try{localStorage.setItem('nasaq_tutorial_v2_seen','1');}catch(_){}if(nasaqTutorialLayoutTimer)clearTimeout(nasaqTutorialLayoutTimer);document.getElementById('nasaq-tutorial-modal')?.remove();}
 
+        async function requestSubscriptionRenewal() {
+            try {
+                if (localStorage.getItem(LICENSE_STATE_KEY) !== 'activated') {
+                    showToast('لا يوجد اشتراك مفعّل لطلب تجديده.', 'warning');
+                    return;
+                }
+                const identity = await getNativeDeviceIdentity();
+                const token = localStorage.getItem(LICENSE_CODE_KEY) || '';
+                const payload = await getVerifiedNutriAssistLicensePayload(token, identity);
+                if (!payload) throw new Error('تعذر التحقق من بيانات الاشتراك على هذا الجهاز.');
+                if (payload.licenseType === 'lifetime') {
+                    showToast('اشتراكك مدى الحياة ولا يحتاج إلى تجديد.', 'info');
+                    return;
+                }
+                const name = String(userProfile?.name || 'غير مسجل').slice(0,80);
+                const licenseId = String(payload.licenseId || 'غير متاح').slice(0,80);
+                const text = 'مرحباً، أريد طلب تجديد اشتراك تطبيق نَسَق.\nالاسم: '+name+'\nمعرّف الجهاز: '+identity.deviceId+'\nرقم الاشتراك: '+licenseId+'\nأرجو إرسال خطوات التجديد.';
+                const url = 'https://wa.me/967777076608?text=' + encodeURIComponent(text);
+                window.open(url, '_blank', 'noopener');
+                showToast('تم تجهيز طلب التجديد؛ سيُراجع الدعم الطلب قبل إصدار كود جديد.', 'success');
+            } catch (error) {
+                showToast(error?.message || 'تعذر تجهيز طلب التجديد.', 'error');
+            }
+        }
+
         let nasaqExpiryWarningShown=false;
         function showSubscriptionExpiryWarning(period){
             if(nasaqExpiryWarningShown||!period||!period.expiresAt)return;
@@ -4934,10 +4960,9 @@ body{letter-spacing:0!important}
             const toast = document.getElementById('toast');
             const message = String(msg ?? '');
             const inferred = type === 'auto'
-                ? (/(فشل|تعذر|خطأ|لم يتم|غير صحيح|غير متاح|لا يمكن)/i.test(message)
-                    ? 'error'
-                    : (/^(تم|نجح|اكتمل|حُفظ|حفظ|جرى)/.test(message) ? 'success'
-                    : (/(تنبيه|تحذير|يرجى|انتبه|احذر)/i.test(message) ? 'warning' : 'info')))
+                ? (/(تنبيه|تحذير|يرجى|انتبه|احذر)/i.test(message) ? 'warning'
+                    : (/(فشل|تعذر|خطأ|لم يتم|غير صحيح|غير متاح|لا يمكن)/i.test(message) ? 'error'
+                    : (/^(تم|نجح|اكتمل|حُفظ|حفظ|جرى)/.test(message) ? 'success' : 'info')))
                 : (['success','warning','error','info'].includes(type) ? type : 'info');
             const icons = {
                 success: '<path d="m5 12 4 4L19 6" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>',
@@ -4945,7 +4970,7 @@ body{letter-spacing:0!important}
                 error: '<path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/>',
                 info: '<circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2"/><path d="M12 11v5m0-8h.01" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>'
             };
-            toast.classList.remove('is-success','is-warning','is-error');
+            toast.classList.remove('is-success','is-warning','is-error','is-info');
             toast.classList.add('is-' + inferred);
             document.getElementById('toast-icon-svg').innerHTML = icons[inferred];
             document.getElementById('toast-msg').textContent = message;
@@ -5707,6 +5732,7 @@ body{letter-spacing:0!important}
             values[other[0]] = first; values[other[1]] = second;
             Object.keys(values).forEach(k => { document.getElementById(ids[k]).value = values[k]; });
             consult.macros.pPct = values.p; consult.macros.cPct = values.c; consult.macros.fPct = values.f;
+            consult.macros.targetsSet = true;
             recomputeMacrosUI();
         }
 
@@ -5724,9 +5750,10 @@ body{letter-spacing:0!important}
             document.getElementById('val-p-pct').textContent = pPct;
             document.getElementById('val-c-pct').textContent = cPct;
             document.getElementById('val-f-pct').textContent = fPct;
-            document.getElementById('val-p-g').textContent = pG.toFixed(1);
-            document.getElementById('val-c-g').textContent = cG.toFixed(1);
-            document.getElementById('val-f-g').textContent = fG.toFixed(1);
+            const targetsSet = consult.macros.targetsSet === true;
+            document.getElementById('val-p-g').textContent = targetsSet ? pG.toFixed(1) : '—';
+            document.getElementById('val-c-g').textContent = targetsSet ? cG.toFixed(1) : '—';
+            document.getElementById('val-f-g').textContent = targetsSet ? fG.toFixed(1) : '—';
 
             document.getElementById('vbar-p').style.width = `${pPct}%`;
             document.getElementById('vbar-c').style.width = `${cPct}%`;
@@ -5740,17 +5767,17 @@ body{letter-spacing:0!important}
                 : 'text-xs font-extrabold px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-600';
 
             const w = consult.weight || 70;
-            document.getElementById('p-per-kg').textContent = `${(pG / w).toFixed(2)} جم/كجم`;
-            document.getElementById('c-per-kg').textContent = `${(cG / w).toFixed(2)} جم/كجم`;
+            document.getElementById('p-per-kg').textContent = targetsSet ? `${(pG / w).toFixed(2)} جم/كجم` : '—';
+            document.getElementById('c-per-kg').textContent = targetsSet ? `${(cG / w).toFixed(2)} جم/كجم` : '—';
 
             const macroKcal = pG * MACRO_KCAL_PER_GRAM.p + cG * MACRO_KCAL_PER_GRAM.c + fG * MACRO_KCAL_PER_GRAM.f;
             const kcalDifference = macroKcal - cal;
             const energyEl = document.getElementById('macro-energy-total');
             const differenceEl = document.getElementById('macro-energy-difference');
-            if (energyEl) energyEl.textContent = `${macroKcal.toLocaleString('en-US')} سعرة`;
+            if (energyEl) energyEl.textContent = targetsSet ? `${macroKcal.toLocaleString('en-US')} سعرة` : '—';
             if (differenceEl) {
-                const sign = kcalDifference > 0 ? '+' : '';
-                differenceEl.textContent = `${sign}${kcalDifference.toLocaleString('en-US')} سعرة مقارنة بالهدف (فرق تقريبي بسبب تقريب الجرامات)`;
+                if (!targetsSet) differenceEl.textContent = 'حدد نسب المغذيات أولاً لعرض القيم المحسوبة.';
+                else { const sign = kcalDifference > 0 ? '+' : ''; differenceEl.textContent = `${sign}${kcalDifference.toLocaleString('en-US')} سعرة مقارنة بالهدف (فرق تقريبي بسبب تقريب الجرامات)`; }
             }
         }
 
@@ -6081,7 +6108,7 @@ function getFoodPatientPortion(food) {
         const NASAQ_EXCHANGE_MEALS=[{id:'breakfast',label:'الإفطار',weight:25},{id:'snack1',label:'سناك 1',weight:10},{id:'lunch',label:'الغداء',weight:30},{id:'snack2',label:'سناك 2',weight:10},{id:'dinner',label:'العشاء',weight:25},{id:'snack3',label:'سناك 3',weight:0}];
         let nasaqExchangePlan=null;
         function exchangeNumericValue(raw){let text=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫]/g,'.').replace(/[٬]/g,'').replace(/[–—−]/g,'-');if(text==='—'||text==='-')return {value:0,reported:true,range:false};if(!text)return {value:0,reported:false};const parts=text.split(/\s*(?:-|إلى|to)\s*/i).filter(Boolean);if(parts.length>2)return {value:0,reported:false};const values=parts.map(part=>{const normalized=part.trim().replace(',','.');return /^\+?\d+(?:\.\d+)?$/.test(normalized)?Number(normalized):NaN;});if(!values.length||values.some(v=>!Number.isFinite(v)))return {value:0,reported:false};return {value:values.length>1?(values[0]+values[1])/2:values[0],reported:true,range:values.length>1};}
-        function getNasaqExchangeTargets(){return {cal:Number(consult.calories)||0,c:Number(consult.macros?.cG)||0,p:Number(consult.macros?.pG)||0,f:Number(consult.macros?.fG)||0};}
+        function getNasaqExchangeTargets(){const set=consult.macros?.targetsSet===true;return {cal:Number(consult.calories)||0,c:set?Number(consult.macros?.cG)||0:0,p:set?Number(consult.macros?.pG)||0:0,f:set?Number(consult.macros?.fG)||0};}
         function getNasaqExchangeGroup(id){return FOOD_EXCHANGE_DB.find(g=>g.id===id);}
         function getNasaqExchangeNutrients(g){const a={c:exchangeNumericValue(g.carbs),p:exchangeNumericValue(g.protein),f:exchangeNumericValue(g.fat),cal:exchangeNumericValue(g.cal)};return {c:a.c.value,p:a.p.value,f:a.f.value,cal:a.cal.value,missing:Object.keys(a).filter(k=>!a[k].reported),ranges:Object.values(a).some(x=>x.range)};}
         function initializeNasaqExchangePlan(){if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')nasaqExchangePlan={};NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{if(!nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};NASAQ_EXCHANGE_MEALS.forEach(m=>{const current=Number(nasaqExchangePlan[id][m.id]);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current*2)/2):0;});});}
@@ -6140,11 +6167,11 @@ function getFoodPatientPortion(food) {
             document.getElementById('meal-tar-cal').textContent = consult.calories;
             document.getElementById('meal-cal-bar').style.width = `${Math.min(100, Math.round((sumCal / (consult.calories || 1)) * 100))}%`;
             document.getElementById('m-cur-p').textContent = Math.round(sumP);
-            document.getElementById('m-tar-p').textContent = consult.macros.pG;
+            document.getElementById('m-tar-p').textContent = consult.macros.targetsSet ? consult.macros.pG : '—';
             document.getElementById('m-cur-c').textContent = Math.round(sumC);
-            document.getElementById('m-tar-c').textContent = consult.macros.cG;
+            document.getElementById('m-tar-c').textContent = consult.macros.targetsSet ? consult.macros.cG : '—';
             document.getElementById('m-cur-f').textContent = Math.round(sumF);
-            document.getElementById('m-tar-f').textContent = consult.macros.fG;
+            document.getElementById('m-tar-f').textContent = consult.macros.targetsSet ? consult.macros.fG : '—';
             const type1Panel=document.getElementById('type1-carb-panel');
             const isType1=(consult.diseases||[]).includes('type1_diabetes');
             if(type1Panel) type1Panel.classList.toggle('hidden',!isType1);
@@ -7835,6 +7862,23 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 #nasaq-clinic-management-entry{transition:box-shadow .2s ease,border-color .2s ease}
 #nasaq-clinic-management-entry:active{transform:scale(.995)}
 @media(max-width:767px){#nasaq-clinic-management-entry{margin-top:4px}}
+
+/* Clear, compact feedback states */
+.na-toast{width:min(calc(100% - 28px),360px)!important;top:calc(env(safe-area-inset-top,0px) + 12px)!important}
+.na-toast-panel{min-height:0!important;padding:8px 11px!important;gap:9px!important;border-radius:13px!important;font-size:12px!important;line-height:1.5!important}
+.na-toast-icon{width:27px!important;height:27px!important;flex:0 0 27px!important;border-radius:9px!important}
+.na-toast-icon svg{width:16px!important;height:16px!important}
+.na-toast.is-success .na-toast-panel{background:#16834d!important;border-color:#55d99a!important;color:#fff!important}
+.na-toast.is-error .na-toast-panel{background:#c52e46!important;border-color:#ff8b9c!important;color:#fff!important}
+.na-toast.is-warning .na-toast-panel{background:#f5c94b!important;border-color:#ffe08a!important;color:#3a2b00!important}
+.na-toast.is-info .na-toast-panel{background:#2563a6!important;border-color:#7db5ed!important;color:#fff!important}
+.na-branding-section{margin-block:14px!important;overflow:visible!important}
+.na-branding-grid{grid-template-columns:minmax(0,1fr)!important;gap:16px!important}
+.na-branding-grid>div{min-width:0;padding:12px!important;border:1px solid rgb(var(--brand-200)/.65);border-radius:14px;background:rgb(255 255 255/.48)}
+.dark .na-branding-grid>div{background:rgb(15 23 42/.35);border-color:rgb(var(--brand-800)/.7)}
+.na-branding-grid input[type=file]{display:block;width:100%;max-width:100%;min-height:44px;padding:7px!important;font-size:11px!important;white-space:normal!important}
+.na-branding-grid button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 12px;border-radius:9px;background:rgb(225 29 72/.08)}
+@media(min-width:640px){.na-branding-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 </style>
 <script id="nasaq-focused-workspace-refinement-script">
 (function(){
