@@ -4245,7 +4245,8 @@ body{letter-spacing:0!important}
             const isFemale = userProfile?.gender === 'female';
             const title = getUserDisplayTitle(userProfile);
 
-            document.getElementById('header-user-badge').textContent = title;
+            const headerUserBadge = document.getElementById('header-user-badge');
+            if (headerUserBadge) headerUserBadge.textContent = title;
 
             try {
                 const hijriReferenceDate = getHijriReferenceDate(now);
@@ -4261,16 +4262,17 @@ body{letter-spacing:0!important}
             const confettiLayer = document.getElementById('birthday-confetti-layer');
             const decorLayer = document.getElementById('occasion-decor-layer');
             const heroCard = document.getElementById('hero-greeting-card');
-            confettiLayer.innerHTML = '';
-            decorLayer.innerHTML = '';
+            if (!heroCard) return;
+            if (confettiLayer) confettiLayer.innerHTML = '';
+            if (decorLayer) if (decorLayer) decorLayer.innerHTML = '';
 
             if (userProfile?.dob) {
                 const age = calculateAgeFromDob(userProfile.dob, now);
-                dobDisplayEl.textContent = age === null
+                if (dobDisplayEl) dobDisplayEl.textContent = age === null
                     ? `تاريخ الميلاد: ${userProfile.dob}`
                     : `تاريخ الميلاد: ${userProfile.dob} (${age} سنة)`;
             } else {
-                dobDisplayEl.textContent = 'تاريخ الميلاد: غير محدد';
+                if (dobDisplayEl) dobDisplayEl.textContent = 'تاريخ الميلاد: غير محدد';
             }
 
             const activeOcc = detectAutomaticOccasion(now);
@@ -4291,7 +4293,7 @@ body{letter-spacing:0!important}
                     piece.style.left = `${Math.random() * 100}%`;
                     piece.style.backgroundColor = colors[i % colors.length];
                     piece.style.animationDelay = `${Math.random() * 2.4}s`;
-                    confettiLayer.appendChild(piece);
+                    confettiLayer?.appendChild(piece);
                 }
             };
 
@@ -4300,9 +4302,9 @@ body{letter-spacing:0!important}
             switch (activeOcc) {
                 case 'morning':
                     heroCard.className += 'bg-gradient-to-bl from-amber-600 via-brand-700 to-sky-900 border-amber-300/40';
-                    badgeTextEl.textContent = 'صباح الخير';
+                    if (badgeTextEl) badgeTextEl.textContent = 'صباح الخير';
                     greet = pick('morning', ['صباح الخير','صباح الإنجاز','صباح الهمة والتفاؤل','صباح يبدأ بالأمل']) + person;
-                    subtitleEl.textContent = pick('morning-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('morning-sub', [
                         'ابدأ يومك بخطوة صغيرة، فالثبات يصنع نتائج كبيرة.',
                         'اجعل هدفك واضحاً، وامنح يومك فرصة ليكون أفضل.',
                         'كل صباح فرصة جديدة لتقترب مما تطمح إليه.',
@@ -4431,7 +4433,8 @@ body{letter-spacing:0!important}
                     ]);
             }
 
-            document.getElementById('greeting-title').textContent = greet;
+            const greetingTitleEl = document.getElementById('greeting-title');
+            if (greetingTitleEl) greetingTitleEl.textContent = greet;
             const greetingCard=document.getElementById('hero-greeting-card');
             if(greetingCard){greetingCard.classList.remove('na-greeting-enter');void greetingCard.offsetWidth;greetingCard.classList.add('na-greeting-enter');}
             if (window.lucide) lucide.createIcons();
