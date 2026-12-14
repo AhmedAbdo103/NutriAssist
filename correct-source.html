@@ -1439,6 +1439,7 @@ body{letter-spacing:0!important}
 <button type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> بيانات الحساب</button>
 <button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تغيير المظهر</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('normals')"><i data-lucide="flask-conical"></i> التحاليل المرجعية</button>
+<button type="button" onclick="closeNaDrawer();switchScreen('learning')"><i data-lucide="graduation-cap"></i> مركز الاختبارات والتدريب</button>
 <button type="button" onclick="closeNaDrawer();startNasaqTutorial(true)"><i data-lucide="circle-help"></i> الدليل التعريفي</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('about')"><i data-lucide="info"></i> عن نَسَق</button>
 <button type="button" onclick="closeNaDrawer();requestSubscriptionRenewal()"><i data-lucide="refresh-cw"></i> طلب تجديد الاشتراك</button>
@@ -2460,7 +2461,16 @@ body{letter-spacing:0!important}
                     </div>
                     <div id="sim-case-box" class="p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/80 border border-slate-200 dark:border-slate-700 space-y-3"></div>
                 </div>
-            <section id="nasaq-learning-center" class="rounded-2xl border border-sky-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+            </section>
+
+
+            <!-- الشاشة الجديدة: مركز الاختبارات والتدريب ومحاكي الحالات -->
+            <section id="screen-learning" class="app-screen hidden screen-enter space-y-4">
+                <div class="rounded-2xl border border-brand-500/30 bg-gradient-to-l from-brand-50 to-white dark:from-brand-950/30 dark:to-darkbg-900 p-4 space-y-1">
+                    <h2 class="text-base font-black text-slate-900 dark:text-white">مركز الاختبارات والتدريب ومحاكي الحالات</h2>
+                    <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">اختبارات تعليمية، تدريب ذاتي، ومحاكاة حالات سريرية افتراضية؛ النتائج للتعلم ولا تستبدل التقييم السريري والإشراف المهني.</p>
+                </div>
+                <section id="nasaq-learning-center" class="rounded-2xl border border-sky-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
   <div><h3 class="font-black text-sm">مركز التعلم والتدريب</h3><p class="text-[10px] text-slate-500">تدريب ذاتي للطلاب على المبادئ الأساسية؛ لا يُستخدم بديلاً عن التدريب السريري.</p></div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">اختبار التغذية العلاجية</b><p class="text-[10px] text-slate-500 mt-1">أسئلة قصيرة مع تفسير الإجابة.</p><div class="flex flex-wrap gap-2 mt-2"><span class="text-[10px] rounded-lg bg-brand-50 dark:bg-brand-950/30 px-2 py-1">32 سؤالاً في كل جولة</span><span class="text-[10px] rounded-lg bg-brand-50 dark:bg-brand-950/30 px-2 py-1">حالات حسابية متجددة</span><span class="text-[10px] rounded-lg bg-brand-50 dark:bg-brand-950/30 px-2 py-1">يعمل دون إنترنت</span></div><div id="nasaq-quiz-box" class="mt-2"></div></div>
@@ -2479,8 +2489,7 @@ body{letter-spacing:0!important}
     <article class="rounded-xl border p-3 space-y-2 sm:col-span-2"><b class="text-xs">٧. وضع الأستاذ والمقيّم العلمي</b><p class="text-[10px] text-slate-500">نموذج تقييم تعليمي للمتدرب، لا يمنح اعتماداً مهنياً ولا يصادق على قرار علاجي.</p><div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="nasaq-instructor-rubric"><label class="text-[10px]">جمع البيانات<select data-rubric="intake" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">لم يظهر</option><option value="1">جزئي</option><option value="2">مكتمل</option></select></label><label class="text-[10px]">الحسابات<select data-rubric="math" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">غير صحيح</option><option value="1">جزئي</option><option value="2">صحيح</option></select></label><label class="text-[10px]">التفكير النقدي<select data-rubric="reasoning" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">ضعيف</option><option value="1">متوسط</option><option value="2">جيد</option></select></label><label class="text-[10px]">السلامة<select data-rubric="safety" class="w-full mt-1 rounded-lg border bg-transparent p-2"><option value="0">لم يذكرها</option><option value="1">جزئية</option><option value="2">واضحة</option></select></label></div><textarea id="nasaq-instructor-notes" rows="2" class="w-full rounded-lg border bg-transparent p-2 text-xs" placeholder="ملاحظات الأستاذ ونقاط التحسين..."></textarea><button type="button" onclick="saveNasaqInstructorAssessment()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">حفظ التقييم على هذا الجهاز</button><div id="nasaq-instructor-result" class="text-xs" aria-live="polite"></div></article>
   </div>
 </section>
-
-</section>
+            </section>
 
             <!-- الشاشة 6: سجل المرضى -->
             <section id="screen-profile" class="app-screen hidden screen-enter space-y-4">
@@ -2590,34 +2599,16 @@ body{letter-spacing:0!important}
                 </section>
 
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-900 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl flex items-center justify-between">
-                    <div class="flex items-center gap-3">
-                        <div class="w-11 h-11 rounded-2xl bg-white/10 flex items-center justify-center text-brand-400"><i data-lucide="code-2" class="w-5 h-5"></i></div>
-                        <div>
-                            <span class="text-[11px] font-bold text-brand-300">التصميم والتطوير</span>
-                            <h3 class="text-base font-black text-white">صمم بواسطة م/ أحمد عبده</h3>
-                        </div>
-                    </div>
-                    <span class="text-xs font-en font-extrabold px-3.5 py-1.5 rounded-xl bg-white/10 text-slate-200">نَسَق © 2026</span>
-                </div>
-            </section>
-        </main>
-
-        <!-- شريط التنقل السفلي للجوال -->
-        <nav class="md:hidden fixed bottom-2 inset-x-2 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border border-slate-200/80 dark:border-slate-800 grid grid-cols-7 gap-1 py-2 px-2 rounded-[24px] shadow-[0_10px_35px_rgba(15,23,42,.16)]">
-            <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span>
-            </button>
-            <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="calculator" class="w-4 h-4"></i><span>التقييم</span>
-            </button>
-            <button type="button" onclick="switchScreen('normals')" data-nav="normals" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="flask-conical" class="w-4 h-4"></i><span>التحاليل</span>
-            </button>
-            <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="utensils" class="w-4 h-4"></i><span>الأغذية</span>
-            </button>
-            <button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
-                <i data-lucide="graduation-cap" class="w-4 h-4"></i><span class="leading-tight">مركز الاختبارات والتدريب</span>
+                    <div class="f<nav id="nasaq-mobile-nav" class="md:hidden fixed bottom-2 inset-x-2 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border border-slate-200/80 dark:border-slate-800 grid grid-cols-8 gap-0.5 py-2 px-1.5 rounded-[22px] shadow-[0_10px_35px_rgba(15,23,42,.16)]">
+<button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span></button>
+<button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="calculator" class="w-4 h-4"></i><span>التقييم</span></button>
+<button type="button" onclick="switchScreen('normals')" data-nav="normals" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="flask-conical" class="w-4 h-4"></i><span>التحاليل</span></button>
+<button type="button" onclick="switchScreen('foods')" data-nav="foods" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="utensils" class="w-4 h-4"></i><span>الأغذية</span></button>
+<button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span></button>
+<button type="button" onclick="switchScreen('learning')" data-nav="learning" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span>التدريب</span></button>
+<button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span></button>
+<button type="button" onclick="openNaDrawer()" data-nav="more" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold transition"><i data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span></button>
+</nav>           <i data-lucide="graduation-cap" class="w-4 h-4"></i><span class="leading-tight">مركز الاختبارات والتدريب</span>
             </button>
             <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition">
                 <i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span>
@@ -4845,7 +4836,7 @@ body{letter-spacing:0!important}
                 try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
                 try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
             }
-            if (screenId === 'adime') { renderNasaqQuiz(); }
+            if (screenId === 'learning') { renderNasaqQuiz(); }
             if (screenId === 'about') { const rt=document.getElementById('nasaq-report-template'); if(rt)rt.value=localStorage.getItem('nasaq_report_template_v1')||'modern'; }
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'auto' });
@@ -4854,17 +4845,16 @@ body{letter-spacing:0!important}
 
         // دليل تعريفي تفاعلي يُعرض مرة واحدة، ويمكن استدعاؤه لاحقاً من زر المساعدة.
         const NASAQ_TUTORIAL_STEPS = [
-            {icon:'layout-dashboard',title:'الرئيسية ولوحة المتابعة',text:'هذه نقطة البداية في نَسَق. منها تتابع ملخص العمل والمواعيد والمؤشرات والاختصارات الأساسية.',screen:'home',target:'[data-nav="home"]'},
-            {icon:'calculator',title:'التقييم السريري',text:'أدخل بيانات الحالة والقياسات ثم راجع تقدير الاحتياج الغذائي وتوزيع الطاقة والمغذيات باستخدام المعادلات المتاحة.',screen:'wizard',target:'[data-nav="wizard"]'},
-            {icon:'flask-conical',title:'التحاليل المرجعية',text:'ارجع إلى القيم المرجعية والمؤشرات المخبرية عند قراءة نتائج التحاليل، مع مراعاة السياق السريري وعدم اعتبار المجال المرجعي تشخيصاً منفرداً.',screen:'normals',target:'[data-nav="normals"]'},
-            {icon:'utensils',title:'قاعدة الأغذية والبدائل',text:'تصفح قاعدة الأغذية ومكوناتها، واستخدم جداول البدائل وأدوات مراجعة التداخلات الغذائية والغذائية الدوائية.',screen:'foods',target:'[data-nav="foods"]'},
-            {icon:'clipboard-check',title:'التوثيق السريري ADIME / PES',text:'أنشئ التشخيص التغذوي بصيغة PES، ووثّق التقييم والتدخل والمتابعة، ثم احفظ السجل أو صدّره عند الحاجة.',screen:'adime',target:'#pes-problem'},
-            {icon:'graduation-cap',title:'مركز الاختبارات والتدريب',text:'هنا تجد الاختبارات التعليمية ومراجعة المعادلات ومختبر الأدوات التعليمية. الاختبارات تعمل محلياً دون اتصال، ومحتواها للتعلم وليس بديلاً عن التقييم السريري.',screen:'adime',target:'#nasaq-learning-center'},
-            {icon:'stethoscope',title:'محاكي الحالات السريرية',text:'تدرّب على تحليل حالات افتراضية، وجرّب أدوات المختبر السريري مثل توليد الحالات ومراجعة الخطط. الحالات للتدريب ولا تمثل مرضى حقيقيين.',screen:'adime',target:'#sim-case-box'},
-            {icon:'folder-heart',title:'سجل المرضى والمتابعة',text:'افتح ملفات المرضى لمراجعة بياناتهم وزياراتهم وقياساتهم وخططهم وسجلهم المالي والتقارير المرتبطة بهم.',screen:'profile',target:'[data-nav="profile"]'},
-            {icon:'menu',title:'القائمة الجانبية والمزيد',text:'من زر المزيد تصل إلى التحاليل المرجعية والدليل التعريفي وعن نَسَق، إضافة إلى الخيارات التي لا تظهر في الشريط السفلي.',screen:'home',target:'#na-menu-trigger'},
-            {icon:'user-round-cog',title:'بيانات الحساب',text:'من اسم حسابك في الشريط العلوي افتح إعدادات الحساب لتحديث بياناتك وتفضيلاتك الشخصية.',screen:'home',target:'#header-user-badge'},
-            {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضعين الليلي والنهاري، وزر علامة الاستفهام يعيد تشغيل هذه الجولة في أي وقت.',screen:'home',target:'#nasaq-header-shortcuts'}
+            {icon:'layout-dashboard',title:'الرئيسية ولوحة المتابعة',text:'ابدأ من هنا لمشاهدة ملخص الحالات والزيارات والاختصارات السريعة، وانتقل إلى الأقسام الأساسية.',screen:'home',target:'[data-nav="home"]'},
+            {icon:'calculator',title:'التقييم السريري والحسابات',text:'أدخل بيانات الحالة والقياسات، واستخدم المعادلات لتقدير الاحتياجات والطاقة وتوزيع المغذيات. راجع الافتراضات وحدود كل معادلة.',screen:'wizard',target:'[data-nav="wizard"]'},
+            {icon:'flask-conical',title:'التحاليل المرجعية',text:'افتح القيم المرجعية للمؤشرات المخبرية، وانتبه إلى اختلاف الحدود بحسب العمر والجنس والحالة؛ لا تفسر النتيجة بمعزل عن السياق السريري.',screen:'normals',target:'[data-nav="normals"]'},
+            {icon:'utensils',title:'قاعدة الأغذية والبدائل والتداخلات',text:'استعرض قاعدة الأغذية وقيمها، ومجموعات البدائل، وابحث عن تداخلات الغذاء والأدوية. راجع الحصص ومصادر البيانات قبل اعتمادها.',screen:'foods',target:'[data-nav="foods"]'},
+            {icon:'clipboard-check',title:'التوثيق السريري ADIME / PES',text:'أنشئ توثيق التقييم والتشخيص والتدخل والمتابعة، وصغ بيان PES من المشكلة والسبب والعلامات والأعراض.',screen:'adime',target:'[data-nav="adime"]'},
+            {icon:'graduation-cap',title:'مركز الاختبارات والتدريب ومحاكي الحالات',text:'هنا الاختبارات التعليمية والتدريب الذاتي، ومحاكي الحالات السريرية، ومدقق الخطة، والمريض الافتراضي، ومختبر المعادلات، ومكتبة الأغذية المحلية، وسجل التطور، وأدوات تقييم المتدرب.',screen:'learning',target:'[data-nav="learning"]'},
+            {icon:'folder-heart',title:'ملفات المرضى والمتابعة والحسابات',text:'افتح ملف المريض لمراجعة بياناته وزياراته وقياساته، وتابع كشف الحساب والأتعاب والدفعات والسندات والتقارير المتاحة بحسب صلاحية مساحة العمل.',screen:'profile',target:'[data-nav="profile"]'},
+            {icon:'user-round-cog',title:'بيانات الحساب والإعدادات',text:'من اسم الحساب في الشريط العلوي يمكنك تعديل بياناتك. ومن زر المزيد افتح إعدادات الحساب والخيارات الإضافية.',screen:'home',target:'#na-menu-trigger'},
+            {icon:'info',title:'عن نَسَق والتواصل',text:'من زر المزيد افتح «عن نَسَق» للوصول إلى معلومات التطبيق ووسائل التواصل.',screen:'about',target:'#na-menu-trigger'},
+            {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضع الليلي والنهاري. زر علامة الاستفهام يعيد هذه الجولة متى احتجت إليها.',screen:'home',target:'#nasaq-header-shortcuts'}
         ];
         let nasaqTutorialIndex=0;
         let nasaqTutorialLayoutTimer=null;
@@ -7923,6 +7913,16 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 .na-branding-grid input[type=file]{display:block;width:100%;max-width:100%;min-height:44px;padding:7px!important;font-size:11px!important;white-space:normal!important}
 .na-branding-grid button{display:inline-flex;align-items:center;justify-content:center;min-height:34px;padding:6px 12px;border-radius:9px;background:rgb(225 29 72/.08)}
 @media(min-width:640px){.na-branding-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+
+/* Header shortcuts: theme first, guided tour directly beneath it. */
+#nasaq-header-shortcuts{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:5px!important;transform:translateY(8px)!important;position:relative;z-index:2}
+#nasaq-theme-shortcut,#nasaq-help-shortcut{width:40px!important;height:40px!important;flex:0 0 40px!important}
+#main-app-shell>header{padding-top:14px!important;padding-bottom:16px!important;min-height:94px}
+#main-app-shell>header #license-status{line-height:1.5!important}
+#nasaq-mobile-nav{grid-template-columns:repeat(8,minmax(0,1fr))!important;gap:2px!important;padding-inline:5px!important}
+#nasaq-mobile-nav .mobile-nav-btn{min-width:0!important;min-height:53px!important;padding-inline:0!important;gap:3px!important;font-size:8px!important;white-space:normal!important;line-height:1.25!important}
+#nasaq-mobile-nav .mobile-nav-btn span{display:block;max-width:100%;text-align:center;overflow-wrap:anywhere}
+@media(max-width:380px){#nasaq-mobile-nav .mobile-nav-btn{font-size:7px!important}#nasaq-mobile-nav .mobile-nav-btn svg{width:15px!important;height:15px!important}}
 </style>
 <script id="nasaq-focused-workspace-refinement-script">
 (function(){
