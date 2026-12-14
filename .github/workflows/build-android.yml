@@ -457,8 +457,8 @@ jobs:
           p = Path("correct-source.html")
           html = p.read_text(encoding="utf-8")
           # Keep a real HTML screen visible even if WebView JavaScript startup fails.
-          old_activation = '<div id="activation-screen" class="min-h-screen'
-          new_activation = '<div id="activation-screen" class="min-h-screen'
+          old_activation = '<div id="activation-screen" class="hidden min-h-screen'
+          new_activation = '<div id="activation-screen" class="hidden min-h-screen'
           if old_activation not in html:
               raise SystemExit("Activation screen markup not found; refusing unsafe patch")
           html = html.replace(old_activation, new_activation, 1)
