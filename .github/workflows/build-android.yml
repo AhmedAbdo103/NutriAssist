@@ -449,40 +449,9 @@ jobs:
               }
           }
           JAVA
-      - name: Sync latest source and bundled Arabic font
+      - name: Sync source and bundled Arabic font
         run: |
           mkdir -p www/fonts
-          python - <<'PY'
-          from pathlib import Path
-          p = Path("correct-source.html")
-          html = p.read_text(encoding="utf-8")
-          # Keep a real HTML screen visible even if WebView JavaScript startup fails.
-          import re
-          activation_match = re.search(r'<div id="activation-screen" class="([^"]*)"', html)
-          if not activation_match:
-              raise SystemExit("Activation screen markup not found; refusing unsafe patch")
-          activation_classes = activation_match.group(1).split()
-          if "hidden" not in activation_classes:
-              activation_classes.insert(0, "hidden")
-              replacement = '<div id="activation-screen" class="' + " ".join(activation_classes) + '"'
-              html = html[:activation_match.start()] + replacement + html[activation_match.end():]
-          # Hide activation whenever the app successfully moves to onboarding or main.
-          html, onboarding_count = re.subn(
-              r"(function showOnboardingScreen\(\)\s*\{\s*)",
-              r"\1document.getElementById('activation-screen').classList.add('hidden');\n            ",
-              html, count=1
-          )
-          if onboarding_count != 1:
-              raise SystemExit("Onboarding function not found")
-          html, main_count = re.subn(
-              r"(function enterMainApp\(\)\s*\{\s*)",
-              r"\1document.getElementById('activation-screen').classList.add('hidden');\n            ",
-              html, count=1
-          )
-          if main_count != 1:
-              raise SystemExit("Main app function not found")
-          p.write_text(html, encoding="utf-8")
-          PY
           cp correct-source.html www/index.html
           for weight in 400 500 600 700 800 900; do
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
