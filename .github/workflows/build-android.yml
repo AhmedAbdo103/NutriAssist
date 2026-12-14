@@ -466,16 +466,21 @@ jobs:
               activation_classes.insert(0, "hidden")
               replacement = '<div id="activation-screen" class="' + " ".join(activation_classes) + '"'
               html = html[:activation_match.start()] + replacement + html[activation_match.end():]
-          old_onboarding = "        function showOnboardingScreen() {\n            document.getElementById('onboarding-screen')"
-          new_onboarding = "        function showOnboardingScreen() {\n            document.getElementById('activation-screen').classList.add('hidden');\n            document.getElementById('onboarding-screen')"
-          if old_onboarding not in html:
-              raise SystemExit("Onboarding function anchor not found")
-          html = html.replace(old_onboarding, new_onboarding, 1)
-          old_main = "        function enterMainApp() {\n            try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}"
-          new_main = "        function enterMainApp() {\n            document.getElementById('activation-screen').classList.add('hidden');\n            try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}"
-          if old_main not in html:
-              raise SystemExit("Main app function anchor not found")
-          html = html.replace(old_main, new_main, 1)
+          # Hide activation whenever the app successfully moves to onboarding or main.
+          html, onboarding_count = re.subn(
+              r"(function showOnboardingScreen\(\)\s*\{\s*)",
+              r"\1document.getElementById('activation-screen').classList.add('hidden');\n            ",
+              html, count=1
+          )
+          if onboarding_count != 1:
+              raise SystemExit("Onboarding function not found")
+          html, main_count = re.subn(
+              r"(function enterMainApp\(\)\s*\{\s*)",
+              r"\1document.getElementById('activation-screen').classList.add('hidden');\n            ",
+              html, count=1
+          )
+          if main_count != 1:
+              raise SystemExit("Main app function not found")
           p.write_text(html, encoding="utf-8")
           PY
           cp correct-source.html www/index.html
