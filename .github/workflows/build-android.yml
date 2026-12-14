@@ -86,51 +86,48 @@ jobs:
           print("Disabled Android cloud/device backup of local clinical records.")
           PY
 
-      - name: Restore stable Android debug signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: nutriassist-debug-signing-v1
-
-      - name: Restore and verify the original installed-app signing key
+      - name: Restore and verify the new permanent Nasaq signing key
         env:
-          ANDROID_DEBUG_KEYSTORE_BASE64: ${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}
+          NASAQ_KEYSTORE_BASE64: ${{ secrets.NASAQ_KEYSTORE_BASE64 }}
+          NASAQ_STORE_PASSWORD: ${{ secrets.NASAQ_STORE_PASSWORD }}
+          NASAQ_KEY_PASSWORD: ${{ secrets.NASAQ_KEY_PASSWORD }}
+          NASAQ_KEY_ALIAS: ${{ secrets.NASAQ_KEY_ALIAS }}
         run: |
           set -euo pipefail
-          mkdir -p ~/.android
-          # The cache contains the original keystore used by the installed app.
-          # Never overwrite it with a different key from repository secrets.
-          if [ ! -s ~/.android/debug.keystore ]; then
-            if [ -n "$ANDROID_DEBUG_KEYSTORE_BASE64" ]; then
-              printf '%s' "$ANDROID_DEBUG_KEYSTORE_BASE64" | base64 --decode > ~/.android/debug.keystore
-            else
-              echo "Original signing keystore is missing from cache and no fallback secret is available."
-              exit 1
-            fi
-          fi
-          test -s ~/.android/debug.keystore
-          keytool -list -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey > /tmp/nasaq-signing-cert.txt
+          test -n "$NASAQ_KEYSTORE_BASE64" || { echo "Missing GitHub secret NASAQ_KEYSTORE_BASE64"; exit 1; }
+          test -n "$NASAQ_STORE_PASSWORD" || { echo "Missing GitHub secret NASAQ_STORE_PASSWORD"; exit 1; }
+          test -n "$NASAQ_KEY_PASSWORD" || { echo "Missing GitHub secret NASAQ_KEY_PASSWORD"; exit 1; }
+          test -n "$NASAQ_KEY_ALIAS" || { echo "Missing GitHub secret NASAQ_KEY_ALIAS"; exit 1; }
+          KEYSTORE_PATH="$RUNNER_TEMP/nasaq-stable-release.jks"
+          printf '%s' "$NASAQ_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
+          keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$NASAQ_STORE_PASSWORD" -alias "$NASAQ_KEY_ALIAS" > /tmp/nasaq-signing-cert.txt
           ACTUAL_CERT_SHA256="$(awk '/SHA256:/{print $2; exit}' /tmp/nasaq-signing-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
-          EXPECTED_CERT_SHA256="8ADE94BD52859344EE9C1FE569820BA9C14AFD9B6877B883050840AC546F2CF2"
+          EXPECTED_CERT_SHA256="CEC549375BF7D7542D7B36024E442E0600BDD0A69685DF24280728749A3669FC"
           if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
-            echo "Restored signing key does not match the certificate of the currently installed app."
-            echo "Expected original certificate: $EXPECTED_CERT_SHA256"
-            echo "Actual certificate: $ACTUAL_CERT_SHA256"
+            echo "Signing certificate mismatch. Refusing to build."
+            echo "Expected: $EXPECTED_CERT_SHA256"
+            echo "Actual:   $ACTUAL_CERT_SHA256"
             exit 1
           fi
-          echo "EXPECTED_CERT_SHA256=$EXPECTED_CERT_SHA256" >> "$GITHUB_ENV"
-          echo "Original installed-app signing key verified; future APKs will remain update-compatible."
-      
-      - name: Force Gradle to use the stable signing key
+          {
+            echo "NASAQ_KEYSTORE_PATH=$KEYSTORE_PATH"
+            echo "NASAQ_STORE_PASSWORD=$NASAQ_STORE_PASSWORD"
+            echo "NASAQ_KEY_PASSWORD=$NASAQ_KEY_PASSWORD"
+            echo "NASAQ_KEY_ALIAS=$NASAQ_KEY_ALIAS"
+          } >> "$GITHUB_ENV"
+          echo "Permanent Nasaq signing certificate verified."
+
+      - name: Configure Gradle to use the permanent Nasaq signing key
         run: |
           cat > android/app/nasaq-signing.gradle <<'GRADLE'
           android {
               signingConfigs {
                   debug {
-                      storeFile new File(System.getProperty("user.home"), ".android/debug.keystore")
-                      storePassword "android"
-                      keyAlias "androiddebugkey"
-                      keyPassword "android"
+                      storeFile file(System.getenv("NASAQ_KEYSTORE_PATH"))
+                      storePassword System.getenv("NASAQ_STORE_PASSWORD")
+                      keyAlias System.getenv("NASAQ_KEY_ALIAS")
+                      keyPassword System.getenv("NASAQ_KEY_PASSWORD")
                   }
               }
               buildTypes {
@@ -140,7 +137,7 @@ jobs:
               }
           }
           GRADLE
-          printf "\napply from: 'nasaq-signing.gradle'\n" >> android/app/build.gradle
+          printf "\\napply from: 'nasaq-signing.gradle'\\n" >> android/app/build.gradle
           grep -Fq "nasaq-signing.gradle" android/app/build.gradle
 
       - name: Set Android app version
