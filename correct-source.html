@@ -1056,6 +1056,7 @@ body{letter-spacing:0!important}
       html.dark #activation-screen .na-activation-soft{background:#173a39;color:#a8f0dc}
       @media(prefers-reduced-motion:no-preference){#activation-screen .na-activation-card{animation:na-activate-in .45s cubic-bezier(.2,.8,.2,1) both}#activation-screen .na-activation-orb{animation:na-activate-float 8s ease-in-out infinite alternate}@keyframes na-activate-in{from{opacity:0;transform:translateY(18px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}@keyframes na-activate-float{to{transform:translate3d(18px,-16px,0) scale(1.08)}}}
     </style>
+    <div id="nasaq-startup-splash" class="min-h-screen flex flex-col items-center justify-center gap-3 bg-slate-50 dark:bg-darkbg-950 text-slate-700 dark:text-slate-100" role="status" aria-live="polite"><img src="assets/nutriassist-logo.svg" alt="" class="w-16 h-16 rounded-2xl"><strong class="text-lg">نَسَق</strong><span class="text-xs text-slate-500">جارٍ تجهيز التطبيق والتحقق من الاشتراك...</span></div>
     <div id="activation-screen" class="hidden min-h-screen flex flex-col justify-center items-center p-4 sm:p-6 relative overflow-hidden bg-gradient-to-br from-slate-100 via-emerald-50 to-slate-200 dark:from-darkbg-950 dark:via-[#092a2b] dark:to-darkbg-900">
       <div class="na-activation-orb absolute -top-20 -right-16 w-72 h-72 rounded-full bg-emerald-400/20 blur-3xl pointer-events-none"></div>
       <div class="na-activation-orb absolute -bottom-24 -left-16 w-80 h-80 rounded-full bg-teal-500/15 blur-3xl pointer-events-none" style="animation-delay:-3s"></div>
@@ -3723,6 +3724,7 @@ body{letter-spacing:0!important}
             showToast('تعذر الوصول للحافظة تلقائياً. اضغط مطولاً داخل الحقل واختر لصق.','warning');
         }
         async function showActivationScreen() {
+            document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
             document.getElementById('activation-screen').classList.remove('hidden');
             document.getElementById('onboarding-screen').classList.add('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
@@ -3935,6 +3937,7 @@ body{letter-spacing:0!important}
         }
 
         function showOnboardingScreen() {
+            document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
             document.getElementById('onboarding-screen').classList.remove('hidden');
             document.getElementById('main-app-shell').classList.add('hidden');
             renderVerifiedLicenseNote();
@@ -4038,6 +4041,8 @@ body{letter-spacing:0!important}
         }
 
         function enterMainApp() {
+            document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
+            document.getElementById('activation-screen').classList.add('hidden');
             try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
             document.getElementById('onboarding-screen').classList.add('hidden');
 
