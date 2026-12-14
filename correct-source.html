@@ -1656,8 +1656,8 @@ body{letter-spacing:0!important}
                     <button type="button" onclick="switchScreen('adime')" class="stagger-4 card-3d bg-white dark:bg-darkbg-900 p-4 rounded-2xl border border-slate-200/80 dark:border-slate-800 text-right flex items-start gap-3">
                         <div class="w-10 h-10 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400 flex items-center justify-center shrink-0"><i data-lucide="clipboard-check" class="w-5 h-5"></i></div>
                         <div>
-                            <span class="text-sm font-black text-slate-900 dark:text-white block">ADIME ومحاكي الحالات</span>
-                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">توليد تشخيص PES وتدريب عملي على الحالات السريرية.</p>
+                            <span class="text-sm font-black text-slate-900 dark:text-white block">التوثيق السريري ADIME</span>
+                            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">توليد تشخيص PES وتنظيم التقييم والتدخل والمتابعة.</p>
                         </div>
                     </button>
 
@@ -3793,7 +3793,10 @@ body{letter-spacing:0!important}
             try { message=JSON.parse(localStorage.getItem('nasaq_admin_message_v1')||'null'); } catch (_) {}
             if(!message?.body) return false;
             const identity=String(message.id||'default');
-            const seenKey='nasaq_admin_message_seen_v1_'+identity;
+            const signature=[message.title||'',message.body||'',message.sender||''].join('|');
+            let hash=2166136261;
+            for(let i=0;i<signature.length;i++){hash^=signature.charCodeAt(i);hash=Math.imul(hash,16777619);}
+            const seenKey='nasaq_admin_message_seen_v2_'+identity+'_'+(hash>>>0).toString(36);
             if(localStorage.getItem(seenKey)==='1') return false;
             const title=document.getElementById('na-admin-message-title');
             const body=document.getElementById('na-admin-message-body');
@@ -4877,12 +4880,13 @@ body{letter-spacing:0!important}
         }
         function renderNasaqTutorialStep(){
             const modal=document.getElementById('nasaq-tutorial-modal');if(!modal)return;
-            modal.style.zIndex='11000';
+            modal.style.zIndex='12000';
+            modal.style.pointerEvents='none';
             const step=NASAQ_TUTORIAL_STEPS[nasaqTutorialIndex],last=nasaqTutorialIndex===NASAQ_TUTORIAL_STEPS.length-1;
             if(step.screen)switchScreen(step.screen,{tutorial:true});
-            if(step.drawer)openNaDrawer();else closeNaDrawer();
-            modal.innerHTML='<div id="nasaq-tour-spotlight" class="fixed rounded-2xl border-[3px] border-brand-400 bg-white/15 shadow-[0_0_0_9999px_rgba(2,6,23,.08),0_0_0_5px_rgba(16,185,129,.28),0_0_28px_rgba(16,185,129,.75)] transition-all duration-200" style="pointer-events:none;display:none"></div><div id="nasaq-tour-tag" class="fixed z-[122] rounded-full bg-brand-500 text-white text-[11px] font-black px-3 py-1.5 shadow-lg" style="display:none;pointer-events:none">انظر هنا</div><div id="nasaq-tour-card" class="fixed z-[123] w-[min(390px,calc(100vw - 24px))] max-h-[42vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl p-4 sm:p-5" dir="rtl"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black text-brand-600 dark:text-brand-300">دليل نَسَق · '+(nasaqTutorialIndex+1)+' من '+NASAQ_TUTORIAL_STEPS.length+'</span><button type="button" onclick="finishNasaqTutorial()" aria-label="إغلاق الجولة" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500">×</button></div><div class="mt-3 flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center"><i data-lucide="'+step.icon+'" class="w-5 h-5"></i></span><h2 id="nasaq-tutorial-title" class="text-base font-black text-slate-900 dark:text-white">'+step.title+'</h2></div><p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">'+step.text+'</p><div class="mt-4 flex items-center gap-2"><button type="button" onclick="finishNasaqTutorial()" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800">تخطي</button><div class="flex-1"></div>'+(nasaqTutorialIndex>0?'<button type="button" onclick="previousNasaqTutorialStep()" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>':'')+'<button type="button" onclick="'+(last?'finishNasaqTutorial()':'nextNasaqTutorialStep()')+'" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-black">'+(last?'إنهاء الجولة':'التالي')+'</button></div></div>';
-            modal.insertAdjacentHTML('afterbegin','<div class="fixed inset-0 bg-slate-950/65" style="z-index:120;pointer-events:auto"></div>');
+            if(step.drawer){openNaDrawer();const drawer=document.getElementById('na-side-drawer');if(drawer)drawer.style.zIndex='11990';}else closeNaDrawer();
+            modal.innerHTML='<div id="nasaq-tour-spotlight" class="fixed rounded-2xl border-[3px] border-brand-400 bg-white/15 shadow-[0_0_0_9999px_rgba(2,6,23,.08),0_0_0_5px_rgba(16,185,129,.28),0_0_28px_rgba(16,185,129,.75)] transition-all duration-200" style="pointer-events:none;display:none"></div><div id="nasaq-tour-tag" class="fixed z-[122] rounded-full bg-brand-500 text-white text-[11px] font-black px-3 py-1.5 shadow-lg" style="display:none;pointer-events:none">انظر هنا</div><div id="nasaq-tour-card" style="pointer-events:auto" class="fixed z-[123] w-[min(390px,calc(100vw - 24px))] max-h-[42vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl p-4 sm:p-5" dir="rtl"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black text-brand-600 dark:text-brand-300">دليل نَسَق · '+(nasaqTutorialIndex+1)+' من '+NASAQ_TUTORIAL_STEPS.length+'</span><button type="button" onclick="finishNasaqTutorial()" aria-label="إغلاق الجولة" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500">×</button></div><div class="mt-3 flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center"><i data-lucide="'+step.icon+'" class="w-5 h-5"></i></span><h2 id="nasaq-tutorial-title" class="text-base font-black text-slate-900 dark:text-white">'+step.title+'</h2></div><p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">'+step.text+'</p><div class="mt-4 flex items-center gap-2"><button type="button" onclick="finishNasaqTutorial()" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800">تخطي</button><div class="flex-1"></div>'+(nasaqTutorialIndex>0?'<button type="button" onclick="previousNasaqTutorialStep()" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>':'')+'<button type="button" onclick="'+(last?'finishNasaqTutorial()':'nextNasaqTutorialStep()')+'" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-black">'+(last?'إنهاء الجولة':'التالي')+'</button></div></div>';
+            modal.insertAdjacentHTML('afterbegin','<div class="fixed inset-0 bg-slate-950/45" style="z-index:120;pointer-events:none"></div>');
             const tourSpot=document.getElementById('nasaq-tour-spotlight');if(tourSpot)tourSpot.style.zIndex='121';
             if(window.lucide)lucide.createIcons({nodes:[modal]});
             const placeTarget=()=>{
@@ -7977,4 +7981,20 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 #nasaq-tutorial-modal #nasaq-tour-card{z-index:10103!important}
 #nasaq-tutorial-modal #nasaq-tour-tag{z-index:10102!important}
 #nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:10101!important}
+</style>
+
+<style id="nasaq-final-requested-ui-fixes">
+/* سبعة عناصر فقط في الشريط السفلي؛ القائمة الجانبية تغني عن المزيد. */
+#nasaq-mobile-nav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
+#nasaq-mobile-nav [data-nav="more"]{display:none!important}
+/* إظهار شرح الجولة فوق القائمة الجانبية مع السماح بالتفاعل مع أزرار الشرح. */
+#nasaq-tutorial-modal{z-index:12000!important;pointer-events:none!important}
+#nasaq-tutorial-modal #nasaq-tour-card{pointer-events:auto!important;z-index:12003!important}
+#nasaq-tutorial-modal #nasaq-tour-tag{z-index:12002!important}
+#nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:12001!important;pointer-events:none!important}
+#na-side-drawer{z-index:11990!important}
+#nasaq-header-shortcuts{transform:translateY(13px)!important;gap:10px!important}
+#nasaq-help-shortcut{margin-top:10px!important;transform:none!important}
+#main-app-shell>header{min-height:108px!important;padding-bottom:18px!important}
+@media(max-width:520px){#main-app-shell>header{min-height:110px!important}#nasaq-header-shortcuts{transform:translateY(12px)!important}}
 </style>
