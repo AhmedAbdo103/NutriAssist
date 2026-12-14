@@ -23,7 +23,9 @@ assert(app.includes("function normalizeLicenseMessage(payload)"), "Signed licens
 assert(app.includes("payload?.message ?? payload?.userMessage ?? payload?.note ?? ''"), "Admin messages must support message fields and legacy note compatibility");
 assert(app.includes("function showPendingAdminMessage()"), "User message must be displayed after entering the app");
 assert(app.includes("رسالة خاصة من إدارة نَسَق"), "Admin message modal must be clearly identified");
-assert(app.includes("nasaq_admin_message_seen_v1_"), "Admin message must be shown once per message identifier");
+assert(app.includes("nasaq_admin_message_seen_v2_"), "Admin message must be shown once per message identifier and content revision");
+assert(app.includes("const signature=[message.title||'',message.body||'',message.sender||''].join('|')"), "Admin message deduplication must account for the signed message content");
+assert(app.includes("window.__nasaqPendingAdminMessageSeenKey=seenKey"), "Admin message must only be marked as seen after the user closes it");
 assert(app.includes("modal.classList.remove('hidden');modal.classList.add('flex')"), "Admin message modal must open when an unseen message exists");
 assert(app.includes("if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen'))"), "Tutorial must not overlap the admin message modal");
 assert(app.includes("validDate(period.startedAt) || validDate(period.startsAt) || validDate(payload.validFrom)"), "Activation date selection must skip invalid date candidates");
