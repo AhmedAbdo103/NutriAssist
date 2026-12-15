@@ -1874,12 +1874,11 @@ body{letter-spacing:0!important}
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">النشاط البدني</label>
                             <select id="f-activity" class="w-full p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <option value="1.0">راحة تامة / عناية (1.0) — راجع تنبيه المعادلة</option>
-                                <option value="1.1" selected>قليل جداً (1.1)</option>
-                                <option value="1.375">خفيف (1.375)</option>
-                                <option value="1.55">متوسط (1.55)</option>
-                                <option value="1.725">مرتفع (1.725)</option>
-                                <option value="1.9">فائق (1.9)</option>
+                                <option value="1.2" selected>خامل (1.2)</option>
+                                <option value="1.37">خفيف (1.37)</option>
+                                <option value="1.5">متوسط (1.5)</option>
+                                <option value="1.7">تمرين قوي (1.7)</option>
+                                <option value="1.9">تمرين عالٍ جدًا (1.9)</option>
                             </select>
                         </div>
                     </div>
@@ -2209,7 +2208,7 @@ body{letter-spacing:0!important}
                         </div>
                     </div>
 
-<section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3><p class="text-[10px] text-slate-500">حوّل احتياج المريض إلى حصص، ثم وزّعها على الوجبات.</p></div><button type="button" onclick="suggestNasaqExchangePlan()" class="rounded-xl bg-brand-600 text-white px-3 py-2 text-[10px] font-black">اقتراح حصص تلقائياً</button></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div><div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[600px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO</th><th>PRO</th><th>FAT</th><th>Kcal</th><th>الحصص</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><div><b class="text-xs">توزيع الحصص على الوجبات</b><div class="overflow-x-auto mt-2"><table class="w-full text-[10px] min-w-[700px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite">احسب الاحتياج أولاً ثم اقترح الحصص أو عدّلها يدوياً.</div><p class="text-[10px] text-amber-700 dark:text-amber-300 leading-5">اقتراح حسابي تعليمي وليس وصفة علاجية. المدى يحسب بمتوسطه، والخانات غير المحددة لا تُعد صفراً مؤكداً. راجع الملاءمة السريرية قبل اعتماد الخطة.</p></section><div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
+<section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3><p class="text-[10px] text-slate-500">حوّل احتياج المريض إلى حصص، ثم وزّعها على الوجبات.</p></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div><div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[600px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO</th><th>PRO</th><th>FAT</th><th>Kcal</th><th>الحصص</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><div><b class="text-xs">توزيع الحصص على الوجبات</b><div class="overflow-x-auto mt-2"><table class="w-full text-[10px] min-w-[700px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite">احسب الاحتياج أولاً ثم اقترح الحصص أو عدّلها يدوياً.</div><p class="text-[10px] text-amber-700 dark:text-amber-300 leading-5">اقتراح حسابي تعليمي وليس وصفة علاجية. المدى يحسب بمتوسطه، والخانات غير المحددة لا تُعد صفراً مؤكداً. راجع الملاءمة السريرية قبل اعتماد الخطة.</p></section><div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
                     <div id="meals-accordion" class="space-y-2.5"></div>
                     <div id="type1-carb-panel" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-3">
                         <div class="flex items-center gap-2"><i data-lucide="syringe" class="w-5 h-5 text-sky-600"></i><h3 class="font-black text-sm">عدّ الكربوهيدرات — سكري النوع الأول</h3></div>
@@ -3507,7 +3506,7 @@ body{letter-spacing:0!important}
         let pendingUserProfile = null;
 
         let obGender = '';
-        let modalGender = 'female';
+        let modalGender = 'male';
         let currentAccent = 'emerald';
         let clinicDB = { patients: [] };
         let foodsDB = [];
@@ -3518,7 +3517,7 @@ body{letter-spacing:0!important}
             patientId: null, name: '', phone: '', popGroup: 'adult', gender: 'female',
             age: 45, ageUnit: 'years', weight: 80, prevWeight: null, height: 168, heightSource: 'measured', measurements: {},
             waist: null, muac: null, maternalStage: 'preg2', prePregWeight: null,
-            activity: 1.375, equation: 'mifflin', diseases: [], customDiseases: [],
+            activity: 1.2, equation: 'mifflin', diseases: [], customDiseases: [],
             bmi: 0, bmiLabel: '', ibw: 0, abw: 0, bmr: 0,
             fluidsLiters: 2.5, calories: 1800, fiber: 28,
             macros: { pPct: 20, cPct: 50, fPct: 30, pG: 90, cG: 225, fG: 60, targetsSet: false },
@@ -4101,6 +4100,12 @@ body{letter-spacing:0!important}
             setTimeout(() => {
                 const hasAdminMessage = showPendingAdminMessage();
                 if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen')) startNasaqTutorial(false);
+                if (!hasAdminMessage && localStorage.getItem('nasaq_admin_message_v1')) {
+                    setTimeout(() => {
+                        const modal=document.getElementById('na-admin-message-modal');
+                        if (modal && modal.classList.contains('hidden')) showPendingAdminMessage();
+                    }, 1400);
+                }
             }, 850);
         }
 
@@ -4311,131 +4316,131 @@ body{letter-spacing:0!important}
             switch (activeOcc) {
                 case 'morning':
                     heroCard.className += 'bg-gradient-to-bl from-amber-600 via-brand-700 to-sky-900 border-amber-300/40';
-                    if (badgeTextEl) badgeTextEl.textContent = 'صباح الخير';
+                    if (badgeTextEl) if (badgeTextEl) badgeTextEl.textContent = 'صباح الخير';
                     greet = pick('morning', ['صباح الخير','صباح الإنجاز','صباح الهمة والتفاؤل','صباح يبدأ بالأمل']) + person;
-                    if (subtitleEl) subtitleEl.textContent = pick('morning-sub', [
+                    if (subtitleEl) if (subtitleEl) subtitleEl.textContent = pick('morning-sub', [
                         'ابدأ يومك بخطوة صغيرة، فالثبات يصنع نتائج كبيرة.',
                         'اجعل هدفك واضحاً، وامنح يومك فرصة ليكون أفضل.',
                         'كل صباح فرصة جديدة لتقترب مما تطمح إليه.',
                         'لا تنتظر الظروف المثالية؛ ابدأ بما تستطيع اليوم.'
                     ]);
-                    decorLayer.innerHTML = '<div class="w-40 h-40 rounded-full bg-amber-300/25 blur-2xl absolute -top-8 left-12"></div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="na-day-sun" aria-hidden="true">☀️</div><div class="na-sun-glow" aria-hidden="true"></div>';
                     break;
                 case 'afternoon':
                     heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
-                    badgeTextEl.textContent = 'وقت التميز';
+                    if (badgeTextEl) badgeTextEl.textContent = 'وقت التميز';
                     greet = pick('afternoon', ['مساء التميز','طاب مساؤك','مساء الطموح','مساء الإنجاز']) + person;
-                    subtitleEl.textContent = pick('afternoon-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('afternoon-sub', [
                         'واصل التقدم؛ ما تفعله اليوم يبني نجاح الغد.',
                         'لا تستهن بخطواتك الصغيرة، فهي تصنع الفرق.',
                         'امنح ما تبقى من يومك أفضل ما لديك.',
                         'الإنجاز لا يحتاج قفزات كبيرة، بل استمراراً صادقاً.'
                     ]);
-                    decorLayer.innerHTML = '<div class="w-36 h-36 rounded-full bg-sky-300/20 blur-2xl absolute -top-6 left-12"></div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="na-day-sun na-day-sun-small" aria-hidden="true">☀️</div><div class="na-sun-glow" aria-hidden="true"></div>';
                     break;
                 case 'evening':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-indigo-950 to-brand-950 border-indigo-400/30';
-                    badgeTextEl.textContent = 'مساء التميز';
+                    if (badgeTextEl) badgeTextEl.textContent = 'مساء التميز';
                     greet = pick('evening', ['مساء التميز','مساء الطموح','مساء يليق بأحلامك','مساء الإصرار']) + person;
-                    subtitleEl.textContent = pick('evening-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('evening-sub', [
                         'قدّر ما أنجزته اليوم، واستعد لغدٍ أفضل.',
                         'كل محاولة صادقة تقرّبك من هدفك.',
                         'لا تجعل تعب اليوم ينسيك المسافة التي قطعتها.',
                         'اختم يومك بفخر، فالتقدم يستحق التقدير.'
                     ]);
-                    decorLayer.innerHTML = '<div class="w-36 h-36 rounded-full bg-indigo-400/20 blur-2xl orb-motion absolute top-2 left-10"></div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="na-night-moon" aria-hidden="true">🌙</div><div class="na-night-stars" aria-hidden="true">✦　·　✧　·　⋆　✦</div><div class="na-night-stars na-night-stars-two" aria-hidden="true">·　✦　·　✧</div>';
                     break;
                 case 'friday':
                     heroCard.className += 'bg-gradient-to-bl from-emerald-950 via-brand-900 to-amber-950 border-amber-400/40';
-                    badgeTextEl.textContent = 'جمعة مباركة';
+                    if (badgeTextEl) badgeTextEl.textContent = 'جمعة مباركة';
                     greet = pick('friday', ['جمعة مباركة','جمعة طيبة مباركة','جعل الله جمعتكم نوراً وطمأنينة']) + person;
-                    subtitleEl.textContent = pick('friday-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('friday-sub', [
                         'أسأل الله أن يملأ يومك بالسكينة والبركة والقبول.',
                         'جمعة خير ورحمة، وراحة لقلبك وتوفيق في أمرك.',
                         'اللهم اجعلها جمعة فرج وخير واستجابة دعاء.',
                         'بارك الله يومك، وكتب لك فيه الخير حيث كان.'
                     ]);
-                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300/80">' + nasaqLanternSvg(34,58) + '</div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300/80">' + nasaqLanternSvg(34,58) + '</div>';
                     break;
                 case 'ramadan_friday':
                     heroCard.className += 'bg-gradient-to-bl from-slate-950 via-emerald-950 to-amber-950 border-amber-400/45';
-                    badgeTextEl.textContent = 'رمضان كريم • جمعة مباركة';
+                    if (badgeTextEl) badgeTextEl.textContent = 'رمضان كريم • جمعة مباركة';
                     greet = pick('ramadan-friday', ['رمضان كريم وجمعة مباركة','جمعة مباركة في شهر رمضان','رمضان كريم، وجمعتكم مباركة']) + person;
-                    subtitleEl.textContent = pick('ramadan-friday-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('ramadan-friday-sub', [
                         'نسأل الله أن يجمع لك في هذا اليوم بركة الجمعة ونفحات رمضان.',
                         'جمعة مباركة في شهر الرحمة؛ تقبل الله صيامكم وقيامكم.',
                         'اللهم اجعلها جمعة خير، وبارك لكم في أيام رمضان ولياليه.'
                     ]);
-                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-8 text-amber-300">' + nasaqLanternSvg(38,66) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-8 text-amber-300">' + nasaqLanternSvg(38,66) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75"><svg width="34" height="34" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
                     spawnConfetti(12);
                     break;
                 case 'ramadan':
                     heroCard.className += 'bg-gradient-to-bl from-slate-950 via-emerald-950 to-amber-950 border-amber-400/45';
-                    badgeTextEl.textContent = 'رمضان كريم';
+                    if (badgeTextEl) badgeTextEl.textContent = 'رمضان كريم';
                     greet = pick('ramadan', ['رمضان كريم','مبارك عليك الشهر','أهلاً بشهر الرحمة','كل عام وأنتم بخير في رمضان']) + person;
-                    subtitleEl.textContent = pick('ramadan-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('ramadan-sub', [
                         'نسأل الله أن يملأ أيامك بالرحمة والطمأنينة والقبول.',
                         'شهر مبارك، جعله الله بداية خير وبركة عليك وعلى أحبابك.',
                         'تقبل الله صيامكم وقيامكم، وكتب لكم الأجر والمغفرة.',
                         'أيام رمضان فرصة للتجدد والقرب من الله وصناعة الخير.'
                     ]);
-                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-8 text-amber-300">' + nasaqLanternSvg(38,66) + '</div><div class="lantern-swing absolute top-0 left-24 text-amber-200/80" style="animation-delay:-1.4s">' + nasaqLanternSvg(28,48) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-8 text-amber-300">' + nasaqLanternSvg(38,66) + '</div><div class="lantern-swing absolute top-0 left-24 text-amber-200/80" style="animation-delay:-1.4s">' + nasaqLanternSvg(28,48) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-300/75"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
                     break;
                 case 'eid_fitr':
                     heroCard.className += 'bg-gradient-to-bl from-brand-800 via-emerald-900 to-rose-900 border-amber-300/50';
-                    badgeTextEl.textContent = 'عيد الفطر المبارك';
+                    if (badgeTextEl) badgeTextEl.textContent = 'عيد الفطر المبارك';
                     greet = pick('eid-fitr', ['عيد فطر مبارك','كل عام وأنتم بخير','تقبل الله طاعاتكم، وعيدكم مبارك','أعاده الله عليكم بالخير والفرح']) + person;
-                    subtitleEl.textContent = pick('eid-fitr-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('eid-fitr-sub', [
                         'ثلاثة أيام فرح ومودة؛ جعل الله عيدكم سعادة لا تنقطع.',
                         'تقبل الله صيامكم وقيامكم، وأدام عليكم نعمة الأهل والأحباب.',
                         'عيدكم فرح وطمأنينة، وأيامكم عامرة بالمحبة والخير.',
                         'كل عام وأنتم إلى الله أقرب، وبالخير أسعد.'
                     ]);
-                    decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300">' + nasaqLanternSvg(36,60) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-200"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300">' + nasaqLanternSvg(36,60) + '</div><div class="crescent-orbit absolute top-3 right-1/2 text-amber-200"><svg width="32" height="32" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
                     spawnConfetti(22);
                     break;
                 case 'eid_adha':
                     heroCard.className += 'bg-gradient-to-bl from-amber-800 via-brand-900 to-slate-950 border-amber-300/50';
-                    badgeTextEl.textContent = 'عيد الأضحى المبارك';
+                    if (badgeTextEl) badgeTextEl.textContent = 'عيد الأضحى المبارك';
                     greet = pick('eid-adha', ['عيد أضحى مبارك','كل عام وأنتم بخير','أضحى مبارك، تقبل الله طاعاتكم','أعاده الله عليكم بالخير والبركات']) + person;
-                    subtitleEl.textContent = pick('eid-adha-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('eid-adha-sub', [
                         'تقبل الله أضحيتكم وطاعاتكم، وجعل أيامكم فرحاً وبركة.',
                         'عيد مبارك، أعاده الله عليكم وعلى أحبابكم بالصحة والخير.',
                         'أيام مباركة تجمع الأهل بالمحبة والفرح، وكل عام وأنتم بخير.',
                         'نسأل الله أن يكتب لكم القبول والسكينة وسعة الرزق.'
                     ]);
-                    decorLayer.innerHTML = getSheepSvgHtml() + '<div class="crescent-orbit absolute top-3 left-32 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    if (decorLayer) decorLayer.innerHTML = getSheepSvgHtml() + '<div class="crescent-orbit absolute top-3 left-32 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
                     spawnConfetti(18);
                     break;
                 case 'hijri_new_year':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-teal-950 to-amber-950 border-teal-300/40';
-                    badgeTextEl.textContent = 'عام هجري جديد';
+                    if (badgeTextEl) badgeTextEl.textContent = 'عام هجري جديد';
                     greet = pick('hijri-year', ['عام هجري مبارك','كل عام وأنتم بخير','عام جديد يحمل الخير بإذن الله']) + person;
-                    subtitleEl.textContent = pick('hijri-year-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('hijri-year-sub', [
                         'نسأل الله أن يجعله عاماً مليئاً بالخير والسلام والتوفيق.',
                         'عام جديد، نسأل الله أن يكتب لكم فيه راحة البال وصلاح الحال.',
                         'اللهم اجعله عام خير وبركة وأمن وأمان.',
                         'بداية جديدة للأمل والعمل، جعل الله أيامكم مباركة.'
                     ]);
-                    decorLayer.innerHTML = getCamelsSvgHtml() + '<div class="crescent-orbit absolute top-3 left-16 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
+                    if (decorLayer) decorLayer.innerHTML = getCamelsSvgHtml() + '<div class="crescent-orbit absolute top-3 left-16 text-amber-300"><svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg></div>';
                     spawnConfetti(10);
                     break;
                 case 'birthday':
                     heroCard.className += 'bg-gradient-to-bl from-rose-900 via-brand-900 to-amber-900 border-amber-300/50';
-                    badgeTextEl.textContent = 'يوم ميلاد سعيد';
+                    if (badgeTextEl) badgeTextEl.textContent = 'يوم ميلاد سعيد';
                     greet = pick('birthday', ['كل عام وأنت بخير','يوم ميلاد سعيد','عام جديد من العمر والإنجاز']) + person;
-                    subtitleEl.textContent = pick('birthday-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('birthday-sub', [
                         'نتمنى لك عاماً مليئاً بالصحة والرضا والنجاحات التي تستحقها.',
                         'عام جديد من عمرك، جعله الله أجمل مما تتمنى.',
                         'كل سنة وأنت أقرب لأحلامك وأكثر فخراً بما تحقق.',
                         'أيامك القادمة أجمل، وخطواتك القادمة أكثر نجاحاً بإذن الله.'
                     ]);
-                    decorLayer.innerHTML = nasaqBirthdayCakeSvg() + nasaqBirthdayBalloonSvg();
+                    if (decorLayer) decorLayer.innerHTML = nasaqBirthdayCakeSvg() + nasaqBirthdayBalloonSvg();
                     spawnConfetti(26);
                     break;
                 default:
                     greet = title ? 'أهلاً بك ' + title : 'أهلاً بك';
-                    subtitleEl.textContent = pick('default-sub', [
+                    if (subtitleEl) subtitleEl.textContent = pick('default-sub', [
                         'كل يوم فرصة جديدة لتتعلم وتتقدم وتحقق ما تطمح إليه.',
                         'ابدأ من حيث أنت، واستمر بثقة نحو هدفك.',
                         'خطواتك الصغيرة اليوم تصنع إنجازاتك غداً.'
@@ -4644,7 +4649,7 @@ body{letter-spacing:0!important}
             if(phoneNumber)phoneNumber.value=savedPhone;
             updateNasaqProfilePhoneHint();
             ['logo','signature'].forEach(kind=>{const img=document.getElementById(kind==='logo'?'set-doctor-logo-preview':'set-doctor-signature-preview');const val=userProfile?.[kind==='logo'?'doctorLogo':'doctorSignature']||'';if(img){img.src=val;img.hidden=!val;}});
-            modalGender = userProfile?.gender || 'female';
+            modalGender = userProfile?.gender || 'male';
             selectModalGender(modalGender);
             setDobValues('set', userProfile?.dob || '');
             selectAccentColor(userProfile?.accent || currentAccent);
@@ -5894,11 +5899,11 @@ body{letter-spacing:0!important}
             const host = document.getElementById('food-exchange-groups');
             if (!host) return;
             const categories = [
-                {id:'starches',name:'النشويات',icon:'wheat',groups:['starches','other_carbs']},
-                {id:'meats',name:'اللحوم والبروتينات',icon:'beef',groups:['meat_very_lean','meat_lean','meat_medium','meat_high']},
                 {id:'dairy',name:'الألبان',icon:'milk',groups:['milk_nonfat','milk_lowfat','milk_whole']},
-                {id:'fruits',name:'الفواكه',icon:'apple',groups:['fruits']},
                 {id:'vegetables',name:'الخضروات',icon:'carrot',groups:['vegetables']},
+                {id:'fruits',name:'الفواكه',icon:'apple',groups:['fruits']},
+                {id:'starches',name:'النشويات',icon:'wheat',groups:['starches','other_carbs']},
+                {id:'meats',name:'اللحوم',icon:'beef',groups:['meat_very_lean','meat_lean','meat_medium','meat_high']},
                 {id:'fats',name:'الدهون',icon:'droplet',groups:['fats']}
             ];
             const filtered = categories.map(category => ({
@@ -6148,7 +6153,7 @@ function getFoodPatientPortion(food) {
             renderMealsList();
         }
 
-        const NASAQ_EXCHANGE_PLAN_GROUPS=['starches','fruits','vegetables','milk_lowfat','meat_lean','fats'];
+        const NASAQ_EXCHANGE_PLAN_GROUPS=['milk_lowfat','vegetables','fruits','starches','meat_lean','fats'];
         const NASAQ_EXCHANGE_MEALS=[{id:'breakfast',label:'الإفطار',weight:25},{id:'snack1',label:'سناك 1',weight:10},{id:'lunch',label:'الغداء',weight:30},{id:'snack2',label:'سناك 2',weight:10},{id:'dinner',label:'العشاء',weight:25},{id:'snack3',label:'سناك 3',weight:0}];
         let nasaqExchangePlan=null;
         function exchangeNumericValue(raw){let text=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫]/g,'.').replace(/[٬]/g,'').replace(/[–—−]/g,'-');if(text==='—'||text==='-')return {value:0,reported:true,range:false};if(!text)return {value:0,reported:false};const parts=text.split(/\s*(?:-|إلى|to)\s*/i).filter(Boolean);if(parts.length>2)return {value:0,reported:false};const values=parts.map(part=>{const normalized=part.trim().replace(',','.');return /^\+?\d+(?:\.\d+)?$/.test(normalized)?Number(normalized):NaN;});if(!values.length||values.some(v=>!Number.isFinite(v)))return {value:0,reported:false};return {value:values.length>1?(values[0]+values[1])/2:values[0],reported:true,range:values.length>1};}
@@ -6166,8 +6171,8 @@ function getFoodPatientPortion(food) {
         function getNasaqExchangeGroup(id){return FOOD_EXCHANGE_DB.find(g=>g.id===id);}
         function getNasaqExchangeNutrients(g){const a={c:exchangeNumericValue(g.carbs),p:exchangeNumericValue(g.protein),f:exchangeNumericValue(g.fat),cal:exchangeNumericValue(g.cal)};return {c:a.c.value,p:a.p.value,f:a.f.value,cal:a.cal.value,missing:Object.keys(a).filter(k=>!a[k].reported),ranges:Object.values(a).some(x=>x.range)};}
         function initializeNasaqExchangePlan(){if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')nasaqExchangePlan={};NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{if(!nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};NASAQ_EXCHANGE_MEALS.forEach(m=>{const current=Number(nasaqExchangePlan[id][m.id]);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current*2)/2):0;});});}
-        function renderNasaqExchangePlanner(){const body=document.getElementById('nasaq-exchange-totals-body'),head=document.getElementById('nasaq-exchange-meal-head'),mb=document.getElementById('nasaq-exchange-meal-body');if(!body||!head||!mb)return;initializeNasaqExchangePlan();const t=getNasaqExchangeTargets(),active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);[['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),n=getNasaqExchangeNutrients(g),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td><td class="text-center">'+g.carbs+'</td><td class="text-center">'+g.protein+'</td><td class="text-center">'+g.fat+'</td><td class="text-center">'+g.cal+'</td><td class="text-center font-black">'+sum.toFixed(1)+'</td></tr>';}).join('');head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td>'+active.map(m=>'<td class="p-1"><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="0.5" value="'+(Number(nasaqExchangePlan[id]?.[m.id])||0)+'" onchange="updateNasaqExchangePortion(\''+id+'\',\''+m.id+'\',this.value)" class="w-16 p-2 text-center rounded-lg border bg-transparent"></td>').join('')+'</tr>';}).join('');updateNasaqExchangeSummary();}
-        function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=Number(value);if(!Number.isFinite(n)||n<0||n>30){showToast('أدخل عدد حصص بين 0 و30.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=Math.round(n*2)/2;renderNasaqExchangePlanner();}
+        function renderNasaqExchangePlanner(){const body=document.getElementById('nasaq-exchange-totals-body'),head=document.getElementById('nasaq-exchange-meal-head'),mb=document.getElementById('nasaq-exchange-meal-body');if(!body||!head||!mb)return;initializeNasaqExchangePlan();const t=getNasaqExchangeTargets(),active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);[['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),n=getNasaqExchangeNutrients(g),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td><td class="text-center">'+g.carbs+'</td><td class="text-center">'+g.protein+'</td><td class="text-center">'+g.fat+'</td><td class="text-center">'+g.cal+'</td><td class="text-center font-black">'+sum.toFixed(1)+'</td></tr>';}).join('');head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td>'+active.map(m=>'<td class="p-1"><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(Number(nasaqExchangePlan[id]?.[m.id])||0)+'" onchange="updateNasaqExchangePortion(\''+id+'\',\''+m.id+'\',this.value)" class="w-16 p-2 text-center rounded-lg border bg-transparent"></td>').join('')+'</tr>';}).join('');updateNasaqExchangeSummary();}
+        function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=Number(value);if(!Number.isFinite(n)||n<0||n>30){showToast('أدخل عدد حصص بين 0 و30.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=Math.round(n);renderNasaqExchangePlanner();}
         function calculateNasaqExchangeTotals(){const out={cal:0,c:0,p:0,f:0,missing:[],missingByMetric:{cal:[],c:[],p:[],f:[]},ranges:false},active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{const g=getNasaqExchangeGroup(id);if(!g)return;const n=getNasaqExchangeNutrients(g),q=active.reduce((a,m)=>a+(Number(nasaqExchangePlan?.[id]?.[m.id])||0),0);if(!q)return;['cal','c','p','f'].forEach(k=>{if(n.missing.includes(k))out.missingByMetric[k].push(g.name);else out[k]+=n[k]*q;});if(n.missing.length)out.missing.push(g.name+' (قيم غير محددة: '+n.missing.join('/')+')');out.ranges=out.ranges||n.ranges;});return out;}
         function updateNasaqExchangeSummary(){const el=document.getElementById('nasaq-exchange-summary');if(!el)return;const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':t?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / —';el.innerHTML='<b>الناتج مقابل الهدف:</b><br>السعرات: '+fmt(x.cal,g.cal,x.missingByMetric.cal)+' سعرة<br>الكربوهيدرات: '+fmt(x.c,g.c,x.missingByMetric.c)+' جم<br>البروتين: '+fmt(x.p,g.p,x.missingByMetric.p)+' جم<br>الدهون: '+fmt(x.f,g.f,x.missingByMetric.f)+' جم'+(x.missing.length?'<br><span class="text-amber-700">لا يمكن إكمال الحساب لوجود قيم ناقصة في: '+x.missing.join('، ')+'</span>':'')+(x.ranges?'<br><span class="text-amber-700">تم استخدام متوسط بعض نطاقات القيم.</span>':'')+'<br><span class="text-slate-500">مقارنة حسابية فقط؛ لا تعني اعتماد الخطة سريرياً.</span>';}
         function suggestNasaqExchangePlan(){const goal=getNasaqExchangeTargets();if(!goal.cal||!goal.c||!goal.p||!goal.f){showToast('احسب احتياج الطاقة والمغذيات أولاً.','warning');return;}const active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);if(!active.length)return;const gs=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>({id,n:getNasaqExchangeNutrients(getNasaqExchangeGroup(id))})).filter(x=>x.n.missing.length===0);if(!gs.length){showToast('لا توجد مجموعات مكتملة القيم تكفي لاقتراح البدائل. راجع قاعدة البدائل أولاً.','warning');return;}const omitted=NASAQ_EXCHANGE_PLAN_GROUPS.filter(id=>!gs.some(x=>x.id===id));let q=gs.map(()=>0);const score=a=>{const z={cal:0,c:0,p:0,f:0};a.forEach((v,i)=>Object.keys(z).forEach(k=>z[k]+=v*gs[i].n[k]));return .45*((z.cal-goal.cal)/goal.cal)**2+((z.c-goal.c)/goal.c)**2+((z.p-goal.p)/goal.p)**2+((z.f-goal.f)/goal.f)**2;};let best=score(q);for(let pass=0;pass<160;pass++){let changed=false;for(let i=0;i<q.length;i++)for(const step of [-.5,.5]){const a=q.slice();a[i]=Math.max(0,Math.min(30,a[i]+step));const sc=score(a);if(sc<best-1e-9){q=a;best=sc;changed=true;}}if(!changed)break;}nasaqExchangePlan={};q.forEach((count,i)=>{const id=gs[i].id;nasaqExchangePlan[id]={};let rem=count,w=active.reduce((a,m)=>a+m.weight,0);active.forEach((m,j)=>{const part=j===active.length-1?rem:Math.min(rem,Math.round(count*(w?m.weight/w:1/active.length)*2)/2);nasaqExchangePlan[id][m.id]=part;rem=Math.round((rem-part)*2)/2;});if(rem>0)nasaqExchangePlan[id][active[0].id]+=rem;});renderNasaqExchangePlanner();const rangeUsed=gs.some(x=>x.n.ranges);showToast('تم اقتراح حصص أولية للمجموعات ذات القيم المكتملة. '+(omitted.length?'استُبعدت مجموعات لقيم غذائية ناقصة. ':'')+(rangeUsed?'استُخدم متوسط النطاقات لبعض القيم. ':'')+'راجع الفروقات والتوزيع سريرياً قبل الاعتماد.','warning');}
@@ -7679,7 +7684,7 @@ function getFoodPatientPortion(food) {
         const NASAQ_QUIZ_GENERATORS = {
           bmi(){const w=[48,54,61,67,73,81,89,96][Math.floor(Math.random()*8)],h=[150,155,160,165,170,175,180,185][Math.floor(Math.random()*8)],bmi=w/((h/100)**2),v=Number(bmi.toFixed(1)),phrases=['مراجع بالغ وزنه '+w+' كجم وطوله '+h+' سم. احسب مؤشر كتلة الجسم BMI.','في تقييم بالغ: الوزن '+w+' كجم والطول '+h+' سم. ما قيمة BMI التقريبية؟','لديك حالة تدريبية بوزن '+w+' كجم وطول '+h+' سم؛ احسب مؤشر الكتلة.'];return nasaqNumericQuestion(phrases[Math.floor(Math.random()*phrases.length)],v,'BMI = الوزن ÷ مربع الطول بالمتر. '+w+' ÷ ('+(h/100)+' × '+(h/100)+') = '+v+'.','مؤشر كتلة الجسم','كجم/م²',0.1);},
           macro(){const kcal=[1600,1800,2000,2200,2400,2500][Math.floor(Math.random()*6)],pct=[15,20,25,30][Math.floor(Math.random()*4)],g=Math.round(kcal*pct/100/4),phrases=['خطة تدريبية هدفها '+kcal+' سعرة، ونسبة البروتين '+pct+'%. كم جرام بروتين؟','إذا كان الاحتياج التعليمي '+kcal+' سعرة ونخصص '+pct+'% للبروتين، احسب الجرامات.','وزّع '+pct+'% من '+kcal+' سعرة للبروتين. ما الكمية بالجرام؟'];return nasaqNumericQuestion(phrases[Math.floor(Math.random()*phrases.length)],g,kcal+' × '+pct+'% ÷ 4 = '+g+' جم بروتين.','حساب المغذيات','جم',1);},
-          energy(){const w=[50,55,60,65,70,75,80,85][Math.floor(Math.random()*8)],h=[150,155,160,165,170,175,180][Math.floor(Math.random()*7)],age=[20,25,30,35,40,45,50][Math.floor(Math.random()*7)],sex=Math.random()<.5?'male':'female',gender=sex==='male'?'ذكر':'أنثى',bmr=sex==='male'?10*w+6.25*h-5*age+5:10*w+6.25*h-5*age-161,act=[1.2,1.375,1.55][Math.floor(Math.random()*3)],tee=Math.round(bmr*act),phrases=['حالة تدريبية لبالغ/ة '+gender+'، العمر '+age+' سنة، الوزن '+w+' كجم، الطول '+h+' سم، نشاط '+act+'. باستخدام Mifflin–St Jeor احسب تقدير الطاقة اليومي.','بيانات الحالة: '+gender+'، '+age+' سنة، '+w+' كجم، '+h+' سم، معامل النشاط '+act+'. ما تقدير الطاقة؟'];return nasaqNumericQuestion(phrases[Math.floor(Math.random()*phrases.length)],tee,'BMR بمعادلة Mifflin–St Jeor = '+bmr.toFixed(1)+' سعرة، ثم × '+act+' = '+tee+' سعرة/يوم. هذا مثال للبالغين ضمن حدود المعادلة وليس وصفة علاجية.','الطاقة للبالغين','سعرة/يوم',2);},
+          energy(){const w=[50,55,60,65,70,75,80,85][Math.floor(Math.random()*8)],h=[150,155,160,165,170,175,180][Math.floor(Math.random()*7)],age=[20,25,30,35,40,45,50][Math.floor(Math.random()*7)],sex=Math.random()<.5?'male':'female',gender=sex==='male'?'ذكر':'أنثى',bmr=sex==='male'?10*w+6.25*h-5*age+5:10*w+6.25*h-5*age-161,act=[1.2,1.37,1.5][Math.floor(Math.random()*3)],tee=Math.round(bmr*act),phrases=['حالة تدريبية لبالغ/ة '+gender+'، العمر '+age+' سنة، الوزن '+w+' كجم، الطول '+h+' سم، نشاط '+act+'. باستخدام Mifflin–St Jeor احسب تقدير الطاقة اليومي.','بيانات الحالة: '+gender+'، '+age+' سنة، '+w+' كجم، '+h+' سم، معامل النشاط '+act+'. ما تقدير الطاقة؟'];return nasaqNumericQuestion(phrases[Math.floor(Math.random()*phrases.length)],tee,'BMR بمعادلة Mifflin–St Jeor = '+bmr.toFixed(1)+' سعرة، ثم × '+act+' = '+tee+' سعرة/يوم. هذا مثال للبالغين ضمن حدود المعادلة وليس وصفة علاجية.','الطاقة للبالغين','سعرة/يوم',2);},
           kcal(){const p= [50,65,80,95,110][Math.floor(Math.random()*5)],c=[150,180,210,240,270][Math.floor(Math.random()*5)],f=[45,55,65,75][Math.floor(Math.random()*4)],v=p*4+c*4+f*9;return nasaqNumericQuestion('احسب مجموع الطاقة من المغذيات التالية: بروتين '+p+' جم، كربوهيدرات '+c+' جم، دهون '+f+' جم.',v,'البروتين '+p+'×4 + الكربوهيدرات '+c+'×4 + الدهون '+f+'×9 = '+v+' سعرة.','طاقة المغذيات','سعرة',1);}
         };
         function nasaqNumericQuestion(q,correct,why,category,unit,tolerance){const vals=new Set([correct]);while(vals.size<4){const delta=[-20,-10,-5,5,10,20][Math.floor(Math.random()*6)];const n=Number((correct+delta).toFixed(1));if(n>=0&&Math.abs(n-correct)>tolerance)vals.add(n);}const a=[...vals].sort(()=>Math.random()-.5).map(v=>String(v)+' '+unit);const correctText=String(correct)+' '+unit;return {q,a,correct:a.indexOf(correctText),why,category,numericAnswer:correct,tolerance};}
@@ -8197,4 +8202,21 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 #main-app-shell>header{min-height:112px!important;padding-bottom:20px!important}
 #na-admin-message-modal{z-index:20000!important}
 @media(max-width:520px){#main-app-shell>header{min-height:114px!important}#nasaq-header-shortcuts{transform:translateY(14px)!important}#nasaq-help-shortcut{margin-top:14px!important}}
+</style>
+
+<style id="nasaq-final-clinical-ui-polish">
+#occasion-decor-layer .na-day-sun{position:absolute;left:8%;top:7px;z-index:2;font-size:66px;filter:drop-shadow(0 5px 15px rgba(255,205,70,.35));animation:naSunFloat 4s ease-in-out infinite}
+#occasion-decor-layer .na-day-sun-small{font-size:54px}
+#occasion-decor-layer .na-sun-glow{position:absolute;left:4%;top:-18px;width:130px;height:130px;border-radius:50%;background:rgba(255,211,92,.22);filter:blur(24px);animation:naGlowPulse 3s ease-in-out infinite}
+#occasion-decor-layer .na-night-moon{position:absolute;left:9%;top:4px;z-index:2;font-size:64px;filter:drop-shadow(0 4px 18px rgba(226,232,255,.45));animation:naMoonFloat 5s ease-in-out infinite}
+#occasion-decor-layer .na-night-stars{position:absolute;left:3%;top:82px;z-index:2;color:#fff5c4;font-size:18px;letter-spacing:5px;animation:naStarsTwinkle 2.4s ease-in-out infinite}
+#occasion-decor-layer .na-night-stars-two{left:12%;top:125px;font-size:13px;animation-delay:1.1s}
+@keyframes naSunFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
+@keyframes naMoonFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(4deg)}}
+@keyframes naGlowPulse{0%,100%{opacity:.5;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+@keyframes naStarsTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
+#hero-dob-display{display:inline-block!important;padding:4px 9px!important;border-radius:999px!important;background:rgba(255,255,255,.16)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;position:relative;z-index:7}
+#nasaq-for-you-header{color:rgb(var(--brand-600))!important;border-color:rgb(var(--brand-300)/.65)!important}
+.dark #nasaq-for-you-header{color:rgb(var(--brand-300))!important}
+@media(prefers-reduced-motion:reduce){#occasion-decor-layer .na-day-sun,#occasion-decor-layer .na-sun-glow,#occasion-decor-layer .na-night-moon,#occasion-decor-layer .na-night-stars{animation:none!important}}
 </style>
