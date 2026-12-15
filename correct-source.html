@@ -8069,11 +8069,10 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   if(best&&bestScore>=2)return best.answer;
   if(!indexed.length)indexed=pageIndex();
   const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+(normalize(x.text).includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
-  if(hits.length&&hits[0].score>=2)return 'وجدت هذه العناصر داخل واجهة نَسَق وقد تساعدك:
-'+hits.map(h=>'• '+h.x.text+(h.x.section?' — '+h.x.section.replace('screen-',''):'')).join('
-')+'
+  if(hits.length&&hits[0].score>=2)return `وجدت هذه العناصر داخل واجهة نَسَق وقد تساعدك:
+${hits.map(h=>'• '+h.x.text+(h.x.section?' — '+h.x.section.replace('screen-',''):'')).join('\n')}
 
-إذا كنت تقصد إجراءً محددًا، اكتب اسم الشاشة وما الذي تريد فعله فيها.';
+إذا كنت تقصد إجراءً محددًا، اكتب اسم الشاشة وما الذي تريد فعله فيها.`;
   return 'لم أجد إجابة مؤكدة لهذا السؤال في دليل نَسَق المحلي حتى الآن. جرّب ذكر اسم القسم أو الشاشة، أو اسألني عن المرضى أو التقييم أو البدائل أو ADIME أو التقارير أو التدريب.';
  };
  const open=()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);};
