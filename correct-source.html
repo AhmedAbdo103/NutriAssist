@@ -8013,76 +8013,158 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 <script id="nasaq-offline-assistant-engine">
 (function(){
  'use strict';
- if(window.__NASAQ_OFFLINE_ASSISTANT__)return;window.__NASAQ_OFFLINE_ASSISTANT__=true;
- const panel=document.getElementById('nasaq-offline-assistant-panel'),launch=document.getElementById('nasaq-offline-assistant-launch'),close=document.getElementById('nasaq-offline-assistant-close'),form=document.getElementById('nasaq-offline-assistant-form'),input=document.getElementById('nasaq-offline-assistant-input'),messages=document.getElementById('nasaq-offline-assistant-messages');
+ if(window.__NASAQ_OFFLINE_ASSISTANT__)return;
+ window.__NASAQ_OFFLINE_ASSISTANT__=true;
+ const panel=document.getElementById('nasaq-offline-assistant-panel');
+ const launch=document.getElementById('nasaq-offline-assistant-launch');
+ const close=document.getElementById('nasaq-offline-assistant-close');
+ const form=document.getElementById('nasaq-offline-assistant-form');
+ const input=document.getElementById('nasaq-offline-assistant-input');
+ const messages=document.getElementById('nasaq-offline-assistant-messages');
  if(!panel||!launch||!form||!input||!messages)return;
+
  const knowledge=[
- {id:'overview',title:'التعريف بنَسَق',keys:'ما هو نسق التطبيق وظيفة التطبيق ماذا يفعل نسق',answer:'نَسَق تطبيق محلي لإدارة أعمال التغذية السريرية والتدريب. يضم أدوات التقييم والحسابات، ملفات المرضى، الخطط الغذائية، قاعدة الأغذية والبدائل، التوثيق السريري ADIME، التقارير والتدريب. تختلف الأدوات المتاحة حسب صلاحية الحساب.'},
- {id:'patients',title:'إدارة المرضى',keys:'اضافة مريض تسجيل مريض ملف مريض بيانات مريض تعديل مريض حذف مريض',answer:'لإدارة المرضى افتح قسم «المرضى» من التنقل الرئيسي، ثم استخدم إجراء إضافة مريض لإنشاء ملفه. أدخل البيانات المطلوبة واحفظها، وبعدها افتح ملفه لإدارة التقييمات والخطط والمتابعة. لا تشارك بيانات المريض مع أي شخص غير مخوّل.'},
- {id:'assessment',title:'التقييم الغذائي',keys:'تقييم حالة تقييم غذائي قياسات وزن طول عمر جنس مؤشر كتلة الجسم bmi',answer:'ابدأ من شاشة «التقييم». أدخل بيانات الحالة الأساسية والقياسات المطلوبة، ثم راجع النتائج قبل اعتمادها. مؤشر كتلة الجسم يُحسب من الوزن بالكيلوغرام ÷ مربع الطول بالمتر. النتائج أدوات مساعدة وليست بديلًا عن التقييم السريري.'},
- {id:'energy',title:'الاحتياجات والطاقة',keys:'حساب السعرات الطاقة الاحتياج اليومي tdee bmr معادلة النشاط معامل النشاط',answer:'تُقدّر احتياجات الطاقة من بيانات الحالة والمعادلة المعتمدة في شاشة التقييم، ثم يُطبّق معامل النشاط والهدف عند توفرهما. راجع الجنس والعمر والطول والوزن والنشاط قبل اعتماد الناتج؛ لا تستخدم رقمًا آليًا دون مراجعة الحالة السريرية.'},
- {id:'ibw',title:'الوزن المثالي والمعدل',keys:'الوزن المثالي ibw الوزن المعدل abw ديفاين devine',answer:'في النسخة الحالية تُستخدم معادلة Devine للبالغين: للذكور 50 + 2.3 × (الطول بالبوصة − 60)، وللإناث 45.5 + 2.3 × (الطول بالبوصة − 60). إذا تجاوز الوزن الفعلي 120% من الوزن المثالي يُحسب الوزن المعدل بإضافة 25% من الفرق إلى الوزن المثالي. لا تُطبق هذه المعادلة على الأطفال، وهي تقديرية وتحتاج حكمًا سريريًا.'},
- {id:'macros',title:'الكربوهيدرات والبروتين والدهون',keys:'الكارب كربوهيدرات بروتين دهون ماكروز توزيع المغذيات 4 4 9',answer:'عند تحويل الطاقة إلى مغذيات كبرى، يوفر كل غرام كربوهيدرات 4 سعرات، وكل غرام بروتين 4 سعرات، وكل غرام دهون 9 سعرات. راجع نسب التوزيع والهدف السريري قبل اعتماد الخطة.'},
- {id:'foods',title:'قاعدة الأغذية',keys:'الاغذية قاعدة الطعام بحث غذائي سعرات قيمة غذائية مكونات غذاء',answer:'افتح قسم «الأغذية» للبحث في قاعدة البيانات وتصنيف الأطعمة وعرض قيمها الغذائية. استخدم الكمية والوحدة الصحيحتين، وانتبه إلى أن القيم قد تختلف باختلاف الصنف وطريقة التحضير والعلامة التجارية.'},
- {id:'exchanges',title:'البدائل الغذائية والحصص',keys:'البدائل الغذائية الحصص حصة نشويات فواكه خضروات البان لحوم دهون بديل غذائي',answer:'نظام البدائل يقسم الأغذية إلى مجموعات مثل الألبان والخضروات والفواكه والنشويات واللحوم والدهون. الحصة لها قيم غذائية مرجعية وحجم محدد. في إعداد الخطة، راجع المجموعة وحجم الحصة ومصدرها، ولا تعتمد قيمة غير مؤكدة أو تنقل حصة من صنف إلى آخر دون تحقق.'},
- {id:'adime',title:'التوثيق السريري ADIME',keys:'adime التوثيق التقييم التشخيص التغذوي التدخل المراقبة التقييم pes',answer:'ADIME اختصار لمراحل التوثيق التغذوي: التقييم Assessment، التشخيص Diagnosis، التدخل Intervention، المراقبة والتقييم Monitoring & Evaluation. اكتب بيانات قابلة للقياس، واربط التشخيص التغذوي بالمشكلة والسبب والدليل (PES) عندما تكون هذه الوظيفة متاحة.'},
- {id:'reports',title:'التقارير والطباعة',keys:'تقرير طباعة pdf تصدير حفظ تقرير مريض كشف حساب',answer:'افتح القسم المرتبط بالتقرير المطلوب، ثم اختر التقرير أو الإجراء الخاص بالطباعة/التصدير إن كان ظاهرًا في صلاحيتك. راجع اسم المريض والتاريخ والوحدات ومحتوى التقرير قبل مشاركته أو طباعته.'},
- {id:'training',title:'التدريب والمحاكاة',keys:'التدريب اختبار اسئلة محاكي الحالات السريرية محاكاة تدريبية',answer:'قسم «التدريب» مخصص للتعلم والتطبيق على سيناريوهات وأسئلة تعليمية. تعامل مع الحالات الافتراضية كتدريب فقط، ولا تنقل نتائج المحاكاة إلى ملف مريض حقيقي.'},
- {id:'settings',title:'الإعدادات والمظهر',keys:'اعدادات الوضع الليلي النهاري المظهر اللون الثيم تغيير اللون',answer:'يمكنك استخدام اختصار المظهر أو إعدادات التطبيق لتغيير الوضع والألوان المتاحة. إذا لم يظهر تغيير معين، أغلق اللوحة الحالية ثم أعد فتحها، وتأكد من أن التطبيق اكتمل تحميله.'},
- {id:'license',title:'التفعيل والاشتراك',keys:'تفعيل ترخيص اشتراك كود تفعيل رمز activation license',answer:'تتم إدارة التفعيل من شاشة التفعيل وبحسب نوع الترخيص الممنوح لك. لا ترسل رمز التفعيل أو بيانات الترخيص في المحادثة، ولا أستطيع توليد أكواد أو تجاوز صلاحيات الاشتراك.'},
- {id:'backup',title:'النسخ الاحتياطي والبيانات',keys:'نسخ احتياطي استعادة البيانات نقل البيانات backup restore',answer:'استخدم أدوات النسخ الاحتياطي والاستعادة المتاحة في إعدادات التطبيق إن كانت مفعّلة في حسابك. احتفظ بالنسخة في مكان آمن، ولا تشاركها؛ فقد تحتوي على بيانات صحية وشخصية حساسة.'}
+ {id:'overview',title:'ما هو نَسَق؟',keys:'ماهو نسق تعريف التطبيق فكرة البرنامج وظيفة التطبيق ماذا يقدم مميزات نسق استخدام المنصة',screen:'home',answer:'نَسَق مساعد لإدارة التغذية السريرية والتعلم. يجمع التقييم الغذائي والحسابات، ملفات المرضى، الأغذية والبدائل، التوثيق ADIME/PES، التقارير، التدريب وبعض الأدوات المساندة. يعمل محليًا على الجهاز، وتختلف الوظائف الظاهرة بحسب نوع الحساب والترخيص.'},
+ {id:'offline',title:'العمل دون إنترنت',keys:'بدون نت بدون انترنت اوفلاين offline محلي اتصال شبكة مزامنة سحابة',screen:'about',answer:'صُمم نَسَق ليعمل محليًا على الجهاز في الوظائف الأساسية ولا يحتاج اتصالًا دائمًا لإدخال البيانات والحسابات. بعض الأمور الخارجية مثل فتح روابط أو تحديثات أو خدمات الجهاز قد تحتاج إنترنت. احفظ نسخة احتياطية بانتظام لأن البيانات المحلية قد تتأثر بفقدان الجهاز أو حذف التطبيق.'},
+ {id:'patients',title:'إدارة ملفات المرضى',keys:'اضافة مريض تسجيل مريض انشاء ملف مريض فتح ملف مريض تعديل بيانات مريض حذف مريض قائمة المرضى بحث عن مريض',screen:'profile',answer:'افتح قسم «المرضى» أو «ملفات المرضى»، ثم استخدم زر إضافة مريض. أدخل البيانات الأساسية واحفظها، وبعد ذلك افتح بطاقة المريض لإضافة التقييمات والزيارات والخطة والتقارير. راجع الاسم والعمر والوحدات قبل الحفظ، ولا تدخل بيانات تعريفية حقيقية في التدريب.'},
+ {id:'patient-search',title:'البحث عن مريض',keys:'ابحث بحث فلترة تصفية مريض اسم المريض',screen:'profile',answer:'من شاشة المرضى استخدم حقل البحث واكتب اسم المريض أو جزءًا منه. إذا لم يظهر، امسح البحث وتأكد أنك في مساحة العمل الصحيحة وأن ملف المريض لم يُحذف.'},
+ {id:'assessment',title:'التقييم الغذائي',keys:'التقييم تقييم غذائي كيف اقيم الحالة تقييم الحالة معلومات المريض القياسات',screen:'assessment',answer:'ابدأ من شاشة «التقييم». أدخل العمر والجنس والطول والوزن والقياسات المتاحة، وحدد الفئة السكانية والمعادلة المناسبة. راجع تنبيهات المعادلة والمرض قبل اعتماد النتائج؛ لا تُدخل قياسًا تقديريًا على أنه مقاس فعلي.'},
+ {id:'bmi',title:'مؤشر كتلة الجسم BMI',keys:'bmi مؤشر كتلة الجسم حساب كتلة الجسم كيف احسب bmi وزن طول',screen:'assessment',answer:'يُحسب مؤشر كتلة الجسم للبالغين: الوزن بالكيلوغرام ÷ (الطول بالمتر × الطول بالمتر). مثال: 70 كجم وطول 1.75 م؛ الناتج 22.9 كجم/م² تقريبًا. لا تستخدم حدود البالغين لتصنيف الأطفال؛ يحتاج الأطفال إلى مخططات حسب العمر والجنس.'},
+ {id:'bmr',title:'معدل الأيض الأساسي BMR',keys:'bmr ree معدل الايض الاساسي الاستقلاب طاقة الراحة mifflin harris owen',screen:'assessment',answer:'BMR/REE تقدير للطاقة في الراحة، ويختلف حسب المعادلة والبيانات. في نَسَق اختر المعادلة المناسبة وأدخل الجنس والعمر والطول والوزن بدقة. لا تخلط بين نتيجة معادلة تعطي طاقة مباشرة وبين معادلة تحتاج معامل نشاط؛ راجع شرح الحساب المعروض.'},
+ {id:'energy',title:'السعرات والاحتياج اليومي TEE',keys:'السعرات الحرارية احتياج الطاقة الطاقة اليومية tdee tee كم سعرة حساب الاحتياج اليومي',screen:'assessment',answer:'في المعادلات التي تحسب طاقة الراحة: الاحتياج اليومي التقديري = BMR/REE × معامل النشاط، ثم تُراجع أي تعديلات علاجية أو أهداف يدوية. أما المعادلات المباشرة فلا يُضاف لها معامل النشاط مرة ثانية. راجع خطوات الحساب في شاشة التقييم ولا تعتمد الرقم وحده دون حكم سريري.'},
+ {id:'activity',title:'معامل النشاط البدني',keys:'معامل النشاط النشاط البدني خامل خفيف متوسط قوي عالي جدا تمرين نشاط رياضي',screen:'assessment',answer:'معامل النشاط يضرب في طاقة الراحة فقط عندما تكون المعادلة المستخدمة تتطلب ذلك. القيم الحالية في نموذجك تحتاج تحديثًا إلى: 1.2 خامل، 1.37 خفيف، 1.5 متوسط، 1.7 تمرين قوي، 1.9 تمرين عالٍ جدًا. لا تضف المعامل إلى معادلة طاقة مباشرة.'},
+ {id:'ibw',title:'الوزن المثالي IBW',keys:'الوزن المثالي ibw ideal body weight ديفاين devine',screen:'assessment',answer:'معادلة Devine للبالغين: الذكر = 50 + 2.3 × (الطول بالبوصة − 60)، والأنثى = 45.5 + 2.3 × (الطول بالبوصة − 60). الطول بالبوصة = السنتيمتر ÷ 2.54. المعادلة تقديرية وليست هدفًا علاجيًا مطلقًا، ولا تُستخدم للأطفال.'},
+ {id:'abw',title:'الوزن المعدل ABW',keys:'الوزن المعدل abw adjusted body weight الوزن المصحح سمنة',screen:'assessment',answer:'في المنطق الحالي يُستخدم الوزن المعدل عندما يتجاوز الوزن الفعلي 120% من الوزن المثالي: ABW = IBW + 0.25 × (الوزن الفعلي − IBW). هذه طريقة تقديرية شائعة وليست مناسبة لكل حالة؛ راجع البروتوكول السريري ووجود الوذمة أو الحالات المعقدة.'},
+ {id:'macros',title:'الكربوهيدرات والبروتين والدهون',keys:'ماكروز macros الكارب كربوهيدرات بروتين دهون توزيع المغذيات الكبرى جرامات المغذيات',screen:'assessment',answer:'تحويل الطاقة إلى غرامات: الكربوهيدرات 4 سعرات/غرام، البروتين 4 سعرات/غرام، الدهون 9 سعرات/غرام. غرامات كل مغذٍ = سعرات الطاقة المخصصة له ÷ معامل الطاقة الخاص به. مجموع نسب التوزيع يجب أن يساوي 100%، ثم تُراجع ملاءمتها للحالة.'},
+ {id:'fluids',title:'احتياج السوائل',keys:'الماء السوائل احتياج الماء الترطيب fluid fluids كم لتر ماء',screen:'assessment',answer:'تقدير السوائل يعتمد على العمر والوزن والمرض ووظائف الكلى والقلب والحرارة والفقد. لا توجد كمية واحدة مناسبة للجميع. استخدم أداة السوائل كمرجع أولي فقط، واتبع تقييد السوائل الموصوف في أمراض القلب والكلى والحالات الحرجة.'},
+ {id:'fiber',title:'الألياف',keys:'الياف الالياف الغذائية fiber احتياج الالياف',screen:'assessment',answer:'احتياج الألياف يتأثر بالعمر والطاقة والحالة المرضية. في أمراض الأمعاء والانسداد وبعد بعض العمليات قد يلزم تعديل النوع أو الكمية. لا ترفع الألياف فجأة دون مراعاة السوائل والتحمل والحالة الطبية.'},
+ {id:'foods',title:'قاعدة الأغذية',keys:'الاغذية الطعام قاعدة بيانات الغذاء بحث طعام القيم الغذائية سعرات مكونات صنف',screen:'foods',answer:'افتح قسم «الأغذية» للبحث عن الطعام أو تصفح التصنيفات. راجع حجم الحصة والوحدة وطريقة التحضير؛ فقد تختلف القيم بين النيء والمطبوخ وبين العلامات التجارية. يمكنك استخدام إضافة صنف مخصص إذا كانت الوظيفة متاحة، مع إدخال بيانات موثوقة.'},
+ {id:'add-food',title:'إضافة غذاء مخصص',keys:'اضافة غذاء جديد صنف جديد طعام جديد ادخال وجبة قاعدة الاغذية',screen:'foods',answer:'من شاشة الأغذية ابحث عن نموذج إضافة صنف مخصص. أدخل اسم الطعام، ووصف حصة منزلية واضحًا مثل كوب أو ملعقة أو حبة، ثم السعرات والبروتين والكربوهيدرات والدهون لهذه الحصة. لا تكتب الوزن بالجرام في خانة وصف الحصة المنزلية إذا كان النموذج يطلب وحدة منزلية.'},
+ {id:'exchanges',title:'البدائل الغذائية',keys:'البدائل البدائل الغذائية نظام البدائل exchange exchange list حصص غذائية مجموعات البدائل',screen:'foods',answer:'قسم البدائل يعرض مجموعات غذائية وحجم الحصة والقيم المرجعية للكربوهيدرات والبروتين والدهون. اختر المجموعة أولًا ثم راجع وزن أو حجم البديل كما هو موثق. لا تفترض أن كل صنف داخل المجموعة له نفس الوزن؛ حجم الحصة يختلف حسب الطعام.'},
+ {id:'exchange-groups',title:'مجموعات البدائل الست',keys:'مجموعات البدائل ألبان خضروات فواكه نشويات لحوم دهون ترتيب المجموعات',screen:'foods',answer:'المجموعات الأساسية التي طلبت اعتمادها هي بالترتيب: الألبان، الخضروات، الفواكه، النشويات، اللحوم، الدهون. يجب أن يكون توزيع الحصص قرارًا يدويًا من الأخصائي، وألا يغيّر أرقام الماكروز الأساسية إذا تُركت الحصص فارغة.'},
+ {id:'adime',title:'توثيق ADIME',keys:'adime اديمي التوثيق السريري التقييم التشخيص التدخل المراقبة التقييم',screen:'adime',answer:'ADIME أربع مراحل: Assessment التقييم الغذائي، Diagnosis التشخيص التغذوي، Intervention التدخل، Monitoring and Evaluation المراقبة والتقييم. اكتب بيانات موضوعية قابلة للقياس، واربط التدخل بالمشكلة وأهداف المريض.'},
+ {id:'pes',title:'صياغة تشخيص PES',keys:'pes صيغة التشخيص المشكلة السبب الدليل problem etiology signs symptoms',screen:'adime',answer:'صيغة PES: المشكلة التغذوية (P) مرتبطة بالسبب (E) كما يتضح من العلامات والأعراض أو الأدلة (S). يجب أن يكون السبب قابلًا للتدخل التغذوي والدليل موثقًا من التقييم. لا تختَر تشخيصًا جاهزًا إذا لم تدعمه بيانات الحالة.'},
+ {id:'interactions',title:'تداخلات الغذاء والدواء',keys:'تداخل غذاء دواء تفاعلات دوائية warfarin فيتامين ك ليفوثيروكسين كالسيوم جريب فروت',screen:'foods',answer:'في شاشة فحص التداخلات اختر الدواء والطعام أو المكوّن ثم اضغط فحص التداخل. أمثلة مهمة: ثبات تناول فيتامين K مع الوارفارين، فصل الكالسيوم عن ليفوثيروكسين وفق النشرة، والحذر من الجريب فروت مع بعض الستاتينات. نتيجة عدم وجود ملاحظة لا تعني عدم وجود تداخل.'},
+ {id:'renal',title:'التغذية العلاجية للكلى',keys:'الكلى كلوي فشل كلوي غسيل كلى بوتاسيوم فوسفور صوديوم بروتين renal',screen:'assessment',answer:'التغذية الكلوية تختلف حسب مرحلة المرض، وجود غسيل كلوي، التحاليل، البول، والوذمة. راجع البوتاسيوم والفوسفور والصوديوم والسوائل والبروتين وفق الحالة وأوامر الفريق الطبي. لا تستخدم أرقامًا موحدة لكل مرضى الكلى.'},
+ {id:'diabetes',title:'السكري وحساب الكربوهيدرات',keys:'سكري diabetes سكر الدم كربوهيدرات الوجبة insulin انسولين icr تصحيح',screen:'assessment',answer:'عند استخدام حساب الكربوهيدرات والإنسولين، أدخل نسبة ICR ومعامل التصحيح والهدف والقيم الموصوفة للمريض كما حددها الفريق المعالج. الأداة حسابية تعليمية ولا تحدد جرعة علاجية من تلقاء نفسها؛ راجع الإنسولين الفعال وخطة المريض لتجنب الهبوط.'},
+ {id:'pregnancy',title:'الحمل والرضاعة',keys:'حامل حمل رضاعة pregnant lactation trimester الحمل الثلث',screen:'assessment',answer:'التقييم في الحمل والرضاعة يحتاج بيانات خاصة مثل عمر الحمل والوزن قبل الحمل والزيادة الوزنية والحالة الطبية. لا تعتمد معادلات البالغين العامة وحدها، وراجع الإرشادات السريرية الخاصة بالحمل والرضاعة.'},
+ {id:'pediatric',title:'تغذية الأطفال',keys:'طفل اطفال رضيع pediatric نمو مخطط النمو عمر شهور',screen:'assessment',answer:'تقييم الأطفال يعتمد على العمر والجنس ومخططات النمو ومؤشرات مناسبة للعمر، وليس حدود BMI للبالغين. احتياجات الطاقة والبروتين والسوائل تختلف حسب مرحلة النمو والمرض؛ راجع مختص تغذية أطفال.'},
+ {id:'labs',title:'التحاليل والمؤشرات المرجعية',keys:'تحاليل مختبر تحليل دم قيم طبيعية مرجع مختبرات normals lab reference',screen:'normals',answer:'افتح «التحاليل المرجعية» لعرض المؤشرات والمجالات المرجعية. تفسير التحليل يتأثر بالعمر والجنس والحمل وطريقة المختبر والسياق السريري. المجال المرجعي ليس وحده حدًا للتشخيص ولا يغني عن تقييم الطبيب.'},
+ {id:'reports',title:'التقارير والطباعة PDF',keys:'تقرير التقارير طباعة pdf تصدير طباعة مريض خطة غذائية كشف حساب',screen:'profile',answer:'افتح ملف المريض أو القسم المالي/السريري المرتبط بالتقرير، ثم اختر نوع التقرير المتاح. راجع اسم المريض والتاريخ والوحدات والبيانات والتوقيع قبل الطباعة أو المشاركة. تختلف أنواع التقارير حسب صلاحية الحساب.'},
+ {id:'training',title:'التدريب والاختبارات',keys:'التدريب اختبارات اختبار اسئلة اسئلة تدريبية تعلم مركز التعلم',screen:'learning',answer:'قسم التدريب يضم أدوات للتعلم والاختبار والتطبيق على سيناريوهات افتراضية. استخدمه للمراجعة واختبار فهم المعادلات والتوثيق. نتائج التدريب ليست تشخيصًا ولا تُنقل تلقائيًا إلى ملفات المرضى.'},
+ {id:'simulator',title:'محاكي الحالات السريرية',keys:'محاكي الحالات السريرية محاكاة حالة افتراضية سيناريو سريري محاكي',screen:'learning',answer:'محاكي الحالات السريرية أداة تدريب تعرض سيناريو وأسئلة اختيارية مع تغذية راجعة تشرح الإجابة. افتحه من قسم التدريب، وتعامل مع الحالات على أنها افتراضية وليست بديلًا عن التعامل مع مريض حقيقي.'},
+ {id:'food-library',title:'مكتبة الأغذية المحلية',keys:'مكتبة الاغذية المحلية طعام يمني اغذية يمنية مأكولات محلية اطعمة عربية خليجية',screen:'learning',answer:'مكتبة الأغذية المحلية مخصصة للتعلم والرجوع إلى أصناف محلية ومأكولات يمنية وعربية قد لا تكون ممثلة جيدًا في قواعد البيانات العامة. ينبغي مراجعة مصدر كل قيمة وحجم الحصة قبل استخدامها في خطة سريرية.'},
+ {id:'teacher',title:'وضع الأستاذ والمقيم العلمي',keys:'وضع الاستاذ المقيم العلمي المعلم المدرس تقييم المتدربين تقييم الاجابات',screen:'learning',answer:'وضع الأستاذ والمقيم العلمي مخصص للإشراف التعليمي: مراجعة إجابات المتدربين، تقييم أدائهم، ومتابعة تقدمهم عند تفعيل أدوات التقييم. لا يغيّر الحسابات السريرية ولا يمنح صلاحيات بيانات مرضى إضافية.'},
+ {id:'settings',title:'الإعدادات والمظهر',keys:'اعدادات ضبط التطبيق الوضع الليلي النهاري مظهر لون لون التطبيق ثيم',screen:'about',answer:'استخدم اختصار المظهر في الشريط العلوي للتبديل بين النهاري والليلي، ويمكن تغيير لون الواجهة من خيارات الألوان المتاحة. إذا لم يتغير المظهر، أغلق النافذة وأعد فتحها وتأكد أن التطبيق لم يتوقف أثناء التحميل.'},
+ {id:'backup',title:'النسخ الاحتياطي والاستعادة',keys:'نسخ احتياطي backup استعادة restore نقل البيانات تصدير بيانات استيراد ملف',screen:'about',answer:'استخدم أدوات النسخ الاحتياطي والاستعادة من الإعدادات إذا كانت متاحة في نسختك. احفظ الملف في مكان آمن، واحتفظ بنسخة ثانية خارج الهاتف. النسخة الاحتياطية قد تحتوي بيانات صحية وشخصية حساسة فلا تشاركها.'},
+ {id:'license',title:'التفعيل والترخيص',keys:'تفعيل ترخيص اشتراك كود تفعيل رمز تفعيل صلاحية انتهاء الاشتراك',screen:'about',answer:'حالة الترخيص تظهر في واجهة التطبيق، وتتم إدارة الأكواد من الجهة التي أصدرت اشتراكك. لا تشارك رمز التفعيل أو بيانات الترخيص. لا أستطيع إنشاء أكواد أو تجاوز نظام الترخيص.'},
+ {id:'finance',title:'السجل المالي والإيصالات',keys:'مالي مالية حسابات ايصالات سند قبض سند صرف كشف حساب مديونية اسعار',screen:'profile',answer:'الأدوات المالية مخصصة لتسجيل الحركات وإظهار الأرصدة والإيصالات وكشوف الحساب بحسب صلاحية الحساب. راجع التاريخ والمبلغ والجهة ونوع الحركة قبل الحفظ، ثم طابق الرصيد مع كشف الحساب.'},
+ {id:'notifications',title:'الإشعارات والرسائل',keys:'اشعار اشعارات تنبيه رسالة ادارية رسالة الادارة اشعارات داخلية',screen:'home',answer:'الإشعارات الداخلية تعرض التنبيهات والرسائل التي تخص التطبيق أو الحساب. إذا كانت هناك رسالة من الإدارة بعد التسجيل، تأكد من اكتمال التسجيل والدخول إلى الشاشة الرئيسية، ثم افتح التطبيق مجددًا إن لم تظهر.'},
+ {id:'troubleshoot',title:'حل مشكلة عدم فتح التطبيق',keys:'التطبيق لا يفتح شاشة بيضاء تعذر تشغيل نسق خطا خطأ اغلاق توقف crash مشكلة تشغيل',screen:'home',answer:'إذا ظهرت شاشة بيضاء أو رسالة تعذر التشغيل، لا تحذف بيانات التطبيق مباشرة. سجّل نص رسالة الخطأ أو صوّرها، ثم أرسلها للدعم. إذا كانت لديك بيانات مهمة، لا تحذف التطبيق قبل التأكد من وجود نسخة احتياطية.'},
+ {id:'privacy',title:'خصوصية بيانات المرضى',keys:'خصوصية سرية حماية بيانات المريض معلومات صحية مشاركة بيانات',screen:'about',answer:'بيانات المرضى معلومات صحية حساسة. لا تشارك الهاتف أو النسخ الاحتياطية أو التقارير إلا مع أشخاص مخولين وبموافقة مناسبة. استخدم بيانات وهمية في التدريب، واقفل الجهاز واحفظ النسخ الاحتياطية بأمان.'},
+ {id:'account',title:'بيانات الحساب والملف الشخصي',keys:'بيانات الحساب الملف الشخصي اسمي جنسي تاريخ الميلاد تعديل الحساب',screen:'home',answer:'تعديل بيانات الحساب موجود في القائمة الجانبية ضمن «بيانات الحساب». افتح القائمة الجانبية ثم اختر بيانات الحساب، وعدّل الحقول المطلوبة واحفظ التغييرات.'},
+ {id:'about',title:'عن نَسَق والتواصل',keys:'عن نسق من نحن تواصل معنا الدعم الفني رقم الهاتف تواصل',screen:'about',answer:'افتح القائمة الجانبية ثم «عن نَسَق» لعرض معلومات التطبيق ووسائل التواصل والدعم المتاحة في النسخة.'}
  ];
- const normalize=s=>(s||'').toString().toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ى]/g,'ي').replace(/[^؀-ۿws]/g,' ').replace(/s+/g,' ').trim();
- const stop=new Set(['كيف','ماذا','هل','ما','هو','هي','في','من','على','الى','عن','مع','هذا','هذه','اريد','اشتي','ممكن','لو','لي','انا','التطبيق']);
- const tokenize=s=>normalize(s).split(' ').filter(w=>w.length>1&&!stop.has(w));
+
+ const normalize=s=>(s||'').toString().toLowerCase()
+  .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
+  .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+  .replace(/[ؤئ]/g,'ء').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+ const stop=new Set(['كيف','ماذا','هل','ما','هو','هي','في','من','على','الى','الي','عن','مع','هذا','هذه','اريد','اشتي','ممكن','لو','لي','انا','التطبيق','نسق','اريد','طريقة','شرح','اعرف','اقدر','يمكن']);
+ const tokenize=s=>normalize(s).split(/\s+/).filter(w=>w.length>1&&!stop.has(w));
+ const synonyms={
+  'مريض':['مرضى','حاله','حالات','ملف'], 'سعره':['سعرات','كالوري','طاقه'],
+  'كارب':['كربوهيدرات','نشويات'], 'دهون':['دهن','ليبيد'],
+  'بروتين':['بروتينات'], 'بدائل':['بديل','حصص','حصة'],
+  'تحاليل':['تحليل','مختبر','مختبرات'], 'تقرير':['تقارير','طباعه','pdf'],
+  'طفل':['اطفال','رضيع'], 'كلوي':['كلي','كلى','كلية'], 'حمل':['حامل','حوامل'],
+  'تفعيل':['ترخيص','اشتراك','كود'], 'نسخ':['احتياطي','backup']
+ };
+ const expand=t=>[t,...(synonyms[t]||[])];
  const pageIndex=()=>{
-  const root=document.getElementById('main-app-shell')||document.body;
-  const chunks=[];
-  root.querySelectorAll('h1,h2,h3,h4,[role="heading"],button,[data-nav],label').forEach(el=>{
+  const root=document.getElementById('main-app-shell')||document.body, out=[];
+  root.querySelectorAll('.app-screen[id],h1,h2,h3,h4,[role="heading"],button,[data-nav],label').forEach(el=>{
    if(el.closest('#nasaq-offline-assistant-panel')||el.closest('#nasaq-offline-assistant-launch'))return;
-   const t=(el.innerText||el.textContent||'').trim().replace(/s+/g,' ');
-   if(t&&t.length<180)chunks.push({text:t,section:el.closest('[id^="screen-"]')?.id||el.closest('section[id]')?.id||''});
+   const txt=(el.innerText||el.textContent||'').trim().replace(/\s+/g,' ');
+   if(txt&&txt.length<220)out.push({text:txt,section:el.closest('[id^="screen-"]')?.id||el.closest('section[id]')?.id||'',id:el.id||''});
   });
-  return chunks;
+  return out;
  };
  let indexed=pageIndex();
- const addMessage=(text,who)=>{
-  const bubble=document.createElement('div');bubble.className='na-ai-message '+who;bubble.textContent=text;
+ const addMessage=(txt,who,topic)=>{
+  const bubble=document.createElement('div');bubble.className='na-ai-message '+who;
+  const content=document.createElement('div');content.textContent=txt;bubble.appendChild(content);
   if(who==='bot'){
    const tools=document.createElement('div');tools.className='na-ai-tools';
-   const speak=document.createElement('button');speak.type='button';speak.textContent='استمع للإجابة';speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)){speak.textContent='النطق غير متاح بالجهاز';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.94;window.speechSynthesis.speak(u);});
-   tools.appendChild(speak);bubble.appendChild(tools);
+   const speak=document.createElement('button');speak.type='button';speak.textContent='استمع للإجابة';
+   speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)){speak.textContent='النطق غير متاح بالجهاز';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.94;window.speechSynthesis.speak(u);});
+   tools.appendChild(speak);
+   if(topic?.screen){
+    const go=document.createElement('button');go.type='button';go.textContent='افتح القسم';
+    go.addEventListener('click',()=>{try{if(typeof window.switchScreen==='function')window.switchScreen(topic.screen);else{const el=document.getElementById('screen-'+topic.screen);if(el){document.querySelectorAll('.app-screen').forEach(x=>x.classList.add('hidden'));el.classList.remove('hidden');}}}catch(e){go.textContent='تعذر فتح القسم';}});
+    tools.appendChild(go);
+   }
+   bubble.appendChild(tools);
   }
   messages.appendChild(bubble);messages.scrollTop=messages.scrollHeight;
  };
- const restricted=q=>/(كود|رمز|مفتاح|سر|كلمه مرور|كلمة مرور|بيانات مرضى|بيانات المرضى|تجاوز التفعيل|اختراق|كسر الحمايه)/.test(normalize(q));
- const outOfScope=q=>/(طقس|اخبار|سياسه|سياسة|كوره|كرة|ترجمه|ترجمة|قصيده|قصيدة|نكت|مطعم|سفر|استثمار|تداول)/.test(normalize(q));
- const answer=q=>{
-  const nq=normalize(q),tokens=tokenize(q);
-  if(restricted(q))return 'لا أستطيع المساعدة في كشف الأسرار أو أكواد التفعيل أو الوصول إلى بيانات المرضى. أستطيع شرح طريقة استخدام الوظائف المصرّح بها داخل نَسَق فقط.';
-  if(outOfScope(q))return 'أنا مساعد مخصص لشرح تطبيق نَسَق ووظائفه فقط. اسألني عن التقييم أو المرضى أو الخطط أو البدائل أو التقارير أو التدريب.';
-  let best=null,bestScore=0;
-  for(const item of knowledge){
-   const hay=normalize(item.title+' '+item.keys+' '+item.answer),score=tokens.reduce((n,t)=>n+(hay.includes(t)?(item.keys.includes(t)?3:1):0),0);
-   if(score>bestScore){best=item;bestScore=score;}
+ const restricted=q=>/(كود التفعيل|رمز التفعيل|مفتاح التوقيع|كلمه مرور|كلمة مرور|كلمات المرور|بيانات مرضى حقيقيه|بيانات المرضى الحقيقيه|تجاوز التفعيل|اختراق|كسر الحمايه)/.test(normalize(q));
+ const outOfScope=q=>/(طقس|اخبار|سياسه|كوره|ترجمه|قصيده|نكت|مطعم|سفر|استثمار|تداول)/.test(normalize(q));
+ const scoreTopic=(q,item)=>{
+  const qn=normalize(q), qt=tokenize(q), all=tokenize(item.title+' '+item.keys+' '+item.answer);
+  let score=0;
+  const title=normalize(item.title);
+  if(title&&qn.includes(title))score+=8;
+  const keyPhrases=item.keys.split(' ');
+  for(const t of qt){
+   const variants=expand(t);
+   let best=0;
+   for(const v of variants){
+    if(all.includes(v))best=Math.max(best, item.keys.includes(v)?3:1.25);
+    else if(v.length>=4&&all.some(w=>w.startsWith(v)||v.startsWith(w)))best=Math.max(best,.8);
+   }
+   score+=best;
   }
-  if(best&&bestScore>=2)return best.answer;
+  const phraseBits=normalize(item.keys).split(' ').filter(x=>x.length>3);
+  const phraseHits=phraseBits.filter(x=>qn.includes(x)).length;
+  score+=Math.min(phraseHits,4)*.7;
+  return score;
+ };
+ const answer=q=>{
+  const nq=normalize(q), tokens=tokenize(q);
+  if(!nq)return {text:'اكتب سؤالك عن إحدى وظائف نَسَق وسأحاول إرشادك.',topic:null};
+  if(restricted(q))return {text:'لا أستطيع كشف كلمات المرور أو أسرار التوقيع أو رموز التفعيل أو بيانات المرضى. أستطيع شرح استخدام الوظائف المصرح بها داخل التطبيق.',topic:null};
+  if(outOfScope(q))return {text:'أنا مساعد مخصص لشرح نَسَق ووظائفه. اسألني عن التقييم أو الحسابات أو الأغذية أو البدائل أو المرضى أو ADIME أو التقارير أو التدريب.',topic:null};
+  let best=null,bestScore=0;
+  for(const item of knowledge){const sc=scoreTopic(q,item);if(sc>bestScore){best=item;bestScore=sc;}}
+  if(best&&bestScore>=2.4)return {text:best.answer,topic:best};
   if(!indexed.length)indexed=pageIndex();
-  const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+(normalize(x.text).includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
-  if(hits.length&&hits[0].score>=2)return `وجدت هذه العناصر داخل واجهة نَسَق وقد تساعدك:
-${hits.map(h=>'• '+h.x.text+(h.x.section?' — '+h.x.section.replace('screen-',''):'')).join('\n')}
-
-إذا كنت تقصد إجراءً محددًا، اكتب اسم الشاشة وما الذي تريد فعله فيها.`;
-  return 'لم أجد إجابة مؤكدة لهذا السؤال في دليل نَسَق المحلي حتى الآن. جرّب ذكر اسم القسم أو الشاشة، أو اسألني عن المرضى أو التقييم أو البدائل أو ADIME أو التقارير أو التدريب.';
+  const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+(normalize(x.text).includes(t)?1:0),0)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,3);
+  if(hits.length){
+   const first=hits[0].x;
+   const sec=first.section?.replace('screen-','');
+   return {text:'وجدت عناصر قريبة من سؤالك في واجهة التطبيق:\n'+hits.map(h=>'• '+h.x.text).join('\n')+(sec?'\n\nيبدو أن القسم المرتبط هو: '+sec+'. افتح القسم من التنقل الرئيسي.':'')+'\n\nإذا لم يكن هذا ما تقصده، اكتب اسم الزر أو الشاشة كما يظهر عندك.',topic:sec?{screen:sec}:null};
+  }
+  return {text:'لم أجد جوابًا موثوقًا لهذا السؤال في قاعدة المعرفة الحالية. جرّب صياغته بكلمات أبسط، أو اذكر اسم الشاشة والزر الذي تقصده. لن أخمّن إجابة طبية غير مؤكدة.',topic:null};
  };
  const open=()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);};
  const shut=()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');if('speechSynthesis'in window)window.speechSynthesis.cancel();};
- launch.addEventListener('click',open);close.addEventListener('click',shut);
+ launch.addEventListener('click',open);close?.addEventListener('click',shut);
  panel.addEventListener('click',e=>{if(e.target===panel)shut();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))shut();});
- form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;addMessage(q,'user');input.value='';addMessage(answer(q),'bot');});
- panel.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.getAttribute('data-q');addMessage(q,'user');addMessage(answer(q),'bot');}));
- window.NasaqOfflineAssistant={version:1,knowledgeTopics:knowledge.map(x=>x.id),refreshIndex:()=>{indexed=pageIndex();return indexed.length;}};
+ const ask=q=>{addMessage(q,'user');const result=answer(q);addMessage(result.text,'bot',result.topic);};
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';ask(q);});
+ panel.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.getAttribute('data-q')||'')));
+ let refreshTimer=null;
+ const observer=new MutationObserver(()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{indexed=pageIndex();},350);});
+ observer.observe(document.getElementById('main-app-shell')||document.body,{childList:true,subtree:true});
+ window.NasaqOfflineAssistant={
+  version:2,
+  knowledgeTopics:knowledge.map(x=>x.id),
+  refreshIndex:()=>{indexed=pageIndex();return indexed.length;},
+  diagnose:q=>{const ranked=knowledge.map(x=>({id:x.id,score:scoreTopic(q,x)})).sort((a,b)=>b.score-a.score).slice(0,5);return ranked;},
+  ask:q=>answer(q).text
+ };
 })();
 </script>
 
