@@ -7973,6 +7973,120 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  setTimeout(()=>observer.disconnect(),12000);
 })();
 </script>
+
+<!-- NASAQ_OFFLINE_ASSISTANT_V1 -->
+<style id="nasaq-offline-assistant-style">
+#nasaq-offline-assistant-launch{position:fixed;z-index:13000;inset-inline-start:16px;bottom:calc(82px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:linear-gradient(135deg,#0d6258,#164a63);color:#fff;font:800 12px NutriCairo,Cairo,Tahoma,sans-serif;box-shadow:0 9px 28px #063b3545}
+#nasaq-offline-assistant-launch:active{transform:scale(.97)}
+#nasaq-offline-assistant-panel{position:fixed;z-index:13001;inset:0;display:none;align-items:flex-end;justify-content:center;background:#071b24a6;padding:12px 12px calc(12px + env(safe-area-inset-bottom));font-family:NutriCairo,Cairo,Tahoma,sans-serif}
+#nasaq-offline-assistant-panel.is-open{display:flex}
+#nasaq-offline-assistant-card{width:min(100%,560px);height:min(78dvh,720px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #d7e7e4;border-radius:24px;background:#f5faf9;color:#17343a;box-shadow:0 22px 80px #001b2466}
+.dark #nasaq-offline-assistant-card{background:#101e2b;color:#e8f1f3;border-color:#29404b}
+#nasaq-offline-assistant-head{display:flex;align-items:center;gap:10px;padding:14px 16px;background:linear-gradient(120deg,#0e6258,#17485d);color:#fff}
+#nasaq-offline-assistant-head .na-ai-mark{width:38px;height:38px;border-radius:13px;display:grid;place-items:center;background:#ffffff20;font-size:20px}
+#nasaq-offline-assistant-messages{flex:1;overflow:auto;padding:14px;display:flex;flex-direction:column;gap:10px}
+.na-ai-message{max-width:91%;padding:11px 13px;border-radius:16px;font-size:13px;line-height:1.85;white-space:pre-wrap;overflow-wrap:anywhere}
+.na-ai-message.bot{align-self:flex-start;background:#e4f0ed;color:#183c3b;border-bottom-right-radius:5px}
+.na-ai-message.user{align-self:flex-end;background:#145d59;color:white;border-bottom-left-radius:5px}
+.dark .na-ai-message.bot{background:#203b43;color:#edf7f6}
+.na-ai-suggestions{display:flex;gap:7px;overflow-x:auto;padding:0 13px 10px}
+.na-ai-suggestions button{flex:0 0 auto;border:1px solid #b9d6d0;border-radius:999px;padding:7px 10px;background:transparent;color:inherit;font:700 11px NutriCairo,Cairo,sans-serif}
+#nasaq-offline-assistant-form{display:flex;gap:8px;padding:10px 12px 13px;border-top:1px solid #d9e7e4}
+.dark #nasaq-offline-assistant-form{border-color:#29404b}
+#nasaq-offline-assistant-input{min-width:0;flex:1;border:1px solid #c8dbd7;border-radius:14px;background:#fff;color:#172f36;padding:11px 12px;font:13px NutriCairo,Cairo,sans-serif;outline:none}
+.dark #nasaq-offline-assistant-input{background:#172a38;color:#f3f7f8;border-color:#38505b}
+#nasaq-offline-assistant-form button{border:0;border-radius:13px;padding:0 15px;background:#0f6259;color:#fff;font:800 12px NutriCairo,Cairo,sans-serif}
+.na-ai-tools{display:flex;gap:6px;margin-top:7px}
+.na-ai-tools button{border:1px solid #b7d3cc;background:transparent;color:inherit;border-radius:9px;padding:4px 8px;font:700 10px NutriCairo,Cairo,sans-serif}
+@media(min-width:700px){#nasaq-offline-assistant-panel{align-items:flex-end;justify-content:flex-start;padding-inline-start:18px}#nasaq-offline-assistant-card{height:min(720px,82dvh)}}
+@media(prefers-reduced-motion:no-preference){#nasaq-offline-assistant-card{animation:naAiIn .2s ease-out}@keyframes naAiIn{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:none}}}
+</style>
+<button id="nasaq-offline-assistant-launch" type="button" aria-label="افتح مساعد نَسَق"><span aria-hidden="true">✦</span><span>مساعد نَسَق</span></button>
+<section id="nasaq-offline-assistant-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مساعد نَسَق">
+ <div id="nasaq-offline-assistant-card">
+  <header id="nasaq-offline-assistant-head"><div class="na-ai-mark">✦</div><div style="flex:1"><div style="font-weight:900;font-size:15px">مساعد نَسَق</div><div style="font-size:10px;opacity:.86">يعمل محليًا دون إنترنت · دليل استخدام التطبيق</div></div><button id="nasaq-offline-assistant-close" type="button" aria-label="إغلاق" style="border:0;background:#ffffff20;color:white;border-radius:10px;padding:8px 11px">✕</button></header>
+  <div id="nasaq-offline-assistant-messages" aria-live="polite"><div class="na-ai-message bot">أهلًا بك! أنا مساعد نَسَق المحلي. اسألني عن أي شاشة أو وظيفة داخل التطبيق، وسأبحث في دليل الاستخدام المحلي. إذا لم أجد إجابة موثوقة سأخبرك بذلك.</div></div>
+  <div class="na-ai-suggestions"><button type="button" data-q="كيف أضيف مريضًا؟">إضافة مريض</button><button type="button" data-q="كيف أحسب الاحتياجات الغذائية؟">حساب الاحتياجات</button><button type="button" data-q="كيف أستخدم البدائل الغذائية؟">البدائل الغذائية</button><button type="button" data-q="كيف أصدر تقريرًا؟">التقارير</button></div>
+  <form id="nasaq-offline-assistant-form"><input id="nasaq-offline-assistant-input" type="text" maxlength="500" autocomplete="off" placeholder="اكتب سؤالك عن نَسَق..." aria-label="اكتب سؤالك"><button type="submit">إرسال</button></form>
+ </div>
+</section>
+<script id="nasaq-offline-assistant-engine">
+(function(){
+ 'use strict';
+ if(window.__NASAQ_OFFLINE_ASSISTANT__)return;window.__NASAQ_OFFLINE_ASSISTANT__=true;
+ const panel=document.getElementById('nasaq-offline-assistant-panel'),launch=document.getElementById('nasaq-offline-assistant-launch'),close=document.getElementById('nasaq-offline-assistant-close'),form=document.getElementById('nasaq-offline-assistant-form'),input=document.getElementById('nasaq-offline-assistant-input'),messages=document.getElementById('nasaq-offline-assistant-messages');
+ if(!panel||!launch||!form||!input||!messages)return;
+ const knowledge=[
+ {id:'overview',title:'التعريف بنَسَق',keys:'ما هو نسق التطبيق وظيفة التطبيق ماذا يفعل نسق',answer:'نَسَق تطبيق محلي لإدارة أعمال التغذية السريرية والتدريب. يضم أدوات التقييم والحسابات، ملفات المرضى، الخطط الغذائية، قاعدة الأغذية والبدائل، التوثيق السريري ADIME، التقارير والتدريب. تختلف الأدوات المتاحة حسب صلاحية الحساب.'},
+ {id:'patients',title:'إدارة المرضى',keys:'اضافة مريض تسجيل مريض ملف مريض بيانات مريض تعديل مريض حذف مريض',answer:'لإدارة المرضى افتح قسم «المرضى» من التنقل الرئيسي، ثم استخدم إجراء إضافة مريض لإنشاء ملفه. أدخل البيانات المطلوبة واحفظها، وبعدها افتح ملفه لإدارة التقييمات والخطط والمتابعة. لا تشارك بيانات المريض مع أي شخص غير مخوّل.'},
+ {id:'assessment',title:'التقييم الغذائي',keys:'تقييم حالة تقييم غذائي قياسات وزن طول عمر جنس مؤشر كتلة الجسم bmi',answer:'ابدأ من شاشة «التقييم». أدخل بيانات الحالة الأساسية والقياسات المطلوبة، ثم راجع النتائج قبل اعتمادها. مؤشر كتلة الجسم يُحسب من الوزن بالكيلوغرام ÷ مربع الطول بالمتر. النتائج أدوات مساعدة وليست بديلًا عن التقييم السريري.'},
+ {id:'energy',title:'الاحتياجات والطاقة',keys:'حساب السعرات الطاقة الاحتياج اليومي tdee bmr معادلة النشاط معامل النشاط',answer:'تُقدّر احتياجات الطاقة من بيانات الحالة والمعادلة المعتمدة في شاشة التقييم، ثم يُطبّق معامل النشاط والهدف عند توفرهما. راجع الجنس والعمر والطول والوزن والنشاط قبل اعتماد الناتج؛ لا تستخدم رقمًا آليًا دون مراجعة الحالة السريرية.'},
+ {id:'ibw',title:'الوزن المثالي والمعدل',keys:'الوزن المثالي ibw الوزن المعدل abw ديفاين devine',answer:'في النسخة الحالية تُستخدم معادلة Devine للبالغين: للذكور 50 + 2.3 × (الطول بالبوصة − 60)، وللإناث 45.5 + 2.3 × (الطول بالبوصة − 60). إذا تجاوز الوزن الفعلي 120% من الوزن المثالي يُحسب الوزن المعدل بإضافة 25% من الفرق إلى الوزن المثالي. لا تُطبق هذه المعادلة على الأطفال، وهي تقديرية وتحتاج حكمًا سريريًا.'},
+ {id:'macros',title:'الكربوهيدرات والبروتين والدهون',keys:'الكارب كربوهيدرات بروتين دهون ماكروز توزيع المغذيات 4 4 9',answer:'عند تحويل الطاقة إلى مغذيات كبرى، يوفر كل غرام كربوهيدرات 4 سعرات، وكل غرام بروتين 4 سعرات، وكل غرام دهون 9 سعرات. راجع نسب التوزيع والهدف السريري قبل اعتماد الخطة.'},
+ {id:'foods',title:'قاعدة الأغذية',keys:'الاغذية قاعدة الطعام بحث غذائي سعرات قيمة غذائية مكونات غذاء',answer:'افتح قسم «الأغذية» للبحث في قاعدة البيانات وتصنيف الأطعمة وعرض قيمها الغذائية. استخدم الكمية والوحدة الصحيحتين، وانتبه إلى أن القيم قد تختلف باختلاف الصنف وطريقة التحضير والعلامة التجارية.'},
+ {id:'exchanges',title:'البدائل الغذائية والحصص',keys:'البدائل الغذائية الحصص حصة نشويات فواكه خضروات البان لحوم دهون بديل غذائي',answer:'نظام البدائل يقسم الأغذية إلى مجموعات مثل الألبان والخضروات والفواكه والنشويات واللحوم والدهون. الحصة لها قيم غذائية مرجعية وحجم محدد. في إعداد الخطة، راجع المجموعة وحجم الحصة ومصدرها، ولا تعتمد قيمة غير مؤكدة أو تنقل حصة من صنف إلى آخر دون تحقق.'},
+ {id:'adime',title:'التوثيق السريري ADIME',keys:'adime التوثيق التقييم التشخيص التغذوي التدخل المراقبة التقييم pes',answer:'ADIME اختصار لمراحل التوثيق التغذوي: التقييم Assessment، التشخيص Diagnosis، التدخل Intervention، المراقبة والتقييم Monitoring & Evaluation. اكتب بيانات قابلة للقياس، واربط التشخيص التغذوي بالمشكلة والسبب والدليل (PES) عندما تكون هذه الوظيفة متاحة.'},
+ {id:'reports',title:'التقارير والطباعة',keys:'تقرير طباعة pdf تصدير حفظ تقرير مريض كشف حساب',answer:'افتح القسم المرتبط بالتقرير المطلوب، ثم اختر التقرير أو الإجراء الخاص بالطباعة/التصدير إن كان ظاهرًا في صلاحيتك. راجع اسم المريض والتاريخ والوحدات ومحتوى التقرير قبل مشاركته أو طباعته.'},
+ {id:'training',title:'التدريب والمحاكاة',keys:'التدريب اختبار اسئلة محاكي الحالات السريرية محاكاة تدريبية',answer:'قسم «التدريب» مخصص للتعلم والتطبيق على سيناريوهات وأسئلة تعليمية. تعامل مع الحالات الافتراضية كتدريب فقط، ولا تنقل نتائج المحاكاة إلى ملف مريض حقيقي.'},
+ {id:'settings',title:'الإعدادات والمظهر',keys:'اعدادات الوضع الليلي النهاري المظهر اللون الثيم تغيير اللون',answer:'يمكنك استخدام اختصار المظهر أو إعدادات التطبيق لتغيير الوضع والألوان المتاحة. إذا لم يظهر تغيير معين، أغلق اللوحة الحالية ثم أعد فتحها، وتأكد من أن التطبيق اكتمل تحميله.'},
+ {id:'license',title:'التفعيل والاشتراك',keys:'تفعيل ترخيص اشتراك كود تفعيل رمز activation license',answer:'تتم إدارة التفعيل من شاشة التفعيل وبحسب نوع الترخيص الممنوح لك. لا ترسل رمز التفعيل أو بيانات الترخيص في المحادثة، ولا أستطيع توليد أكواد أو تجاوز صلاحيات الاشتراك.'},
+ {id:'backup',title:'النسخ الاحتياطي والبيانات',keys:'نسخ احتياطي استعادة البيانات نقل البيانات backup restore',answer:'استخدم أدوات النسخ الاحتياطي والاستعادة المتاحة في إعدادات التطبيق إن كانت مفعّلة في حسابك. احتفظ بالنسخة في مكان آمن، ولا تشاركها؛ فقد تحتوي على بيانات صحية وشخصية حساسة.'}
+ ];
+ const normalize=s=>(s||'').toString().toLowerCase().replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/[ى]/g,'ي').replace(/[^؀-ۿws]/g,' ').replace(/s+/g,' ').trim();
+ const stop=new Set(['كيف','ماذا','هل','ما','هو','هي','في','من','على','الى','عن','مع','هذا','هذه','اريد','اشتي','ممكن','لو','لي','انا','التطبيق']);
+ const tokenize=s=>normalize(s).split(' ').filter(w=>w.length>1&&!stop.has(w));
+ const pageIndex=()=>{
+  const root=document.getElementById('main-app-shell')||document.body;
+  const chunks=[];
+  root.querySelectorAll('h1,h2,h3,h4,[role="heading"],button,[data-nav],label').forEach(el=>{
+   if(el.closest('#nasaq-offline-assistant-panel')||el.closest('#nasaq-offline-assistant-launch'))return;
+   const t=(el.innerText||el.textContent||'').trim().replace(/s+/g,' ');
+   if(t&&t.length<180)chunks.push({text:t,section:el.closest('[id^="screen-"]')?.id||el.closest('section[id]')?.id||''});
+  });
+  return chunks;
+ };
+ let indexed=pageIndex();
+ const addMessage=(text,who)=>{
+  const bubble=document.createElement('div');bubble.className='na-ai-message '+who;bubble.textContent=text;
+  if(who==='bot'){
+   const tools=document.createElement('div');tools.className='na-ai-tools';
+   const speak=document.createElement('button');speak.type='button';speak.textContent='استمع للإجابة';speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)){speak.textContent='النطق غير متاح بالجهاز';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang='ar-SA';u.rate=.94;window.speechSynthesis.speak(u);});
+   tools.appendChild(speak);bubble.appendChild(tools);
+  }
+  messages.appendChild(bubble);messages.scrollTop=messages.scrollHeight;
+ };
+ const restricted=q=>/(كود|رمز|مفتاح|سر|كلمه مرور|كلمة مرور|بيانات مرضى|بيانات المرضى|تجاوز التفعيل|اختراق|كسر الحمايه)/.test(normalize(q));
+ const outOfScope=q=>/(طقس|اخبار|سياسه|سياسة|كوره|كرة|ترجمه|ترجمة|قصيده|قصيدة|نكت|مطعم|سفر|استثمار|تداول)/.test(normalize(q));
+ const answer=q=>{
+  const nq=normalize(q),tokens=tokenize(q);
+  if(restricted(q))return 'لا أستطيع المساعدة في كشف الأسرار أو أكواد التفعيل أو الوصول إلى بيانات المرضى. أستطيع شرح طريقة استخدام الوظائف المصرّح بها داخل نَسَق فقط.';
+  if(outOfScope(q))return 'أنا مساعد مخصص لشرح تطبيق نَسَق ووظائفه فقط. اسألني عن التقييم أو المرضى أو الخطط أو البدائل أو التقارير أو التدريب.';
+  let best=null,bestScore=0;
+  for(const item of knowledge){
+   const hay=normalize(item.title+' '+item.keys+' '+item.answer),score=tokens.reduce((n,t)=>n+(hay.includes(t)?(item.keys.includes(t)?3:1):0),0);
+   if(score>bestScore){best=item;bestScore=score;}
+  }
+  if(best&&bestScore>=2)return best.answer;
+  if(!indexed.length)indexed=pageIndex();
+  const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+(normalize(x.text).includes(t)?1:0),0)})).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).slice(0,3);
+  if(hits.length&&hits[0].score>=2)return 'وجدت هذه العناصر داخل واجهة نَسَق وقد تساعدك:
+'+hits.map(h=>'• '+h.x.text+(h.x.section?' — '+h.x.section.replace('screen-',''):'')).join('
+')+'
+
+إذا كنت تقصد إجراءً محددًا، اكتب اسم الشاشة وما الذي تريد فعله فيها.';
+  return 'لم أجد إجابة مؤكدة لهذا السؤال في دليل نَسَق المحلي حتى الآن. جرّب ذكر اسم القسم أو الشاشة، أو اسألني عن المرضى أو التقييم أو البدائل أو ADIME أو التقارير أو التدريب.';
+ };
+ const open=()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);};
+ const shut=()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');if('speechSynthesis'in window)window.speechSynthesis.cancel();};
+ launch.addEventListener('click',open);close.addEventListener('click',shut);
+ panel.addEventListener('click',e=>{if(e.target===panel)shut();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))shut();});
+ form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;addMessage(q,'user');input.value='';addMessage(answer(q),'bot');});
+ panel.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>{const q=b.getAttribute('data-q');addMessage(q,'user');addMessage(answer(q),'bot');}));
+ window.NasaqOfflineAssistant={version:1,knowledgeTopics:knowledge.map(x=>x.id),refreshIndex:()=>{indexed=pageIndex();return indexed.length;}};
+})();
+</script>
+
 </body>
 <!-- Build marker: For You and occasion greetings verified -->
 </html>
