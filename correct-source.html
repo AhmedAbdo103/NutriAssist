@@ -8130,7 +8130,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  {id:'foods',title:'قاعدة الأغذية',keys:'قاعدة بيانات الاغذية طعام صنف غذائي سعرات قيمة غذائية مكونات اغذية محلية يمنية',screen:'foods',answer:'افتح قسم الأغذية للبحث في الأصناف المسجلة وقيمها. تحقق من حجم الحصة وطريقة التحضير ومصدر البيانات قبل استخدامها في حساب مريض.'},
  {id:'interactions',title:'التداخلات الغذائية والدوائية',keys:'تداخل غذاء دواء تفاعل دوائي طعام دواء ادوية interaction',screen:'foods',answer:'التداخلات تعتمد على اسم الدواء والجرعة والحالة ومرجع موثوق. لا توقف دواءً أو تغيّر جرعته بناءً على التطبيق؛ تحقق من النشرة أو مرجع صيدلاني.'},
  {id:'adime',title:'توثيق ADIME و PES',keys:'adime pes تشخيص تغذوي تقييم تدخل متابعة diagnosis intervention monitoring',screen:'adime',answer:'ADIME: التقييم الغذائي، التشخيص، التدخل، والمتابعة والتقييم. PES يصف المشكلة والسبب والدليل. اربط التشخيص ببيانات المريض الفعلية ولا تخترع دليلًا.'},
- {id:'reports',title:'التقارير والطباعة',keys:'تقرير تقارير pdf طباعة اطبع كشف ملف المريض توقيع شعار',screen:'reports',answer:'راجع اسم المريض والتاريخ والوحدات والبيانات قبل الطباعة أو حفظ PDF. استخدم شعار الطبيب وتوقيعه عند الحاجة ولا تضع شعار التطبيق بدل هوية المختص.'},
+ {id:'reports',title:'التقارير والطباعة',keys:'تقرير تقارير pdf طباعة اطبع كشف ملف المريض توقيع شعار',screen:'profile',answer:'راجع اسم المريض والتاريخ والوحدات والبيانات قبل الطباعة أو حفظ PDF. استخدم شعار الطبيب وتوقيعه عند الحاجة ولا تضع شعار التطبيق بدل هوية المختص.'},
  {id:'backup',title:'النسخ الاحتياطي',keys:'نسخ احتياطي backup استعادة استيراد تصدير نقل بيانات جهاز جديد',screen:'about',answer:'احفظ نسخة احتياطية في مكان آمن خارج الهاتف، وجرّب الاستعادة على نسخة اختبارية. فقد الجهاز أو حذف التطبيق قد يؤدي إلى فقد البيانات المحلية.'},
  {id:'learning',title:'مركز التدريب',keys:'التدريب تعلم اختبار اسئلة امتحان quiz محاكي حالات سريرية مريض افتراضي مختبر المعادلات',screen:'learning',answer:'افتح مركز التعلم والتدريب. ستجد اختبارات ومراجعة معادلات ومحاكي حالات افتراضية. الحالات للتدريب وليست مرضى حقيقيين أو خطط علاجية جاهزة.'},
  {id:'teacher',title:'وضع الأستاذ والمقيم العلمي',keys:'وضع الاستاذ المقيم العلمي المعلم المدرس تقييم المتدربين تقييم الاجابات',screen:'learning',answer:'وضع الأستاذ والمقيم العلمي غير مفعّل حاليًا كواجهة مستقلة. فائدته المحتملة مستقبلًا إنشاء اختبارات ومراجعة إجابات الطلاب وتقييم الحالات التدريبية.'},
@@ -8245,7 +8245,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   for(const item of knowledge){const sc=scoreTopic(q,item);if(sc>bestScore){best=item;bestScore=sc;}}
   if(best&&bestScore>=1.9)return {text:best.answer,topic:best};
   if(!indexed.length)indexed=pageIndex();
-  const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+(normalize(x.text).includes(t)?1:0),0)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,3);
+  const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+expand(t).reduce((m,v)=>m+(normalize(x.text).includes(v)?1:0),0),0)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,3);
   if(hits.length){
    const first=hits[0].x;
    const sec=first.section?.replace('screen-','');
