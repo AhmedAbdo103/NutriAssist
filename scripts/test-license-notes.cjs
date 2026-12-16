@@ -107,5 +107,6 @@ assert(app.includes('@keyframes naStarSparkle'), "Night stars must have premium 
 assert(app.includes('nasaq-premium-night-sky-v1'), "Premium moon and stars styling must be present");
 assert(app.includes('id="clinical-reference-disclosure"'), "Clinical calculations must show their reference attribution");
 assert(app.includes('رقم الصفحة غير موثق في قاعدة التطبيق الحالية'), "The app must not invent page numbers when a source edition page is unavailable");
+assert(app.includes("Section K: Modifications in Sodium؛ ص 243: Sodium Restricted Diets، وص 246: DASH"), "Hypertension references must cite the verified clinical manual pages");
 
 console.log("License issuer custom message, signed payload, and post-onboarding rendering checks passed.");
