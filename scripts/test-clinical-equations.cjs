@@ -107,7 +107,7 @@ assert.throws(() => calc("owen", "female", 60, 165, 66), /18–65/);
 assert.throws(() => calc("ireton", "male", 80, 175, 17, { iretonMode: "spont" }), /بالغين/);
 
 // Ensure the exchange table's previously missing fat exchange is no longer null.
-const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\[[\s\S]*?\]);\s*function renderFoodExchangeDatabase/);
+const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\[[\s\S]*?\]);/);
 assert(exchangeMatch, "Could not locate FOOD_EXCHANGE_DB");
 const exchanges = JSON.parse(exchangeMatch[1]);
 const exchangeOrder=["milk_nonfat","milk_lowfat","milk_whole","vegetables","fruits","starches","other_carbs","meat_very_lean","meat_lean","meat_medium","meat_high","fats"];
