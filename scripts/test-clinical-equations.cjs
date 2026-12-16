@@ -310,6 +310,7 @@ assert.equal(exchangeHelpersSandbox.updateNasaqExchangePortion("starches","break
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"User-entered portions must remain whole exchanges after re-render");
 exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","");
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,null,"Clearing a portion must leave it unassigned, not turn it into a zero serving");
+exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","1");
 
 assert(source.includes('step="1"'), "Exchange planner inputs must use whole-serving steps");
 assert(!source.includes('data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span>'), "The redundant More button must be removed from top navigation");
