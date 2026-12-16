@@ -406,6 +406,11 @@ assert.equal(exchangeHelpersSandbox.calculateNasaqExchangeTotals().c,0,"Disabled
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=true;
 assert.equal(exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","1.25"),undefined,"Valid portion update should complete");
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"User-entered portions must remain whole exchanges after re-render");
+
+assert(source.includes('step="1" value=') || source.includes('step="1" inputmode="numeric"'), "Exchange planner inputs must use whole-serving steps");
+assert(!source.includes('data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span>'), "The redundant More button must be removed from top navigation");
+for (const topic of ["bmi","activity","macros","equations","children","renal","diabetes","pregnancy","interactions","adime","reports","backup","learning","teacher","local-food-library","privacy"]) assert(source.includes("id:'"+topic+"'"), "Offline assistant topic missing: "+topic);
+
 exchangeHelpersSandbox.updateNasaqExchangePortion("not-a-group","breakfast",1);
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"Unknown groups must not mutate the exchange plan");
 exchangeHelpersSandbox.updateNasaqExchangePortion("starches","not-a-meal",1);
