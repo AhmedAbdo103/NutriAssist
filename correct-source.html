@@ -1858,9 +1858,13 @@ body{letter-spacing:0!important}
                             <input type="number" id="f-waist" step="0.5" placeholder="اختياري" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
 
-                        <div class="col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3 space-y-3">
-                            <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">قسم القياسات الجسمية الإضافية</span></div>
-                            <p class="text-[10px] leading-5 text-slate-500">اختيارية حسب هدف التقييم. المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر. لا تُستخدم منفردة للتشخيص.</p>
+                        <div id="additional-anthropometry-card" class="col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3 space-y-3">
+                            <div class="flex items-center justify-between gap-2">
+                                <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات الجسمية الإضافية</span></div>
+                                <button id="toggle-additional-anthropometry" type="button" aria-expanded="false" aria-controls="additional-anthropometry-fields" onclick="toggleAdditionalAnthropometry()" class="shrink-0 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/25 px-3 py-2 text-[11px] font-extrabold text-brand-700 dark:text-brand-300">+ إضافة قياسات</button>
+                            </div>
+                            <p class="text-[10px] leading-5 text-slate-500">اختيارية حسب هدف التقييم. لن تظهر الحقول إلا عند اختيارك إضافتها. المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر، ولا تُستخدم منفردة للتشخيص.</p>
+                            <div id="additional-anthropometry-fields" class="hidden space-y-3">
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 <div><label class="text-[10px] font-bold">محيط الورك (سم)</label><input id="f-hip" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
                                 <div><label class="text-[10px] font-bold">MUAC للبالغين (سم)</label><input id="f-muac-adult" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
@@ -1870,6 +1874,7 @@ body{letter-spacing:0!important}
                                 <div><label class="text-[10px] font-bold">محيط الرقبة (سم)</label><input id="f-neck" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
                             </div>
                             <div id="anthropometry-result" class="text-[10px] leading-5 text-slate-600 dark:text-slate-300">ستظهر نسبة الخصر إلى الورك وتفسير MUAC للبالغين بعد الحساب عند إدخال القياسات.</div>
+                            </div>
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">النشاط البدني</label>
@@ -4872,6 +4877,7 @@ body{letter-spacing:0!important}
             {icon:'clipboard-check',title:'التوثيق السريري ADIME / PES',text:'نظم التقييم والتشخيص والتدخل والمتابعة، وصغ تشخيص PES بصورة واضحة.',screen:'adime',target:'[data-nav="adime"]'},
             {icon:'graduation-cap',title:'مركز الاختبارات والتدريب ومحاكي الحالات',text:'هنا الاختبارات والتدريب الذاتي ومحاكي الحالات ومدقق الخطط والمريض الافتراضي ومختبر المعادلات. استخدم الحالات الافتراضية للتعلم فقط.',screen:'learning',target:'[data-nav="learning"]'},
             {icon:'folder-heart',title:'ملفات المرضى',text:'افتح ملفات المرضى لمراجعة بياناتهم وزياراتهم وقياساتهم والمتابعة والتقارير المتاحة.',screen:'profile',target:'[data-nav="profile"]'},
+            {icon:'sparkles',title:'مساعد نَسَق المحلي',text:'يمكنك فتح مساعد نَسَق من الزر العائم أسفل الشاشة. اسأله عن أقسام التطبيق وخطوات الاستخدام والحسابات والبدائل. يعمل دون إنترنت، ويعتمد على دليل محلي؛ إذا لم يجد معلومة موثوقة سيخبرك بدل أن يخمّن. لا ترسل إليه بيانات مرضى تعريفية أو أسرار التفعيل.',screen:'home',target:null},
             {icon:'user-round-cog',title:'تعديل بيانات الحساب',text:'هذا هو المكان الصحيح لتعديل بياناتك. اضغط على خيار «بيانات الحساب» في القائمة الجانبية لفتح نموذج التعديل.',screen:'home',drawer:true,target:'#na-drawer-profile-settings'},
             {icon:'info',title:'عن نَسَق والتواصل',text:'من هذا الخيار تفتح معلومات التطبيق ووسائل التواصل والدعم.',screen:'home',drawer:true,target:'#na-drawer-about'},
             {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضعين الليلي والنهاري، وزر علامة الاستفهام يعيد الجولة متى احتجت إليها.',screen:'home',target:'#nasaq-header-shortcuts'}
@@ -4882,6 +4888,7 @@ body{letter-spacing:0!important}
             const shell=document.getElementById('main-app-shell');
             if(!shell||shell.classList.contains('hidden'))return;
             nasaqTutorialIndex=0;
+            document.body.classList.add('nasaq-tour-active');
             let modal=document.getElementById('nasaq-tutorial-modal');
             if(!modal){modal=document.createElement('div');modal.id='nasaq-tutorial-modal';modal.className='fixed inset-0 z-[120] overflow-hidden';modal.setAttribute('role','dialog');modal.setAttribute('aria-modal','true');modal.setAttribute('aria-labelledby','nasaq-tutorial-title');document.body.appendChild(modal);}
             renderNasaqTutorialStep();
@@ -4932,7 +4939,7 @@ body{letter-spacing:0!important}
         }
         function nextNasaqTutorialStep(){if(nasaqTutorialIndex<NASAQ_TUTORIAL_STEPS.length-1){nasaqTutorialIndex++;renderNasaqTutorialStep();}}
         function previousNasaqTutorialStep(){if(nasaqTutorialIndex>0){nasaqTutorialIndex--;renderNasaqTutorialStep();}}
-        function finishNasaqTutorial(){try{localStorage.setItem('nasaq_tutorial_v2_seen','1');}catch(_){}if(nasaqTutorialLayoutTimer)clearTimeout(nasaqTutorialLayoutTimer);document.getElementById('nasaq-tutorial-modal')?.remove();closeNaDrawer();}
+        function finishNasaqTutorial(){try{localStorage.setItem('nasaq_tutorial_v2_seen','1');}catch(_){}if(nasaqTutorialLayoutTimer)clearTimeout(nasaqTutorialLayoutTimer);document.getElementById('nasaq-tutorial-modal')?.remove();document.body.classList.remove('nasaq-tour-active');closeNaDrawer();}
 
         async function requestSubscriptionRenewal() {
             try {
@@ -8657,7 +8664,19 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  {id:'navigation',title:'التنقل والرجوع',keys:'رجوع زر الرجوع السابق اندرويد خروج اغلاق الشاشة التنقل',screen:'home',answer:'استخدم زر الرجوع للعودة إلى الشاشة السابقة. إذا كنت في الصفحة الرئيسية فقد تظهر مطالبة تأكيد الخروج. إذا أغلق التطبيق من شاشة داخلية فسجّل اسم الشاشة وخطوات حدوث المشكلة.'},
  {id:'privacy',title:'خصوصية بيانات المرضى',keys:'خصوصية سرية حماية بيانات مريض بيانات المرضى امان نسخ',screen:'profile',answer:'تعامل مع بيانات المرضى باعتبارها سرية. لا ترسل ملفاتهم إلى المساعد أو مجموعات عامة، واحفظ نسخة احتياطية محمية. لا تستخدم بيانات تعريفية حقيقية في التدريب.'}
 ,
-+ {id:'supplement3',title:'ملاحق البدائل ٣',keys:'ملاحق البدائل ثلاثة الفواكه المجففة المعلبة العصائر الكربوهيدرات الأخرى الحلويات الدهون الأحادية المتعددة المشبعة الأطعمة الحرة الأطعمة العربية الخليجية الألياف الصوديوم',answer:'أُضيف مرجع ملحق البدائل ٣ إلى قسم البدائل الغذائية، ويشمل الفواكه المجففة والمعلبة والعصائر، الكربوهيدرات الأخرى والحلويات، مجموعات الدهون، الأطعمة الحرة، الأطعمة العربية والخليجية، ومراجع الألياف والصوديوم. هذه بيانات مرجعية من النص المرسل وليست كلها صالحة للحساب التلقائي. عند السؤال عن صنف محدد ابحث باسمه في قسم البدائل. توجد بيانات في المصدر تحتاج تحققاً قبل اعتمادها سريرياً، ومنها قيمة الجزر 250 سعرة لكل نصف كوب وبعض الحصص/الوحدات غير الواضحة.'}
++ {id:'supplement3',title:'ملاحق البدائل ٣',keys:'ملاحق البدائل ثلاثة الفواكه المجففة المعلبة العصائر الكربوهيدرات الأخرى الحلويات الدهون الأحادية المتعددة المشبعة الأطعمة الحرة الأطعمة العربية الخليجية الألياف الصوديوم',answer:'أُضيف مرجع ملحق البدائل ٣ إلى قسم البدائل الغذائية، ويشمل الفواكه المجففة والمعلبة والعصائر، الكربوهيدرات الأخرى والحلويات، مجموعات الدهون، الأطعمة الحرة، الأطعمة العربية والخليجية، ومراجع الألياف والصوديوم. هذه بيانات مرجعية من النص المرسل وليست كلها صالحة للحساب التلقائي. عند السؤال عن صنف محدد ابحث باسمه في قسم البدائل. توجد بيانات في المصدر تحتاج تحققاً قبل اعتمادها سريرياً، ومنها قيمة الجزر 250 سعرة لكل نصف كوب وبعض الحصص/الوحدات غير الواضحة.'},
+ {id:'supplement3-dried-fruit',title:'بدائل الفواكه المجففة',keys:'تفاح مجفف مشمش مجفف توت بري مجفف تين برقوق زبيب فاكهة مجففة وزن البديل',screen:'foods',answer:'في مرجع ملحق البدائل ٣ وردت أمثلة للفواكه المجففة: التفاح 20 جم، المشمش 20 جم، وبعض أنواع التوت 20 جم، والبرقوق المجفف 3 حبات/18 جم، والزبيب ملعقتان/15 جم. وردت صياغة التين المجفف بصورة ملتبسة (12 حبة/15 جم)، لذلك لا تعتمد هذه الحصة قبل الرجوع إلى الصفحة الأصلية. هذه بيانات مرجعية وليست توزيعًا تلقائيًا للحصص.'},
+ {id:'supplement3-canned',title:'بدائل الفاكهة المعلبة والعصائر',keys:'فاكهة معلبة غير محلاة عصير تفاح برتقال جريب فروت أناناس خوخ كمثرى كرز ماندرين',screen:'foods',answer:'ملحق البدائل ٣ يضم فواكه معلبة غير محلاة وعصائر بأحجام منزلية مختلفة. من الأمثلة المذكورة: عصير التفاح 120 مل، عصير البرتقال أو الأناناس 120 مل، وبعض العصائر الأخرى 80–240 مل بحسب النوع. لا تستبدل حجم حصة صنف بآخر؛ راجع اسم الصنف والحجم المحدد في المرجع.'},
+ {id:'supplement3-carbs',title:'بدائل الحلويات والكربوهيدرات الأخرى',keys:'حلويات كيك دونات شوكولاتة عسل ايس كريم مربى مشروبات بودنج سكر بديل كربوهيدرات',screen:'foods',answer:'قسم الكربوهيدرات الأخرى في الملحق يجمع أصنافًا مثل الكيك والدونات والشوكولاتة والعسل والآيس كريم والمربى والبودنج والمشروبات والسكر. يذكر المصدر أن بديل الكربوهيدرات يساوي 15 جم كربوهيدرات. لا تفترض أن كل قطعة أو ملعقة تمثل بديلًا واحدًا؛ الكمية تختلف حسب الصنف.'},
+ {id:'supplement3-fats',title:'بدائل الدهون',keys:'دهون احادية غير مشبعة متعددة مشبعة زيت زيتون مكسرات بذور طحينة مايونيز زبدة كريمة',screen:'foods',answer:'يصنف الملحق الدهون إلى أحادية غير مشبعة ومتعددة غير مشبعة ومشبعة، ويورد أمثلة مثل الزيوت والزيتون والمكسرات والبذور وزبدة الفول السوداني والطحينة والمايونيز والزبدة والكريمة. بديل الدهون في المصدر يساوي 5 جم دهون ونحو 45 سعرة. راجع مقدار الحصة لكل صنف ولا تساوِ بين أحجام الملاعق أو الأوزان دون مرجع.'},
+ {id:'supplement3-free-foods',title:'أطعمة الاختيار الحر',keys:'أطعمة حرة اختيار حر free foods أقل من عشرين سعرة خمس جرام كربوهيدرات',screen:'foods',answer:'يعرف الملحق أطعمة الاختيار الحر بأنها أصناف منخفضة جدًا في الطاقة أو الكربوهيدرات، ويذكر حدًا أقل من 20 سعرة أو أقل من 5 جم كربوهيدرات، مع تنبيه إلى عدم تجاوز 3 اختيارات يوميًا وفق صياغة المصدر. توجد استثناءات لأصناف غير محددة الكمية؛ راجع تعريف كل صنف ولا تعتبر كل طعام منخفض السعرات حرًا تلقائيًا.'},
+ {id:'supplement3-arabic-foods',title:'الأطعمة العربية والخليجية في البدائل',keys:'مجبوس برياني مصلي صالونة محشي ورق عنب كبة شوربة عدس كفتة تكة شاورما فول فلافل متبل سمبوسة بقلاوة كنافة قطايف معمول بسبوسة مهلبية',screen:'foods',answer:'يضم الملحق أمثلة لأطعمة عربية وخليجية مثل المجبوس والبرياني والصالونة والمحشي وورق العنب والكبة وشوربة العدس والكفتة والتكة والشاورما والفول والفلافل والمتبل والسمبوسة، إضافة إلى حلويات مثل البقلاوة والكنافة والقطايف والمعمول والبسبوسة والمهلبية. تقدير البديل يتأثر بالوصفة والحجم وطريقة التحضير؛ لا تُحوّل اسم الطبق وحده إلى قيمة غذائية ثابتة.'},
+ {id:'supplement3-fiber',title:'مرجع الألياف في ملحق البدائل',keys:'الألياف نخالة فاصوليا عدس بازلاء أطعمة غنية بالألياف خطة عالية الألياف',screen:'foods',answer:'يحتوي ملحق البدائل ٣ على قائمة أطعمة غنية بالألياف وجدول قيم لبعض الأصناف ونموذج خطة عالية الألياف. من الأمثلة الواردة النخالة والبقول مثل الفاصوليا والعدس والبازلاء، إضافة إلى الخضروات والفواكه. تختلف القيمة حسب الصنف والحصة وطريقة التحضير؛ استخدم الرقم المطابق للحصة في المرجع ولا تنسب قيمة صنف إلى صنف آخر.'},
+ {id:'supplement3-sodium',title:'مرجع الصوديوم',keys:'الصوديوم ملح صوديوم منخفض الصوديوم صلصات خبز وجبات خفيفة ألبان لحوم',screen:'foods',answer:'يضم الملحق جدول بدائل منخفضة الصوديوم وجدولًا لقيم الصوديوم في بعض الأغذية مثل الصلصات والملح والوجبات الخفيفة والخبز والخضروات والفواكه والألبان واللحوم. انتبه إلى أن الصوديوم قد يختلف بشدة بين المنتجات والعلامات التجارية؛ راجع ملصق المنتج والكمية الفعلية.'},
+ {id:'portion-rationality',title:'اختيار حصص البدائل بصورة منطقية',keys:'حصص كثيرة زبادي حليب خمس حصص توزيع مفرط حصص كثيرة توزيع البدائل',screen:'foods',answer:'لا يوجد عدد ثابت من حصص الحليب أو الزبادي يناسب الجميع. وزّع الحصص يدويًا وفق أهداف الطاقة والمغذيات، والعمر والحالة والتفضيلات والتحمل. تجنب تركيز عدد كبير من حصص المجموعة في وجبة واحدة أو فرض حصص غير مطلوبة. لا تُنشئ توزيعًا آليًا لمجرد إكمال الجدول، ولا تجعل مخطط البدائل يغيّر أهداف التقييم الأساسية.'},
+ {id:'theme-switch',title:'تبديل الوضع الليلي والنهاري',keys:'زر القمر الشمس ليل نهار الوضع الداكن الفاتح تبديل المظهر',screen:'home',answer:'استخدم زر القمر/الشمس في مجموعة الاختصارات أعلى الشاشة للتبديل بين الوضع الليلي والنهاري. التبديل يغيّر ألوان الواجهة ولا يفترض أن يغيّر بيانات المرضى أو الحسابات. إذا لاحظت عنصرًا بنص غير واضح في أحد الوضعين، حدّد اسم الشاشة والعنصر حتى يُصلح تباينه.'},
+ {id:'assistant-tour',title:'مساعد نَسَق والجولة التعريفية',keys:'المساعد العائم جولة تعريفية مساعد نسق اسأل المساعد دليل الاستخدام المحلي',screen:'home',answer:'مساعد نَسَق زر عائم أسفل الشاشة. افتحه واكتب سؤالًا عن شاشة أو وظيفة أو مفهوم داخل التطبيق. يعمل محليًا ويسترجع الإجابات من دليل التطبيق؛ لا يتصل بنموذج سحابي ولا يملك صلاحية اتخاذ قرار علاجي أو قراءة بيانات مرضى خاصة.'}
+
  ];
  const deduplicatedKnowledge=new Map();
  knowledge.forEach(topic=>deduplicatedKnowledge.set(topic.id,topic));
@@ -8708,7 +8727,15 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   'مظهر':['ثيم','لون','الوان','ليلي','نهاري','داكن','فاتح'],
   'مشكله':['مشكله','خطا','عطل','تعطل','مايفتح','لايعمل','مابيفتحش','مايفتحش','ماضهرش','مايظهرش','مايشتغلش','يعلق','يهنج'],
   'مساعد':['مساعده','اسأل','سؤال','استفسار','دليل','جاوبني'],
-  'حصه':['حصص','بديل','بدائل','مقدار','جرام','غرام']
+  'حصه':['حصص','بديل','بدائل','مقدار','جرام','غرام'],
+  'مساعد':['المساعد','مساعدي','مساعد نسق','المساعد المحلي','الزر العائم','اسأل','اسال'],
+  'ليل':['ليلي','ليلية','داكن','غامق','dark','night'],
+  'نهار':['نهاري','نهارية','فاتح','مضيء','light','day'],
+  'اضافي':['اضافية','اختياري','اختيارية','اضافة قياسات','قياسات اضافية'],
+  'مجفف':['مجففة','مجفف','مجففات','مجففاته'],
+  'صوديوم':['الصوديوم','ملح','املاح'],
+  'الياف':['الياف','اليافي','ألياف','fiber'],
+  'حلويات':['حلوى','حلويات','دونات','كيك','كنافة','بقلاوة']
  };
  const reverseSynonyms={}; Object.entries(synonyms).forEach(([canonical,aliases])=>aliases.forEach(alias=>{(reverseSynonyms[alias]||(reverseSynonyms[alias]=[])).push(canonical);})); const expand=t=>[t,...(synonyms[t]||[]),...(reverseSynonyms[t]||[])];
  const pageIndex=()=>{
@@ -8770,7 +8797,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   if(outOfScope(q))return {text:'أنا مساعد مخصص لشرح نَسَق ووظائفه. اسألني عن التقييم أو الحسابات أو الأغذية أو البدائل أو المرضى أو ADIME أو التقارير أو التدريب.',topic:null};
   let best=null,bestScore=0;
   for(const item of knowledge){const sc=scoreTopic(q,item);if(sc>bestScore){best=item;bestScore=sc;}}
-  if(best&&bestScore>=1.9)return {text:best.answer,topic:best};
+  if(best&&bestScore>=1.65)return {text:best.answer,topic:best};
   if(!indexed.length)indexed=pageIndex();
   const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+expand(t).reduce((m,v)=>m+(normalize(x.text).includes(v)?1:0),0),0)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,3);
   if(hits.length){
@@ -8848,3 +8875,43 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 .dark #nasaq-for-you-header{color:rgb(var(--brand-300))!important}
 @media(prefers-reduced-motion:reduce){#occasion-decor-layer .na-day-sun,#occasion-decor-layer .na-sun-glow,#occasion-decor-layer .na-night-moon,#occasion-decor-layer .na-night-stars{animation:none!important}}
 </style>
+
+<style id="nasaq-requested-tour-theme-anthropometry-fixes">
+/* أثناء الجولة، لا يظهر زر المساعد العائم فوق بطاقة الشرح أو مؤشر الجولة. */
+body.nasaq-tour-active #nasaq-offline-assistant-launch,
+body.nasaq-tour-active #nasaq-offline-assistant-panel{display:none!important}
+#nasaq-tutorial-modal{z-index:2147483000!important}
+#nasaq-tutorial-modal #nasaq-tour-card{z-index:2147483003!important}
+#nasaq-tutorial-modal #nasaq-tour-tag{z-index:2147483002!important}
+#nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:2147483001!important}
+/* «من أجلك» يتبع لون الهوية المحدد من المستخدم بدل الأخضر الثابت. */
+.nasaq-for-you-card{border-color:rgb(var(--brand-300)/.55)!important;background:linear-gradient(145deg,#fff 0%,rgb(var(--brand-50)) 100%)!important}
+.dark .nasaq-for-you-card{background:linear-gradient(145deg,rgb(var(--brand-950)),rgb(var(--brand-900)))!important;border-color:rgb(var(--brand-700)/.65)!important}
+.nasaq-for-you-icon{background:linear-gradient(145deg,rgb(var(--brand-600)),rgb(var(--brand-800)))!important;box-shadow:0 9px 22px rgb(var(--brand-700)/.25)!important}
+.nasaq-for-you-kicker{color:rgb(var(--brand-700))!important}
+.dark .nasaq-for-you-kicker{color:rgb(var(--brand-300))!important}
+/* شارة تاريخ الميلاد: خلفية بيضاء ونص بلون الهوية لضمان وضوح القراءة في النهاري. */
+html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"]{
+ background:#fff!important;color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;
+ border:1px solid rgb(var(--brand-200))!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important
+}
+html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] #hero-dob-display{
+ color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important
+}
+html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] i{color:rgb(var(--brand-700))!important}
+/* لا تعرض القياسات الإضافية إلا بعد طلب المستخدم. */
+#additional-anthropometry-fields.hidden{display:none!important}
+#additional-anthropometry-card #toggle-additional-anthropometry{white-space:nowrap}
+</style>
+<script id="nasaq-additional-anthropometry-toggle">
+window.toggleAdditionalAnthropometry=function(){
+ const fields=document.getElementById('additional-anthropometry-fields');
+ const button=document.getElementById('toggle-additional-anthropometry');
+ if(!fields||!button)return;
+ const opening=fields.classList.contains('hidden');
+ fields.classList.toggle('hidden',!opening);
+ button.setAttribute('aria-expanded',opening?'true':'false');
+ button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';
+ if(opening&&window.lucide)window.lucide.createIcons({nodes:[fields]});
+};
+</script>
