@@ -8708,18 +8708,35 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  {id:'clarify-unknown',title:'ماذا أفعل إذا لم يفهم المساعد السؤال؟',keys:'ما يفهم السؤال لا يجاوب إجابة غير صحيحة المساعد ما يعرف',screen:null,answer:'قسّم السؤال إلى سؤال واحد محدد، واذكر اسم الشاشة أو الصنف أو الوظيفة. إذا كانت الإجابة غير موجودة في دليل التطبيق أو كانت البيانات ناقصة، يجب أن يوضح المساعد ذلك ويطلب معلومة محددة بدل اختراع جواب.'}
 
  ];
+ // Merge duplicate topic IDs instead of overwriting earlier keywords.
+ // The previous Map.set() silently discarded earlier aliases and reduced recall.
  const deduplicatedKnowledge=new Map();
- knowledge.forEach(topic=>deduplicatedKnowledge.set(topic.id,topic));
+ knowledge.forEach(topic=>{
+  const existing=deduplicatedKnowledge.get(topic.id);
+  if(!existing){deduplicatedKnowledge.set(topic.id,{...topic});return;}
+  const mergedKeys=[...new Set((String(existing.keys||'')+' '+String(topic.keys||'')).split(/\\s+/).filter(Boolean))];
+  existing.keys=mergedKeys.join(' ');
+  if((topic.title||'').length>(existing.title||'').length)existing.title=topic.title;
+  if((topic.answer||'').length>(existing.answer||'').length)existing.answer=topic.answer;
+  if(!existing.screen&&topic.screen)existing.screen=topic.screen;
+ });
  knowledge.splice(0,knowledge.length,...deduplicatedKnowledge.values());
 
  const normalize=s=>(s||'').toString().toLowerCase()
   .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
   .replace(/[أإآٱ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
   .replace(/[ؤئ]/g,'ء').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
- const stop=new Set(['كيف','ماذا','هل','ما','هو','هي','في','من','على','الى','الي','عن','مع','هذا','هذه','اريد','اشتي','ممكن','لو','لي','انا','التطبيق','نسق','اريد','طريقة','شرح','اعرف','اقدر','يمكن']);
+ const stop=new Set(['كيف','ماذا','هل','ما','هو','هي','في','من','على','الى','الي','عن','مع','هذا','هذه','اريد','اشتي','ممكن','لو','لي','انا','التطبيق','نسق','طريقة','شرح','اعرف','اقدر','يمكن','ايش','وش','ابغى','عايز','عاوزه','محتاج','محتاجه','ممكن','قد','قده','بس','طيب','يعني']);
  const tokenize=s=>normalize(s).split(/\s+/).filter(w=>w.length>1&&!stop.has(w));
  const synonyms={
-  'مريض':['مرضى','حاله','حالات','ملف','عميل','مراجع'],
+  'مريض':['مرضى','حاله','حالات','ملف','عميل','مراجع','حالة','حالاتي','ملفات المرضى'],
+  'محيط':['محيطات','خصر','ورك','ساق','عضد','calf','waist','hip','muac'],
+  'قياس':['قياسات','قياساتي','مقاس','مقاسات','انتروبومتري','anthropometry'],
+  'بديل':['بدائل','حصص','حصة','مقدار','exchange','exchanges'],
+  'وجبة':['وجبات','فطور','افطار','غداء','عشاء','سناك','سناكات','meal','meals'],
+  'تقرير':['تقارير','تقريراتي','طباعة','اطبع','pdf','كشف','نموذج'],
+  'حفظ':['احفظ','حفظت','تخزين','تسجيل','سجل','اعتماد'],
+  'مشكلة':['مشكلة','مشاكل','خطأ','اخطاء','عطل','تعطل','يعلق','تهنيج'],
   'سعره':['سعرات','كالوري','طاقه','حراريه','كيلوكالوري'],
   'كارب':['كربوهيدرات','نشويات','كرب','carbs'],
   'دهون':['دهن','ليبيد','fat','fats'],
@@ -8988,7 +9005,8 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
  border:1px solid rgb(var(--brand-200))!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important
 }
 html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] #hero-dob-display{
- color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important
+ background:#fff!important;color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;
+ border:1px solid rgb(var(--brand-200))!important;text-shadow:none!important;box-shadow:none!important
 }
 html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] i{color:rgb(var(--brand-700))!important}
 /* لا تعرض القياسات الإضافية إلا بعد طلب المستخدم. */
