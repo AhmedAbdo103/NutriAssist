@@ -199,6 +199,7 @@ jobs:
           crop = Image.fromarray((mask[y0:y1+1, x0:x1+1] * 255).astype(np.uint8), mode="L")
           mark = Image.new("RGBA", crop.size, (255,255,255,0))
           mark.putalpha(crop)
+          mark.save("assets/nutriassist-mark-white.png")
           target = 356
           scale = target / max(mark.size)
           mark = mark.resize((round(mark.width*scale), round(mark.height*scale)), Image.Resampling.LANCZOS)
@@ -600,10 +601,12 @@ jobs:
           npm run build:css
           mkdir -p www/assets
           cp assets/nutriassist-logo.svg www/assets/nutriassist-logo.svg
+          cp assets/nutriassist-mark-white.png www/assets/nutriassist-mark-white.png
           cp node_modules/lucide/dist/umd/lucide.js www/lucide.js
           test -s www/tailwind.css
           test -s www/lucide.js
           test -s www/assets/nutriassist-logo.svg
+          test -s www/assets/nutriassist-mark-white.png
 
       - name: Sync web app
         run: npx cap sync android
