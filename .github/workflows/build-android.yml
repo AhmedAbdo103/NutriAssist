@@ -177,6 +177,8 @@ jobs:
           BRAND = (8, 127, 91, 255)
           cairosvg.svg2png(url="assets/nutriassist-logo.svg", write_to="assets/nutriassist-icon-source.png", output_width=512, output_height=512)
           rgb = np.array(Image.open("assets/nutriassist-icon-source.png").convert("RGB"))
+          mx = rgb.max(axis=2).astype(np.int16)
+          mn = rgb.min(axis=2).astype(np.int16)
           hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
           hue, saturation, value = hsv[:,:,0], hsv[:,:,1], hsv[:,:,2]
           # The supplied mark uses several green/teal shades; select the full hue band.
