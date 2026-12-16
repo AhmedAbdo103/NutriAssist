@@ -4077,7 +4077,7 @@ body{letter-spacing:0!important}
             try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'emerald'; } catch (_) {}
             if(!['emerald','blue','teal','indigo','ghazal'].includes(preferredAccent))preferredAccent='emerald';
             selectAccentColor(preferredAccent);
-            renderSmartGreeting();
+            try { renderSmartGreeting(); } catch (greetingError) { console.warn('Optional greeting rendering failed:', greetingError); }
             selectPopulationGroup('adult');
             selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male' : (consult?.gender === 'female' ? 'female' : 'male'));
             updateEquationHint();
@@ -4265,10 +4265,11 @@ body{letter-spacing:0!important}
             try {
                 const hijriReferenceDate = getHijriReferenceDate(now);
                 const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(hijriReferenceDate);
-                document.getElementById('hijri-date-display').textContent = arHijri;
+                const hijriDisplayEl=document.getElementById('hijri-date-display');if(hijriDisplayEl)hijriDisplayEl.textContent=arHijri;
             } catch (_) {}
 
-            document.getElementById('gregorian-date-display').textContent = now.toLocaleDateString('ar-SA', {
+            const gregorianDisplayEl=document.getElementById('gregorian-date-display');
+            if(gregorianDisplayEl)gregorianDisplayEl.textContent = now.toLocaleDateString('ar-SA', {
                 weekday: 'long', year: 'numeric', month: 'short', day: 'numeric'
             });
 
@@ -4278,7 +4279,7 @@ body{letter-spacing:0!important}
             const heroCard = document.getElementById('hero-greeting-card');
             if (!heroCard) return;
             if (confettiLayer) confettiLayer.innerHTML = '';
-            if (decorLayer) if (decorLayer) decorLayer.innerHTML = '';
+            if (decorLayer) decorLayer.innerHTML = '';
 
             if (userProfile?.dob) {
                 const age = calculateAgeFromDob(userProfile.dob, now);
