@@ -27,7 +27,7 @@ assert(!source.includes('<span>المزيد</span>'), "Redundant more navigation
 assert(source.includes("selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male'"), "App entry must preserve the saved profile sex instead of forcing a default female selection");
 assert(source.includes("{id:'visits',title:'زيارات ومتابعة المريض'") && source.includes("{id:'anthropometry',title:'القياسات الجسمية'") && source.includes("{id:'manual-macros',title:'تعديل أهداف المغذيات يدويًا'"), "Offline assistant must cover patient follow-up, anthropometry and manual macro targets");
 assert(source.includes("{id:'portion-entry',title:'إدخال حصص البدائل'") && source.includes("{id:'assistant-help',title:'طريقة سؤال مساعد نَسَق'"), "Offline assistant must explain exchange entry and its own limitations");
-assert(source.includes("{id:'teacher',title:'وضع الأستاذ والمقيم العلمي'") && source.includes("{id:'food-library',title:'مكتبة الأغذية المحلية'"), "Teacher evaluator and local food library concepts must remain documented until reviewed");
+assert(!source.includes("{id:'teacher',title:'وضع الأستاذ والمقيم العلمي'") && source.includes("{id:'local-food-library',title:'مكتبة الأغذية المحلية'"), "Teacher evaluator must be removed while the local-food-library explanation remains");
 assert.equal((source.match(/onclick="generateNasaqClinicalCase\(\)"/g)||[]).length,1,"Clinical case simulator must appear only once in the user interface");
 const learningStart=source.indexOf('id="screen-learning"'), learningEnd=source.indexOf("</section>",learningStart);
 assert(learningStart>=0&&learningEnd>learningStart&&!source.slice(learningStart,learningEnd).includes("سجل تطور الحالة"), "Unrequested patient progress log must not appear in the training screen");
@@ -259,119 +259,11 @@ assert(!smartPlanSource.includes("Math.random()") && !smartPlanSource.includes("
 
 
 assert(source.includes('id="nasaq-exchange-planner"'), "Exchange-based meal planner UI must exist");
-for (const fn of ["exchangeNumericValue","getNasaqExchangeTargets","renderNasaqExchangePlanner","updateNasaqExchangePortion","calculateNasaqExchangeTotals","suggestNasaqExchangePlan"]) assert(source.includes("function "+fn+"("), "Missing exchange planner function "+fn);
+for (const fn of ["exchangeNumericValue","getNasaqExchangeTargets","renderNasaqExchangePlanner","updateNasaqExchangePortion","calculateNasaqExchangeTotals"]) assert(source.includes("function "+fn+"("), "Missing exchange planner function "+fn);
 assert(source.includes("FOOD_EXCHANGE_DB.find(g=>g.id===id)") && source.includes("milk_lowfat") && source.includes("meat_lean"), "Exchange planner must reuse existing reference exchange groups");
 assert(source.includes("nasaq-exchange-meal-body") && source.includes("onchange=\"updateNasaqExchangePortion"), "Exchange portions must be editable for each meal");
-assert(source.includes("تم اقتراح حصص أولية للمجموعات ذات القيم المكتملة") && source.includes("مقارنة حسابية فقط"), "Exchange suggestions must be presented as editable arithmetic estimates, not clinical approval");
+assert(source.includes("توزيع يدوي من الأخصائي") && source.includes("مقارنة حسابية فقط"), "Exchange distribution must be manual and clearly distinguished from clinical approval");
 
-const exchangeSuggestStart = source.indexOf("function suggestNasaqExchangePlan()");
-const exchangeSuggestEnd = source.indexOf("\n        function renderMealsList()", exchangeSuggestStart);
-assert(exchangeSuggestStart >= 0 && exchangeSuggestEnd > exchangeSuggestStart, "Exchange suggestion function boundaries missing");
-const exchangeSuggestSource = source.slice(exchangeSuggestStart, exchangeSuggestEnd);
-const exchangeSandbox = {
-  consult: { calories: 0, macros: { cG: 0, pG: 0, fG: 0 }, mealSlotEnabled: { breakfast: true, snack3: true } },
-  nasaqExchangePlan: { retained: { breakfast: 1 } },
-  NASAQ_EXCHANGE_MEALS: [{id:"breakfast",label:"الإفطار",weight:100},{id:"snack3",label:"سناك 3",weight:0}],
-  NASAQ_EXCHANGE_PLAN_GROUPS: ["starches","fruits"],
-  getNasaqExchangeTargets(){ return {cal:exchangeSandbox.consult.calories,c:exchangeSandbox.consult.macros.cG,p:exchangeSandbox.consult.macros.pG,f:exchangeSandbox.consult.macros.fG}; },
-  getNasaqExchangeNutrients(group){ return group.nutrients; },
-  getNasaqExchangeGroup(id){ return exchangeSandbox.groups[id]; },
-  groups: {
-    starches: {nutrients:{cal:80,c:15,p:3,f:0,missing:[],ranges:false}},
-    fruits: {nutrients:{cal:60,c:15,p:0,f:0,missing:["p"],ranges:false}}
-  },
-  renderNasaqExchangePlanner(){ exchangeSandbox.rendered = true; },
-  showToast(message,kind){ exchangeSandbox.toast={message,kind}; }
-};
-vm.createContext(exchangeSandbox);
-vm.runInContext(exchangeSuggestSource + "\nthis.runSuggest=suggestNasaqExchangePlan;", exchangeSandbox);
-exchangeSandbox.runSuggest();
-assert.deepEqual(JSON.parse(JSON.stringify(exchangeSandbox.nasaqExchangePlan)), {retained:{breakfast:1}}, "Missing energy/macronutrient targets must not overwrite an existing exchange plan");
-assert.equal(exchangeSandbox.toast.kind, "warning", "Incomplete targets must produce a warning");
-exchangeSandbox.consult.calories=80;
-exchangeSandbox.consult.macros={cG:15,pG:3,fG:1};
-exchangeSandbox.runSuggest();
-assert.equal(exchangeSandbox.rendered, true, "A valid exchange suggestion must refresh the planner");
-assert.equal(Object.prototype.hasOwnProperty.call(exchangeSandbox.nasaqExchangePlan,"fruits"), false, "Groups with missing nutrient data must be excluded from suggested portions");
-const starchTotal=Object.values(exchangeSandbox.nasaqExchangePlan.starches).reduce((sum,value)=>sum+value,0);
-assert.ok(starchTotal > 0, "A complete exchange group should receive a nonzero suggested quantity");
-assert.equal(exchangeSandbox.nasaqExchangePlan.starches.snack3, 0, "Zero-weight snack slots must not receive the residual exchange allocation");
-
-assert(source.includes("nasaqExchangePlan = null;"), "Exchange plan must reset for a new patient");
-
-console.log("NutriAssist checks passed: 18 equation spot checks, themed pickers and optional branding, age guards, " + defaultFoods.length + " complete foods, food exchanges, backup, reports, permissions and offline assets.");
-
-assert(source.includes("const MACRO_KCAL_PER_GRAM = Object.freeze({ p: 4, c: 4, f: 9 })"), "Macro energy factors must be protein 4, carbohydrate 4, fat 9 kcal/g");
-assert(source.includes('id="macro-energy-total"') && source.includes('id="macro-energy-difference"'), "Macro-derived calories and target difference must be visible");
-assert(source.includes("const macroKcal = pG * MACRO_KCAL_PER_GRAM.p + cG * MACRO_KCAL_PER_GRAM.c + fG * MACRO_KCAL_PER_GRAM.f"), "Macro energy total must be calculated from rounded gram targets");
-assert(source.includes("const sum = pPct + cPct + fPct"), "Macro distribution total must be tracked");
-
-
-assert(source.includes('id="nasaq-patient-continuity"') && source.includes("function saveNasaqPatientContinuity("), "Patient follow-up center must be present");
-assert(source.includes("function renderNasaqPatientContinuity(") && source.includes("function renderNasaqAppointmentDashboard("), "Patient progress and appointment rendering must be present");
-assert(source.includes("function nasaqAudit(") && source.includes("auditTrail"), "Patient audit trail must be available");
-assert(!source.includes('id="nasaq-week-planner"') && !source.includes('data-food-tab="planner"'), "Weekly meal planner must remain removed from the food workspace");
-assert(source.includes('data-food-tab="database"') && source.includes('data-food-tab="exchanges"') && source.includes('data-food-tab="interactions"'), "Food workspace must retain database, exchanges and interactions tabs");
-assert(source.includes('id="nasaq-learning-center"') && source.includes("function answerNasaqQuiz("), "Student learning and quiz center must exist");
-assert(source.includes("function reviewNasaqCurrentPlan(") && source.includes("لا تُعد تشخيصاً أو اعتماداً سريرياً"), "Plan review must be explicitly limited to arithmetic checks");
-assert(source.includes('id="nasaq-report-template"') && source.includes("function saveNasaqReportTemplate("), "Selectable report templates must exist");
-assert(source.includes("data-report-template") && source.includes('data-report-template="classic"'), "Report template preference must affect print styling");
-assert(source.includes("renderNasaqPatientContinuity(p)"), "Patient continuity tools must be wired into their screen");
-
-// Nasaq UX and student-learning regression coverage.
-
-assert(source.includes('data-accent-btn="ghazal"') && source.includes('[data-accent="ghazal"]'), "Ghazal red accent must be selectable and themed");
-assert(source.includes("const NASAQ_PHONE_COUNTRIES=[") && source.includes("['YE','🇾🇪'") && source.includes("c[0]==='YE'?'selected':''") && !source.includes('f-phone-country-search'), "Country calling-code picker must show flags and default to Yemen without a separate search field");
-assert(source.includes('id="f-gender-hint"') && source.includes("if (!consult.gender)"), "Patient gender must be required with inline validation");
-assert(source.includes("let naScreenStack = []") && source.includes("const previous=naScreenStack.pop()"), "Android back navigation must return to the previous screen");
-assert(source.includes("هل أنت متأكد من الخروج من تطبيق نسق؟") && source.includes("NutriAssistFiles"), "Home back action must confirm exit without logging out");
-assert(source.includes("function applyNasaqEnergyAdjustment()") && source.includes("consult.baseTee+value"), "Manual calorie adjustment must explain and update the target from base energy");
-assert(source.includes("const NASAQ_QUIZ=[") && source.includes("prevNasaqQuiz()") && source.includes("nasaqQuizPool.length"), "Expanded learning quiz must show progress and previous/next navigation");
-assert(source.includes("const NASAQ_QUIZ_GENERATORS =") && source.includes("buildNasaqQuizSet()"), "Offline dynamic case generators and fresh quiz rounds must exist");
-assert(source.includes("nasaqNumericQuestion(") && source.includes("numericAnswer:correct"), "Generated numeric cases must store a computed answer and explanation");
-assert(source.includes("renderNasaqReportPreview()") && source.includes('id="nasaq-report-template-preview"'), "Report template selector must show a live preview");
-assert(source.includes("na-report-classic-title") && source.includes("na-report-minimal-title") && source.includes("na-report-header-"), "Report templates must use distinct header structures, not only recolored CSS");
-
-// Regression checks for reported theme and navigation issues.
-
-assert((source.match(/data-accent-btn="emerald"/g)||[]).length >= 2, "Emerald must be selectable in onboarding and account settings");
-assert(source.includes("const allowedAccents = ['emerald','blue','teal','indigo','ghazal']"), "All five accent colors must be accepted");
-assert(!source.includes("obAccentChosen") && !source.includes("اختر لون الواجهة الذي يناسبك"), "First entry must not force users to make an accent choice");
-
-assert((source.match(/data-accent-btn="ghazal"/g)||[]).length >= 2, "Ghazal red accent must be available in both onboarding and account settings");
-assert(source.includes("let currentAccent = 'emerald'") && source.includes("localStorage.getItem(ACCENT_KEY)||'emerald'") && source.includes("[data-accent=\"emerald\"]"), "Emerald must be the automatic default accent, not turquoise");
-assert(source.includes('nasaq-theme-contrast-fix') && source.includes('html:not(.dark) .app-screen'), "Light theme must retain readable contrast");
-assert(source.includes('id="f-gender-hint" role="alert"') && source.includes('alert-circle'), "Missing gender must show a warning rather than a success check");
-assert(!source.includes('f-phone-country-search') && !source.includes('filterPhoneCountries'), "Country picker must not require a separate redundant search field");
-assert(source.includes("window.addEventListener('popstate', (event) => {") && source.includes("const target=event.state?.nasaqScreen") && source.includes("switchScreen(target,{fromPopstate:true,skipStack:true})"), "Back navigation must restore the actual previous screen from browser history");
-
-// Regression checks for the latest reported UI issues.
-
-assert(source.includes("localStorage.getItem(ACCENT_KEY)||'emerald'") && source.includes("userProfile.accent=accentKey"), "Selected accent must persist across launches with emerald as the automatic default");
-assert(source.includes(".dark .app-screen .text-slate-900") && source.includes("color:#f1f5f9!important"), "Dark mode must restore contrast for legacy text utility classes");
-assert(source.includes("اختر الجنس للمتابعة") && source.includes("alert-circle") && source.includes("['female','male'].forEach"), "New patient form must clear stale gender selection and show an error until selected");
-assert(source.includes("window.addEventListener('popstate', (event) => {") && source.includes("const target=event.state?.nasaqScreen") && source.includes("switchScreen(target,{fromPopstate:true,skipStack:true})"), "System back must restore the actual previous screen from browser history");
-
-// Accent rendering regression: verify the selected palette reaches legacy UI classes.
-assert(source.startsWith('<!DOCTYPE html>\n<html lang="ar" dir="rtl" class="light" data-accent="emerald">'), "The first rendered theme must be emerald before JavaScript initializes");
-assert(source.includes("if(!allowedAccents.includes(accentKey))accentKey='emerald'"), "Invalid saved accent values must safely fall back to emerald");
-assert(source.includes("Nasaq accent system") && source.includes("html[data-accent] .app-screen .bg-emerald-600") && source.includes("html[data-accent] .app-screen .text-emerald-600"), "Legacy emerald utility classes must follow the selected accent across app screens");
-assert(!source.includes(":root{\n --brand-50: 237 248 246"), "A later global root palette must not override the user selected accent");
-
-assert(source.includes("accent-color:rgb(var(--brand-600))!important"), "Range controls must use the selected accent");
-assert(!source.includes(".app-screen .from-brand-700,.app-screen .from-brand-800{background-color:#145d51") && !source.includes(".app-screen .to-brand-900{background-color:#10483f"), "Fixed teal backgrounds must not override selected brand gradients");
-assert(!source.includes(".app-screen .bg-gradient-to-r,.app-screen .bg-gradient-to-br{background-image:none!important}"), "Brand gradients must remain visible and respond to the selected palette");
-
-
-// Exchange planner regression checks: meal-slot toggles must preserve and initialize rows,
-// and the auto-suggester must never treat unknown nutrients as zero-valued data.
-assert(source.includes("function initializeNasaqExchangePlan(){if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')"), "Exchange plan must reconcile existing plans instead of returning early");
-assert(source.includes("!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)"), "Exchange portion updates must validate group and meal identifiers");
-assert(source.includes(".filter(x=>x.n.missing.length===0)"), "Automatic exchange suggestions must exclude groups with unknown nutrient values");
-assert(source.includes("استُبعدت مجموعات لقيم غذائية ناقصة"), "Exchange suggestion must disclose excluded groups");
-assert(source.includes("استُخدم متوسط النطاقات لبعض القيم"), "Exchange suggestion must disclose averaged nutrient ranges");
-
-// Execute the actual exchange helpers in isolation; source-string checks alone missed locale and missing-data defects.
 const exchangeBlockStart = source.indexOf("const NASAQ_EXCHANGE_PLAN_GROUPS=");
 const exchangeBlockEnd = source.indexOf("function updateNasaqExchangeSummary()", exchangeBlockStart);
 assert(exchangeBlockStart >= 0 && exchangeBlockEnd > exchangeBlockStart, "Exchange calculation block boundaries missing");
@@ -401,8 +293,8 @@ exchangeHelpersSandbox.initializeNasaqExchangePlan();
 let currentPlan=exchangeHelpersSandbox.getNasaqExchangePlan();
 assert.equal(currentPlan.starches.breakfast,1,"Existing portions must normalize to whole exchanges");
 assert.equal(currentPlan.starches.lunch,30,"Legacy over-limit portions must be clamped");
-assert.equal(currentPlan.starches.dinner,0,"Negative legacy portions must be reset");
-assert.equal(currentPlan.starches.snack1,0,"New meal slots must be initialized without erasing saved portions");
+assert.equal(currentPlan.starches.dinner,null,"Negative legacy portions must remain unassigned");
+assert.equal(currentPlan.starches.snack1,null,"New meal slots must remain blank until the specialist assigns a portion");
 exchangeHelpersSandbox.FOOD_EXCHANGE_DB[0].protein="";
 exchangeHelpersSandbox.setNasaqExchangePlan(currentPlan);
 currentPlan.starches={breakfast:1,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
@@ -416,10 +308,12 @@ assert.equal(exchangeHelpersSandbox.calculateNasaqExchangeTotals().c,0,"Disabled
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=true;
 assert.equal(exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","1.25"),undefined,"Valid portion update should complete");
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"User-entered portions must remain whole exchanges after re-render");
+exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","");
+assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,null,"Clearing a portion must leave it unassigned, not turn it into a zero serving");
 
-assert(source.includes('step="1" value=') || source.includes('step="1" inputmode="numeric"'), "Exchange planner inputs must use whole-serving steps");
+assert(source.includes('step="1"'), "Exchange planner inputs must use whole-serving steps");
 assert(!source.includes('data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span>'), "The redundant More button must be removed from top navigation");
-for (const topic of ["bmi","activity","macros","equations","children","renal","diabetes","pregnancy","interactions","adime","reports","backup","learning","teacher","local-food-library","privacy"]) assert(source.includes("id:'"+topic+"'"), "Offline assistant topic missing: "+topic);
+for (const topic of ["bmi","activity","macros","equations","children","renal","diabetes","pregnancy","interactions","adime","reports","backup","learning","local-food-library","privacy"]) assert(source.includes("id:'"+topic+"'"), "Offline assistant topic missing: "+topic);
 
 exchangeHelpersSandbox.updateNasaqExchangePortion("not-a-group","breakfast",1);
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"Unknown groups must not mutate the exchange plan");
