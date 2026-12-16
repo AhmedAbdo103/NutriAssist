@@ -4780,6 +4780,7 @@ body{letter-spacing:0!important}
             renderSmartGreeting();
             closeProfileSettingsModal();
             showToast('تم حفظ التعديلات');
+            window.NasaqOfflineAssistant?.refreshPersona?.();
         }
 
 
@@ -4903,7 +4904,7 @@ body{letter-spacing:0!important}
             const drawer=document.getElementById('na-side-drawer');
             if(step.drawer){openNaDrawer();if(drawer)drawer.style.zIndex='12001';}
             else{closeNaDrawer();if(drawer)drawer.style.zIndex='';}
-            if(step.assistantIntro){step.icon='sparkles';step.title='مرحبًا، أنا مساعدة نَسَق';step.text='أهلًا بكِ! أنا رفيقتك داخل نَسَق. أساعدك في فهم الشاشات والأدوات والتغذية السريرية، وأوضح لك عندما لا أملك معلومة موثوقة. يمكنك سؤالي من الزر العائم بعد الجولة. لن أخمّن إجابة طبية.';}
+            if(step.assistantIntro){const assistantFemale=userProfile?.gender==='male';const greeting=userProfile?.gender==='female'?'أهلًا بكِ':'أهلًا بك';step.icon='sparkles';step.title=assistantFemale?'مرحبًا، أنا مساعدة نَسَق':'مرحبًا، أنا مساعد نَسَق';step.text=greeting+'! أنا '+(assistantFemale?'مساعدتك':'مساعدك')+' داخل نَسَق. أساعدك في فهم الشاشات والأدوات والتغذية السريرية، وأوضح لك عندما لا أملك معلومة موثوقة. يمكنك سؤالي من الزر العائم بعد الجولة. لن أخمّن إجابة طبية.';}
             modal.innerHTML='<div id="nasaq-tour-spotlight" class="fixed rounded-2xl border-[3px] border-brand-400 bg-white/15 shadow-[0_0_0_9999px_rgba(2,6,23,.08),0_0_0_5px_rgba(16,185,129,.28),0_0_28px_rgba(16,185,129,.75)] transition-all duration-200" style="pointer-events:none;display:none"></div><div id="nasaq-tour-tag" class="fixed z-[122] rounded-full bg-brand-500 text-white text-[11px] font-black px-3 py-1.5 shadow-lg" style="display:none;pointer-events:none">انظر هنا</div><div id="nasaq-tour-card" style="pointer-events:auto" class="fixed z-[123] w-[min(390px,calc(100vw - 24px))] max-h-[42vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl p-4 sm:p-5" dir="rtl"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black text-brand-600 dark:text-brand-300">دليل نَسَق · '+(nasaqTutorialIndex+1)+' من '+NASAQ_TUTORIAL_STEPS.length+'</span><button type="button" onclick="finishNasaqTutorial()" aria-label="إغلاق الجولة" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500">×</button></div><div class="mt-3 flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center"><i data-lucide="'+step.icon+'" class="w-5 h-5"></i></span><h2 id="nasaq-tutorial-title" class="text-base font-black text-slate-900 dark:text-white">'+step.title+'</h2></div><p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">'+step.text+'</p><div class="mt-4 flex items-center gap-2"><button type="button" onclick="finishNasaqTutorial()" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800">تخطي</button><div class="flex-1"></div>'+(nasaqTutorialIndex>0?'<button type="button" onclick="previousNasaqTutorialStep()" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>':'')+'<button type="button" onclick="'+(last?'finishNasaqTutorial()':'nextNasaqTutorialStep()')+'" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-black">'+(last?'إنهاء الجولة':'التالي')+'</button></div></div>';
             modal.insertAdjacentHTML('afterbegin','<div class="fixed inset-0 bg-slate-950/45" style="z-index:120;pointer-events:none"></div>');
             const tourSpot=document.getElementById('nasaq-tour-spotlight');if(tourSpot)tourSpot.style.zIndex='12003';
@@ -8513,6 +8514,17 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 <style id="nasaq-offline-assistant-style">
 #nasaq-offline-assistant-launch{position:fixed;z-index:13000;inset-inline-start:16px;bottom:calc(82px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:8px;padding:11px 15px;border:1px solid rgba(255,255,255,.24);border-radius:999px;background:linear-gradient(135deg,#0d6258,#164a63);color:#fff;font:800 12px NutriCairo,Cairo,Tahoma,sans-serif;box-shadow:0 9px 28px #063b3545}
 #nasaq-offline-assistant-launch:active{transform:scale(.97)}
+#nasaq-offline-assistant-launch.hidden{display:none!important}
+.na-assistant-robot-icon,.na-assistant-robot-icon svg,.na-assistant-robot-icon svg{width:40px;height:40px;display:grid;place-items:center}
+.na-assistant-robot-icon{flex:0 0 40px;border-radius:13px;background:#ffffff20;color:#fff;padding:4px}
+.na-assistant-robot-icon svg{width:34px;height:34px}
+.na-assistant-robot-icon[data-persona="female"]{color:#ffd8ed;background:linear-gradient(145deg,#ffffff28,#f4b9d820)}
+.na-assistant-robot-icon[data-persona="male"]{color:#c9edff;background:linear-gradient(145deg,#ffffff28,#8bd6f020)}
+.na-assistant-robot-icon svg{overflow:visible}
+#nasaq-offline-assistant-launch .na-assistant-robot-icon{width:28px;height:28px;flex:0 0 28px;padding:2px;border-radius:50%;background:#ffffff22;color:#e0f2fe}
+#nasaq-offline-assistant-launch .na-assistant-robot-icon svg{width:24px;height:24px}
+#nasaq-offline-assistant-launch[data-persona="female"] .na-assistant-robot-icon{color:#ffd8ed}
+#nasaq-offline-assistant-launch[data-persona="male"] .na-assistant-robot-icon{color:#c9edff}
 #nasaq-offline-assistant-panel{position:fixed;z-index:13001;inset:0;display:none;align-items:flex-end;justify-content:center;background:#071b24a6;padding:12px 12px calc(12px + env(safe-area-inset-bottom));font-family:NutriCairo,Cairo,Tahoma,sans-serif}
 #nasaq-offline-assistant-panel.is-open{display:flex}
 #nasaq-offline-assistant-card{width:min(100%,560px);height:min(78dvh,720px);display:flex;flex-direction:column;overflow:hidden;border:1px solid #d7e7e4;border-radius:24px;background:#f5faf9;color:#17343a;box-shadow:0 22px 80px #001b2466}
@@ -8536,12 +8548,12 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 @media(min-width:700px){#nasaq-offline-assistant-panel{align-items:flex-end;justify-content:flex-start;padding-inline-start:18px}#nasaq-offline-assistant-card{height:min(720px,82dvh)}}
 @media(prefers-reduced-motion:no-preference){#nasaq-offline-assistant-card{animation:naAiIn .2s ease-out}@keyframes naAiIn{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:none}}}
 </style>
-<button id="nasaq-offline-assistant-launch" type="button" aria-label="افتح مساعدة نَسَق"><span class="na-female-launch-avatar" aria-hidden="true">✿</span><span>مساعدة نَسَق</span></button>
-<section id="nasaq-offline-assistant-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مساعدة نَسَق">
+<button id="nasaq-offline-assistant-launch" class="hidden" type="button" aria-label="افتح مساعد نَسَق" aria-hidden="true"><span class="na-assistant-robot-icon" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><path d="M24 5v5M20 5h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="11" width="32" height="26" rx="9" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2"/><path d="M15 22a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm12 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" fill="currentColor"/><path d="M18 30c3.5 3 8.5 3 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 38v4m12-4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M35 33c5-1 7 2 6 6-4 1-7-1-6-6Z" fill="#a7f3d0" stroke="currentColor" stroke-width="1.3"/></svg></span><span id="nasaq-assistant-launch-label">مساعد نَسَق</span></button>
+<section id="nasaq-offline-assistant-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مساعد نَسَق">
  <div id="nasaq-offline-assistant-card">
-  <header id="nasaq-offline-assistant-head"><div class="na-ai-mark na-female-avatar" aria-hidden="true">✿</div><div style="flex:1"><div style="font-weight:900;font-size:15px">مساعدة نَسَق</div><div style="font-size:10px;opacity:.86">رفيقتك في استخدام نَسَق والتغذية السريرية</div></div><button id="nasaq-offline-assistant-close" type="button" aria-label="إغلاق" style="border:0;background:#ffffff20;color:white;border-radius:10px;padding:8px 11px">✕</button></header>
-  <div id="nasaq-offline-assistant-messages" aria-live="polite"><div class="na-ai-message bot">أهلًا بكِ 🌷 أنا مساعدة نَسَق. يسعدني أساعدك في فهم أقسام التطبيق واستخدام أدواته. اسأليني، وإذا لم تتوفر لدي معلومة موثوقة سأوضح لك ذلك دون تخمين.</div></div>
-  <div class="na-ai-suggestions"><button type="button" data-q="كيف أضيف مريضًا؟">إضافة مريض</button><button type="button" data-q="كيف أحسب الاحتياجات الغذائية؟">حساب الاحتياجات</button><button type="button" data-q="كيف أستخدم البدائل الغذائية؟">البدائل الغذائية</button><button type="button" data-q="كيف أصدر تقريرًا؟">التقارير</button></div>
+  <header id="nasaq-offline-assistant-head"><div class="na-ai-mark na-assistant-robot-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5v5M20 5h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="11" width="32" height="26" rx="9" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="22" r="3" fill="currentColor"/><circle cx="30" cy="22" r="3" fill="currentColor"/><path d="M18 30c3.5 3 8.5 3 12 0M18 38v4m12-4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M35 33c5-1 7 2 6 6-4 1-7-1-6-6Z" fill="#a7f3d0" stroke="currentColor" stroke-width="1.3"/></svg></div><div style="flex:1"><div id="nasaq-assistant-title" style="font-weight:900;font-size:15px">مساعد نَسَق</div><div id="nasaq-assistant-subtitle" style="font-size:10px;opacity:.86">رفيقك في استخدام نَسَق والتغذية السريرية</div></div><button id="nasaq-offline-assistant-close" type="button" aria-label="إغلاق" style="border:0;background:#ffffff20;color:white;border-radius:10px;padding:8px 11px">✕</button></header>
+  <div id="nasaq-offline-assistant-messages" aria-live="polite"><div id="nasaq-assistant-welcome" class="na-ai-message bot">أهلًا بك. أنا مساعد نَسَق. أساعدك في فهم أقسام التطبيق والتغذية السريرية، وأوضح لك عندما لا أملك معلومة موثوقة.</div></div>
+  <div class="na-ai-suggestions"><button type="button" data-q="كيف أضيف مريضًا؟">إضافة مريض</button><button type="button" data-q="كيف أحسب الاحتياجات الغذائية؟">حساب الاحتياجات</button><button type="button" data-q="كيف أستخدم البدائل الغذائية؟">البدائل الغذائية</button><button type="button" data-q="كيف أصدر تقريرًا؟">التقارير</button><button type="button" data-q="ما أهم اعتبارات تغذية مرضى الكلى؟">تغذية الكلى</button><button type="button" data-q="كيف أراجع خطة مريض السكري؟">السكري</button><button type="button" data-q="كيف أفسر التحاليل المرجعية؟">التحاليل</button><button type="button" data-q="كيف أكتب تشخيص PES؟">PES</button></div>
   <form id="nasaq-offline-assistant-form"><input id="nasaq-offline-assistant-input" type="text" maxlength="500" autocomplete="off" placeholder="اكتب سؤالك عن نَسَق..." aria-label="اكتب سؤالك"><button type="submit">إرسال</button></form>
  </div>
 </section>
@@ -8557,6 +8569,38 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  const input=document.getElementById('nasaq-offline-assistant-input');
  const messages=document.getElementById('nasaq-offline-assistant-messages');
  if(!panel||!launch||!form||!input||!messages)return;
+ const titleNode=document.getElementById('nasaq-assistant-title');
+ const subtitleNode=document.getElementById('nasaq-assistant-subtitle');
+ const launchLabel=document.getElementById('nasaq-assistant-launch-label');
+ const welcomeNode=document.getElementById('nasaq-assistant-welcome');
+ const robotNodes=[...document.querySelectorAll('#nasaq-offline-assistant-launch .na-assistant-robot-icon,#nasaq-offline-assistant-head .na-assistant-robot-icon')];
+ const getPersona=()=>{
+  const profile=typeof userProfile!=='undefined'&&userProfile&&typeof userProfile==='object'?userProfile:null;
+  if(!profile||!String(profile.name||'').trim()||!['male','female'].includes(profile.gender))return null;
+  const assistantFemale=profile.gender==='male';
+  return {assistantFemale,title:assistantFemale?'مساعدة نَسَق':'مساعد نَسَق',role:assistantFemale?'أخصائية التغذية السريرية':'أخصائي التغذية السريري',companion:assistantFemale?'رفيقتك':'رفيقك',greeting:profile.gender==='female'?'أهلًا بكِ':'أهلًا بك',ask:assistantFemale?'اسأليني':'اسألني',welcome:(profile.gender==='female'?'أهلًا بكِ':'أهلًا بك')+' 🌿 أنا '+(assistantFemale?'مساعدة':'مساعد')+' نَسَق. أنا '+(assistantFemale?'رفيقتك':'رفيقك')+' في فهم أدوات التطبيق والتغذية السريرية. سأشرح ما تدعمه المراجع، وإذا لم تتوفر لدي معلومة موثوقة سأوضح ذلك دون تخمين.'};
+ };
+ const profileReady=()=>{
+  const p=typeof userProfile!=='undefined'&&userProfile&&typeof userProfile==='object'?userProfile:null;
+  const shell=document.getElementById('main-app-shell'),onboarding=document.getElementById('onboarding-screen'),activation=document.getElementById('activation-screen');
+  let session=false;try{session=localStorage.getItem('nutriassist_session_active_v1')==='1';}catch(_){}
+  return !!(p&&String(p.name||'').trim()&&['male','female'].includes(p.gender)&&p.dob&&session&&shell&&!shell.classList.contains('hidden')&&(!onboarding||onboarding.classList.contains('hidden'))&&(!activation||activation.classList.contains('hidden')));
+ };
+ const refreshPersona=()=>{
+  const persona=getPersona(),visible=!!persona&&profileReady();
+  launch.classList.toggle('hidden',!visible);launch.setAttribute('aria-hidden',String(!visible));launch.style.display=visible?'flex':'none';
+  if(!visible){if(panel.classList.contains('is-open')){panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');}return false;}
+  launch.dataset.persona=persona.assistantFemale?'female':'male';
+  if(titleNode)titleNode.textContent=persona.title;
+  if(launchLabel)launchLabel.textContent=persona.title;
+  if(subtitleNode)subtitleNode.textContent=persona.role+' · '+persona.companion+' في نَسَق';
+  if(welcomeNode)welcomeNode.textContent=persona.welcome;
+  launch.setAttribute('aria-label','افتح '+persona.title);
+  panel.setAttribute('aria-label',persona.title);
+  robotNodes.forEach(node=>node.dataset.persona=persona.assistantFemale?'female':'male');
+  input.placeholder=persona.assistantFemale?'اكتبي سؤالك عن نَسَق...':'اكتب سؤالك عن نَسَق...';
+  return true;
+ };
 
  const knowledge=[
  {id:'overview',title:'ما هو نَسَق؟',keys:'ماهو نسق تعريف التطبيق فكرة البرنامج وظيفة التطبيق ماذا يقدم مميزات نسق استخدام المنصة',screen:'home',answer:'نَسَق مساعد لإدارة التغذية السريرية والتعلم. يجمع التقييم الغذائي والحسابات، ملفات المرضى، الأغذية والبدائل، التوثيق ADIME/PES، التقارير، التدريب وبعض الأدوات المساندة. يعمل محليًا على الجهاز، وتختلف الوظائف الظاهرة بحسب نوع الحساب والترخيص.'},
@@ -8707,6 +8751,36 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  {id:'extra-anthropometry',title:'إظهار القياسات الجسمية الإضافية',keys:'القياسات الجسمية الاضافية محيط الورك العضد الساق ثنيات الجلد اختياري',screen:'wizard',answer:'القياسات الجسمية الإضافية اختيارية. تبقى تفاصيلها مطوية افتراضيًا، واضغط «إضافة قياسات» فقط إذا كانت مطلوبة للحالة. أدخل القياس المتاح بوحدته الصحيحة، واترك غير المتاح فارغًا.'},
  {id:'tutorial-assistant',title:'التعرف على مساعد نَسَق من الجولة',keys:'الجولة التعريفية خطوة المساعد شرح المساعد الجولة',screen:'home',answer:'تتضمن الجولة التعريفية خطوة خاصة بمساعد نَسَق تشرح مكان زر المساعد وطريقة كتابة السؤال وحدود الإجابات. أثناء الجولة يختفي الزر العائم حتى لا يغطي بطاقة الشرح أو عناصر القائمة.'},
  {id:'clinical-safety',title:'حدود المساعد في القرارات العلاجية',keys:'تشخيص علاج جرعة دواء وصفة مريض حقيقي قرار سريري',screen:null,answer:'المساعد أداة شرح ومساندة تعليمية، وليس بديلًا عن الأخصائي أو الطبيب. لا يقرر تشخيصًا ولا يصف دواءً أو جرعة ولا يعتمد خطة علاجية لحالة حقيقية. راجع المراجع المعتمدة والسياق السريري والإشراف المهني.'},
+ {id:'gi-reflux',title:'التغذية وارتجاع المريء',keys:'ارتجاع المريء حموضة حرقة reflux gerd تغذية ارتجاع',screen:'foods',answer:'تدبير الارتجاع غذائيًا يعتمد على المحفزات الفردية وتوقيت الوجبات والأعراض. قد يفيد تجنب الوجبات الكبيرة قبل النوم وتحديد الأطعمة التي تزيد الأعراض لدى الشخص. لا تفرض قائمة منع موحدة على الجميع، وراجع الطبيب عند صعوبة البلع أو النزف أو فقدان الوزن غير المفسر.'},
+ {id:'gi-diarrhea',title:'التغذية أثناء الإسهال',keys:'اسهال إسهال diarrhea تغذية سوائل جفاف براز مائي',screen:'foods',answer:'الأولوية تقييم الجفاف وتعويض السوائل والأملاح وفق العمر وشدة الحالة، مع استمرار التغذية المناسبة والتحقق من السبب. وجود دم بالبراز أو حمى شديدة أو علامات جفاف أو استمرار الأعراض يستلزم تقييمًا طبيًا. لا تستخدم نصيحة عامة بديلًا عن بروتوكول الإماهة.'},
+ {id:'gi-constipation',title:'التغذية والإمساك',keys:'امساك إمساك constipation الياف سوائل حركة الامعاء',screen:'foods',answer:'راجع كمية الألياف والسوائل والحركة والأدوية والعادات اليومية. زيادة الألياف تكون تدريجية ومع مراعاة السوائل والتحمل، ولا تناسب بعض حالات الانسداد أو التضيق المعوي. الإمساك المصحوب بألم شديد أو قيء أو انتفاخ حاد يحتاج تقييمًا طبيًا.'},
+ {id:'gi-ibs',title:'متلازمة القولون العصبي وLow FODMAP',keys:'قولون عصبي ibs fodmap low fodmap انتفاخ غازات',screen:'foods',answer:'حمية Low FODMAP ليست منعًا دائمًا لكل الأطعمة؛ عادةً تمر بمراحل تقليل مؤقت ثم إعادة إدخال منظمة وتخصيص، ويفضل إشراف أخصائي لتجنب نقص التنوع الغذائي. راجع الأعراض والتشخيص أولًا، ولا تطبقها تلقائيًا على كل مريض لديه انتفاخ.'},
+ {id:'celiac',title:'الداء الزلاقي وحمية خالية من الغلوتين',keys:'سيلياك زلاقي celiac حساسية القمح غلوتين gluten خالي الغلوتين',screen:'foods',answer:'الداء الزلاقي مرض مناعي يتطلب تجنب الغلوتين من القمح والشعير والجاودار مع الانتباه للتلوث التبادلي وقراءة الملصقات. لا تبدأ حمية خالية من الغلوتين قبل استكمال الفحوص التشخيصية إلا بتوجيه الطبيب، لأنها قد تؤثر في دقة الاختبارات.'},
+ {id:'lactose',title:'عدم تحمل اللاكتوز',keys:'لاكتوز lactose عدم تحمل الحليب حساسية الحليب انتفاخ اسهال',screen:'foods',answer:'عدم تحمل اللاكتوز يختلف عن حساسية بروتين الحليب. مقدار التحمل يختلف بين الأشخاص؛ يمكن تقييم الكمية التي تسبب الأعراض واختيار منتجات خالية أو منخفضة اللاكتوز عند الحاجة مع ضمان كفاية الكالسيوم وفيتامين D. الحساسية الحقيقية تتطلب تجنبًا مختلفًا وتقييمًا طبيًا.'},
+ {id:'renal-potassium',title:'البوتاسيوم في أمراض الكلى',keys:'بوتاسيوم potassium فرط بوتاسيوم نقص بوتاسيوم كلوي اغذية غنية بالبوتاسيوم',screen:'foods',answer:'لا يُمنع البوتاسيوم عن كل مرضى الكلى. القرار يعتمد على مستوى البوتاسيوم في الدم ووظائف الكلى والأدوية والغسيل ونمط الغذاء. عند وجود ارتفاع مؤكد، يحدد الفريق المعالج مصادر الغذاء المناسبة وطرق التحضير والمتابعة؛ الارتفاع الشديد حالة طبية عاجلة.'},
+ {id:'renal-phosphorus',title:'الفوسفور في أمراض الكلى',keys:'فوسفور phosphorus فوسفات كلوي اضافات فوسفات',screen:'foods',answer:'تقييد الفوسفور يعتمد على التحاليل ومرحلة المرض والغسيل والأدوية. تختلف قابلية امتصاص الفوسفور الطبيعي عن بعض الإضافات الفوسفاتية عالية الامتصاص. راجع ملصقات الأغذية المصنعة وخطة اختصاصي الكلى، ولا تقيّد مصادر البروتين دون موازنة المخاطر.'},
+ {id:'liver',title:'التغذية في أمراض الكبد',keys:'كبد تليف كبدي liver cirrhosis استسقاء اعتلال دماغي كبدي',screen:'wizard',answer:'التغذية في أمراض الكبد تختلف حسب التشخيص ووجود الاستسقاء أو الاعتلال الدماغي أو سوء التغذية. تجنب التقييد الروتيني للبروتين دون سبب سريري، وراجع الصوديوم والسوائل والطاقة والبروتين وفق تقييم الفريق. النزف أو الارتباك أو تدهور الوعي يحتاج تقييمًا طبيًا عاجلًا.'},
+ {id:'icu',title:'التغذية في العناية المركزة',keys:'عناية مركزة icu critical care مريض حرج تغذية انبوبية',screen:'wizard',answer:'التغذية في العناية المركزة تتطلب تقييم الاستقرار الدوري ووظائف الجهاز الهضمي وخطر إعادة التغذية وخطة التغذية المعوية أو الوريدية. توقيت البدء والهدف والتدرج يحدده فريق العناية والتغذية وفق البروتوكول، ولا تستخدم معادلة عامة وحدها لمريض حرج.'},
+ {id:'refeeding',title:'متلازمة إعادة التغذية',keys:'اعادة التغذية refeeding syndrome فوسفات مغنيسيوم بوتاسيوم سوء تغذية',screen:'wizard',answer:'متلازمة إعادة التغذية مضاعفة خطيرة قد تحدث عند إعادة التغذية بعد تجويع أو سوء تغذية شديد، وترتبط بتغيرات الفوسفات والبوتاسيوم والمغنيسيوم والسوائل والثيامين. يجب تقييم الخطورة ومراقبة التحاليل واتباع بروتوكول طبي متخصص؛ لا تبدأ زيادة سعرات سريعة دون إشراف.'},
+ {id:'malnutrition',title:'تقييم سوء التغذية',keys:'سوء تغذية malnutrition فقدان وزن نقص تغذية تشخيص سوء التغذية',screen:'wizard',answer:'تقييم سوء التغذية لا يعتمد على BMI وحده. راجع فقدان الوزن غير المقصود ومدته، المدخول الغذائي، المرض والالتهاب، والكتلة العضلية أو الوظيفة وفق الأداة المعتمدة. وثّق المعايير المستخدمة ولا تضع تشخيصًا من معلومة منفردة.'},
+ {id:'oncology',title:'التغذية لمرضى الأورام',keys:'سرطان اورام oncology cancer علاج كيماوي شهية فقدان وزن',screen:'wizard',answer:'احتياجات مريض الأورام تتأثر بنوع الورم والعلاج والأعراض والالتهاب والوزن والمدخول. عالج العوائق مثل الغثيان وتغير التذوق والتهاب الفم وصعوبة البلع بالتنسيق مع الفريق. لا تستخدم مكملات أو حميات تقييدية قد تتداخل مع العلاج دون مراجعة الطبيب.'},
+ {id:'wounds',title:'التغذية والتئام الجروح وقرح الضغط',keys:'جروح قرح فراش قرحة ضغط wound pressure ulcer التئام الجروح',screen:'wizard',answer:'التئام الجروح يحتاج تقييم كفاية الطاقة والبروتين والسوائل والعناصر الدقيقة مع علاج السبب وتخفيف الضغط والعناية بالجرح. لا توصف جرعات مكملات عالية تلقائيًا؛ راجع وظائف الكلى والتحاليل والحالة السريرية.'},
+ {id:'burns',title:'التغذية في الحروق',keys:'حروق burns احتياج طاقة بروتين حروق شديدة',screen:'wizard',answer:'الحروق الشديدة ترفع الاحتياجات وتسبب تغيرات استقلابية وفقد سوائل، ويجب تقديرها ومتابعتها في مركز متخصص. المعادلات العامة قد لا تكون كافية، كما أن تقدير السوائل والبدء بالتغذية يحتاج بروتوكول فريق الحروق.'},
+ {id:'anemia-iron',title:'الحديد وفقر الدم',keys:'حديد iron انيميا فقر الدم هيموغلوبين ferritin',screen:'foods',answer:'تفسير فقر الدم يتطلب CBC ومخزون الحديد ومؤشرات أخرى والسياق السريري، وليس الهيموغلوبين وحده. مصادر الحديد الحيوانية والنباتية تختلف في الامتصاص، ويساعد فيتامين C امتصاص الحديد غير الهيمي. لا توصي بمكملات الحديد قبل تحديد السبب ومراجعة الطبيب.'},
+ {id:'vitamin-d',title:'فيتامين D',keys:'فيتامين د vitamin d 25 oh نقص فيتامين د',screen:'foods',answer:'تقييم فيتامين D يعتمد عادةً على 25(OH)D والسياق الصحي وعوامل الخطورة. مصادره الغذائية محدودة نسبيًا وقد تشمل الأغذية المدعمة والأسماك الدهنية. لا تحدد جرعة علاجية من دون نتائج وتحري موانع الاستخدام ومراجعة الطبيب.'},
+ {id:'hypertension',title:'التغذية وارتفاع ضغط الدم',keys:'ضغط الدم hypertension صوديوم ملح داش dash',screen:'foods',answer:'التدخل الغذائي قد يشمل تقليل الصوديوم وفق الإرشادات، وزيادة الخضروات والفواكه والبقول والحبوب الكاملة ضمن نمط متوازن مثل DASH. راعِ أمراض الكلى والبوتاسيوم والأدوية؛ لا توصي بزيادة البوتاسيوم تلقائيًا لكل شخص.'},
+ {id:'lipids',title:'التغذية واضطراب الدهون',keys:'كوليسترول دهون ثلاثية triglycerides cholesterol ldl hdl شحوم',screen:'foods',answer:'راجع نمط الغذاء والوزن والنشاط والتاريخ العائلي والأدوية. استبدال الدهون المشبعة بدهون غير مشبعة وزيادة الألياف الذائبة قد يساعدان بعض الأشخاص. ارتفاع الدهون الثلاثية الشديد يحتاج تقييمًا طبيًا وخطة فردية، ولا يكفي تعديل الطعام وحده دائمًا.'},
+ {id:'gout',title:'التغذية والنقرس',keys:'نقرس gout حمض اليوريك uric acid بيورين purine',screen:'foods',answer:'إدارة النقرس تشمل العلاج الطبي والترطيب المناسب ومراجعة الوزن والكحول إن وجد والمشروبات المحلاة وبعض الأطعمة عالية البيورين. لا تفرض منعًا شاملًا للبروتين؛ راجع وظيفة الكلى والأدوية وخطة الطبيب.'},
+ {id:'food-allergy',title:'حساسية الطعام',keys:'حساسية الطعام food allergy حساسية غذائية تحسس تأق',screen:'foods',answer:'حساسية الطعام المناعية تختلف عن عدم التحمل. تجنب المادة المسببة المؤكدة وراجع الملصقات والتلوث التبادلي وخطة الطوارئ التي يحددها الطبيب. صعوبة التنفس أو تورم اللسان أو الإغماء بعد الطعام حالة طارئة.'},
+ {id:'dysphagia',title:'عسر البلع وتعديل قوام الطعام',keys:'عسر البلع dysphagia قوام الطعام سوائل مكثفة اختناق بلع',screen:'foods',answer:'عسر البلع يحتاج تقييمًا متخصصًا للبلع لتحديد قوام الطعام والسوائل الآمن وفق التصنيف المعتمد. لا تكثف السوائل أو تمنع أطعمة عشوائيًا؛ خطر الشفط والجفاف وسوء التغذية قائم، ويجب اتباع توصية فريق البلع.'},
+ {id:'enteral',title:'التغذية المعوية والأنبوبية',keys:'تغذية معوية انبوب تغذية nasogastric ngt enteral tube feeding',screen:'wizard',answer:'اختيار تركيبة التغذية المعوية ومعدلها وماء الغسل يعتمد على الحالة والهدف والتحمل ووظائف الأعضاء ومكان الأنبوب. تحقق من موضع الأنبوب وفق البروتوكول قبل الاستخدام، وراقب الانسداد والتحمل والشفط. لا تعدّل المعدل أو التركيبة دون أمر مختص.'},
+ {id:'parenteral',title:'التغذية الوريدية',keys:'تغذية وريدية parenteral tpn تغذية كاملة بالوريد',screen:'wizard',answer:'التغذية الوريدية تدخل علاجي عالي الخطورة يحتاج فريقًا متخصصًا ومراقبة السوائل والشوارد وسكر الدم ووظائف الكبد والعدوى والتوافق الدوائي. لا تُنشئ تركيبة أو جرعات وريدية اعتمادًا على المساعد؛ اتبع بروتوكول المستشفى والصيدلي السريري.'},
+ {id:'elderly',title:'التغذية لكبار السن',keys:'كبار السن مسنين elderly شيخوخة ضعف عضلات ساركوبينيا',screen:'wizard',answer:'تقييم كبار السن يراعي الشهية والقدرة على المضغ والبلع والحركة والأدوية والوضع الاجتماعي وفقدان العضلات. راجع كفاية الطاقة والبروتين والسوائل مع الأمراض المصاحبة، وتجنب القيود الغذائية غير الضرورية التي تزيد خطر سوء التغذية.'},
+ {id:'sports',title:'التغذية الرياضية',keys:'تغذية رياضية رياضي sports exercise تمرين تعافي',screen:'wizard',answer:'التغذية الرياضية تعتمد على نوع الرياضة والحجم التدريبي والهدف والحرارة والتعرق. وزّع الطاقة والكربوهيدرات والبروتين والسوائل حول التدريب وفق الاحتياج الفردي. لا تستخدم مكملات مجهولة أو ادعاءات علاجية دون دليل.'},
+ {id:'micronutrients',title:'الفيتامينات والمعادن',keys:'فيتامينات معادن micronutrients zinc calcium magnesium b12 folate',screen:'foods',answer:'تقييم المغذيات الدقيقة يعتمد على نمط الغذاء والأعراض وعوامل الخطورة والتحاليل المناسبة. لا يعني وجود تعب أن هناك نقصًا محددًا، ولا يُنصح بتناول جرعات عالية عشوائيًا؛ بعض المكملات تتداخل مع الأدوية أو تسبب سمية.'},
+ {id:'hydration',title:'علامات الجفاف وتقييم السوائل',keys:'جفاف dehydration عطش بول سوائل مدخول اخراج',screen:'wizard',answer:'تقييم الجفاف يجمع التاريخ المرضي والعلامات الحيوية والفحص ومدخول وإخراج السوائل والتحاليل عند الحاجة. قلة البول والدوخة والخمول وجفاف الفم علامات محتملة وليست تشخيصًا منفردًا. تغير الوعي أو علامات الصدمة يستلزم رعاية عاجلة.'},
+ {id:'pregnancy-gain',title:'زيادة الوزن أثناء الحمل',keys:'زيادة الوزن للحامل gestational weight gain وزن الحمل مؤشر كتلة قبل الحمل',screen:'wizard',answer:'تقييم زيادة الوزن أثناء الحمل يعتمد على BMI قبل الحمل وعدد الأجنة ومرحلة الحمل والإرشادات المحلية. لا تستخدم هدفًا واحدًا لكل الحوامل؛ راجع متابعة طبيبة النساء والتغذية، خصوصًا مع السكري أو ارتفاع الضغط أو القيء الشديد.'},
+ {id:'clinical-documentation',title:'كتابة الملاحظة السريرية',keys:'ملاحظة سريرية توثيق clinical note متابعة SOAP ADIME PES',screen:'adime',answer:'اجعل الملاحظة واضحة ومؤرخة ومبنية على بيانات: التقييم، المشكلة التغذوية وسببها ودليلها، التدخل، الأهداف القابلة للقياس، وخطة المتابعة. افصل بين ما ذكره المريض وما قيس فعليًا وما استنتجته.'},
  {id:'clarify-unknown',title:'ماذا أفعل إذا لم يفهم المساعد السؤال؟',keys:'ما يفهم السؤال لا يجاوب إجابة غير صحيحة المساعد ما يعرف',screen:null,answer:'قسّم السؤال إلى سؤال واحد محدد، واذكر اسم الشاشة أو الصنف أو الوظيفة. إذا كانت الإجابة غير موجودة في دليل التطبيق أو كانت البيانات ناقصة، يجب أن يوضح المساعد ذلك ويطلب معلومة محددة بدل اختراع جواب.'}
 
  ];
@@ -8803,7 +8877,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   if(who==='bot'){
    const tools=document.createElement('div');tools.className='na-ai-tools';
    const speak=document.createElement('button');speak.type='button';speak.textContent='استمع للإجابة';
-   speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)){speak.textContent='النطق غير متاح بالجهاز';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.94;const voices=window.speechSynthesis.getVoices();const arabic=voices.filter(v=>/^ar([_-]|$)/i.test(v.lang));const preferred=arabic.find(v=>/female|woman|zira|samantha|hoda|laila|layla|mariam|amira|google.*arabic/i.test(v.name));if(preferred)u.voice=preferred;else if(arabic[0])u.voice=arabic[0];window.speechSynthesis.speak(u);});
+   speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)){speak.textContent='النطق غير متاح بالجهاز';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.94;const voices=window.speechSynthesis.getVoices();const arabic=voices.filter(v=>/^ar([_-]|$)/i.test(v.lang));const persona=getPersona();const preferred=arabic.find(v=>persona?.assistantFemale?/female|woman|zira|samantha|hoda|laila|layla|mariam|amira|google.*arabic/i.test(v.name):/male|man|david|mark|ahmed|hassan|google.*arabic.*male/i.test(v.name));if(preferred)u.voice=preferred;else if(arabic[0])u.voice=arabic[0];window.speechSynthesis.speak(u);});
    tools.appendChild(speak);
    if(topic?.screen){
     const go=document.createElement('button');go.type='button';go.textContent='افتح القسم';
@@ -8859,7 +8933,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   }
   return {text:'لم أجد جوابًا موثوقًا لهذا السؤال في قاعدة المعرفة الحالية. جرّب صياغته بكلمات أبسط، أو اذكر اسم الشاشة والزر الذي تقصده. لن أخمّن إجابة طبية غير مؤكدة.',topic:null};
  };
- const open=()=>{panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);};
+ const open=()=>{if(!refreshPersona()){return;}panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);};
  const shut=()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');if('speechSynthesis'in window)window.speechSynthesis.cancel();};
  launch.addEventListener('click',open);close?.addEventListener('click',shut);
  panel.addEventListener('click',e=>{if(e.target===panel)shut();});
@@ -8868,10 +8942,14 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';ask(q);});
  panel.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.getAttribute('data-q')||'')));
  let refreshTimer=null;
- const observer=new MutationObserver(()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{indexed=pageIndex();},350);});
- observer.observe(document.getElementById('main-app-shell')||document.body,{childList:true,subtree:true});
+ const observer=new MutationObserver(()=>{clearTimeout(refreshTimer);refreshTimer=setTimeout(()=>{indexed=pageIndex();refreshPersona();},180);});
+ observer.observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class','hidden']});
+ refreshPersona();
  window.NasaqOfflineAssistant={
-  version:3,
+  version:4,
+  refreshPersona,
+  isVisible:()=>profileReady(),
+  getPersona:()=>{const p=getPersona();return p?{title:p.title,assistantFemale:p.assistantFemale}:null;},
   knowledgeTopics:knowledge.map(x=>x.id),
   refreshIndex:()=>{indexed=pageIndex();return indexed.length;},
   diagnose:q=>{const ranked=knowledge.map(x=>({id:x.id,score:scoreTopic(q,x)})).sort((a,b)=>b.score-a.score).slice(0,5);return ranked;},
