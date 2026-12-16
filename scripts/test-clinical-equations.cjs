@@ -398,18 +398,18 @@ exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=false;
 assert.equal(exchangeHelpersSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=true;
 assert.equal(exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","1.25"),undefined,"Valid portion update should complete");
-assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"User-entered portions must snap to half-exchanges");
+assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"User-entered portions must snap to whole exchanges unless a clinical exception is added");
 exchangeHelpersSandbox.updateNasaqExchangePortion("not-a-group","breakfast",1);
-assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Unknown groups must not mutate the exchange plan");
+assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"Unknown groups must not mutate the exchange plan");
 exchangeHelpersSandbox.updateNasaqExchangePortion("starches","not-a-meal",1);
-assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Unknown meal slots must not mutate the exchange plan");
+assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"Unknown meal slots must not mutate the exchange plan");
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=false;
 exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast",2);
-assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Disabled meal slots must reject manual edits");
+assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"Disabled meal slots must reject manual edits");
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=true;
 for (const invalid of ["-0.5","30.5","not-a-number","Infinity"]) {
   exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast",invalid);
-  assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1.5,"Invalid portion input must not mutate the plan: "+invalid);
+  assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"Invalid portion input must not mutate the plan: "+invalid);
 }
 
 
