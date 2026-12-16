@@ -4870,7 +4870,8 @@ body{letter-spacing:0!important}
 
         // دليل تعريفي تفاعلي يُعرض مرة واحدة، ويمكن استدعاؤه لاحقاً من زر المساعدة.
         const NASAQ_TUTORIAL_STEPS = [
-            {icon:'layout-dashboard',title:'الرئيسية ولوحة المتابعة',text:'ابدأ من هنا لمشاهدة ملخص الحالات والزيارات والاختصارات السريعة.',screen:'home',target:'[data-nav="home"]'},
+            {icon:'sparkles',title:'مرحبًا، أنا مساعدة نَسَق',text:'أهلًا بكِ! أنا رفيقتك داخل نَسَق. أساعدك في فهم الشاشات والأدوات والتغذية السريرية، وأوضح لك عندما لا أملك معلومة موثوقة. يمكنك سؤالي من الزر العائم بعد الجولة. لن أخمّن إجابة طبية.',screen:'home',target:null,assistantIntro:true},
+            {icon:'layout-dashboard',title:'الرئيسية ولوحة المتابعة',text:'ابدئي من هنا لمشاهدة ملخص الحالات والزيارات والاختصارات السريعة.',screen:'home',target:'[data-nav="home"]'},
             {icon:'calculator',title:'التقييم السريري والحسابات',text:'أدخل بيانات الحالة والقياسات واستخدم المعادلات لتقدير الاحتياجات وتوزيع المغذيات.',screen:'wizard',target:'[data-nav="wizard"]'},
             {icon:'flask-conical',title:'التحاليل المرجعية',text:'راجع القيم المرجعية للمؤشرات المخبرية، مع مراعاة العمر والجنس والسياق السريري.',screen:'normals',target:'[data-nav="normals"]'},
             {icon:'utensils',title:'الأغذية والبدائل والتداخلات',text:'استعرض قاعدة الأغذية وقيمها والحصص والبدائل، وراجع تداخلات الغذاء والأدوية.',screen:'foods',target:'[data-nav="foods"]'},
@@ -4902,6 +4903,7 @@ body{letter-spacing:0!important}
             const drawer=document.getElementById('na-side-drawer');
             if(step.drawer){openNaDrawer();if(drawer)drawer.style.zIndex='12001';}
             else{closeNaDrawer();if(drawer)drawer.style.zIndex='';}
+            if(step.assistantIntro){step.icon='sparkles';step.title='مرحبًا، أنا مساعدة نَسَق';step.text='أهلًا بكِ! أنا رفيقتك داخل نَسَق. أساعدك في فهم الشاشات والأدوات والتغذية السريرية، وأوضح لك عندما لا أملك معلومة موثوقة. يمكنك سؤالي من الزر العائم بعد الجولة. لن أخمّن إجابة طبية.';}
             modal.innerHTML='<div id="nasaq-tour-spotlight" class="fixed rounded-2xl border-[3px] border-brand-400 bg-white/15 shadow-[0_0_0_9999px_rgba(2,6,23,.08),0_0_0_5px_rgba(16,185,129,.28),0_0_28px_rgba(16,185,129,.75)] transition-all duration-200" style="pointer-events:none;display:none"></div><div id="nasaq-tour-tag" class="fixed z-[122] rounded-full bg-brand-500 text-white text-[11px] font-black px-3 py-1.5 shadow-lg" style="display:none;pointer-events:none">انظر هنا</div><div id="nasaq-tour-card" style="pointer-events:auto" class="fixed z-[123] w-[min(390px,calc(100vw - 24px))] max-h-[42vh] overflow-y-auto rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 shadow-2xl p-4 sm:p-5" dir="rtl"><div class="flex items-center justify-between gap-3"><span class="text-[11px] font-black text-brand-600 dark:text-brand-300">دليل نَسَق · '+(nasaqTutorialIndex+1)+' من '+NASAQ_TUTORIAL_STEPS.length+'</span><button type="button" onclick="finishNasaqTutorial()" aria-label="إغلاق الجولة" class="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 text-slate-500">×</button></div><div class="mt-3 flex items-center gap-2"><span class="w-9 h-9 rounded-xl bg-brand-500/10 text-brand-600 flex items-center justify-center"><i data-lucide="'+step.icon+'" class="w-5 h-5"></i></span><h2 id="nasaq-tutorial-title" class="text-base font-black text-slate-900 dark:text-white">'+step.title+'</h2></div><p class="mt-2 text-sm leading-7 text-slate-600 dark:text-slate-300">'+step.text+'</p><div class="mt-4 flex items-center gap-2"><button type="button" onclick="finishNasaqTutorial()" class="px-3 py-2.5 rounded-xl text-xs font-bold text-slate-500 hover:bg-slate-100 dark:hover:bg-darkbg-800">تخطي</button><div class="flex-1"></div>'+(nasaqTutorialIndex>0?'<button type="button" onclick="previousNasaqTutorialStep()" class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">السابق</button>':'')+'<button type="button" onclick="'+(last?'finishNasaqTutorial()':'nextNasaqTutorialStep()')+'" class="px-4 py-2.5 rounded-xl bg-brand-600 text-white text-xs font-black">'+(last?'إنهاء الجولة':'التالي')+'</button></div></div>';
             modal.insertAdjacentHTML('afterbegin','<div class="fixed inset-0 bg-slate-950/45" style="z-index:120;pointer-events:none"></div>');
             const tourSpot=document.getElementById('nasaq-tour-spotlight');if(tourSpot)tourSpot.style.zIndex='12003';
@@ -8534,11 +8536,11 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 @media(min-width:700px){#nasaq-offline-assistant-panel{align-items:flex-end;justify-content:flex-start;padding-inline-start:18px}#nasaq-offline-assistant-card{height:min(720px,82dvh)}}
 @media(prefers-reduced-motion:no-preference){#nasaq-offline-assistant-card{animation:naAiIn .2s ease-out}@keyframes naAiIn{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:none}}}
 </style>
-<button id="nasaq-offline-assistant-launch" type="button" aria-label="افتح مساعد نَسَق"><span aria-hidden="true">✦</span><span>مساعد نَسَق</span></button>
-<section id="nasaq-offline-assistant-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مساعد نَسَق">
+<button id="nasaq-offline-assistant-launch" type="button" aria-label="افتح مساعدة نَسَق"><span class="na-female-launch-avatar" aria-hidden="true">✿</span><span>مساعدة نَسَق</span></button>
+<section id="nasaq-offline-assistant-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مساعدة نَسَق">
  <div id="nasaq-offline-assistant-card">
-  <header id="nasaq-offline-assistant-head"><div class="na-ai-mark">✦</div><div style="flex:1"><div style="font-weight:900;font-size:15px">مساعد نَسَق</div><div style="font-size:10px;opacity:.86">يعمل محليًا دون إنترنت · دليل استخدام التطبيق</div></div><button id="nasaq-offline-assistant-close" type="button" aria-label="إغلاق" style="border:0;background:#ffffff20;color:white;border-radius:10px;padding:8px 11px">✕</button></header>
-  <div id="nasaq-offline-assistant-messages" aria-live="polite"><div class="na-ai-message bot">أهلًا بك! أنا مساعد نَسَق المحلي. اسألني عن أي شاشة أو وظيفة داخل التطبيق، وسأبحث في دليل الاستخدام المحلي. إذا لم أجد إجابة موثوقة سأخبرك بذلك.</div></div>
+  <header id="nasaq-offline-assistant-head"><div class="na-ai-mark na-female-avatar" aria-hidden="true">✿</div><div style="flex:1"><div style="font-weight:900;font-size:15px">مساعدة نَسَق</div><div style="font-size:10px;opacity:.86">رفيقتك في استخدام نَسَق والتغذية السريرية</div></div><button id="nasaq-offline-assistant-close" type="button" aria-label="إغلاق" style="border:0;background:#ffffff20;color:white;border-radius:10px;padding:8px 11px">✕</button></header>
+  <div id="nasaq-offline-assistant-messages" aria-live="polite"><div class="na-ai-message bot">أهلًا بكِ 🌷 أنا مساعدة نَسَق. يسعدني أساعدك في فهم أقسام التطبيق واستخدام أدواته. اسأليني، وإذا لم تتوفر لدي معلومة موثوقة سأوضح لك ذلك دون تخمين.</div></div>
   <div class="na-ai-suggestions"><button type="button" data-q="كيف أضيف مريضًا؟">إضافة مريض</button><button type="button" data-q="كيف أحسب الاحتياجات الغذائية؟">حساب الاحتياجات</button><button type="button" data-q="كيف أستخدم البدائل الغذائية؟">البدائل الغذائية</button><button type="button" data-q="كيف أصدر تقريرًا؟">التقارير</button></div>
   <form id="nasaq-offline-assistant-form"><input id="nasaq-offline-assistant-input" type="text" maxlength="500" autocomplete="off" placeholder="اكتب سؤالك عن نَسَق..." aria-label="اكتب سؤالك"><button type="submit">إرسال</button></form>
  </div>
@@ -8801,7 +8803,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   if(who==='bot'){
    const tools=document.createElement('div');tools.className='na-ai-tools';
    const speak=document.createElement('button');speak.type='button';speak.textContent='استمع للإجابة';
-   speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)){speak.textContent='النطق غير متاح بالجهاز';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.94;window.speechSynthesis.speak(u);});
+   speak.addEventListener('click',()=>{if(!('speechSynthesis'in window)){speak.textContent='النطق غير متاح بالجهاز';return;}window.speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(txt);u.lang='ar-SA';u.rate=.94;const voices=window.speechSynthesis.getVoices();const arabic=voices.filter(v=>/^ar([_-]|$)/i.test(v.lang));const preferred=arabic.find(v=>/female|woman|zira|samantha|hoda|laila|layla|mariam|amira|google.*arabic/i.test(v.name));if(preferred)u.voice=preferred;else if(arabic[0])u.voice=arabic[0];window.speechSynthesis.speak(u);});
    tools.appendChild(speak);
    if(topic?.screen){
     const go=document.createElement('button');go.type='button';go.textContent='افتح القسم';
@@ -8815,21 +8817,24 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  const restricted=q=>/(كود التفعيل|رمز التفعيل|مفتاح التوقيع|كلمه مرور|كلمة مرور|كلمات المرور|بيانات مرضى حقيقيه|بيانات المرضى الحقيقيه|تجاوز التفعيل|اختراق|كسر الحمايه)/.test(normalize(q));
  const outOfScope=q=>/(طقس|اخبار|سياسه|كوره|ترجمه|قصيده|نكت|مطعم|سفر|استثمار|تداول)/.test(normalize(q));
  const scoreTopic=(q,item)=>{
-  const qn=normalize(q), qt=tokenize(q), all=tokenize(item.title+' '+item.keys+' '+item.answer);
+  // Malformed knowledge records must never crash the assistant.
+  item=item&&typeof item==='object'?item:{};
+  const titleText=String(item.title||''), keysText=String(item.keys||''), answerText=String(item.answer||'');
+  const qn=normalize(q), qt=tokenize(q), all=tokenize(titleText+' '+keysText+' '+answerText);
   let score=0;
-  const title=normalize(item.title);
+  const title=normalize(titleText);
   if(title&&qn.includes(title))score+=8;
-  const keyPhrases=item.keys.split(' ');
+  const keyPhrases=keysText.split(/\s+/).filter(Boolean);
   for(const t of qt){
    const variants=expand(t);
    let best=0;
    for(const v of variants){
-    if(all.includes(v))best=Math.max(best, item.keys.includes(v)?3:1.25);
+    if(all.includes(v))best=Math.max(best, keysText.includes(v)?3:1.25);
     else if(v.length>=4&&all.some(w=>w.startsWith(v)||v.startsWith(w)))best=Math.max(best,.8);
    }
    score+=best;
   }
-  const phraseBits=normalize(item.keys).split(' ').filter(x=>x.length>3);
+  const phraseBits=normalize(keysText).split(' ').filter(x=>x.length>3);
   const phraseHits=phraseBits.filter(x=>qn.includes(x)).length;
   score+=Math.min(phraseHits,5)*.85;
   const titleTokens=tokenize(item.title);
@@ -8841,10 +8846,10 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   const nq=normalize(q), tokens=tokenize(q);
   if(!nq)return {text:'اكتب سؤالك عن إحدى وظائف نَسَق وسأحاول إرشادك.',topic:null};
   if(restricted(q))return {text:'لا أستطيع كشف كلمات المرور أو أسرار التوقيع أو رموز التفعيل أو بيانات المرضى. أستطيع شرح استخدام الوظائف المصرح بها داخل التطبيق.',topic:null};
-  if(outOfScope(q))return {text:'أنا مساعد مخصص لشرح نَسَق ووظائفه. اسألني عن التقييم أو الحسابات أو الأغذية أو البدائل أو المرضى أو ADIME أو التقارير أو التدريب.',topic:null};
+  if(outOfScope(q))return {text:'أنا مساعدة مخصصة لشرح نَسَق ووظائفه. اسأليني عن التقييم أو الحسابات أو الأغذية أو البدائل أو المرضى أو ADIME أو التقارير أو التدريب.',topic:null};
   let best=null,bestScore=0;
   for(const item of knowledge){const sc=scoreTopic(q,item);if(sc>bestScore){best=item;bestScore=sc;}}
-  if(best&&bestScore>=1.65)return {text:best.answer,topic:best};
+  if(best&&bestScore>=1.65)return {text:String(best.answer||'لم أجد شرحًا كافيًا لهذا الموضوع بعد. حددي الشاشة أو الوظيفة التي تقصدينها.'),topic:best};
   if(!indexed.length)indexed=pageIndex();
   const hits=indexed.map(x=>({x,score:tokens.reduce((n,t)=>n+expand(t).reduce((m,v)=>m+(normalize(x.text).includes(v)?1:0),0),0)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score).slice(0,3);
   if(hits.length){
@@ -8859,7 +8864,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  launch.addEventListener('click',open);close?.addEventListener('click',shut);
  panel.addEventListener('click',e=>{if(e.target===panel)shut();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))shut();});
- const ask=q=>{addMessage(q,'user');const result=answer(q);addMessage(result.text,'bot',result.topic);};
+ const ask=q=>{addMessage(q,'user');try{const result=answer(q);addMessage(result.text,'bot',result.topic);}catch(error){console.error('Nasaq assistant answer failed:',error);addMessage('واجهت مشكلة أثناء البحث في دليل نَسَق. لم تتأثر بياناتك. جرّبي إعادة صياغة السؤال، وقد تم تسجيل الخطأ للمراجعة.','bot');}};
  form.addEventListener('submit',e=>{e.preventDefault();const q=input.value.trim();if(!q)return;input.value='';ask(q);});
  panel.querySelectorAll('[data-q]').forEach(b=>b.addEventListener('click',()=>ask(b.getAttribute('data-q')||'')));
  let refreshTimer=null;
@@ -9024,4 +9029,67 @@ window.toggleAdditionalAnthropometry=function(){
  button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';
  if(opening&&window.lucide)window.lucide.createIcons({nodes:[fields]});
 };
+</script>
+
+
+<style id="nasaq-assistant-female-motion-dob-v1">
+#nasaq-offline-assistant-launch{background:linear-gradient(135deg,#174f4a,#245c70)!important}
+.na-female-launch-avatar,.na-female-avatar{display:grid;place-items:center;border-radius:50%;background:linear-gradient(145deg,#f7d6e7,#d9e7ff);color:#7d4567;font-size:20px;box-shadow:0 3px 12px #061f2b30}
+.na-female-launch-avatar{width:25px;height:25px;font-size:15px}
+#nasaq-offline-assistant-head .na-female-avatar{width:40px;height:40px;font-size:23px;border:1px solid #ffffff70}
+#nasaq-offline-assistant-head{background:linear-gradient(120deg,#174f4a,#315b78)!important}
+#nasaq-offline-assistant-panel{backdrop-filter:blur(7px)}
+#nasaq-offline-assistant-card{animation:naAiCardEnter .34s cubic-bezier(.2,.8,.2,1)!important}
+@keyframes naAiCardEnter{from{opacity:0;transform:translateY(28px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+.na-ai-message.bot{animation:naAiMessageIn .24s ease-out}
+@keyframes naAiMessageIn{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
+#screen-home #hero-greeting-card .relative.z-10 .flex.flex-wrap>span:has(>#hero-dob-display){
+ display:inline-flex!important;align-items:center!important;gap:6px!important;width:max-content!important;max-width:100%!important;
+ padding:5px 10px!important;border-radius:999px!important;background:#fff!important;border:1px solid rgba(255,255,255,.8)!important;
+ color:rgb(var(--brand-800))!important;box-shadow:0 3px 12px rgba(0,0,0,.12)!important;white-space:normal!important
+}
+#screen-home #hero-greeting-card #hero-dob-display{
+ display:inline!important;width:auto!important;max-width:100%!important;padding:0!important;margin:0!important;
+ background:transparent!important;border:0!important;border-radius:0!important;box-shadow:none!important;
+ color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;
+ text-shadow:none!important;font-size:11px!important;line-height:1.5!important
+}
+#screen-home #hero-greeting-card .relative.z-10 .flex.flex-wrap>span:has(>#hero-dob-display) i{color:rgb(var(--brand-700))!important;flex:0 0 auto}
+#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:22px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer>div{top:7px!important;bottom:auto!important;left:12px!important;right:auto!important}
+#screen-home #occasion-decor-layer .na-day-sun,#screen-home #occasion-decor-layer .na-night-moon{font-size:54px!important;line-height:1!important;filter:drop-shadow(0 5px 12px rgba(0,0,0,.22))}
+#screen-home #occasion-decor-layer .na-night-stars{top:64px!important;left:28px!important;letter-spacing:4px!important;font-size:13px!important}
+#screen-home #occasion-decor-layer .na-night-stars-two{top:83px!important;left:9px!important;font-size:11px!important}
+.app-screen.na-screen-enter{animation:naScreenEnter .26s cubic-bezier(.2,.75,.25,1) both}
+@keyframes naScreenEnter{from{opacity:.35;transform:translateY(9px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
+html.na-theme-switching,html.na-theme-switching body,html.na-theme-switching #main-app-shell,html.na-theme-switching #main-app-shell *{
+ transition:background-color .34s ease,color .34s ease,border-color .34s ease,box-shadow .34s ease!important
+}
+@media(prefers-reduced-motion:reduce){
+ .app-screen.na-screen-enter,#nasaq-offline-assistant-card,.na-ai-message.bot{animation:none!important}
+ html.na-theme-switching,html.na-theme-switching body,html.na-theme-switching #main-app-shell,html.na-theme-switching #main-app-shell *{transition:none!important}
+}
+</style>
+<script id="nasaq-screen-and-theme-motion-v1">
+(function(){
+ const originalSwitch=window.switchScreen;
+ if(typeof originalSwitch==='function'&&!originalSwitch.__nasaqMotionWrapped){
+  const wrapped=function(id,options){
+   const result=originalSwitch.apply(this,arguments);
+   const target=document.getElementById('screen-'+id);
+   if(target){target.classList.remove('na-screen-enter');void target.offsetWidth;target.classList.add('na-screen-enter');}
+   return result;
+  };
+  wrapped.__nasaqMotionWrapped=true;window.switchScreen=wrapped;
+ }
+ const originalTheme=window.toggleTheme;
+ if(typeof originalTheme==='function'&&!originalTheme.__nasaqMotionWrapped){
+  const wrappedTheme=function(){
+   const root=document.documentElement;root.classList.add('na-theme-switching');
+   try{return originalTheme.apply(this,arguments);}
+   finally{requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('na-theme-switching')));}
+  };
+  wrappedTheme.__nasaqMotionWrapped=true;window.toggleTheme=wrappedTheme;
+ }
+})();
 </script>
