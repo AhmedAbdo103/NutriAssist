@@ -25,6 +25,7 @@ assert.equal(source.split("initApp().catch(showStartupError)").length - 1, 1, "A
 assert(!source.includes("reportNasaqStartupFailure"), "The unused replacement startup handler must be removed");
 assert(!source.includes('<span>المزيد</span>'), "Redundant more navigation entry must be removed when the side drawer is available");
 assert(source.includes("selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male'"), "App entry must preserve the saved profile sex instead of forcing a default female selection");
+assert(source.includes("popGroup: 'adult', gender: 'male'"), "Initial consult sex must not default to female before the saved profile is applied");
 assert(source.includes("{id:'visits',title:'زيارات ومتابعة المريض'") && source.includes("{id:'anthropometry',title:'القياسات الجسمية'") && source.includes("{id:'manual-macros',title:'تعديل أهداف المغذيات يدويًا'"), "Offline assistant must cover patient follow-up, anthropometry and manual macro targets");
 assert(source.includes("{id:'portion-entry',title:'إدخال حصص البدائل'") && source.includes("{id:'assistant-help',title:'طريقة سؤال مساعد نَسَق'"), "Offline assistant must explain exchange entry and its own limitations");
 assert(!source.includes("{id:'teacher',title:'وضع الأستاذ والمقيم العلمي'") && source.includes("{id:'local-food-library',title:'مكتبة الأغذية المحلية'"), "Teacher evaluator must be removed while the local-food-library explanation remains");
