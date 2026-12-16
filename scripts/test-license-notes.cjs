@@ -94,4 +94,18 @@ for (const topic of ['gi-reflux','gi-diarrhea','gi-constipation','gi-ibs','celia
 }
 assert(app.includes("version:4"), "Assistant knowledge and persona engine version must be incremented");
 
+
+assert(app.includes('id="nasaq-exchange-quota-page"') && app.includes('id="nasaq-exchange-distribution-page"'), "Exchange servings must be split into a total-quota page and a separate meal-distribution page");
+assert(app.includes("function updateNasaqExchangeQuota(id,value)"), "Exchange planner must accept a manual total serving quota per food group");
+assert(app.includes("function stepNasaqExchangePortion(id,meal,delta)"), "Meal distribution must provide explicit plus/minus serving controls");
+assert(app.includes("تجاوزت إجمالي حصص هذه المجموعة"), "Meal distribution must prevent allocating more servings than the approved group total");
+assert(app.includes("exchangeQuota: nasaqExchangeQuota"), "Approved group serving totals must be stored with the patient visit");
+assert(app.includes("function toggleAdditionalAnthropometry(forceOpen)"), "Additional anthropometry toggle must explicitly control visibility");
+assert(app.includes("fields.style.setProperty('display',opening?'block':'none','important')"), "Additional anthropometry visibility must not depend only on conflicting hidden classes");
+assert(!app.includes('onclick="toggleAdditionalAnthropometry()"'), "Additional anthropometry must use one click handler only to avoid double toggling");
+assert(app.includes('@keyframes naStarSparkle'), "Night stars must have premium sparkle animation");
+assert(app.includes('nasaq-premium-night-sky-v1'), "Premium moon and stars styling must be present");
+assert(app.includes('id="clinical-reference-disclosure"'), "Clinical calculations must show their reference attribution");
+assert(app.includes('رقم الصفحة غير موثق في قاعدة التطبيق الحالية'), "The app must not invent page numbers when a source edition page is unavailable");
+
 console.log("License issuer custom message, signed payload, and post-onboarding rendering checks passed.");
