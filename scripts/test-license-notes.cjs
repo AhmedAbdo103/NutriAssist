@@ -27,7 +27,8 @@ assert(app.includes("nasaq_admin_message_seen_v2_"), "Admin message must be show
 assert(app.includes("const signature=[message.title||'',message.body||'',message.sender||''].join('|')"), "Admin message deduplication must account for the signed message content");
 assert(app.includes("window.__nasaqPendingAdminMessageSeenKey=seenKey"), "Admin message must only be marked as seen after the user closes it");
 assert(app.includes("modal.classList.remove('hidden');modal.classList.add('flex')"), "Admin message modal must open when an unseen message exists");
-assert(app.includes("if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen'))"), "Tutorial must not overlap the admin message modal");
+assert(app.includes("if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v3_seen'))"), "Updated assistant introduction must appear once without overlapping the admin message modal");
+assert(app.includes("localStorage.setItem('nasaq_tutorial_v3_seen','1')"), "Updated tutorial completion must be persisted independently from the legacy tutorial version");
 assert(app.includes("validDate(period.startedAt) || validDate(period.startsAt) || validDate(payload.validFrom)"), "Activation date selection must skip invalid date candidates");
 assert(app.includes("height:92px!important;min-height:92px!important;max-height:92px!important;box-sizing:border-box!important;resize:none!important"), "Activation code textarea must have fixed dimensions and no resize handle");
 assert(app.includes('id="set-clinic-name"'), "Profile settings must allow an optional organization name");
