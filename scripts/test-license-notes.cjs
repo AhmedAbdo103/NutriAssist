@@ -75,4 +75,23 @@ assert.equal(empty["developer-welcome-note"].classList.value, true, "Empty note 
 assert.equal(run(false, "x".repeat(1200))["license-user-note"].textContent.length, 0, "User message is shown in the post-login modal, not the onboarding note slot");
 assert(issuer.includes("messageTitle,body:note,sender:'إدارة نَسَق'"), "Issuer must create a structured title/body message for the target license");
 assert(issuer.includes("أدخل عنوان الرسالة ومحتواها معاً، أو اتركهما فارغين"), "Issuer must require both title and body when a message is enabled");
+
+assert(app.includes('id="nasaq-offline-assistant-launch" class="hidden"'), "Assistant launcher must be hidden before profile completion");
+assert(app.includes("localStorage.getItem('nutriassist_session_active_v1')==='1'"), "Assistant must require an active signed-in session");
+assert(app.includes("['male','female'].includes(p.gender)&&p.dob"), "Assistant must require a complete user profile including gender and date of birth");
+assert(app.includes("!shell.classList.contains('hidden')"), "Assistant must remain hidden outside the main app shell");
+assert(app.includes("onboarding.classList.contains('hidden')"), "Assistant must not appear on the onboarding screen");
+assert(app.includes("activation.classList.contains('hidden')"), "Assistant must not appear on the activation screen");
+assert(app.includes("const assistantFemale=profile.gender==='male'"), "Male account holders must receive a female assistant and female account holders a male assistant");
+assert(app.includes("title:assistantFemale?'مساعدة نَسَق':'مساعد نَسَق'"), "Assistant name must switch with the account holder's gender");
+assert(app.includes("window.NasaqOfflineAssistant?.refreshPersona?.()"), "Changing account gender must refresh the assistant persona");
+assert(app.includes("if(!refreshPersona()){return;}"), "Opening the assistant must re-check profile eligibility and persona");
+assert(app.includes("assistantFemale?/female|woman|zira|samantha|hoda|laila|layla|mariam|amira|google.*arabic/i.test(v.name):/male|man|david|mark|ahmed|hassan|google.*arabic.*male/i.test(v.name)"), "Speech voice selection must attempt to match the assistant persona");
+assert(app.includes("if(step.assistantIntro){const assistantFemale=userProfile?.gender==='male'"), "Introductory tour must use the account-specific assistant persona");
+assert(app.includes('class="na-assistant-robot-icon"'), "Assistant must use a distinctive nutrition robot icon rather than a generic flower");
+for (const topic of ['gi-reflux','gi-diarrhea','gi-constipation','gi-ibs','celiac','lactose','renal-potassium','renal-phosphorus','liver','icu','refeeding','malnutrition','oncology','wounds','burns','anemia-iron','vitamin-d','hypertension','lipids','gout','food-allergy','dysphagia','enteral','parenteral','elderly','sports','micronutrients','hydration','pregnancy-gain','clinical-documentation']) {
+  assert(app.includes("id:'"+topic+"'"), "Offline assistant knowledge topic is missing: "+topic);
+}
+assert(app.includes("version:4"), "Assistant knowledge and persona engine version must be incremented");
+
 console.log("License issuer custom message, signed payload, and post-onboarding rendering checks passed.");
