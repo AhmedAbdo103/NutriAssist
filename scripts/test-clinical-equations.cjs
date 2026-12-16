@@ -488,7 +488,8 @@ function runPatientSave({initialDB,storageFails=false,patientId=null}) {
   const calls={toasts:[],profile:[],kpis:0,backups:0,stored:null};
   const sandbox={
     consult:{name:"مريض اختبار",phone:"777",gender:"male",age:30,ageUnit:"years",height:175,weight:70,calories:1800,macros:{pG:90,cG:200,fG:60},diseases:[],customDiseases:[],meals:{breakfast:[]},mealSlotEnabled:{breakfast:true},patientId},
-    nasaqExchangePlan:{starches:{breakfast:1}},\n    nasaqExchangeQuota:{milk_lowfat:1},
+    nasaqExchangePlan:{starches:{breakfast:1}},
+    nasaqExchangeQuota:{milk_lowfat:1},
     clinicDB:initialDB,
     DB_KEY:"patients",
     getNasaqLocalDateISO:()=>"2026-12-11",
