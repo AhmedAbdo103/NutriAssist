@@ -11,7 +11,9 @@ for (const [index, match] of inlineScripts.entries()) {
 assert(source.includes("function showStartupError(error)"), "Startup failures must show a visible diagnostic instead of a blank screen");
 assert(!source.includes("{id:'teacher',title:'وضع الأستاذ والمقيم العلمي'"), "Teacher/scientific evaluator mode must be removed from the offline assistant");
 assert(!source.includes("function suggestNasaqExchangePlan"), "Exchange planner must not auto-generate serving counts");
-assert(source.includes("nasaqExchangePlan[id][meal]=String(value??'').trim()===''?null:Math.round(n)"), "Blank exchange portions must remain unassigned and manual portions must use whole numbers");
+assert(source.includes("nasaqExchangePlan[id][meal]=n===0?null:n"), "Blank/zero exchange portions must remain unassigned and manual portions must use whole numbers");
+assert(source.includes("function updateNasaqExchangeQuota(id,value)") && source.includes("function showNasaqExchangePage(page)"), "Exchange totals and meal distribution must be separate manual steps");
+assert(source.includes("other+n>quota"), "Meal distribution must reject allocations above the approved group quota");
 assert(source.includes("step=\"1\""), "Exchange portion controls must use whole-number increments");
 assert(source.includes("const NASAQ_EXCHANGE_PLAN_GROUPS=['milk_lowfat','vegetables','fruits','starches','meat_lean','fats']"), "Exchange groups must follow dairy, vegetables, fruits, starches, meat and fats order");
 assert(source.includes("activity: 1.2") && source.includes("option value=\"1.37\"") && source.includes("option value=\"1.5\"") && source.includes("option value=\"1.7\"") && source.includes("option value=\"1.9\""), "Activity factors must match the requested five levels");
