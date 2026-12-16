@@ -1861,7 +1861,7 @@ body{letter-spacing:0!important}
                         <div id="additional-anthropometry-card" class="col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات الجسمية الإضافية</span></div>
-                                <button id="toggle-additional-anthropometry" type="button" aria-expanded="false" aria-controls="additional-anthropometry-fields"  class="shrink-0 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/25 px-3 py-2 text-[11px] font-extrabold text-brand-700 dark:text-brand-300">+ إضافة قياسات</button>
+                                <button id="toggle-additional-anthropometry" type="button" onclick="toggleAdditionalAnthropometry()" aria-expanded="false" aria-controls="additional-anthropometry-fields" class="shrink-0 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/25 px-3 py-2 text-[11px] font-extrabold text-brand-700 dark:text-brand-300">＋ إضافة قياسات</button>
                             </div>
                             <p class="text-[10px] leading-5 text-slate-500">اختيارية حسب هدف التقييم. لن تظهر الحقول إلا عند اختيارك إضافتها. المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر، ولا تُستخدم منفردة للتشخيص.</p>
                             <div id="additional-anthropometry-fields" class="hidden space-y-3">
@@ -2009,6 +2009,19 @@ body{letter-spacing:0!important}
                             <p class="text-[10px] text-amber-700 dark:text-amber-300">الأمراض المضافة يدوياً تُحفظ في ملف المريض وتظهر في التقرير، لكنها لا تغيّر المعادلات تلقائياً؛ يجب على الأخصائي إدخال التعديلات العلاجية المناسبة.</p>
                         </div>
                     </div>
+
+                    <section class="rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/20 p-3 space-y-2">
+                        <div class="text-xs font-black text-indigo-900 dark:text-indigo-200">توثيق المرجع العلمي للحساب (اختياري)</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="text-[10px] font-bold">المرجع
+                                <select id="f-clinical-reference" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="">اختر المرجع المستخدم</option><option value="معوضة">معوضة</option><option value="Krause">Krause</option><option value="مرجع آخر">مرجع آخر</option></select>
+                            </label>
+                            <label class="text-[10px] font-bold">رقم الصفحة
+                                <input id="f-clinical-reference-page" type="text" inputmode="numeric" maxlength="20" placeholder="مثال: 245" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
+                            </label>
+                        </div>
+                        <p class="text-[10px] leading-5 text-indigo-800 dark:text-indigo-200">أدخل المرجع والصفحة بعد الرجوع للمصدر الفعلي. لا يملأ التطبيق رقم صفحة تلقائيًا ولا يفترض مرجعًا لم يُستخدم.</p>
+                    </section>
 
                     <button type="button" onclick="calculateAndNext()" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
                         <span>احسب النتائج</span>
@@ -5555,7 +5568,7 @@ function updateEquationHint() {
                 subscapularSF: Number.isFinite(subscapularSF) && subscapularSF >= 0 ? subscapularSF : null,
                 neck: Number.isFinite(neck) && neck > 0 ? neck : null
             };
-            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases;
+            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases; consult.clinicalReference = document.getElementById('f-clinical-reference')?.value || ''; consult.clinicalReferencePage = String(document.getElementById('f-clinical-reference-page')?.value || '').trim();
 
             const hM = height / 100;
             const bmi = parseFloat((weight / (hM * hM)).toFixed(1));
@@ -6956,7 +6969,7 @@ function calculateNasaqExchangeTotals(){const out={cal:0,c:0,p:0,f:0,missing:[],
             let visit;
             try {
                 visit = {
-                    date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
+                    date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured', clinicalReference: consult.clinicalReference || '', clinicalReferencePage: consult.clinicalReferencePage || '',
                     exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null, exchangeQuota: nasaqExchangeQuota ? JSON.parse(JSON.stringify(nasaqExchangeQuota)) : {},
                     bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                     calories: consult.calories, fluidsLiters: consult.fluidsLiters,
@@ -9031,10 +9044,9 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
  if(typeof originalStart==='function')window.startNasaqTutorial=function(){document.body.classList.add('nasaq-tour-active');setAssistantHidden(true);return originalStart.apply(this,arguments);};
  if(typeof originalRender==='function')window.renderNasaqTutorialStep=function(){setAssistantHidden(true);return originalRender.apply(this,arguments);};
  if(typeof originalFinish==='function')window.finishNasaqTutorial=function(){try{return originalFinish.apply(this,arguments);}finally{document.body.classList.remove('nasaq-tour-active');setAssistantHidden(false);}};
- function collapseOptionalAnthropometry(){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return;fields.classList.add('hidden');fields.style.setProperty('display','none','important');fields.setAttribute('aria-hidden','true');button.setAttribute('aria-expanded','false');button.textContent='+ إضافة قياسات';}
- window.toggleAdditionalAnthropometry=function(forceOpen){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return false;const opening=typeof forceOpen==='boolean'?forceOpen:(fields.classList.contains('hidden')||getComputedStyle(fields).display==='none');fields.classList.toggle('hidden',!opening);fields.style.setProperty('display',opening?'block':'none','important');fields.setAttribute('aria-hidden',opening?'false':'true');button.setAttribute('aria-expanded',opening?'true':'false');button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';if(opening){requestAnimationFrame(()=>fields.scrollIntoView({behavior:'smooth',block:'nearest'}));if(window.lucide)window.lucide.createIcons({nodes:[fields]});}return opening;};
- document.addEventListener('click',function(event){const button=event.target.closest('#toggle-additional-anthropometry');if(!button)return;event.preventDefault();event.stopPropagation();window.toggleAdditionalAnthropometry();},true);
- document.addEventListener('DOMContentLoaded',collapseOptionalAnthropometry,{once:true});collapseOptionalAnthropometry();
+ function collapseOptionalAnthropometry(){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return;fields.classList.add('hidden');fields.removeAttribute('style');fields.setAttribute('aria-hidden','true');button.setAttribute('aria-expanded','false');button.textContent='＋ إضافة قياسات';}
+ window.toggleAdditionalAnthropometry=function(forceOpen){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return false;const opening=typeof forceOpen==='boolean'?forceOpen:fields.classList.contains('hidden');fields.classList.toggle('hidden',!opening);fields.setAttribute('aria-hidden',opening?'false':'true');button.setAttribute('aria-expanded',opening?'true':'false');button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';if(opening){requestAnimationFrame(()=>fields.scrollIntoView({behavior:'smooth',block:'nearest'}));if(window.lucide)window.lucide.createIcons({nodes:[fields]});}return opening;};
+ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',collapseOptionalAnthropometry,{once:true});else collapseOptionalAnthropometry();
  document.addEventListener('click',function(event){const nav=event.target.closest('[data-nav]');if(nav&&nav.getAttribute('data-nav')!=='wizard')collapseOptionalAnthropometry();},true);
 })();
 </script>
@@ -9065,53 +9077,18 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 #screen-home #hero-greeting-card .relative.z-10 .flex.flex-wrap>span:has(>#hero-dob-display) i{color:rgb(var(--brand-700))!important;flex:0 0 auto}
 #screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:22px!important}
 #screen-home #hero-greeting-card #occasion-decor-layer>div{top:7px!important;bottom:auto!important;left:12px!important;right:auto!important}
-#screen-home #occasion-decor-layer .na-day-sun,#screen-home #occasion-decor-layer .na-night-moon{font-size:54px!important;line-height:1!important;filter:drop-shadow(0 5px 12px rgba(0,0,0,.22))}
-#screen-home #occasion-decor-layer .na-night-stars{top:64px!important;left:28px!important;letter-spacing:4px!important;font-size:13px!important}
-#screen-home #occasion-decor-layer .na-night-stars-two{top:83px!important;left:9px!important;font-size:11px!important}
-.app-screen.na-screen-enter{animation:naScreenEnter .26s cubic-bezier(.2,.75,.25,1) both}
-@keyframes naScreenEnter{from{opacity:.35;transform:translateY(9px) scale(.995)}to{opacity:1;transform:translateY(0) scale(1)}}
-html.na-theme-switching,html.na-theme-switching body,html.na-theme-switching #main-app-shell,html.na-theme-switching #main-app-shell *{
- transition:background-color .34s ease,color .34s ease,border-color .34s ease,box-shadow .34s ease!important
-}
-@media(prefers-reduced-motion:reduce){
- .app-screen.na-screen-enter,#nasaq-offline-assistant-card,.na-ai-message.bot{animation:none!important}
- html.na-theme-switching,html.na-theme-switching body,html.na-theme-switching #main-app-shell,html.na-theme-switching #main-app-shell *{transition:none!important}
-}
-</style>
-<script id="nasaq-screen-and-theme-motion-v1">
-(function(){
- const originalSwitch=window.switchScreen;
- if(typeof originalSwitch==='function'&&!originalSwitch.__nasaqMotionWrapped){
-  const wrapped=function(id,options){
-   const result=originalSwitch.apply(this,arguments);
-   const target=document.getElementById('screen-'+id);
-   if(target){target.classList.remove('na-screen-enter');void target.offsetWidth;target.classList.add('na-screen-enter');}
-   return result;
-  };
-  wrapped.__nasaqMotionWrapped=true;window.switchScreen=wrapped;
- }
- const originalTheme=window.toggleTheme;
- if(typeof originalTheme==='function'&&!originalTheme.__nasaqMotionWrapped){
-  const wrappedTheme=function(){
-   const root=document.documentElement;root.classList.add('na-theme-switching');
-   try{return originalTheme.apply(this,arguments);}
-   finally{requestAnimationFrame(()=>requestAnimationFrame(()=>root.classList.remove('na-theme-switching')));}
-  };
-  wrappedTheme.__nasaqMotionWrapped=true;window.toggleTheme=wrappedTheme;
- }
-})();
-</script>
-<style id="nasaq-premium-night-sky-v1">
-#screen-home #occasion-decor-layer .na-night-moon{left:12px!important;top:4px!important;width:78px!important;height:78px!important;display:grid;place-items:center;z-index:4!important;filter:drop-shadow(0 9px 17px rgba(4,10,35,.48))!important;animation:naMoonFloat 6s ease-in-out infinite}
-#screen-home #occasion-decor-layer .na-night-moon svg{width:100%!important;height:100%!important;overflow:visible}
-#screen-home #occasion-decor-layer .na-night-moon::before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle,rgba(225,235,255,.3),rgba(139,164,255,.09) 56%,transparent 73%);filter:blur(8px);z-index:-1}
-#screen-home #occasion-decor-layer .na-night-stars{left:8px!important;top:80px!important;width:118px;height:64px;font-size:0!important;letter-spacing:0!important;color:transparent!important}
-#screen-home #occasion-decor-layer .na-night-stars::before,#screen-home #occasion-decor-layer .na-night-stars::after{content:"";position:absolute;width:9px;height:9px;background:linear-gradient(135deg,#fffde8,#f4d78a);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 7px rgba(255,235,170,.95));animation:naStarSparkle 2.8s ease-in-out infinite}
-#screen-home #occasion-decor-layer .na-night-stars::before{left:22px;top:4px}
-#screen-home #occasion-decor-layer .na-night-stars::after{left:78px;top:29px;width:6px;height:6px;animation-delay:1s}
-#screen-home #occasion-decor-layer .na-night-stars-two{left:27px!important;top:116px!important;width:86px;height:42px}
-#screen-home #occasion-decor-layer .na-night-stars-two::before{left:2px;top:10px;width:5px;height:5px;animation-delay:.5s}
-#screen-home #occasion-decor-layer .na-night-stars-two::after{left:54px;top:1px;width:8px;height:8px;animation-delay:1.6s}
-@keyframes naStarSparkle{0%,100%{opacity:.42;transform:scale(.72) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(45deg)}}
-@media(prefers-reduced-motion:reduce){#screen-home #occasion-decor-layer .na-night-moon,#screen-home #occasion-decor-layer .na-night-stars::before,#screen-home #occasion-decor-layer .na-night-stars::after{animation:none!important}}
+#screen-home #occasion-decor-layer .na-day-sun,#screen-home #occasion-decor-layer .na-night-moon{left:10px!important;top:1px!important;width:88px!important;height:88px!important;display:grid;place-items:center;z-index:5!important;filter:drop-shadow(0 10px 18px rgba(4,10,35,.58))!important;animation:naMoonFloat 7s ease-in-out infinite}
+ #screen-home #occasion-decor-layer .na-night-moon svg{width:100%!important;height:100%!important;overflow:visible;filter:drop-shadow(0 0 8px rgba(232,240,255,.55))}
+ #screen-home #occasion-decor-layer .na-night-moon::before{content:"";position:absolute;inset:-8px;border-radius:50%;background:radial-gradient(circle,rgba(235,241,255,.34),rgba(139,164,255,.13) 48%,transparent 72%);filter:blur(9px);z-index:-1}
+ #screen-home #occasion-decor-layer .na-night-moon::after{content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.3);border-radius:50%;box-shadow:0 0 18px rgba(219,231,255,.2),inset 0 0 14px rgba(255,255,255,.13);pointer-events:none}
+ #screen-home #occasion-decor-layer .na-night-stars{left:4px!important;top:79px!important;width:126px;height:76px;font-size:0!important;letter-spacing:0!important;color:transparent!important}
+ #screen-home #occasion-decor-layer .na-night-stars::before,#screen-home #occasion-decor-layer .na-night-stars::after{content:"";position:absolute;width:9px;height:9px;background:linear-gradient(135deg,#fff,#f6d98a 70%,#d7e7ff);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 8px rgba(255,235,170,.98));animation:naStarSparkle 3s ease-in-out infinite;box-shadow:24px 18px 0 -3px #fff2c8,52px 8px 0 -2px #dbeafe,78px 33px 0 -3px #fff2c8,103px 13px 0 -3px #dbeafe}
+ #screen-home #occasion-decor-layer .na-night-stars::before{left:18px;top:5px}
+ #screen-home #occasion-decor-layer .na-night-stars::after{left:82px;top:39px;width:7px;height:7px;animation-delay:1s}
+ #screen-home #occasion-decor-layer .na-night-stars-two{left:18px!important;top:119px!important;width:98px;height:38px;opacity:.88}
+ #screen-home #occasion-decor-layer .na-night-stars-two::before,#screen-home #occasion-decor-layer .na-night-stars-two::after{content:"";position:absolute;width:5px;height:5px;background:#e7efff;clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 6px rgba(220,232,255,.95));animation:naStarSparkle 2.4s ease-in-out infinite}
+ #screen-home #occasion-decor-layer .na-night-stars-two::before{left:4px;top:10px}
+ #screen-home #occasion-decor-layer .na-night-stars-two::after{left:69px;top:2px;width:8px;height:8px;animation-delay:1.2s}
+ @keyframes naStarSparkle{0%,100%{opacity:.42;transform:scale(.72) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(45deg)}}50%{opacity:1;transform:scale(1.3) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){#screen-home #occasion-decor-layer .na-night-moon,#screen-home #occasion-decor-layer .na-night-stars::before,#screen-home #occasion-decor-layer .na-night-stars::after,#screen-home #occasion-decor-layer .na-night-stars-two::before,#screen-home #occasion-decor-layer .na-night-stars-two::after{animation:none!important}}
 </style>
