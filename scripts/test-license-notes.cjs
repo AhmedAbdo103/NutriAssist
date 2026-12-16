@@ -100,7 +100,7 @@ assert(app.includes("function updateNasaqExchangeQuota(id,value)"), "Exchange pl
 assert(app.includes("function stepNasaqExchangePortion(id,meal,delta)"), "Meal distribution must provide explicit plus/minus serving controls");
 assert(app.includes("تجاوزت إجمالي حصص هذه المجموعة"), "Meal distribution must prevent allocating more servings than the approved group total");
 assert(app.includes("exchangeQuota: nasaqExchangeQuota"), "Approved group serving totals must be stored with the patient visit");
-assert(app.includes("function toggleAdditionalAnthropometry(forceOpen)"), "Additional anthropometry toggle must explicitly control visibility");
+assert(app.includes("window.toggleAdditionalAnthropometry=function(forceOpen)"), "Additional anthropometry toggle must explicitly control visibility");
 assert(app.includes("fields.style.setProperty('display',opening?'block':'none','important')"), "Additional anthropometry visibility must not depend only on conflicting hidden classes");
 assert(!app.includes('onclick="toggleAdditionalAnthropometry()"'), "Additional anthropometry must use one click handler only to avoid double toggling");
 assert(app.includes('@keyframes naStarSparkle'), "Night stars must have premium sparkle animation");
