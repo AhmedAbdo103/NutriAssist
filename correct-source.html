@@ -2213,7 +2213,12 @@ body{letter-spacing:0!important}
                         </div>
                     </div>
 
-<section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3"><div class="flex flex-wrap items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3><p class="text-[10px] text-slate-500">أدخل عدد الحصص يدويًا لكل مجموعة ووجبة. الخانات الفارغة تعني أنك لم تحدد حصة، ولا يغيّر ذلك أهداف الكارب أو البروتين أو الدهون. استخدم أعدادًا صحيحة؛ لا تُستخدم أنصاف الحصص إلا عند الضرورة.</p></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div><div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[600px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO</th><th>PRO</th><th>FAT</th><th>Kcal</th><th>الحصص</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><div><b class="text-xs">توزيع الحصص على الوجبات</b><div class="overflow-x-auto mt-2"><table class="w-full text-[10px] min-w-[700px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite">أدخل الحصص التي تعتمدها يدويًا؛ لن يقترح التطبيق عددًا تلقائيًا.</div><p class="text-[10px] text-amber-700 dark:text-amber-300 leading-5">توزيع يدوي من الأخصائي؛ لا يُنشئ التطبيق حصصًا تلقائيًا ولا يغيّر أهداف المغذيات عند ترك الخانات فارغة. راجع الملاءمة السريرية قبل اعتماد الخطة.</p></section><div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
+<section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+<div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3><p class="text-[10px] text-slate-500">حدد إجمالي حصص كل مجموعة أولًا، ثم وزّعها يدويًا على الوجبات في الصفحة التالية. لا يغيّر ذلك أهداف الكارب أو البروتين أو الدهون.</p></div></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div>
+<div id="nasaq-exchange-quota-page" class="space-y-3"><div class="text-xs font-black">الصفحة الأولى: إجمالي الحصص المعتمدة</div><div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[680px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO</th><th>PRO</th><th>FAT</th><th>Kcal</th><th>الإجمالي</th><th>الموزع</th><th>المتبقي</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><button type="button" onclick="showNasaqExchangePage('distribution')" class="w-full rounded-xl bg-brand-600 text-white py-3 text-xs font-black">الانتقال إلى توزيع الحصص على الوجبات ←</button></div>
+<div id="nasaq-exchange-distribution-page" class="hidden space-y-3"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">الصفحة الثانية: توزيع الحصص على الوجبات</div><button type="button" onclick="showNasaqExchangePage('quota')" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-[10px] font-bold">→ رجوع للإجمالي</button></div><p class="text-[10px] text-slate-500">اكتب عدد الحصص في كل وجبة. إذا لم تتناول ألبانًا في الإفطار، اتركها صفرًا وخصص الحصة لوجبة أخرى. علامة (+) تعني إضافة حصة، ولا تُحسب الحصة مستخدمة إلا بعد تخصيصها فعليًا.</p><div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[700px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div></div>
+<p class="text-[10px] text-amber-700 dark:text-amber-300 leading-5">التوزيع يدوي من الأخصائي. يمنع التطبيق تجاوز الإجمالي المعتمد، ولا يقترح حصصًا تلقائيًا. راجع الملاءمة السريرية قبل اعتماد الخطة.</p></section><div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
                     <div id="meals-accordion" class="space-y-2.5"></div>
                     <div id="type1-carb-panel" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-3">
                         <div class="flex items-center gap-2"><i data-lucide="syringe" class="w-5 h-5 text-sky-600"></i><h3 class="font-black text-sm">عدّ الكربوهيدرات — سكري النوع الأول</h3></div>
@@ -6686,7 +6691,7 @@ function getFoodPatientPortion(food) {
 
         const NASAQ_EXCHANGE_PLAN_GROUPS=['milk_lowfat','vegetables','fruits','starches','meat_lean','fats'];
         const NASAQ_EXCHANGE_MEALS=[{id:'breakfast',label:'الإفطار',weight:25},{id:'snack1',label:'سناك 1',weight:10},{id:'lunch',label:'الغداء',weight:30},{id:'snack2',label:'سناك 2',weight:10},{id:'dinner',label:'العشاء',weight:25},{id:'snack3',label:'سناك 3',weight:0}];
-        let nasaqExchangePlan=null;
+        let nasaqExchangePlan=null;\n        let nasaqExchangeQuota={};
         function exchangeNumericValue(raw){let text=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫]/g,'.').replace(/[٬]/g,'').replace(/[–—−]/g,'-');if(text==='—'||text==='-')return {value:0,reported:true,range:false};if(!text)return {value:0,reported:false};const parts=text.split(/\s*(?:-|إلى|to)\s*/i).filter(Boolean);if(parts.length>2)return {value:0,reported:false};const values=parts.map(part=>{const normalized=part.trim().replace(',','.');return /^\+?\d+(?:\.\d+)?$/.test(normalized)?Number(normalized):NaN;});if(!values.length||values.some(v=>!Number.isFinite(v)))return {value:0,reported:false};return {value:values.length>1?(values[0]+values[1])/2:values[0],reported:true,range:values.length>1};}
         function getNasaqExchangeTargets() {
             const macros = consult && consult.macros ? consult.macros : {};
@@ -6701,9 +6706,20 @@ function getFoodPatientPortion(food) {
         }
         function getNasaqExchangeGroup(id){return FOOD_EXCHANGE_DB.find(g=>g.id===id);}
         function getNasaqExchangeNutrients(g){const a={c:exchangeNumericValue(g.carbs),p:exchangeNumericValue(g.protein),f:exchangeNumericValue(g.fat),cal:exchangeNumericValue(g.cal)};return {c:a.c.value,p:a.p.value,f:a.f.value,cal:a.cal.value,missing:Object.keys(a).filter(k=>!a[k].reported),ranges:Object.values(a).some(x=>x.range)};}
-        function initializeNasaqExchangePlan(){if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')nasaqExchangePlan={};NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{if(!nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current)):null;});});}
-        function renderNasaqExchangePlanner(){const body=document.getElementById('nasaq-exchange-totals-body'),head=document.getElementById('nasaq-exchange-meal-head'),mb=document.getElementById('nasaq-exchange-meal-body');if(!body||!head||!mb)return;initializeNasaqExchangePlan();const t=getNasaqExchangeTargets(),active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);[['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),n=getNasaqExchangeNutrients(g),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td><td class="text-center">'+g.carbs+'</td><td class="text-center">'+g.protein+'</td><td class="text-center">'+g.fat+'</td><td class="text-center">'+g.cal+'</td><td class="text-center font-black">'+sum.toFixed(0)+'</td></tr>';}).join('');head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td>'+active.map(m=>'<td class="p-1"><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(nasaqExchangePlan[id]?.[m.id]!==null&&Number(nasaqExchangePlan[id]?.[m.id])>0?Number(nasaqExchangePlan[id][m.id]):'')+'" placeholder="0" onchange="updateNasaqExchangePortion(\''+id+'\',\''+m.id+'\',this.value)" class="w-16 p-2 text-center rounded-lg border bg-transparent" step="1"></td>').join('')+'</tr>';}).join('');updateNasaqExchangeSummary();}
-        function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=Number(value);if(!Number.isFinite(n)||n<0||n>30){showToast('أدخل عدد حصص بين 0 و30.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=String(value??'').trim()===''?null:Math.round(n);renderNasaqExchangePlanner();}
+        function initializeNasaqExchangePlan(){if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')nasaqExchangePlan={};if(!nasaqExchangeQuota||typeof nasaqExchangeQuota!=='object')nasaqExchangeQuota={};NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{if(!nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};const q=nasaqExchangeQuota[id];nasaqExchangeQuota[id]=q===null||q===undefined||q===''?null:(Number.isFinite(Number(q))&&Number(q)>=0?Math.min(60,Math.round(Number(q))):null);NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current)):null;});});}nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current)):null;});});}
+        function renderNasaqExchangePlanner(){
+ const body=document.getElementById('nasaq-exchange-totals-body'),head=document.getElementById('nasaq-exchange-meal-head'),mb=document.getElementById('nasaq-exchange-meal-body');if(!body||!head||!mb)return;
+ initializeNasaqExchangePlan();const t=getNasaqExchangeTargets(),active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
+ [['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});
+ body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id],remaining=quota===null?null:quota-sum;return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td><td class="text-center">'+g.carbs+'</td><td class="text-center">'+g.protein+'</td><td class="text-center">'+g.fat+'</td><td class="text-center">'+g.cal+'</td><td class="p-1"><input aria-label="إجمالي حصص '+g.name+'" type="number" min="0" max="60" step="1" value="'+(quota===null?'':quota)+'" placeholder="أدخل" onchange="updateNasaqExchangeQuota(\''+id+'\',this.value)" class="w-16 p-2 text-center rounded-lg border bg-transparent"></td><td class="text-center font-bold">'+sum+'</td><td class="text-center font-black '+(remaining!==null&&remaining<0?'text-rose-600':'text-emerald-600')+'">'+(remaining===null?'—':remaining)+'</td></tr>';}).join('');
+ head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';
+ mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td>'+active.map(m=>'<td class="p-1"><div class="flex items-center justify-center gap-1"><button type="button" aria-label="إضافة حصة '+g.name+' إلى '+m.label+'" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',1)" class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-700 font-black">+</button><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(nasaqExchangePlan[id]?.[m.id]!==null&&Number(nasaqExchangePlan[id]?.[m.id])>0?Number(nasaqExchangePlan[id][m.id]):'')+'" placeholder="0" onchange="updateNasaqExchangePortion(\''+id+'\',\''+m.id+'\',this.value)" class="w-12 p-2 text-center rounded-lg border bg-transparent"><button type="button" aria-label="إنقاص حصة '+g.name+' من '+m.label+'" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',-1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 font-black">−</button></div></td>').join('')+'</tr>';}).join('');
+ updateNasaqExchangeSummary();
+}
+function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);if(isDistribution)renderNasaqExchangePlanner();}
+function updateNasaqExchangeQuota(id,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id))return;const q=String(value??'').trim()===''?null:Number(value);if(q!==null&&(!Number.isInteger(q)||q<0||q>60)){showToast('أدخل إجمالي حصص صحيحًا بين 0 و60.','warning');renderNasaqExchangePlanner();return;}const used=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);if(q!==null&&used>q){showToast('الإجمالي أقل من الحصص الموزعة بالفعل؛ عدّل التوزيع أولًا.','warning');renderNasaqExchangePlanner();return;}nasaqExchangeQuota[id]=q;renderNasaqExchangePlanner();}
+function stepNasaqExchangePortion(id,meal,delta){initializeNasaqExchangePlan();const current=Number(nasaqExchangePlan[id]?.[meal])||0;updateNasaqExchangePortion(id,meal,current+delta);}
+function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=String(value??'').trim()===''?0:Number(value);if(!Number.isInteger(n)||n<0||n>30){showToast('أدخل عدد حصص صحيحًا بين 0 و30.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(quota!==null&&quota!==undefined&&other+n>quota){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:n;renderNasaqExchangePlanner();}(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=Number(value);if(!Number.isFinite(n)||n<0||n>30){showToast('أدخل عدد حصص بين 0 و30.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=String(value??'').trim()===''?null:Math.round(n);renderNasaqExchangePlanner();}
         function calculateNasaqExchangeTotals(){const out={cal:0,c:0,p:0,f:0,missing:[],missingByMetric:{cal:[],c:[],p:[],f:[]},ranges:false},active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{const g=getNasaqExchangeGroup(id);if(!g)return;const n=getNasaqExchangeNutrients(g),q=active.reduce((a,m)=>a+(nasaqExchangePlan?.[id]?.[m.id]===null||nasaqExchangePlan?.[id]?.[m.id]===undefined?0:(Number(nasaqExchangePlan[id][m.id])||0)),0);if(!q)return;['cal','c','p','f'].forEach(k=>{if(n.missing.includes(k))out.missingByMetric[k].push(g.name);else out[k]+=n[k]*q;});if(n.missing.length)out.missing.push(g.name+' (قيم غير محددة: '+n.missing.join('/')+')');out.ranges=out.ranges||n.ranges;});return out;}
         function updateNasaqExchangeSummary(){const el=document.getElementById('nasaq-exchange-summary');if(!el)return;const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':t?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / —';el.innerHTML='<b>الناتج مقابل الهدف:</b><br>السعرات: '+fmt(x.cal,g.cal,x.missingByMetric.cal)+' سعرة<br>الكربوهيدرات: '+fmt(x.c,g.c,x.missingByMetric.c)+' جم<br>البروتين: '+fmt(x.p,g.p,x.missingByMetric.p)+' جم<br>الدهون: '+fmt(x.f,g.f,x.missingByMetric.f)+' جم'+(x.missing.length?'<br><span class="text-amber-700">لا يمكن إكمال الحساب لوجود قيم ناقصة في: '+x.missing.join('، ')+'</span>':'')+(x.ranges?'<br><span class="text-amber-700">تم استخدام متوسط بعض نطاقات القيم.</span>':'')+'<br><span class="text-slate-500">مقارنة حسابية فقط؛ لا تعني اعتماد الخطة سريرياً.</span>';}
 
@@ -6917,7 +6933,7 @@ function getFoodPatientPortion(food) {
             try {
                 visit = {
                     date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
-                    exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null,
+                    exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null, exchangeQuota: nasaqExchangeQuota ? JSON.parse(JSON.stringify(nasaqExchangeQuota)) : {},
                     bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                     calories: consult.calories, fluidsLiters: consult.fluidsLiters,
                     macros: { ...(consult.macros || {}) }, diseases: [...(consult.diseases || [])], customDiseases: [...(consult.customDiseases || [])],
@@ -7395,10 +7411,10 @@ function getFoodPatientPortion(food) {
             let exchangeReportHtml='';
             if(nasaqExchangePlan){
                 const activeExchangeMeals=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
-                const exchangeRows=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);const n=getNasaqExchangeNutrients(g);const count=activeExchangeMeals.reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);return '<tr><td>'+escapeReportHtml(g.name)+'</td><td>'+count.toFixed(1)+'</td><td>'+g.carbs+'</td><td>'+g.protein+'</td><td>'+g.fat+'</td><td>'+g.cal+'</td></tr>';}).join('');
+                const exchangeRows=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);const n=getNasaqExchangeNutrients(g);const count=activeExchangeMeals.reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);const quota=nasaqExchangeQuota[id];return '<tr><td>'+escapeReportHtml(g.name)+'</td><td>'+(quota===null||quota===undefined?'—':quota)+'</td><td>'+count.toFixed(1)+'</td><td>'+g.carbs+'</td><td>'+g.protein+'</td><td>'+g.fat+'</td><td>'+g.cal+'</td></tr>';}).join('');
                 const exchangeMealRows=activeExchangeMeals.map(m=>'<tr><td>'+escapeReportHtml(m.label)+'</td>'+NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>'<td>'+(Number(nasaqExchangePlan[id]?.[m.id])||0).toFixed(1)+'</td>').join('')+'</tr>').join('');
                 const exchangeTotals=calculateNasaqExchangeTotals();
-                exchangeReportHtml='<h2>جدول البدائل الغذائية وتوزيع الحصص</h2><table><thead><tr><th>المجموعة</th><th>الحصص</th><th>CHO/حصة</th><th>PRO/حصة</th><th>FAT/حصة</th><th>Kcal/حصة</th></tr></thead><tbody>'+exchangeRows+'</tbody></table><table><thead><tr><th>الوجبة</th>'+NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>'<th>'+escapeReportHtml(getNasaqExchangeGroup(id).name)+'</th>').join('')+'</tr></thead><tbody>'+exchangeMealRows+'</tbody></table><p>ناتج البدائل: '+Math.round(exchangeTotals.cal)+' سعرة، كربوهيدرات '+exchangeTotals.c.toFixed(1)+' جم، بروتين '+exchangeTotals.p.toFixed(1)+' جم، دهون '+exchangeTotals.f.toFixed(1)+' جم. هذا ملخص حسابي للبدائل وليس اعتماداً سريرياً مستقلاً.</p>';
+                exchangeReportHtml='<h2>جدول البدائل الغذائية وتوزيع الحصص</h2><table><thead><tr><th>المجموعة</th><th>الإجمالي المعتمد</th><th>الموزع</th><th>CHO/حصة</th><th>PRO/حصة</th><th>FAT/حصة</th><th>Kcal/حصة</th></tr></thead><tbody>'+exchangeRows+'</tbody></table><table><thead><tr><th>الوجبة</th>'+NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>'<th>'+escapeReportHtml(getNasaqExchangeGroup(id).name)+'</th>').join('')+'</tr></thead><tbody>'+exchangeMealRows+'</tbody></table><p>ناتج البدائل: '+Math.round(exchangeTotals.cal)+' سعرة، كربوهيدرات '+exchangeTotals.c.toFixed(1)+' جم، بروتين '+exchangeTotals.p.toFixed(1)+' جم، دهون '+exchangeTotals.f.toFixed(1)+' جم. هذا ملخص حسابي للبدائل وليس اعتماداً سريرياً مستقلاً.</p>';
             }
             area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>الخطة الغذائية اليومية والتقييم التغذوي</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p>'+reportClinicianBlock(sup)+'</div><h2>القياسات والتقييم الأنثروبومتري</h2><table><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>'+measurementRows.map(r=>'<tr><td>'+escapeReportHtml(r[0])+'</td><td>'+escapeReportHtml(r[1])+'</td></tr>').join('')+'</tbody></table>'+
                 MEAL_SLOTS.map(slot=>'<h2>'+slot.label+'</h2><table><thead><tr><th>الصنف</th><th>السعرات</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>'+
@@ -9001,112 +9017,17 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
    const fields=document.getElementById('additional-anthropometry-fields');
    const button=document.getElementById('toggle-additional-anthropometry');
    if(!fields||!button)return;
-   fields.classList.add('hidden');fields.setAttribute('aria-hidden','true');
+   fields.classList.add('hidden');fields.style.setProperty('display','none','important');fields.setAttribute('aria-hidden','true');
    button.setAttribute('aria-expanded','false');button.textContent='+ إضافة قياسات';
  }
  const originalToggle=window.toggleAdditionalAnthropometry;
- window.toggleAdditionalAnthropometry=function(){
-   if(typeof originalToggle==='function')originalToggle.apply(this,arguments);
-   const fields=document.getElementById('additional-anthropometry-fields');
-   if(fields)fields.setAttribute('aria-hidden',fields.classList.contains('hidden')?'true':'false');
- };
- document.addEventListener('DOMContentLoaded',collapseOptionalAnthropometry,{once:true});
- collapseOptionalAnthropometry();
- // Re-collapse only when the user navigates away from the assessment, not while editing fields.
- document.addEventListener('click',function(e){
-   const nav=e.target.closest('[data-nav]');
-   if(nav&&nav.getAttribute('data-nav')!=='wizard')collapseOptionalAnthropometry();
- },true);
-})();
-</script>
-
-</body>
-<!-- Build marker: For You and occasion greetings verified -->
-</html>
-<style id="nasaq-user-navigation-and-tour-fixes">
-#main-app-shell>nav[class~="md:hidden"]{grid-template-columns:repeat(7,minmax(0,1fr))!important}
-#main-app-shell>nav[class~="md:hidden"] [data-nav="more"]{display:none!important}
-#main-app-shell>header #nasaq-header-shortcuts{transform:translateY(10px)!important;align-self:flex-start!important}
-#main-app-shell>header #nasaq-help-shortcut{margin-top:8px!important}
-#nasaq-tutorial-modal{z-index:10100!important}
-#nasaq-tutorial-modal #nasaq-tour-card{z-index:10103!important}
-#nasaq-tutorial-modal #nasaq-tour-tag{z-index:10102!important}
-#nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:10101!important}
-</style>
-
-<style id="nasaq-final-requested-ui-fixes">
-/* سبعة عناصر فقط في الشريط السفلي؛ القائمة الجانبية تغني عن المزيد. */
-#nasaq-mobile-nav{grid-template-columns:repeat(7,minmax(0,1fr))!important}
-#nasaq-mobile-nav [data-nav="more"]{display:none!important}
-/* إظهار شرح الجولة فوق القائمة الجانبية مع السماح بالتفاعل مع أزرار الشرح. */
-#nasaq-tutorial-modal{z-index:12002!important;pointer-events:none!important}
-#nasaq-tutorial-modal #nasaq-tour-card{pointer-events:auto!important;z-index:12005!important}
-#nasaq-tutorial-modal #nasaq-tour-tag{z-index:12004!important}
-#nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:12003!important;pointer-events:none!important}
-#na-side-drawer{z-index:12001!important}
-#nasaq-header-shortcuts{transform:translateY(14px)!important;gap:10px!important}
-#nasaq-help-shortcut{margin-top:14px!important;transform:translateY(4px)!important}
-#main-app-shell>header{min-height:112px!important;padding-bottom:20px!important}
-#na-admin-message-modal{z-index:20000!important}
-@media(max-width:520px){#main-app-shell>header{min-height:114px!important}#nasaq-header-shortcuts{transform:translateY(14px)!important}#nasaq-help-shortcut{margin-top:14px!important}}
-</style>
-
-<style id="nasaq-final-clinical-ui-polish">
-#occasion-decor-layer .na-day-sun{position:absolute;left:8%;top:7px;z-index:2;font-size:66px;filter:drop-shadow(0 5px 15px rgba(255,205,70,.35));animation:naSunFloat 4s ease-in-out infinite}
-#occasion-decor-layer .na-day-sun-small{font-size:54px}
-#occasion-decor-layer .na-sun-glow{position:absolute;left:4%;top:-18px;width:130px;height:130px;border-radius:50%;background:rgba(255,211,92,.22);filter:blur(24px);animation:naGlowPulse 3s ease-in-out infinite}
-#occasion-decor-layer .na-night-moon{position:absolute;left:9%;top:4px;z-index:2;font-size:64px;filter:drop-shadow(0 4px 18px rgba(226,232,255,.45));animation:naMoonFloat 5s ease-in-out infinite}
-#occasion-decor-layer .na-night-stars{position:absolute;left:3%;top:82px;z-index:2;color:#fff5c4;font-size:18px;letter-spacing:5px;animation:naStarsTwinkle 2.4s ease-in-out infinite}
-#occasion-decor-layer .na-night-stars-two{left:12%;top:125px;font-size:13px;animation-delay:1.1s}
-@keyframes naSunFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-8px) rotate(5deg)}}
-@keyframes naMoonFloat{0%,100%{transform:translateY(0) rotate(-5deg)}50%{transform:translateY(-6px) rotate(4deg)}}
-@keyframes naGlowPulse{0%,100%{opacity:.5;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
-@keyframes naStarsTwinkle{0%,100%{opacity:.45}50%{opacity:1}}
-#hero-dob-display{display:inline-block!important;padding:4px 9px!important;border-radius:999px!important;background:rgba(15,23,42,.78)!important;border:1px solid rgba(255,255,255,.38)!important;color:#fff!important;-webkit-text-fill-color:#fff!important;text-shadow:0 1px 2px rgba(0,0,0,.3)!important;position:relative;z-index:7}
-#nasaq-for-you-header{color:rgb(var(--brand-600))!important;border-color:rgb(var(--brand-300)/.65)!important}
-.dark #nasaq-for-you-header{color:rgb(var(--brand-300))!important}
-@media(prefers-reduced-motion:reduce){#occasion-decor-layer .na-day-sun,#occasion-decor-layer .na-sun-glow,#occasion-decor-layer .na-night-moon,#occasion-decor-layer .na-night-stars{animation:none!important}}
-</style>
-
-<style id="nasaq-requested-tour-theme-anthropometry-fixes">
-/* أثناء الجولة، لا يظهر زر المساعد العائم فوق بطاقة الشرح أو مؤشر الجولة. */
-body.nasaq-tour-active #nasaq-offline-assistant-launch,
-body.nasaq-tour-active #nasaq-offline-assistant-panel{display:none!important}
-#nasaq-tutorial-modal{z-index:2147483000!important}
-#nasaq-tutorial-modal #nasaq-tour-card{z-index:2147483003!important}
-#nasaq-tutorial-modal #nasaq-tour-tag{z-index:2147483002!important}
-#nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:2147483001!important}
-/* «من أجلك» يتبع لون الهوية المحدد من المستخدم بدل الأخضر الثابت. */
-.nasaq-for-you-card{border-color:rgb(var(--brand-300)/.55)!important;background:linear-gradient(145deg,#fff 0%,rgb(var(--brand-50)) 100%)!important}
-.dark .nasaq-for-you-card{background:linear-gradient(145deg,rgb(var(--brand-950)),rgb(var(--brand-900)))!important;border-color:rgb(var(--brand-700)/.65)!important}
-.nasaq-for-you-icon{background:linear-gradient(145deg,rgb(var(--brand-600)),rgb(var(--brand-800)))!important;box-shadow:0 9px 22px rgb(var(--brand-700)/.25)!important}
-.nasaq-for-you-kicker{color:rgb(var(--brand-700))!important}
-.dark .nasaq-for-you-kicker{color:rgb(var(--brand-300))!important}
-/* شارة تاريخ الميلاد: خلفية بيضاء ونص بلون الهوية لضمان وضوح القراءة في النهاري. */
-html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"]{
- background:#fff!important;color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;
- border:1px solid rgb(var(--brand-200))!important;box-shadow:0 2px 8px rgba(0,0,0,.08)!important
-}
-html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] #hero-dob-display{
- background:#fff!important;color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;
- border:1px solid rgb(var(--brand-200))!important;text-shadow:none!important;box-shadow:none!important
-}
-html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] i{color:rgb(var(--brand-700))!important}
-/* لا تعرض القياسات الإضافية إلا بعد طلب المستخدم. */
-#additional-anthropometry-fields.hidden{display:none!important}
-#additional-anthropometry-card #toggle-additional-anthropometry{white-space:nowrap}
-</style>
-<script id="nasaq-additional-anthropometry-toggle">
-window.toggleAdditionalAnthropometry=function(){
- const fields=document.getElementById('additional-anthropometry-fields');
- const button=document.getElementById('toggle-additional-anthropometry');
- if(!fields||!button)return;
- const opening=fields.classList.contains('hidden');
- fields.classList.toggle('hidden',!opening);
- button.setAttribute('aria-expanded',opening?'true':'false');
- button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';
- if(opening&&window.lucide)window.lucide.createIcons({nodes:[fields]});
+ window.toggleAdditionalAnthropometry=function(forceOpen){
+ const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return false;
+ const opening=typeof forceOpen==='boolean'?forceOpen:(fields.classList.contains('hidden')||getComputedStyle(fields).display==='none');
+ fields.classList.toggle('hidden',!opening);fields.style.setProperty('display',opening?'block':'none','important');fields.setAttribute('aria-hidden',opening?'false':'true');button.setAttribute('aria-expanded',opening?'true':'false');button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';
+ if(opening){requestAnimationFrame(()=>fields.scrollIntoView({behavior:'smooth',block:'nearest'}));if(window.lucide)window.lucide.createIcons({nodes:[fields]});}return opening;
 };
+document.addEventListener('click',function(event){const button=event.target.closest('#toggle-additional-anthropometry');if(!button)return;event.preventDefault();event.stopPropagation();window.toggleAdditionalAnthropometry();},true);
 </script>
 
 
@@ -9171,3 +9092,17 @@ html.na-theme-switching,html.na-theme-switching body,html.na-theme-switching #ma
  }
 })();
 </script>
+<style id="nasaq-premium-night-sky-v1">
+#screen-home #occasion-decor-layer .na-night-moon{left:12px!important;top:4px!important;width:78px!important;height:78px!important;display:grid;place-items:center;z-index:4!important;filter:drop-shadow(0 9px 17px rgba(4,10,35,.48))!important;animation:naMoonFloat 6s ease-in-out infinite}
+#screen-home #occasion-decor-layer .na-night-moon svg{width:100%!important;height:100%!important;overflow:visible}
+#screen-home #occasion-decor-layer .na-night-moon::before{content:"";position:absolute;inset:5px;border-radius:50%;background:radial-gradient(circle,rgba(225,235,255,.3),rgba(139,164,255,.09) 56%,transparent 73%);filter:blur(8px);z-index:-1}
+#screen-home #occasion-decor-layer .na-night-stars{left:8px!important;top:80px!important;width:118px;height:64px;font-size:0!important;letter-spacing:0!important;color:transparent!important}
+#screen-home #occasion-decor-layer .na-night-stars::before,#screen-home #occasion-decor-layer .na-night-stars::after{content:"";position:absolute;width:9px;height:9px;background:linear-gradient(135deg,#fffde8,#f4d78a);clip-path:polygon(50% 0,61% 38%,100% 50%,61% 62%,50% 100%,39% 62%,0 50%,39% 38%);filter:drop-shadow(0 0 7px rgba(255,235,170,.95));animation:naStarSparkle 2.8s ease-in-out infinite}
+#screen-home #occasion-decor-layer .na-night-stars::before{left:22px;top:4px}
+#screen-home #occasion-decor-layer .na-night-stars::after{left:78px;top:29px;width:6px;height:6px;animation-delay:1s}
+#screen-home #occasion-decor-layer .na-night-stars-two{left:27px!important;top:116px!important;width:86px;height:42px}
+#screen-home #occasion-decor-layer .na-night-stars-two::before{left:2px;top:10px;width:5px;height:5px;animation-delay:.5s}
+#screen-home #occasion-decor-layer .na-night-stars-two::after{left:54px;top:1px;width:8px;height:8px;animation-delay:1.6s}
+@keyframes naStarSparkle{0%,100%{opacity:.42;transform:scale(.72) rotate(0)}50%{opacity:1;transform:scale(1.3) rotate(45deg)}}
+@media(prefers-reduced-motion:reduce){#screen-home #occasion-decor-layer .na-night-moon,#screen-home #occasion-decor-layer .na-night-stars::before,#screen-home #occasion-decor-layer .na-night-stars::after{animation:none!important}}
+</style>
