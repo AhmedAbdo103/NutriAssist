@@ -1861,7 +1861,7 @@ body{letter-spacing:0!important}
                         <div id="additional-anthropometry-card" class="col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات الجسمية الإضافية</span></div>
-                                <button id="toggle-additional-anthropometry" type="button" aria-expanded="false" aria-controls="additional-anthropometry-fields" onclick="toggleAdditionalAnthropometry()" class="shrink-0 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/25 px-3 py-2 text-[11px] font-extrabold text-brand-700 dark:text-brand-300">+ إضافة قياسات</button>
+                                <button id="toggle-additional-anthropometry" type="button" aria-expanded="false" aria-controls="additional-anthropometry-fields"  class="shrink-0 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/25 px-3 py-2 text-[11px] font-extrabold text-brand-700 dark:text-brand-300">+ إضافة قياسات</button>
                             </div>
                             <p class="text-[10px] leading-5 text-slate-500">اختيارية حسب هدف التقييم. لن تظهر الحقول إلا عند اختيارك إضافتها. المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر، ولا تُستخدم منفردة للتشخيص.</p>
                             <div id="additional-anthropometry-fields" class="hidden space-y-3">
@@ -1929,6 +1929,7 @@ body{letter-spacing:0!important}
                         <div class="mt-2 flex items-center gap-2 text-[10px] font-bold text-brand-700 dark:text-brand-300"><i data-lucide="calculator" class="w-4 h-4"></i><span>اختر المعادلة المناسبة ويمكنك تغييرها قبل الحساب</span></div>
                         </div>
                         <p id="eq-usage-hint" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+                        <div id="clinical-reference-disclosure" class="hidden mt-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-3 text-[10px] leading-6" aria-live="polite"></div>
                     </div>
 
                     <div class="space-y-2">
@@ -5285,12 +5286,23 @@ body{letter-spacing:0!important}
             consult.bmi = null;
         }
 
-        function updateEquationHint() {
+        function renderClinicalReferenceDisclosure(){
+ const eqKey=document.getElementById('f-equation')?.value||'',meta=EQUATIONS_META[eqKey];
+ const diseases=[...document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')].map(x=>x.value);
+ const box=document.getElementById('clinical-reference-disclosure');if(!box)return;
+ const rows=[];
+ if(meta)rows.push('<div><b>مرجع معادلة الطاقة:</b> '+escapePatientText(meta.ref||'غير محدد')+'</div>');
+ if(diseases.includes('hypertension'))rows.push('<div><b>مرجع ارتفاع الضغط:</b> إرشادات DASH ومراجع الصوديوم وضغط الدم.</div>');
+ if(!rows.length){box.classList.add('hidden');return;}
+ box.classList.remove('hidden');box.innerHTML=rows.join('')+'<div class="mt-1 text-amber-700 dark:text-amber-300">رقم الصفحة غير موثق في قاعدة التطبيق الحالية؛ لن نخمن صفحة من Krause أو معوضة. يجب مطابقته مع النسخة المعتمدة من المرجع قبل إظهاره.</div>';
+}
+function updateEquationHint() {
             const eqKey = document.getElementById('f-equation').value;
             const meta = EQUATIONS_META[eqKey];
             if (meta) {
                 document.getElementById('eq-ref-badge').textContent = meta.ref;
                 document.getElementById('eq-usage-hint').textContent = meta.hint;
+                renderClinicalReferenceDisclosure();
             }
             toggleEquationInputs();
         }
@@ -5448,6 +5460,7 @@ body{letter-spacing:0!important}
         }
 
         function calculateAndNext() {
+            renderClinicalReferenceDisclosure();
             const name = document.getElementById('f-name').value.trim();
             const phone = (document.getElementById('f-phone')?.value || '').trim();
             const countryCode = document.getElementById('f-phone-country')?.value || '+967';
@@ -6691,7 +6704,8 @@ function getFoodPatientPortion(food) {
 
         const NASAQ_EXCHANGE_PLAN_GROUPS=['milk_lowfat','vegetables','fruits','starches','meat_lean','fats'];
         const NASAQ_EXCHANGE_MEALS=[{id:'breakfast',label:'الإفطار',weight:25},{id:'snack1',label:'سناك 1',weight:10},{id:'lunch',label:'الغداء',weight:30},{id:'snack2',label:'سناك 2',weight:10},{id:'dinner',label:'العشاء',weight:25},{id:'snack3',label:'سناك 3',weight:0}];
-        let nasaqExchangePlan=null;\n        let nasaqExchangeQuota={};
+        let nasaqExchangePlan=null;
+        let nasaqExchangeQuota={};
         function exchangeNumericValue(raw){let text=String(raw??'').trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[۰-۹]/g,d=>'۰۱۲۳۴۵۶۷۸۹'.indexOf(d)).replace(/[٫]/g,'.').replace(/[٬]/g,'').replace(/[–—−]/g,'-');if(text==='—'||text==='-')return {value:0,reported:true,range:false};if(!text)return {value:0,reported:false};const parts=text.split(/\s*(?:-|إلى|to)\s*/i).filter(Boolean);if(parts.length>2)return {value:0,reported:false};const values=parts.map(part=>{const normalized=part.trim().replace(',','.');return /^\+?\d+(?:\.\d+)?$/.test(normalized)?Number(normalized):NaN;});if(!values.length||values.some(v=>!Number.isFinite(v)))return {value:0,reported:false};return {value:values.length>1?(values[0]+values[1])/2:values[0],reported:true,range:values.length>1};}
         function getNasaqExchangeTargets() {
             const macros = consult && consult.macros ? consult.macros : {};
