@@ -4877,7 +4877,7 @@ body{letter-spacing:0!important}
             {icon:'clipboard-check',title:'التوثيق السريري ADIME / PES',text:'نظم التقييم والتشخيص والتدخل والمتابعة، وصغ تشخيص PES بصورة واضحة.',screen:'adime',target:'[data-nav="adime"]'},
             {icon:'graduation-cap',title:'مركز الاختبارات والتدريب ومحاكي الحالات',text:'هنا الاختبارات والتدريب الذاتي ومحاكي الحالات ومدقق الخطط والمريض الافتراضي ومختبر المعادلات. استخدم الحالات الافتراضية للتعلم فقط.',screen:'learning',target:'[data-nav="learning"]'},
             {icon:'folder-heart',title:'ملفات المرضى',text:'افتح ملفات المرضى لمراجعة بياناتهم وزياراتهم وقياساتهم والمتابعة والتقارير المتاحة.',screen:'profile',target:'[data-nav="profile"]'},
-            {icon:'sparkles',title:'مساعد نَسَق المحلي',text:'يمكنك فتح مساعد نَسَق من الزر العائم أسفل الشاشة. اسأله عن أقسام التطبيق وخطوات الاستخدام والحسابات والبدائل. يعمل دون إنترنت، ويعتمد على دليل محلي؛ إذا لم يجد معلومة موثوقة سيخبرك بدل أن يخمّن. لا ترسل إليه بيانات مرضى تعريفية أو أسرار التفعيل.',screen:'home',target:null},
+            {icon:'sparkles',title:'مساعد نَسَق المحلي',text:'هذه خطوة مخصصة لمساعد نَسَق. بعد إنهاء الجولة ستجد زر «مساعد نَسَق» العائم أسفل الشاشة. افتحه واكتب سؤالًا واضحًا عن أقسام التطبيق أو خطوات الاستخدام أو البدائل. يعمل دون إنترنت ويبحث في دليل محلي؛ وإذا لم يجد معلومة موثوقة فعليه أن يصرّح بذلك بدل التخمين. لا ترسل إليه أسماء المرضى أو بياناتهم التعريفية أو أسرار التفعيل.',screen:'home',target:null},
             {icon:'user-round-cog',title:'تعديل بيانات الحساب',text:'هذا هو المكان الصحيح لتعديل بياناتك. اضغط على خيار «بيانات الحساب» في القائمة الجانبية لفتح نموذج التعديل.',screen:'home',drawer:true,target:'#na-drawer-profile-settings'},
             {icon:'info',title:'عن نَسَق والتواصل',text:'من هذا الخيار تفتح معلومات التطبيق ووسائل التواصل والدعم.',screen:'home',drawer:true,target:'#na-drawer-about'},
             {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضعين الليلي والنهاري، وزر علامة الاستفهام يعيد الجولة متى احتجت إليها.',screen:'home',target:'#nasaq-header-shortcuts'}
@@ -8677,6 +8677,36 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  {id:'theme-switch',title:'تبديل الوضع الليلي والنهاري',keys:'زر القمر الشمس ليل نهار الوضع الداكن الفاتح تبديل المظهر',screen:'home',answer:'استخدم زر القمر/الشمس في مجموعة الاختصارات أعلى الشاشة للتبديل بين الوضع الليلي والنهاري. التبديل يغيّر ألوان الواجهة ولا يفترض أن يغيّر بيانات المرضى أو الحسابات. إذا لاحظت عنصرًا بنص غير واضح في أحد الوضعين، حدّد اسم الشاشة والعنصر حتى يُصلح تباينه.'},
  {id:'assistant-tour',title:'مساعد نَسَق والجولة التعريفية',keys:'المساعد العائم جولة تعريفية مساعد نسق اسأل المساعد دليل الاستخدام المحلي',screen:'home',answer:'مساعد نَسَق زر عائم أسفل الشاشة. افتحه واكتب سؤالًا عن شاشة أو وظيفة أو مفهوم داخل التطبيق. يعمل محليًا ويسترجع الإجابات من دليل التطبيق؛ لا يتصل بنموذج سحابي ولا يملك صلاحية اتخاذ قرار علاجي أو قراءة بيانات مرضى خاصة.'}
 
+ ,
+ {id:'assistant-basics',title:'استخدام مساعد نَسَق خطوة بخطوة',keys:'طريقة استخدام مساعد نسق كيف افتح المساعد اكتب سؤال اسأل المساعد',screen:'home',answer:'اضغط زر «مساعد نَسَق» العائم أسفل الشاشة، ثم اكتب سؤالًا محددًا واضغط إرسال. الأفضل أن تذكر اسم القسم والوظيفة، مثل: كيف أضيف زيارة لمريض؟ أو أين أجد بدائل الدهون؟ المساعد يعمل محليًا دون اتصال، وقد يطلب توضيحًا إذا كان السؤال عامًا.'},
+ {id:'assessment-workflow',title:'خطوات التقييم الغذائي',keys:'تقييم غذائي ادخال بيانات المريض نموذج التقييم من اين ابدأ',screen:'wizard',answer:'ابدأ ببيانات الحالة الأساسية مثل العمر والجنس والطول والوزن، ثم أدخل القياسات المتاحة والتاريخ المرضي والنشاط حسب ما يتطلبه النموذج. راجع الوحدات وصحة المدخلات قبل الحساب. لا تملأ القياسات غير المتاحة بالتخمين.'},
+ {id:'bmr-tdee',title:'الفرق بين BMR واحتياج الطاقة اليومي',keys:'bmr tdee سعرات الاحتياج اليومي معدل الايض الاساسي طاقة',screen:'wizard',answer:'BMR هو تقدير الطاقة اللازمة للوظائف الأساسية في ظروف القياس المحددة للمعادلة. أما الاحتياج اليومي الكلي فيتأثر بالنشاط وعوامل أخرى. لا تساوِ بين الرقمين، ولا تعتمد المعادلة دون التأكد من ملاءمتها للعمر والحالة.'},
+ {id:'bmi-limits',title:'تفسير مؤشر كتلة الجسم وحدوده',keys:'مؤشر كتلة الجسم تفسير bmi طبيعي زيادة سمنة حدود',screen:'wizard',answer:'BMI يساوي الوزن بالكيلوغرام مقسومًا على مربع الطول بالمتر. هو مؤشر فرز لا يقيس الدهون مباشرة ولا يميز العضلات عن الدهون، ولا يكفي وحده لتقييم الأطفال أو الحمل أو بعض الحالات السريرية. فسّره مع بقية التقييم.'},
+ {id:'macronutrient-energy',title:'حساب طاقة المغذيات الكبرى',keys:'4 4 9 سعرات الكربوهيدرات البروتين الدهون غرام طاقة',screen:'wizard',answer:'عوامل الطاقة الشائعة هي 4 سعرات لكل غرام كربوهيدرات، و4 لكل غرام بروتين، و9 لكل غرام دهون. عند مراجعة الإجمالي انتبه إلى التقريب والألياف والكحول أو المكونات الخاصة إن وجدت، ولا تعتبر اختلافًا بسيطًا بسبب التقريب خطأً تلقائيًا.'},
+ {id:'exchange-basics',title:'فكرة نظام البدائل الغذائية',keys:'نظام البدائل الغذائية معنى البديل الحصص exchange list',screen:'foods',answer:'نظام البدائل يجمع أطعمة متقاربة نسبيًا في المغذيات ضمن مجموعات، ويحدد لكل صنف حجم حصة مرجعيًا. البدائل ليست متطابقة في جميع المغذيات أو الصوديوم أو الألياف؛ استخدم الحصة الخاصة بالصنف ومصدرها.'},
+ {id:'exchange-manual',title:'إدخال حصص المجموعات يدويًا',keys:'ادخال عدد حصص كل مجموعة يدويًا توزيع يدوي حصص',screen:'foods',answer:'أدخل إجمالي الحصص التي قررتها لكل مجموعة وفق الخطة، ثم وزعها على الوجبات بصورة عملية. لا تترك التطبيق يفرض عددًا غير مطلوب، ولا تركز حصصًا كثيرة من الحليب أو الزبادي في وجبة واحدة لمجرد إكمال الأرقام.'},
+ {id:'exchange-dairy',title:'حصص الحليب والزبادي',keys:'حليب لبن زبادي حصص ألبان خمس حصص',screen:'foods',answer:'لا يوجد عدد ثابت من حصص الحليب أو الزبادي يصلح لكل شخص. حددها حسب احتياج الطاقة والبروتين والكالسيوم والتحمل والتفضيل، وراجع كمية الكربوهيدرات والدهون في النوع المختار. لا تجعل خمس حصص قاعدة عامة أو توزيعًا افتراضيًا.'},
+ {id:'meal-distribution',title:'توزيع البدائل على الوجبات',keys:'توزيع الحصص فطور غداء عشاء وجبات سناك توزيع الوجبات',screen:'foods',answer:'وزع الحصص بما يناسب نمط الشخص وشهيته وجدول يومه وأهداف الخطة. راعِ التوازن والتنوع، وتجنب تكديس مجموعة واحدة في وجبة واحدة دون سبب. لا توجد قسمة واحدة إلزامية لجميع المرضى.'},
+ {id:'food-exchange-search',title:'البحث عن صنف في قاعدة البدائل',keys:'ابحث عن صنف بدائل غذائية وين الاقي طعام اسم صنف',screen:'foods',answer:'افتح قسم الأغذية ثم قسم البدائل أو المرجع المطلوب واستخدم البحث باسم الطعام أو المجموعة. تحقق من الاسم والحصة والوحدة قبل اعتماد الرقم؛ قد تختلف الأصناف المتشابهة في طريقة التحضير أو العلامة التجارية.'},
+ {id:'food-portion-units',title:'التحقق من وحدات الحصص المنزلية',keys:'ملعقة كوب حبة جرام ملليلتر حجم الحصة وحدة القياس',screen:'foods',answer:'اقرأ الوحدة كما وردت لكل صنف: جرام أو ملليلتر أو كوب أو ملعقة أو عدد حبات. لا تحول بين الوحدات بالتخمين، ولا تفترض أن حجم الملعقة أو الكوب واحد إذا لم يحدد المرجع ذلك.'},
+ {id:'fiber-reference',title:'استخدام مرجع الألياف',keys:'الياف غذائية كم الالياف نخالة عدس فاصوليا',screen:'foods',answer:'راجع كمية الألياف لكل صنف مع حجم الحصة المطابق، واجمعها من جميع الأطعمة خلال اليوم. البقول والحبوب الكاملة والخضروات والفواكه مصادر مهمة، لكن القيم تتغير حسب الصنف والتحضير. زد الألياف تدريجيًا مع مراعاة السوائل والحالة الطبية.'},
+ {id:'sodium-reference',title:'استخدام مرجع الصوديوم',keys:'صوديوم ملح ضغط منخفض الصوديوم كمية الملح',screen:'foods',answer:'احسب الصوديوم حسب الكمية المتناولة فعليًا، واقرأ ملصق المنتج عند توفره. انتبه للصلصات والمخللات واللحوم المصنعة والخبز والوجبات الجاهزة. لا تساوِ بين الصوديوم ووزن ملح الطعام؛ فهما ليسا الرقم نفسه.'},
+ {id:'free-foods',title:'ضوابط أطعمة الاختيار الحر',keys:'الاطعمة الحرة اكل حر free foods سعرات كربوهيدرات',screen:'foods',answer:'أطعمة الاختيار الحر لها تعريف وحدود محددة في المرجع، وليست تصريحًا بتناول كميات غير محدودة. راجع شرط السعرات أو الكربوهيدرات وعدد الاختيارات اليومية المذكور في المصدر، وراعِ الصوديوم والمحليات والحالة الفردية.'},
+ {id:'arabic-food-estimation',title:'تقدير الأطعمة اليمنية والعربية',keys:'اكل يمني عربي مجبوس برياني صالونة شاورما فول فلافل',screen:'foods',answer:'تقدير الأطباق الشعبية يعتمد على الوصفة والمكونات والوزن والحصة وطريقة الطبخ. اسم الطبق وحده لا يكفي لإعطاء سعرات أو بدائل دقيقة؛ اسأل عن المكونات والكمية أو استخدم وصفة موزونة موثقة.'},
+ {id:'adime-workflow',title:'طريقة توثيق ADIME',keys:'خطوات adime التقييم التشخيص التدخل المتابعة',screen:'adime',answer:'ADIME يتكون من التقييم الغذائي، التشخيص، التدخل، ثم المتابعة والتقييم. وثق البيانات الموضوعية والذاتية ومصدرها، واربط التشخيص بالمشكلة والسبب والدليل، واجعل التدخل قابلًا للقياس والمتابعة.'},
+ {id:'pes-format',title:'صياغة تشخيص PES',keys:'صيغة pes مشكلة سبب دليل تشخيص تغذوي',screen:'adime',answer:'صيغة PES تتكون من المشكلة المرتبطة بسبب أو عامل مساهم كما يتضح من دليل أو علامات وأعراض. يجب أن يكون السبب قابلًا للتدخل التغذوي وأن يكون الدليل موجودًا في بيانات الحالة، لا أن يُختلق لإكمال الصيغة.'},
+ {id:'patient-record',title:'حفظ ملف المريض والزيارة',keys:'حفظ مريض جديد ملف مريض تسجيل زيارة حفظ التقييم',screen:'profile',answer:'أدخل بيانات المريض المطلوبة، وراجعها قبل الحفظ. عند المتابعة افتح الملف الصحيح وأضف زيارة جديدة بدل إنشاء ملف مكرر. تأكد من التاريخ والقياسات والوحدات، ولا تعتبر الحفظ ناجحًا حتى تظهر رسالة نجاح ويفتح السجل المحفوظ.'},
+ {id:'patient-followup',title:'متابعة تغير الوزن والقياسات',keys:'متابعة وزن تغير الوزن قياسات سابقة تقدم المريض',screen:'profile',answer:'قارن القياسات المتتابعة باستخدام نفس الوحدة ونفس طريقة القياس قدر الإمكان، وسجل تاريخ كل قياس. لا تفسر تغيرًا منفردًا بمعزل عن السوائل والمرض والظروف المحيطة.'},
+ {id:'clinical-reports',title:'إعداد التقارير السريرية',keys:'تقرير سريري طباعة تقرير pdf شعار توقيع طبيب',screen:'profile',answer:'قبل الطباعة راجع هوية المريض والتاريخ والقيم والوحدات واسم المختص. اجعل الشعار والتوقيع اختياريين حسب إعدادات التقرير، ولا تعتمد نسخة PDF قبل معاينتها والتأكد من اكتمال الصفحات وعدم قص الجداول.'},
+ {id:'offline-data',title:'عمل نَسَق دون إنترنت',keys:'بدون انترنت اوفلاين محلي تخزين بيانات مساعد',screen:'home',answer:'نَسَق مصمم للعمل محليًا في الوظائف المدعومة، بما فيها بيانات التطبيق والمساعد المحلي. بعض الوظائف التي تعتمد على خدمات خارجية أو تحديثات قد تحتاج اتصالًا. احتفظ بنسخة احتياطية آمنة لأن البيانات المحلية مرتبطة بالجهاز.'},
+ {id:'theme-toggle',title:'التبديل بين الوضع الليلي والنهاري',keys:'الوضع الليلي النهاري زر القمر الشمس تغير لون التطبيق',screen:'home',answer:'اضغط اختصار المظهر أعلى الشاشة للتبديل بين الوضعين. التبديل يغيّر ألوان الواجهة مع الحفاظ على وضوح النصوص والحقول. إذا بقي عنصر بلون غير مقروء في أحد الوضعين، حدد اسمه ومكانه حتى يُراجع نمط ذلك العنصر.'},
+ {id:'birthday-display',title:'تاريخ الميلاد في بطاقة الرئيسية',keys:'تاريخ الميلاد بطاقة الترحيب خلفية بيضاء النص لون',screen:'home',answer:'يظهر تاريخ الميلاد في بطاقة الترحيب، ويمكن تعديل بياناته من بيانات الحساب. في الوضع النهاري يجب أن تكون خلفية شارة تاريخ الميلاد بيضاء ونصها داكنًا واضحًا، وفي الوضع الليلي يبقى التباين مناسبًا.'},
+ {id:'for-you-theme',title:'ألوان قسم من أجلك',keys:'من اجلك لون التطبيق لون الهوية الثيم',screen:'home',answer:'بطاقة «من أجلك» وأيقونتها تستخدمان ألوان الهوية المختارة في إعدادات المظهر، لذلك يتغير لونهما عند تغيير لون التطبيق بدل الالتزام بلون ثابت.'},
+ {id:'extra-anthropometry',title:'إظهار القياسات الجسمية الإضافية',keys:'القياسات الجسمية الاضافية محيط الورك العضد الساق ثنيات الجلد اختياري',screen:'wizard',answer:'القياسات الجسمية الإضافية اختيارية. تبقى تفاصيلها مطوية افتراضيًا، واضغط «إضافة قياسات» فقط إذا كانت مطلوبة للحالة. أدخل القياس المتاح بوحدته الصحيحة، واترك غير المتاح فارغًا.'},
+ {id:'tutorial-assistant',title:'التعرف على مساعد نَسَق من الجولة',keys:'الجولة التعريفية خطوة المساعد شرح المساعد الجولة',screen:'home',answer:'تتضمن الجولة التعريفية خطوة خاصة بمساعد نَسَق تشرح مكان زر المساعد وطريقة كتابة السؤال وحدود الإجابات. أثناء الجولة يختفي الزر العائم حتى لا يغطي بطاقة الشرح أو عناصر القائمة.'},
+ {id:'clinical-safety',title:'حدود المساعد في القرارات العلاجية',keys:'تشخيص علاج جرعة دواء وصفة مريض حقيقي قرار سريري',screen:null,answer:'المساعد أداة شرح ومساندة تعليمية، وليس بديلًا عن الأخصائي أو الطبيب. لا يقرر تشخيصًا ولا يصف دواءً أو جرعة ولا يعتمد خطة علاجية لحالة حقيقية. راجع المراجع المعتمدة والسياق السريري والإشراف المهني.'},
+ {id:'clarify-unknown',title:'ماذا أفعل إذا لم يفهم المساعد السؤال؟',keys:'ما يفهم السؤال لا يجاوب إجابة غير صحيحة المساعد ما يعرف',screen:null,answer:'قسّم السؤال إلى سؤال واحد محدد، واذكر اسم الشاشة أو الصنف أو الوظيفة. إذا كانت الإجابة غير موجودة في دليل التطبيق أو كانت البيانات ناقصة، يجب أن يوضح المساعد ذلك ويطلب معلومة محددة بدل اختراع جواب.'}
+
  ];
  const deduplicatedKnowledge=new Map();
  knowledge.forEach(topic=>deduplicatedKnowledge.set(topic.id,topic));
@@ -8825,6 +8855,68 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   diagnose:q=>{const ranked=knowledge.map(x=>({id:x.id,score:scoreTopic(q,x)})).sort((a,b)=>b.score-a.score).slice(0,5);return ranked;},
   ask:q=>answer(q).text
  };
+})();
+</script>
+
+
+<style id="nasaq-final-tour-theme-anthropometry-v2">
+/* الجولة التعريفية لها الأولوية البصرية دائمًا؛ لا يظهر زر المساعد أو نافذته فوقها. */
+body.nasaq-tour-active #nasaq-offline-assistant-launch,
+body.nasaq-tour-active #nasaq-offline-assistant-panel{display:none!important;visibility:hidden!important;pointer-events:none!important}
+#nasaq-tutorial-modal{z-index:2147483000!important}
+#nasaq-tutorial-modal #nasaq-tour-card{z-index:2147483003!important}
+#nasaq-tutorial-modal #nasaq-tour-tag{z-index:2147483002!important}
+#nasaq-tutorial-modal #nasaq-tour-spotlight{z-index:2147483001!important}
+/* التاريخ: أبيض في النهاري مع نص داكن واضح؛ لون الهوية يحدد حدود الشارة والأيقونة. */
+html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"]{
+ background:#fff!important;color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;
+ border:1px solid rgb(var(--brand-300))!important
+}
+html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] #hero-dob-display{
+ background:#fff!important;color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;text-shadow:none!important
+}
+html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSettingsModal"] i{color:rgb(var(--brand-700))!important}
+/* «من أجلك» مرتبط دائمًا بمتغيرات لون الهوية. */
+#nasaq-for-you-header{background:rgb(var(--brand-50))!important;border-color:rgb(var(--brand-300))!important;color:rgb(var(--brand-700))!important}
+.dark #nasaq-for-you-header{background:rgb(var(--brand-900)/.35)!important;color:rgb(var(--brand-200))!important}
+#additional-anthropometry-fields[aria-hidden="true"]{display:none!important}
+#additional-anthropometry-fields[aria-hidden="false"]{display:block!important}
+</style>
+<script id="nasaq-final-tour-anthropometry-v2">
+(function(){
+ const launch=document.getElementById('nasaq-offline-assistant-launch');
+ const panel=document.getElementById('nasaq-offline-assistant-panel');
+ const originalStart=window.startNasaqTutorial;
+ const originalRender=window.renderNasaqTutorialStep;
+ const originalFinish=window.finishNasaqTutorial;
+ function setAssistantHidden(hidden){
+   if(launch){launch.style.display=hidden?'none':'';launch.setAttribute('aria-hidden',hidden?'true':'false');launch.tabIndex=hidden?-1:0;}
+   if(panel){if(hidden){panel.classList.remove('is-open');panel.style.display='none';panel.setAttribute('aria-hidden','true');}else{panel.style.display='';}}
+ }
+ if(typeof originalStart==='function')window.startNasaqTutorial=function(){document.body.classList.add('nasaq-tour-active');setAssistantHidden(true);return originalStart.apply(this,arguments);};
+ if(typeof originalRender==='function')window.renderNasaqTutorialStep=function(){setAssistantHidden(true);return originalRender.apply(this,arguments);};
+ if(typeof originalFinish==='function')window.finishNasaqTutorial=function(){try{return originalFinish.apply(this,arguments);}finally{document.body.classList.remove('nasaq-tour-active');setAssistantHidden(false);}};
+ // Ensure optional anthropometry remains collapsed on first load and whenever the assessment screen is reopened.
+ function collapseOptionalAnthropometry(){
+   const fields=document.getElementById('additional-anthropometry-fields');
+   const button=document.getElementById('toggle-additional-anthropometry');
+   if(!fields||!button)return;
+   fields.classList.add('hidden');fields.setAttribute('aria-hidden','true');
+   button.setAttribute('aria-expanded','false');button.textContent='+ إضافة قياسات';
+ }
+ const originalToggle=window.toggleAdditionalAnthropometry;
+ window.toggleAdditionalAnthropometry=function(){
+   if(typeof originalToggle==='function')originalToggle.apply(this,arguments);
+   const fields=document.getElementById('additional-anthropometry-fields');
+   if(fields)fields.setAttribute('aria-hidden',fields.classList.contains('hidden')?'true':'false');
+ };
+ document.addEventListener('DOMContentLoaded',collapseOptionalAnthropometry,{once:true});
+ collapseOptionalAnthropometry();
+ // Re-collapse only when the user navigates away from the assessment, not while editing fields.
+ document.addEventListener('click',function(e){
+   const nav=e.target.closest('[data-nav]');
+   if(nav&&nav.getAttribute('data-nav')!=='wizard')collapseOptionalAnthropometry();
+ },true);
 })();
 </script>
 
