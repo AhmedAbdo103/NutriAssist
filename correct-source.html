@@ -8920,7 +8920,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   const nq=normalize(q), tokens=tokenize(q);
   if(!nq)return {text:'اكتب سؤالك عن إحدى وظائف نَسَق وسأحاول إرشادك.',topic:null};
   if(restricted(q))return {text:'لا أستطيع كشف كلمات المرور أو أسرار التوقيع أو رموز التفعيل أو بيانات المرضى. أستطيع شرح استخدام الوظائف المصرح بها داخل التطبيق.',topic:null};
-  if(outOfScope(q))return {text:'أنا مساعدة مخصصة لشرح نَسَق ووظائفه. اسأليني عن التقييم أو الحسابات أو الأغذية أو البدائل أو المرضى أو ADIME أو التقارير أو التدريب.',topic:null};
+  if(outOfScope(q))return {text:'أنا '+(getPersona()?.assistantFemale?'مساعدة':'مساعد')+' مخصص لشرح نَسَق ووظائفه. يمكنك سؤالي عن التقييم أو الحسابات أو الأغذية أو البدائل أو المرضى أو ADIME أو التقارير أو التدريب.',topic:null};
   let best=null,bestScore=0;
   for(const item of knowledge){const sc=scoreTopic(q,item);if(sc>bestScore){best=item;bestScore=sc;}}
   if(best&&bestScore>=1.65)return {text:String(best.answer||'لم أجد شرحًا كافيًا لهذا الموضوع بعد. حددي الشاشة أو الوظيفة التي تقصدينها.'),topic:best};
