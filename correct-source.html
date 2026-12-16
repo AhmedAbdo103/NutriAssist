@@ -5293,7 +5293,7 @@ body{letter-spacing:0!important}
  const box=document.getElementById('clinical-reference-disclosure');if(!box)return;
  const rows=[];
  if(meta)rows.push('<div><b>مرجع معادلة الطاقة:</b> '+escapePatientText(meta.ref||'غير محدد')+'</div>');
- if(diseases.includes('hypertension'))rows.push('<div><b>مرجع ارتفاع الضغط:</b> إرشادات DASH ومراجع الصوديوم وضغط الدم.</div>');
+ if(diseases.includes('hypertension'))rows.push('<div><b>مرجع ارتفاع الضغط:</b> CLINICAL DIET MANUAL، Section K: Modifications in Sodium؛ ص 243: Sodium Restricted Diets، وص 246: DASH.</div>');
  if(!rows.length){box.classList.add('hidden');return;}
  box.classList.remove('hidden');box.innerHTML=rows.join('')+'<div class="mt-1 text-amber-700 dark:text-amber-300">رقم الصفحة غير موثق في قاعدة التطبيق الحالية؛ لن نخمن صفحة من Krause أو معوضة. يجب مطابقته مع النسخة المعتمدة من المرجع قبل إظهاره.</div>';
 }
