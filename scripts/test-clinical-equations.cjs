@@ -14,6 +14,13 @@ assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw pho
 assert(source.includes("initApp().catch(showStartupError)"), "The previously working application startup path must be preserved");
 assert.equal(source.split("initApp().catch(showStartupError)").length - 1, 1, "Application initialization must run exactly once");
 assert(!source.includes("reportNasaqStartupFailure"), "The unused replacement startup handler must be removed");
+assert(!source.includes('<span>المزيد</span>'), "Redundant more navigation entry must be removed when the side drawer is available");
+assert(source.includes("selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male'"), "App entry must preserve the saved profile sex instead of forcing a default female selection");
+assert(source.includes("{id:'visits',title:'زيارات ومتابعة المريض'") && source.includes("{id:'anthropometry',title:'القياسات الجسمية'") && source.includes("{id:'manual-macros',title:'تعديل أهداف المغذيات يدويًا'"), "Offline assistant must cover patient follow-up, anthropometry and manual macro targets");
+assert(source.includes("{id:'portion-entry',title:'إدخال حصص البدائل'") && source.includes("{id:'assistant-help',title:'طريقة سؤال مساعد نَسَق'"), "Offline assistant must explain exchange entry and its own limitations");
+assert.equal((source.match(/onclick="generateNasaqClinicalCase\(\)"/g)||[]).length,1,"Clinical case simulator must appear only once in the user interface");
+const learningStart=source.indexOf('id="screen-learning"'), learningEnd=source.indexOf("</section>",learningStart);
+assert(learningStart>=0&&learningEnd>learningStart&&!source.slice(learningStart,learningEnd).includes("سجل تطور الحالة"), "Unrequested patient progress log must not appear in the training screen");
 const navigationReadyStart = source.indexOf("window.addEventListener('DOMContentLoaded', () => {", source.indexOf("window.addEventListener('nasaqbackbutton'"));
 const navigationReadyEnd = source.indexOf("\n        });", navigationReadyStart);
 assert(navigationReadyStart >= 0 && navigationReadyEnd > navigationReadyStart, "Primary DOM-ready initialization handler must exist");
