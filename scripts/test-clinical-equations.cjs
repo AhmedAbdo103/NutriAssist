@@ -488,7 +488,7 @@ function runPatientSave({initialDB,storageFails=false,patientId=null}) {
   const calls={toasts:[],profile:[],kpis:0,backups:0,stored:null};
   const sandbox={
     consult:{name:"مريض اختبار",phone:"777",gender:"male",age:30,ageUnit:"years",height:175,weight:70,calories:1800,macros:{pG:90,cG:200,fG:60},diseases:[],customDiseases:[],meals:{breakfast:[]},mealSlotEnabled:{breakfast:true},patientId},
-    nasaqExchangePlan:{starches:{breakfast:1}},
+    nasaqExchangePlan:{starches:{breakfast:1}},\n    nasaqExchangeQuota:{milk_lowfat:1},
     clinicDB:initialDB,
     DB_KEY:"patients",
     getNasaqLocalDateISO:()=>"2026-12-11",
@@ -515,6 +515,7 @@ const successfulNewPatient=runPatientSave({initialDB:{patients:[]}});
 assert.equal(successfulNewPatient.result,true,"Valid new-patient visit must save");
 assert.equal(successfulNewPatient.db.patients.length,1,"Successful new-patient save must add exactly one patient");
 assert.equal(successfulNewPatient.db.patients[0].visits.length,1,"New patient must start with the saved visit");
+assert.equal(successfulNewPatient.db.patients[0].visits[0].exchangeQuota.milk_lowfat,1,"Patient visit must preserve the manually approved serving quota");
 assert.equal(successfulNewPatient.calls.profile[0],successfulNewPatient.patientId,"Successful save must open the persisted patient profile");
 const existingPatient={id:"existing-1",name:"مريض سابق",visits:[{date:"2026-12-01",weight:71}]};
 const successfulFollowUp=runPatientSave({initialDB:{patients:[existingPatient]},patientId:"existing-1"});
