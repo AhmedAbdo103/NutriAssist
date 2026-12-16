@@ -4104,7 +4104,7 @@ body{letter-spacing:0!important}
             if (window.lucide) lucide.createIcons();
             setTimeout(() => {
                 const hasAdminMessage = showPendingAdminMessage();
-                if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v2_seen')) startNasaqTutorial(false);
+                if (!hasAdminMessage && !localStorage.getItem('nasaq_tutorial_v3_seen')) startNasaqTutorial(false);
                 // بعض الأجهزة البطيئة تحتاج إعادة محاولة بعد اكتمال رسم الواجهة.
                 [1400,2600].forEach(delay=>setTimeout(()=>{
                     const modal=document.getElementById('na-admin-message-modal');
@@ -4878,7 +4878,7 @@ body{letter-spacing:0!important}
             {icon:'clipboard-check',title:'التوثيق السريري ADIME / PES',text:'نظم التقييم والتشخيص والتدخل والمتابعة، وصغ تشخيص PES بصورة واضحة.',screen:'adime',target:'[data-nav="adime"]'},
             {icon:'graduation-cap',title:'مركز الاختبارات والتدريب ومحاكي الحالات',text:'هنا الاختبارات والتدريب الذاتي ومحاكي الحالات ومدقق الخطط والمريض الافتراضي ومختبر المعادلات. استخدم الحالات الافتراضية للتعلم فقط.',screen:'learning',target:'[data-nav="learning"]'},
             {icon:'folder-heart',title:'ملفات المرضى',text:'افتح ملفات المرضى لمراجعة بياناتهم وزياراتهم وقياساتهم والمتابعة والتقارير المتاحة.',screen:'profile',target:'[data-nav="profile"]'},
-            {icon:'sparkles',title:'مساعد نَسَق المحلي',text:'هذه خطوة مخصصة لمساعد نَسَق. بعد إنهاء الجولة ستجد زر «مساعد نَسَق» العائم أسفل الشاشة. افتحه واكتب سؤالًا واضحًا عن أقسام التطبيق أو خطوات الاستخدام أو البدائل. يعمل دون إنترنت ويبحث في دليل محلي؛ وإذا لم يجد معلومة موثوقة فعليه أن يصرّح بذلك بدل التخمين. لا ترسل إليه أسماء المرضى أو بياناتهم التعريفية أو أسرار التفعيل.',screen:'home',target:null},
+            {icon:'sparkles',title:'مساعدة نَسَق',text:'هذه خطوة مخصصة لمساعدة نَسَق. بعد إنهاء الجولة ستجدين زر «مساعدة نَسَق» العائم أسفل الشاشة. افتحيه واكتبي سؤالك عن أقسام التطبيق أو خطوات الاستخدام أو البدائل. ستوضح لك المساعدة عندما لا تجد معلومة موثوقة بدل التخمين. لا ترسلي أسماء المرضى أو بياناتهم التعريفية أو أسرار التفعيل.',screen:'home',target:null},
             {icon:'user-round-cog',title:'تعديل بيانات الحساب',text:'هذا هو المكان الصحيح لتعديل بياناتك. اضغط على خيار «بيانات الحساب» في القائمة الجانبية لفتح نموذج التعديل.',screen:'home',drawer:true,target:'#na-drawer-profile-settings'},
             {icon:'info',title:'عن نَسَق والتواصل',text:'من هذا الخيار تفتح معلومات التطبيق ووسائل التواصل والدعم.',screen:'home',drawer:true,target:'#na-drawer-about'},
             {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضعين الليلي والنهاري، وزر علامة الاستفهام يعيد الجولة متى احتجت إليها.',screen:'home',target:'#nasaq-header-shortcuts'}
@@ -4941,7 +4941,7 @@ body{letter-spacing:0!important}
         }
         function nextNasaqTutorialStep(){if(nasaqTutorialIndex<NASAQ_TUTORIAL_STEPS.length-1){nasaqTutorialIndex++;renderNasaqTutorialStep();}}
         function previousNasaqTutorialStep(){if(nasaqTutorialIndex>0){nasaqTutorialIndex--;renderNasaqTutorialStep();}}
-        function finishNasaqTutorial(){try{localStorage.setItem('nasaq_tutorial_v2_seen','1');}catch(_){}if(nasaqTutorialLayoutTimer)clearTimeout(nasaqTutorialLayoutTimer);document.getElementById('nasaq-tutorial-modal')?.remove();document.body.classList.remove('nasaq-tour-active');closeNaDrawer();}
+        function finishNasaqTutorial(){try{localStorage.setItem('nasaq_tutorial_v2_seen','1');localStorage.setItem('nasaq_tutorial_v3_seen','1');}catch(_){}if(nasaqTutorialLayoutTimer)clearTimeout(nasaqTutorialLayoutTimer);document.getElementById('nasaq-tutorial-modal')?.remove();document.body.classList.remove('nasaq-tour-active');closeNaDrawer();}
 
         async function requestSubscriptionRenewal() {
             try {
