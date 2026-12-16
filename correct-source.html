@@ -5672,6 +5672,7 @@ function updateEquationHint() {
             const hasGDM = selectedDiseases.includes('gestational_diabetes');
             const hasType1 = selectedDiseases.includes('type1_diabetes');
             const alertsHtml = [];
+            if (consult.clinicalReference) alertsHtml.push(`<div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-xs font-bold">المرجع الذي وثّقه المختص: ${escapeReportHtml(consult.clinicalReference)}${consult.clinicalReferencePage ? ' — الصفحة: '+escapeReportHtml(consult.clinicalReferencePage) : ' — لم يُحدد رقم الصفحة'}. تحقق من بيانات الطبعة والصفحة في المصدر الأصلي.</div>`);
             if (hasGDM) alertsHtml.push('<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-bold">سكري الحمل: الحد المرجعي الأدنى للكربوهيدرات أثناء الحمل 175 جم يومياً، مع توزيعها على الوجبات وفق قراءات السكر وخطة العلاج.</div>');
             if (hasType1) alertsHtml.push('<div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold">سكري النوع الأول: تُحسب كربوهيدرات كل وجبة. جرعة الإنسولين لا تُحسب إلا باستخدام نسبة ICR موصوفة ومخصصة للمريض.</div>');
             if (maternalNote) {
