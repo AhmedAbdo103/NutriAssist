@@ -9,6 +9,15 @@ for (const [index, match] of inlineScripts.entries()) {
   new vm.Script(match[2], { filename: "correct-source.html:inline-script-" + (index + 1) });
 }
 assert(source.includes("function showStartupError(error)"), "Startup failures must show a visible diagnostic instead of a blank screen");
+assert(!source.includes("{id:'teacher',title:'وضع الأستاذ والمقيم العلمي'"), "Teacher/scientific evaluator mode must be removed from the offline assistant");
+assert(!source.includes("function suggestNasaqExchangePlan"), "Exchange planner must not auto-generate serving counts");
+assert(source.includes("nasaqExchangePlan[id][meal]=String(value??'').trim()===''?null:Math.round(n)"), "Blank exchange portions must remain unassigned and manual portions must use whole numbers");
+assert(source.includes("step=\"1\""), "Exchange portion controls must use whole-number increments");
+assert(source.includes("const NASAQ_EXCHANGE_PLAN_GROUPS=['milk_lowfat','vegetables','fruits','starches','meat_lean','fats']"), "Exchange groups must follow dairy, vegetables, fruits, starches, meat and fats order");
+assert(source.includes("activity: 1.2") && source.includes("option value=\"1.37\"") && source.includes("option value=\"1.5\"") && source.includes("option value=\"1.7\"") && source.includes("option value=\"1.9\""), "Activity factors must match the requested five levels");
+assert(source.includes("background:rgba(15,23,42,.78)") && source.includes("text-shadow:0 1px 2px rgba(0,0,0,.3)"), "Birthday date label must retain readable contrast on light occasion cards");
+assert(source.includes("bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300"), "For-you shortcut must inherit the selected app accent color");
+
 assert(source.includes("consult.phone = phone ? countryCode + phoneDigits.replace(/^0+/, '') : '';"), "Patient phone must retain the selected country code and normalized digits");
 assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw phone input must not overwrite the normalized international phone number");
 assert(source.includes("initApp().catch(showStartupError)"), "The previously working application startup path must be preserved");
