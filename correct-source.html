@@ -6720,8 +6720,16 @@ function getFoodPatientPortion(food) {
         }
         function getNasaqExchangeGroup(id){return FOOD_EXCHANGE_DB.find(g=>g.id===id);}
         function getNasaqExchangeNutrients(g){const a={c:exchangeNumericValue(g.carbs),p:exchangeNumericValue(g.protein),f:exchangeNumericValue(g.fat),cal:exchangeNumericValue(g.cal)};return {c:a.c.value,p:a.p.value,f:a.f.value,cal:a.cal.value,missing:Object.keys(a).filter(k=>!a[k].reported),ranges:Object.values(a).some(x=>x.range)};}
-        function initializeNasaqExchangePlan(){if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')nasaqExchangePlan={};if(!nasaqExchangeQuota||typeof nasaqExchangeQuota!=='object')nasaqExchangeQuota={};NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{if(!nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};const q=nasaqExchangeQuota[id];nasaqExchangeQuota[id]=q===null||q===undefined||q===''?null:(Number.isFinite(Number(q))&&Number(q)>=0?Math.min(60,Math.round(Number(q))):null);NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current)):null;});});}nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current)):null;});});}
-        function renderNasaqExchangePlanner(){
+        function initializeNasaqExchangePlan(){
+ if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')nasaqExchangePlan={};
+ if(!nasaqExchangeQuota||typeof nasaqExchangeQuota!=='object')nasaqExchangeQuota={};
+ NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{
+  if(!nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};
+  const q=nasaqExchangeQuota[id];nasaqExchangeQuota[id]=q===null||q===undefined||q===''?null:(Number.isFinite(Number(q))&&Number(q)>=0?Math.min(60,Math.round(Number(q))):null);
+  NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current)):null;});
+ });
+}
+function renderNasaqExchangePlanner(){
  const body=document.getElementById('nasaq-exchange-totals-body'),head=document.getElementById('nasaq-exchange-meal-head'),mb=document.getElementById('nasaq-exchange-meal-body');if(!body||!head||!mb)return;
  initializeNasaqExchangePlan();const t=getNasaqExchangeTargets(),active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
  [['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});
@@ -9016,32 +9024,17 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 (function(){
  const launch=document.getElementById('nasaq-offline-assistant-launch');
  const panel=document.getElementById('nasaq-offline-assistant-panel');
- const originalStart=window.startNasaqTutorial;
- const originalRender=window.renderNasaqTutorialStep;
- const originalFinish=window.finishNasaqTutorial;
- function setAssistantHidden(hidden){
-   if(launch){launch.style.display=hidden?'none':'';launch.setAttribute('aria-hidden',hidden?'true':'false');launch.tabIndex=hidden?-1:0;}
-   if(panel){if(hidden){panel.classList.remove('is-open');panel.style.display='none';panel.setAttribute('aria-hidden','true');}else{panel.style.display='';}}
- }
+ const originalStart=window.startNasaqTutorial,originalRender=window.renderNasaqTutorialStep,originalFinish=window.finishNasaqTutorial;
+ function setAssistantHidden(hidden){if(launch){launch.style.display=hidden?'none':'';launch.setAttribute('aria-hidden',hidden?'true':'false');launch.tabIndex=hidden?-1:0;}if(panel){if(hidden){panel.classList.remove('is-open');panel.style.display='none';panel.setAttribute('aria-hidden','true');}else{panel.style.display='';}}}
  if(typeof originalStart==='function')window.startNasaqTutorial=function(){document.body.classList.add('nasaq-tour-active');setAssistantHidden(true);return originalStart.apply(this,arguments);};
  if(typeof originalRender==='function')window.renderNasaqTutorialStep=function(){setAssistantHidden(true);return originalRender.apply(this,arguments);};
  if(typeof originalFinish==='function')window.finishNasaqTutorial=function(){try{return originalFinish.apply(this,arguments);}finally{document.body.classList.remove('nasaq-tour-active');setAssistantHidden(false);}};
- // Ensure optional anthropometry remains collapsed on first load and whenever the assessment screen is reopened.
- function collapseOptionalAnthropometry(){
-   const fields=document.getElementById('additional-anthropometry-fields');
-   const button=document.getElementById('toggle-additional-anthropometry');
-   if(!fields||!button)return;
-   fields.classList.add('hidden');fields.style.setProperty('display','none','important');fields.setAttribute('aria-hidden','true');
-   button.setAttribute('aria-expanded','false');button.textContent='+ إضافة قياسات';
- }
- const originalToggle=window.toggleAdditionalAnthropometry;
- window.toggleAdditionalAnthropometry=function(forceOpen){
- const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return false;
- const opening=typeof forceOpen==='boolean'?forceOpen:(fields.classList.contains('hidden')||getComputedStyle(fields).display==='none');
- fields.classList.toggle('hidden',!opening);fields.style.setProperty('display',opening?'block':'none','important');fields.setAttribute('aria-hidden',opening?'false':'true');button.setAttribute('aria-expanded',opening?'true':'false');button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';
- if(opening){requestAnimationFrame(()=>fields.scrollIntoView({behavior:'smooth',block:'nearest'}));if(window.lucide)window.lucide.createIcons({nodes:[fields]});}return opening;
-};
-document.addEventListener('click',function(event){const button=event.target.closest('#toggle-additional-anthropometry');if(!button)return;event.preventDefault();event.stopPropagation();window.toggleAdditionalAnthropometry();},true);
+ function collapseOptionalAnthropometry(){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return;fields.classList.add('hidden');fields.style.setProperty('display','none','important');fields.setAttribute('aria-hidden','true');button.setAttribute('aria-expanded','false');button.textContent='+ إضافة قياسات';}
+ window.toggleAdditionalAnthropometry=function(forceOpen){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return false;const opening=typeof forceOpen==='boolean'?forceOpen:(fields.classList.contains('hidden')||getComputedStyle(fields).display==='none');fields.classList.toggle('hidden',!opening);fields.style.setProperty('display',opening?'block':'none','important');fields.setAttribute('aria-hidden',opening?'false':'true');button.setAttribute('aria-expanded',opening?'true':'false');button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';if(opening){requestAnimationFrame(()=>fields.scrollIntoView({behavior:'smooth',block:'nearest'}));if(window.lucide)window.lucide.createIcons({nodes:[fields]});}return opening;};
+ document.addEventListener('click',function(event){const button=event.target.closest('#toggle-additional-anthropometry');if(!button)return;event.preventDefault();event.stopPropagation();window.toggleAdditionalAnthropometry();},true);
+ document.addEventListener('DOMContentLoaded',collapseOptionalAnthropometry,{once:true});collapseOptionalAnthropometry();
+ document.addEventListener('click',function(event){const nav=event.target.closest('[data-nav]');if(nav&&nav.getAttribute('data-nav')!=='wizard')collapseOptionalAnthropometry();},true);
+})();
 </script>
 
 
