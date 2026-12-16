@@ -177,10 +177,10 @@ jobs:
           BRAND = (8, 127, 91, 255)
           cairosvg.svg2png(url="assets/nutriassist-logo.svg", write_to="assets/nutriassist-icon-source.png", output_width=512, output_height=512)
           rgb = np.array(Image.open("assets/nutriassist-icon-source.png").convert("RGB"))
-          mx = rgb.max(axis=2).astype(np.int16)
-          mn = rgb.min(axis=2).astype(np.int16)
-          red, green, blue = [rgb[:,:,i].astype(np.int16) for i in range(3)]
-          green_mark = ((mx - mn > 24) & (green > red * 1.08) & (green >= blue * 0.88) & (green > 65)).astype(np.uint8)
+          hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+          hue, saturation, value = hsv[:,:,0], hsv[:,:,1], hsv[:,:,2]
+          # The supplied mark uses several green/teal shades; select the full hue band.
+          green_mark = ((hue >= 30) & (hue <= 105) & (saturation >= 18) & (value >= 45)).astype(np.uint8)
           ys, xs = np.where(green_mark > 0)
           if len(xs) == 0:
               raise SystemExit("Could not isolate the original Nasaq green mark; refusing to generate a substitute icon.")
@@ -192,7 +192,8 @@ jobs:
               x, y, w, h, area = stats[label]
               touches_edge = x == 0 or y == 0 or x + w >= white_detail.shape[1] or y + h >= white_detail.shape[0]
               inside_mark_bounds = x >= x0-3 and y >= y0-3 and x+w <= x1+4 and y+h <= y1+4
-              if not touches_edge and inside_mark_bounds and area <= 1800:
+              thin_tick = (area <= 120) and (max(w,h) >= 4) and (min(w,h) <= 5) and (max(w,h) / max(1,min(w,h)) >= 2.2)
+              if not touches_edge and inside_mark_bounds and thin_tick:
                   enclosed[labels == label] = 1
           mask = np.maximum(green_mark, enclosed)
           ys, xs = np.where(mask > 0)
