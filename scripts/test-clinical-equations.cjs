@@ -110,6 +110,8 @@ assert.throws(() => calc("ireton", "male", 80, 175, 17, { iretonMode: "spont" })
 const exchangeMatch = source.match(/const FOOD_EXCHANGE_DB = (\[[\s\S]*?\]);\s*function renderFoodExchangeDatabase/);
 assert(exchangeMatch, "Could not locate FOOD_EXCHANGE_DB");
 const exchanges = JSON.parse(exchangeMatch[1]);
+const exchangeOrder=["milk_nonfat","milk_lowfat","milk_whole","vegetables","fruits","starches","other_carbs","meat_very_lean","meat_lean","meat_medium","meat_high","fats"];
+assert.deepEqual(exchanges.map(item=>item.id),exchangeOrder,"Food exchange database must display dairy, vegetables, fruits, starches, meat and fats in the requested order");
 const fatExchange = exchanges.find(item => item.id === "fats");
 assert(fatExchange, "Fat exchange group missing");
 assert.equal(fatExchange.cal, "45", "Fat exchange calories should be 45 kcal");
