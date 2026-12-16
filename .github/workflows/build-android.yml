@@ -164,21 +164,48 @@ jobs:
 
       - name: Generate Android launcher icons
         run: |
-          python3 -m pip install --quiet pillow cairosvg
+          python3 -m pip install --quiet pillow cairosvg opencv-python-headless
           python3 - <<'PY'
-          from PIL import Image, ImageOps
+          from PIL import Image, ImageDraw
           import cairosvg
+          import cv2
+          import numpy as np
           import os
 
-          # Preserve the existing Nasaq mark artwork; recolor its green mark to white
-          # and replace the white tile/background with the official emerald identity.
-          BRAND = "#087F5B"
+          # Keep the supplied Nasaq artwork: isolate the original green mark and its
+          # enclosed white graduation details, recolor only the mark to white.
+          BRAND = (8, 127, 91, 255)
           cairosvg.svg2png(url="assets/nutriassist-logo.svg", write_to="assets/nutriassist-icon-source.png", output_width=512, output_height=512)
-          original = Image.open("assets/nutriassist-icon-source.png").convert("RGB")
-          gray = ImageOps.grayscale(original)
-          branded = ImageOps.colorize(gray, black="#FFFFFF", white=BRAND, blackpoint=88, whitepoint=222).convert("RGBA")
-          branded.save("assets/nutriassist-icon.png")
-          src = branded
+          rgb = np.array(Image.open("assets/nutriassist-icon-source.png").convert("RGB"))
+          mx = rgb.max(axis=2).astype(np.int16)
+          mn = rgb.min(axis=2).astype(np.int16)
+          red, green, blue = [rgb[:,:,i].astype(np.int16) for i in range(3)]
+          green_mark = ((mx - mn > 24) & (green > red * 1.08) & (green >= blue * 0.88) & (green > 65)).astype(np.uint8)
+          ys, xs = np.where(green_mark > 0)
+          if len(xs) == 0:
+              raise SystemExit("Could not isolate the original Nasaq green mark; refusing to generate a substitute icon.")
+          x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
+          white_detail = ((mn > 205) & ((mx - mn) < 32)).astype(np.uint8)
+          count, labels, stats, _ = cv2.connectedComponentsWithStats(white_detail, 8)
+          enclosed = np.zeros_like(white_detail)
+          for label in range(1, count):
+              x, y, w, h, area = stats[label]
+              touches_edge = x == 0 or y == 0 or x + w >= white_detail.shape[1] or y + h >= white_detail.shape[0]
+              inside_mark_bounds = x >= x0-3 and y >= y0-3 and x+w <= x1+4 and y+h <= y1+4
+              if not touches_edge and inside_mark_bounds and area <= 1800:
+                  enclosed[labels == label] = 1
+          mask = np.maximum(green_mark, enclosed)
+          ys, xs = np.where(mask > 0)
+          crop = Image.fromarray((mask[y0:y1+1, x0:x1+1] * 255).astype(np.uint8), mode="L")
+          mark = Image.new("RGBA", crop.size, (255,255,255,0))
+          mark.putalpha(crop)
+          target = 356
+          scale = target / max(mark.size)
+          mark = mark.resize((round(mark.width*scale), round(mark.height*scale)), Image.Resampling.LANCZOS)
+          canvas = Image.new("RGBA", (512,512), BRAND)
+          canvas.alpha_composite(mark, ((512-mark.width)//2, (512-mark.height)//2))
+          canvas.save("assets/nutriassist-icon.png")
+          src = canvas
           os.makedirs("android/app/src/main/res/values", exist_ok=True)
           with open("android/app/src/main/res/values/nasaq_colors.xml", "w") as f:
               f.write('<?xml version="1.0" encoding="utf-8"?>\\n<resources><color name="nasaq_icon_background">#087F5B</color></resources>')
