@@ -8140,6 +8140,9 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  {id:'privacy',title:'خصوصية بيانات المرضى',keys:'خصوصية سرية حماية بيانات مريض بيانات المرضى امان نسخ',screen:'profile',answer:'تعامل مع بيانات المرضى باعتبارها سرية. لا ترسل ملفاتهم إلى المساعد أو مجموعات عامة، واحفظ نسخة احتياطية محمية. لا تستخدم بيانات تعريفية حقيقية في التدريب.'}
 
  ];
+ const deduplicatedKnowledge=new Map();
+ knowledge.forEach(topic=>deduplicatedKnowledge.set(topic.id,topic));
+ knowledge.splice(0,knowledge.length,...deduplicatedKnowledge.values());
 
  const normalize=s=>(s||'').toString().toLowerCase()
   .replace(/[\u064B-\u065F\u0670\u0640]/g,'')
