@@ -382,7 +382,7 @@ assert.equal(exchangeHelpersSandbox.exchangeNumericValue("").reported,false,"An 
 exchangeHelpersSandbox.setNasaqExchangePlan({starches:{breakfast:1.26,lunch:40,dinner:-2},fruits:{breakfast:1.5}});
 exchangeHelpersSandbox.initializeNasaqExchangePlan();
 let currentPlan=exchangeHelpersSandbox.getNasaqExchangePlan();
-assert.equal(currentPlan.starches.breakfast,1.5,"Existing portions must round to half-exchanges");
+assert.equal(currentPlan.starches.breakfast,1,"Existing portions must normalize to whole exchanges");
 assert.equal(currentPlan.starches.lunch,30,"Legacy over-limit portions must be clamped");
 assert.equal(currentPlan.starches.dinner,0,"Negative legacy portions must be reset");
 assert.equal(currentPlan.starches.snack1,0,"New meal slots must be initialized without erasing saved portions");
@@ -398,7 +398,7 @@ exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=false;
 assert.equal(exchangeHelpersSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=true;
 assert.equal(exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","1.25"),undefined,"Valid portion update should complete");
-assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"User-entered portions must snap to whole exchanges unless a clinical exception is added");
+assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"User-entered portions must remain whole exchanges after re-render");
 exchangeHelpersSandbox.updateNasaqExchangePortion("not-a-group","breakfast",1);
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"Unknown groups must not mutate the exchange plan");
 exchangeHelpersSandbox.updateNasaqExchangePortion("starches","not-a-meal",1);
