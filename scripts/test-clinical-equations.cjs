@@ -17,7 +17,7 @@ assert(source.includes("other+n>quota"), "Meal distribution must reject allocati
 assert(source.includes("step=\"1\""), "Exchange portion controls must use whole-number increments");
 assert(source.includes("const NASAQ_EXCHANGE_PLAN_GROUPS=['milk_lowfat','vegetables','fruits','starches','meat_lean','fats']"), "Exchange groups must follow dairy, vegetables, fruits, starches, meat and fats order");
 assert(source.includes("activity: 1.2") && source.includes("option value=\"1.37\"") && source.includes("option value=\"1.5\"") && source.includes("option value=\"1.7\"") && source.includes("option value=\"1.9\""), "Activity factors must match the requested five levels");
-assert(source.includes("background:rgba(15,23,42,.78)") && source.includes("text-shadow:0 1px 2px rgba(0,0,0,.3)"), "Birthday date label must retain readable contrast on light occasion cards");
+assert(source.includes("background:#fff!important;color:rgb(var(--brand-800))") && source.includes("text-shadow:none!important"), "Birthday date label must retain readable contrast on light occasion cards");
 assert(source.includes("bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300"), "For-you shortcut must inherit the selected app accent color");
 
 assert(source.includes("consult.phone = phone ? countryCode + phoneDigits.replace(/^0+/, '') : '';"), "Patient phone must retain the selected country code and normalized digits");
