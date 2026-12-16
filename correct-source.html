@@ -8714,7 +8714,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  knowledge.forEach(topic=>{
   const existing=deduplicatedKnowledge.get(topic.id);
   if(!existing){deduplicatedKnowledge.set(topic.id,{...topic});return;}
-  const mergedKeys=[...new Set((String(existing.keys||'')+' '+String(topic.keys||'')).split(/\\s+/).filter(Boolean))];
+  const mergedKeys=[...new Set((String(existing.keys||'')+' '+String(topic.keys||'')).split(/\s+/).filter(Boolean))];
   existing.keys=mergedKeys.join(' ');
   if((topic.title||'').length>(existing.title||'').length)existing.title=topic.title;
   if((topic.answer||'').length>(existing.answer||'').length)existing.answer=topic.answer;
