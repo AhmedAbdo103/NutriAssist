@@ -208,7 +208,7 @@ jobs:
           src = canvas
           os.makedirs("android/app/src/main/res/values", exist_ok=True)
           with open("android/app/src/main/res/values/nasaq_colors.xml", "w") as f:
-              f.write('<?xml version="1.0" encoding="utf-8"?>\\n<resources><color name="nasaq_icon_background">#087F5B</color></resources>')
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="nasaq_icon_background">#087F5B</color></resources>')
           sizes = {
               "mdpi": 48,
               "hdpi": 72,
