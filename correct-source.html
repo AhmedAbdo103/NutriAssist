@@ -5254,6 +5254,7 @@ body{letter-spacing:0!important}
                     else{const food=carbs/icr,correction=(current-target)/factor,total=food+correction;insulinOut.innerHTML='<div>جرعة تغطية الكربوهيدرات = '+carbs+' ÷ '+icr+' = <b>'+food.toFixed(2)+' وحدة</b>.</div><div>جرعة التصحيح = ('+current+' − '+target+') ÷ '+factor+' = <b>'+correction.toFixed(2)+' وحدة</b>.</div><div class="font-black">المجموع الحسابي قبل التقريب = '+total.toFixed(2)+' وحدة.</div><div>يُظهر الدليل مثالاً تعليمياً ولا يحدد قاعدة تقريب عامة؛ راجع خطة المريض والإنسولين الفعال المتبقي قبل أي قرار علاجي.</div>';}
                 }
             }
+            renderClinicalReferenceDisclosure();
             if(window.lucide)lucide.createIcons();
         }
 
