@@ -187,18 +187,16 @@ jobs:
           if len(xs) == 0:
               raise SystemExit("Could not isolate the original Nasaq green mark; refusing to generate a substitute icon.")
           x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
-          white_detail = ((mn > 205) & ((mx - mn) < 32)).astype(np.uint8)
-          count, labels, stats, _ = cv2.connectedComponentsWithStats(white_detail, 8)
-          enclosed = np.zeros_like(white_detail)
-          for label in range(1, count):
-              x, y, w, h, area = stats[label]
-              touches_edge = x == 0 or y == 0 or x + w >= white_detail.shape[1] or y + h >= white_detail.shape[0]
-              inside_mark_bounds = x >= x0-3 and y >= y0-3 and x+w <= x1+4 and y+h <= y1+4
-              thin_tick = (area <= 120) and (max(w,h) >= 4) and (min(w,h) <= 5) and (max(w,h) / max(1,min(w,h)) >= 2.2)
-              if not touches_edge and inside_mark_bounds and thin_tick:
-                  enclosed[labels == label] = 1
-          mask = np.maximum(green_mark, enclosed)
+          # Isolate the actual green symbol as one connected shape. Do not sample
+          # white pixels from the original rounded-square tile/background.
+          count, labels, stats, _ = cv2.connectedComponentsWithStats(green_mark, 8)
+          if count <= 1:
+              raise SystemExit("No connected Nasaq logo mark found.")
+          largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+          mask = (labels == largest).astype(np.uint8)
           ys, xs = np.where(mask > 0)
+          if len(xs) == 0:
+              raise SystemExit("Nasaq logo mask is empty.")
           crop = Image.fromarray((mask[y0:y1+1, x0:x1+1] * 255).astype(np.uint8), mode="L")
           mark = Image.new("RGBA", crop.size, (255,255,255,0))
           mark.putalpha(crop)
