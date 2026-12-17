@@ -2021,7 +2021,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <div class="text-xs font-black text-indigo-900 dark:text-indigo-200">توثيق المرجع العلمي المستخدم فعليًا (اختياري)</div><p class="text-[10px] leading-5 text-indigo-800 dark:text-indigo-200">لا تختر Krause أو معوضة لمجرد ظهور الحالة؛ اختر فقط المرجع الذي راجعته فعلًا. أدخل الطبعة ورقم الصفحة بعد التحقق من النسخة المستخدمة. إذا لم تتوفر البيانات، اترك الحقل فارغًا.</p>
                         <div class="grid grid-cols-2 gap-2">
                             <label class="text-[10px] font-bold">المرجع
-                                <select id="f-clinical-reference" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="">اختر المرجع المستخدم</option><option value="معوضة">معوضة</option><option value="Krause">Krause</option><option value="مرجع آخر">مرجع آخر</option></select>
+                                <select id="f-clinical-reference" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="">اختر المرجع المستخدم</option><option value="معوضة">كتاب معوضة</option><option value="Krause">Krause</option><option value="KDIGO">KDIGO Guidelines</option><option value="KDOQI">KDOQI Guidelines</option><option value="ESPEN">ESPEN Guidelines</option><option value="مرجع آخر">مرجع آخر</option></select>
                             </label>
                             <label class="text-[10px] font-bold">الطبعة
                                 <input id="f-clinical-reference-edition" type="text" maxlength="80" placeholder="أدخل الطبعة كما في المصدر" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
@@ -9188,3 +9188,42 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 @media(prefers-reduced-motion:reduce){#screen-home #hero-greeting-card #occasion-decor-layer *,#screen-home #hero-greeting-card #birthday-confetti-layer *{animation:none!important;transition:none!important}}
 </style>
 
+
+<style id="nasaq-user-adjustments-stage5">
+#screen-home #hero-greeting-card .relative.z-10 .flex.flex-wrap>span:has(>#hero-dob-display){display:none!important}
+#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:66px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{height:62px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:54px!important;height:54px!important;left:16px!important;bottom:4px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:82px!important;height:62px!important;bottom:0!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{max-height:62px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-balloon{left:88px!important;width:42px!important;bottom:5px!important}
+@media(max-width:380px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:60px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:56px!important}#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:48px!important;height:48px!important}#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:72px!important;height:54px!important}}
+@media(min-width:768px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:72px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:68px!important}}
+</style>
+<script id="nasaq-disease-reference-suggestions-v1">
+(function(){
+ const refs={
+ ckd:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية في أمراض الكلى وتقييم البروتين والطاقة والشوارد.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة النظام الغذائي العلاجي لمرضى الكلى.'],['KDIGO','KDIGO Clinical Practice Guidelines','إرشادات مكملة','للمراجعة السريرية لتصنيف مرض الكلى المزمن والتوصيات الكلوية.'],['KDOQI','KDOQI Nutrition in CKD','إرشادات مكملة','إرشادات متخصصة للتغذية في مرض الكلى المزمن والغسيل.']],
+ hypertension:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التدخل الغذائي وDASH والصوديوم.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي لمراجعة النظام الغذائي المناسب للحالة.']],
+ diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية للسكري وتوزيع الكربوهيدرات.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']],
+ type1_diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة عدّ الكربوهيدرات والتغذية العلاجية للسكري.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']],
+ liver:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية لأمراض الكبد.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة النظام العلاجي.']],
+ heart_failure:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية لقصور القلب والصوديوم والسوائل.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']]
+ };
+ const grid=document.getElementById('multi-disease-grid');if(!grid||document.getElementById('nasaq-disease-reference-suggestions'))return;
+ const box=document.createElement('section');box.id='nasaq-disease-reference-suggestions';box.className='hidden mt-3 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/20 p-3 space-y-3';
+ box.innerHTML='<div class="font-black text-sm">المراجع العلمية المقترحة للحالة</div><p class="text-[11px] leading-5">هذه مراجع للرجوع إليها قبل إعداد الخطة، وليست إثباتاً أن التوصيات مأخوذة منها. تحقق من النسخة والطبعة والصفحة بنفسك.</p><div id="nasaq-disease-reference-list" class="space-y-2"></div>';
+ grid.insertAdjacentElement('afterend',box);
+ window.updateNasaqDiseaseReferenceSuggestions=function(){
+ const selected=[...document.querySelectorAll('#multi-disease-grid input[type=checkbox]:checked')].map(x=>x.value),seen=new Set(),items=[];
+ selected.forEach(k=>(refs[k]||[]).forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);items.push(x)}}));
+ box.classList.toggle('hidden',!items.length);
+ const list=document.getElementById('nasaq-disease-reference-list');if(!list)return;
+ list.innerHTML=items.map(x=>'<article class="rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white/80 dark:bg-slate-900/60 p-3 space-y-1"><div class="flex justify-between gap-2"><strong class="text-xs">'+x[1]+'</strong><span class="text-[9px]">'+x[2]+'</span></div><p class="text-[11px] leading-5">'+x[3]+'</p><p class="text-[10px] opacity-80">الطبعة والصفحة غير مسجلتين؛ راجع النسخة الأصلية قبل التوثيق.</p><button type="button" data-ref="'+x[0]+'" class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">اختيار كمرجع معتمد</button></article>').join('');
+ list.querySelectorAll('[data-ref]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById('f-clinical-reference');if(s){s.value=b.dataset.ref;s.dispatchEvent(new Event('change',{bubbles:true}));}document.getElementById('f-clinical-reference-edition')?.focus();}));
+ };
+ const original=window.toggleDiseaseCard;if(typeof original==='function')window.toggleDiseaseCard=function(){const r=original.apply(this,arguments);window.updateNasaqDiseaseReferenceSuggestions();return r;};
+ document.addEventListener('change',e=>{if(e.target?.matches('#multi-disease-grid input[type=checkbox]'))window.updateNasaqDiseaseReferenceSuggestions();});
+ window.updateNasaqDiseaseReferenceSuggestions();
+})();
+</script>
