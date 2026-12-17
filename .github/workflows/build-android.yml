@@ -69,12 +69,13 @@ jobs:
 
       - name: Generate Android launcher icons
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow cairosvg
           python3 - <<'PY'
           from PIL import Image
-          import os
+          import cairosvg, io, os
 
-          src = Image.open("assets/nutriassist-icon.jpg").convert("RGBA")
+          png = cairosvg.svg2png(url="assets/nasaq-logo.svg", output_width=512, output_height=512)
+          src = Image.open(io.BytesIO(png)).convert("RGBA")
           sizes = {
               "mdpi": 48,
               "hdpi": 72,
@@ -91,20 +92,16 @@ jobs:
               icon.save(f"{folder}/ic_launcher_round.png")
               icon.save(f"{folder}/ic_launcher_foreground.png")
 
-          for folder in ["android/app/src/main/res/mipmap-anydpi-v26"]:
-              os.makedirs(folder, exist_ok=True)
-              with open(f"{folder}/ic_launcher.xml", "w") as f:
-                  f.write('''<?xml version="1.0" encoding="utf-8"?>
+          folder = "android/app/src/main/res/mipmap-anydpi-v26"
+          os.makedirs(folder, exist_ok=True)
+          adaptive = '''<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@android:color/white"/>
               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-          </adaptive-icon>''')
-              with open(f"{folder}/ic_launcher_round.xml", "w") as f:
-                  f.write('''<?xml version="1.0" encoding="utf-8"?>
-          <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@android:color/white"/>
-              <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
-          </adaptive-icon>''')
+          </adaptive-icon>'''
+          for name in ["ic_launcher.xml", "ic_launcher_round.xml"]:
+              with open(f"{folder}/{name}", "w") as f:
+                  f.write(adaptive)
           PY
 
 
