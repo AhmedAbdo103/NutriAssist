@@ -1,10 +1,15 @@
+# Rebuild after correcting the offline assistant JavaScript string.
 
 name: Build NutriAssist Android APK
 
 on:
   workflow_dispatch:
   push:
-    branches: [main]
+    branches: [main, feature/nutriassist-clinical-v2]
+
+concurrency:
+  group: nutriassist-android-build
+  cancel-in-progress: true
 
 jobs:
   build:
@@ -24,27 +29,117 @@ jobs:
           distribution: temurin
           java-version: 17
 
+      - name: Cache Gradle dependencies
+        uses: gradle/actions/setup-gradle@v4
+
       - name: Install dependencies
         run: npm install
+
+      - name: Install native clipboard support
+        run: npm install @capacitor/clipboard@6.0.2
 
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Restore stable Android debug signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: nutriassist-debug-signing-v1
-
-      - name: Prepare stable Android debug signing key
+      - name: Configure Maven Central mirror and limit Gradle concurrency
         run: |
-          mkdir -p ~/.android
-          if [ -n "${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}" | base64 --decode > ~/.android/debug.keystore
-          elif [ ! -s ~/.android/debug.keystore ]; then
-            keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NutriAssist Android,O=NutriAssist,C=YE"
+          python3 - <<'PY'
+          from pathlib import Path
+          root = Path("android")
+          changed = 0
+          for path in root.rglob("*.gradle"):
+              source = path.read_text()
+              updated = source.replace(
+                  "mavenCentral()",
+                  'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }; mavenCentral()'
+              )
+              if updated != source:
+                  path.write_text(updated)
+                  changed += 1
+          if changed == 0:
+              raise SystemExit("No Gradle Maven Central repository declarations were found")
+          props = root / "gradle.properties"
+          current = props.read_text() if props.exists() else ""
+          for line in ("org.gradle.parallel=false", "org.gradle.workers.max=2"):
+              if line not in current:
+                  current += ("\n" if current and not current.endswith("\n") else "") + line + "\n"
+          props.write_text(current)
+          print(f"Configured Google-hosted Maven Central mirror in {changed} Gradle files; limited workers to 2.")
+          PY
+
+      - name: Harden Android app data backup defaults
+        run: |
+          python3 - <<'PY'
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+          manifest = Path("android/app/src/main/AndroidManifest.xml")
+          tree = ET.parse(manifest)
+          root = tree.getroot()
+          android = "{http://schemas.android.com/apk/res/android}"
+          # Preserve the Android namespace prefix expected by Gradle's manifest merger.
+          ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
+          app = root.find("application")
+          if app is None:
+              raise SystemExit("Android application element is missing")
+          app.set(android + "allowBackup", "false")
+          app.set(android + "fullBackupContent", "false")
+          tree.write(manifest, encoding="utf-8", xml_declaration=True)
+          print("Disabled Android cloud/device backup of local clinical records.")
+          PY
+
+      - name: Restore and verify the new permanent Nasaq signing key
+        env:
+          NASAQ_KEYSTORE_BASE64: ${{ secrets.NASAQ_KEYSTORE_BASE64 }}
+          NASAQ_STORE_PASSWORD: ${{ secrets.NASAQ_STORE_PASSWORD }}
+          NASAQ_KEY_PASSWORD: ${{ secrets.NASAQ_KEY_PASSWORD }}
+          NASAQ_KEY_ALIAS: ${{ secrets.NASAQ_KEY_ALIAS }}
+        run: |
+          set -euo pipefail
+          test -n "$NASAQ_KEYSTORE_BASE64" || { echo "Missing GitHub secret NASAQ_KEYSTORE_BASE64"; exit 1; }
+          test -n "$NASAQ_STORE_PASSWORD" || { echo "Missing GitHub secret NASAQ_STORE_PASSWORD"; exit 1; }
+          test -n "$NASAQ_KEY_PASSWORD" || { echo "Missing GitHub secret NASAQ_KEY_PASSWORD"; exit 1; }
+          test -n "$NASAQ_KEY_ALIAS" || { echo "Missing GitHub secret NASAQ_KEY_ALIAS"; exit 1; }
+          KEYSTORE_PATH="$RUNNER_TEMP/nasaq-stable-release.jks"
+          printf '%s' "$NASAQ_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
+          test -s "$KEYSTORE_PATH"
+          keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$NASAQ_STORE_PASSWORD" -alias "$NASAQ_KEY_ALIAS" > /tmp/nasaq-signing-cert.txt
+          ACTUAL_CERT_SHA256="$(awk '/SHA256:/{print $2; exit}' /tmp/nasaq-signing-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_CERT_SHA256="CEC549375BF7D7542D7B36024E442E0600BDD0A69685DF24280728749A3669FC"
+          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "Signing certificate mismatch. Refusing to build."
+            echo "Expected: $EXPECTED_CERT_SHA256"
+            echo "Actual:   $ACTUAL_CERT_SHA256"
+            exit 1
           fi
-          test -s ~/.android/debug.keystore
+          {
+            echo "NASAQ_KEYSTORE_PATH=$KEYSTORE_PATH"
+            echo "NASAQ_STORE_PASSWORD=$NASAQ_STORE_PASSWORD"
+            echo "NASAQ_KEY_PASSWORD=$NASAQ_KEY_PASSWORD"
+            echo "NASAQ_KEY_ALIAS=$NASAQ_KEY_ALIAS"
+          } >> "$GITHUB_ENV"
+          echo "Permanent Nasaq signing certificate verified."
+
+      - name: Configure Gradle to use the permanent Nasaq signing key
+        run: |
+          cat > android/app/nasaq-signing.gradle <<'GRADLE'
+          android {
+              signingConfigs {
+                  debug {
+                      storeFile file(System.getenv("NASAQ_KEYSTORE_PATH"))
+                      storePassword System.getenv("NASAQ_STORE_PASSWORD")
+                      keyAlias System.getenv("NASAQ_KEY_ALIAS")
+                      keyPassword System.getenv("NASAQ_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  debug {
+                      signingConfig signingConfigs.debug
+                  }
+              }
+          }
+          GRADLE
+          printf "\\napply from: 'nasaq-signing.gradle'\\n" >> android/app/build.gradle
+          grep -Fq "nasaq-signing.gradle" android/app/build.gradle
 
       - name: Set Android app version
         env:
@@ -69,12 +164,53 @@ jobs:
 
       - name: Generate Android launcher icons
         run: |
-          python3 -m pip install --quiet pillow
+          python3 -m pip install --quiet pillow cairosvg opencv-python-headless
           python3 - <<'PY'
-          from PIL import Image
+          from PIL import Image, ImageDraw
+          import cairosvg
+          import cv2
+          import numpy as np
           import os
 
-          src = Image.open("assets/nutriassist-icon.jpg").convert("RGBA")
+          # Keep the supplied Nasaq artwork: isolate the original green mark and its
+          # enclosed white graduation details, recolor only the mark to white.
+          BRAND = (8, 127, 91, 255)
+          cairosvg.svg2png(url="assets/nutriassist-logo.svg", write_to="assets/nutriassist-icon-source.png", output_width=512, output_height=512)
+          rgb = np.array(Image.open("assets/nutriassist-icon-source.png").convert("RGB"))
+          mx = rgb.max(axis=2).astype(np.int16)
+          mn = rgb.min(axis=2).astype(np.int16)
+          hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
+          hue, saturation, value = hsv[:,:,0], hsv[:,:,1], hsv[:,:,2]
+          # The supplied mark uses several green/teal shades; select the full hue band.
+          green_mark = ((hue >= 30) & (hue <= 105) & (saturation >= 18) & (value >= 45)).astype(np.uint8)
+          ys, xs = np.where(green_mark > 0)
+          if len(xs) == 0:
+              raise SystemExit("Could not isolate the original Nasaq green mark; refusing to generate a substitute icon.")
+          x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
+          # Isolate the actual green symbol as one connected shape. Do not sample
+          # white pixels from the original rounded-square tile/background.
+          count, labels, stats, _ = cv2.connectedComponentsWithStats(green_mark, 8)
+          if count <= 1:
+              raise SystemExit("No connected Nasaq logo mark found.")
+          largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
+          mask = (labels == largest).astype(np.uint8)
+          ys, xs = np.where(mask > 0)
+          if len(xs) == 0:
+              raise SystemExit("Nasaq logo mask is empty.")
+          crop = Image.fromarray((mask[y0:y1+1, x0:x1+1] * 255).astype(np.uint8), mode="L")
+          mark = Image.new("RGBA", crop.size, (255,255,255,0))
+          mark.putalpha(crop)
+          mark.save("assets/nutriassist-mark-white.png")
+          target = 356
+          scale = target / max(mark.size)
+          mark = mark.resize((round(mark.width*scale), round(mark.height*scale)), Image.Resampling.LANCZOS)
+          canvas = Image.new("RGBA", (512,512), BRAND)
+          canvas.alpha_composite(mark, ((512-mark.width)//2, (512-mark.height)//2))
+          canvas.save("assets/nutriassist-icon.png")
+          src = canvas
+          os.makedirs("android/app/src/main/res/values", exist_ok=True)
+          with open("android/app/src/main/res/values/nasaq_colors.xml", "w") as f:
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="nasaq_icon_background">#087F5B</color></resources>')
           sizes = {
               "mdpi": 48,
               "hdpi": 72,
@@ -96,7 +232,7 @@ jobs:
               with open(f"{folder}/ic_launcher.xml", "w") as f:
                   f.write('''<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@android:color/white"/>
+              <background android:drawable="@color/nasaq_icon_background"/>
               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
           </adaptive-icon>''')
               with open(f"{folder}/ic_launcher_round.xml", "w") as f:
@@ -208,12 +344,53 @@ jobs:
           cat > android/app/src/main/java/com/nutriassist/app/MainActivity.java <<'JAVA'
           package com.nutriassist.app;
           import android.os.Bundle;
+          import androidx.activity.OnBackPressedCallback;
           import com.getcapacitor.BridgeActivity;
           public class MainActivity extends BridgeActivity {
               @Override public void onCreate(Bundle savedInstanceState) {
                   registerPlugin(DeviceIdentityPlugin.class);
                   registerPlugin(NutriAssistFilesPlugin.class);
                   super.onCreate(savedInstanceState);
+                  // Avoid a black first frame on Android WebView devices while the local page is loading.
+                  getWindow().setBackgroundDrawableResource(android.R.color.white);
+                  if (getBridge() != null && getBridge().getWebView() != null) {
+                      android.webkit.WebView webView = getBridge().getWebView();
+                      webView.setBackgroundColor(android.graphics.Color.WHITE);
+                      webView.setOverScrollMode(android.view.View.OVER_SCROLL_NEVER);
+                      // Explicitly enable the browser capabilities required by the offline app.
+                      android.webkit.WebSettings settings = webView.getSettings();
+                      settings.setJavaScriptEnabled(true);
+                      settings.setDomStorageEnabled(true);
+                      settings.setDatabaseEnabled(true);
+                      settings.setAllowFileAccess(true);
+                      settings.setAllowContentAccess(true);
+                      // Keep the default hardware renderer; forcing a software layer can blank complex WebView pages.
+                      // If the local page loads but Nasaq never completes its startup, replace the blank
+                      // WebView with a visible diagnostic report instead of leaving the user on white.
+                      webView.postDelayed(() -> webView.evaluateJavascript(
+                          "(function(){return window.__NASAQ_BOOT_OK__===true;})()",
+                          result -> {
+                              if (!"true".equals(result)) {
+                                  String details = result == null ? "لم يصل رد من صفحة التطبيق" : android.text.TextUtils.htmlEncode(result);
+                                  String report = "<!doctype html><html lang='ar' dir='rtl'><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'><body style='margin:0;padding:28px;background:#f4f7f7;color:#18343a;font:16px sans-serif'><main style='max-width:520px;margin:8vh auto;padding:24px;background:white;border:1px solid #d8e4e3;border-radius:20px'><h2>نَسَق لم يكمل التشغيل</h2><p>تم إيقاف الشاشة البيضاء واستبدالها بتقرير تشخيصي. أرسل لقطة لهذه الشاشة للدعم.</p><pre style='direction:ltr;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;background:#eef3f3;padding:12px;border-radius:12px;font-size:12px'>" + details + "</pre><p>بياناتك المحلية لم يتم حذفها.</p></main></body></html>";
+                                  webView.loadDataWithBaseURL("https://localhost/", report, "text/html", "UTF-8", null);
+                              }
+                          }), 15000);
+                  }
+                  getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+                      @Override public void handleOnBackPressed() {
+                          if (getBridge() != null) {
+                              getBridge().triggerJSEvent("nasaqbackbutton", "window", "{}");
+                          }
+                      }
+                  });
+              }
+              @Override public void onBackPressed() {
+                  if (getBridge() != null) {
+                      getBridge().triggerJSEvent("nasaqbackbutton", "window", "{}");
+                  } else {
+                      super.onBackPressed();
+                  }
               }
           }
           JAVA
@@ -297,6 +474,13 @@ jobs:
                       JSObject r=new JSObject();r.put("contentBase64",Base64.encodeToString(buf.toByteArray(),Base64.NO_WRAP));call.resolve(r);
                   }catch(Exception e){call.reject("تعذرت قراءة ملف النسخة",e);}
               }
+              @PluginMethod public void exitApp(PluginCall call) {
+                  try {
+                      Activity activity=getActivity();
+                      call.resolve();
+                      activity.runOnUiThread(()->activity.finishAndRemoveTask());
+                  } catch(Exception e) { call.reject("تعذر إغلاق التطبيق",e); }
+              }
               @PluginMethod public void printReport(PluginCall call) {
                   final String name=call.getString("jobName")==null?"NutriAssist":call.getString("jobName");
                   final String report=call.getString("html");
@@ -343,7 +527,7 @@ jobs:
               }
           }
           JAVA
-      - name: Sync latest source and bundled Arabic font
+      - name: Sync source and bundled Arabic font
         run: |
           mkdir -p www/fonts
           cp correct-source.html www/index.html
@@ -351,12 +535,118 @@ jobs:
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
           done
 
+      - name: Validate final HTML startup and JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from html.parser import HTMLParser
+          from pathlib import Path
+          import re
+
+          html = Path("www/index.html").read_text(encoding="utf-8")
+          if html.count("initApp().catch(showStartupError)") != 1:
+              raise SystemExit("Expected exactly one restored legacy initApp startup call")
+          if "reportNasaqStartupFailure" in html:
+              raise SystemExit("Unused replacement startup handler must be removed")
+          required = ["activation-screen", "onboarding-screen", "main-app-shell", "activation-error"]
+          missing = [item for item in required if f'id="{item}"' not in html]
+          if missing:
+              raise SystemExit("Missing startup UI elements: " + ", ".join(missing))
+
+          class Scripts(HTMLParser):
+              def __init__(self):
+                  super().__init__()
+                  self.current = None
+                  self.items = []
+              def handle_starttag(self, tag, attrs):
+                  if tag.lower() == "script":
+                      attrs = dict(attrs)
+                      if "src" not in attrs:
+                          self.current = []
+              def handle_data(self, data):
+                  if self.current is not None:
+                      self.current.append(data)
+              def handle_endtag(self, tag):
+                  if tag.lower() == "script" and self.current is not None:
+                      self.items.append("".join(self.current))
+                      self.current = None
+
+          parser = Scripts()
+          parser.feed(html)
+          Path("/tmp/nasaq-inline-scripts").mkdir(exist_ok=True)
+          for index, script in enumerate(parser.items):
+              Path(f"/tmp/nasaq-inline-scripts/{index}.js").write_text(script, encoding="utf-8")
+          print(f"Validated startup markers; extracted {len(parser.items)} inline scripts for node --check.")
+          PY
+          for script in /tmp/nasaq-inline-scripts/*.js; do
+            node --check "$script"
+          done
+      - name: Run clinical calculation and offline integrity tests
+        run: node scripts/test-clinical-equations.cjs
+      - name: Test Nasaq finance ledger, receipts and statements
+        run: node scripts/test-finance-ledger.cjs
+
+      - name: Test signed license notes and welcome rendering
+        run: node scripts/test-license-notes.cjs
+
+      - name: Audit food database integrity and provenance gates
+        run: node scripts/test-food-database-audit.cjs
+
+      - name: Test source-traceable meal draft integration
+        run: node scripts/test-meal-generator-integration.cjs
+
+      - name: Test celebration and notification UI behavior
+        run: node scripts/test-ui-feedback.cjs
+
+      - name: Bundle offline UI assets
+        run: |
+          npm run build:css
+          mkdir -p www/assets
+          cp assets/nutriassist-logo.svg www/assets/nutriassist-logo.svg
+          cp assets/nutriassist-mark-white.png www/assets/nutriassist-mark-white.png
+          cp node_modules/lucide/dist/umd/lucide.js www/lucide.js
+          test -s www/tailwind.css
+          test -s www/lucide.js
+          test -s www/assets/nutriassist-logo.svg
+          test -s www/assets/nutriassist-mark-white.png
+
       - name: Sync web app
         run: npx cap sync android
 
       - name: Build debug APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        shell: bash
+        run: |
+          set -o pipefail
+          for attempt in 1 2 3; do
+            echo "Gradle build attempt ${attempt}/3"
+            if ./gradlew assembleDebug --no-daemon --max-workers=2 2>&1 | tee /tmp/nutriassist-gradle.log; then
+              exit 0
+            fi
+            if ! grep -Eqi '429|Too Many Requests|timed out|Connection reset|Could not GET' /tmp/nutriassist-gradle.log; then
+              echo "Build failed for a non-transient reason; stopping retries."
+              exit 1
+            fi
+            if [ "${attempt}" -lt 3 ]; then
+              echo "Maven/network rate limit detected; waiting before retry."
+              sleep $((attempt * 25))
+            fi
+          done
+          echo "Gradle build still blocked after three transient retries."
+          exit 1
+
+      - name: Verify final APK signing certificate
+        env:
+          EXPECTED_CERT_SHA256: CEC549375BF7D7542D7B36024E442E0600BDD0A69685DF24280728749A3669FC
+        run: |
+          keytool -printcert -jarfile android/app/build/outputs/apk/debug/app-debug.apk | tee /tmp/nasaq-apk-cert.txt
+          ACTUAL_CERT_SHA256="$(awk '/SHA256:/{print $2; exit}' /tmp/nasaq-apk-cert.txt | tr -d ':')"
+          if [ -z "$ACTUAL_CERT_SHA256" ] || [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "APK signing certificate does not match the configured keystore."
+            echo "Expected SHA-256: $EXPECTED_CERT_SHA256"
+            echo "Actual SHA-256:   $ACTUAL_CERT_SHA256"
+            exit 1
+          fi
+          echo "APK signing certificate SHA-256 matches the configured keystore."
 
       - name: Upload APK
         uses: actions/upload-artifact@v4

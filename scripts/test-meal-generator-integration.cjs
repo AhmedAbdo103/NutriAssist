@@ -1,0 +1,51 @@
+const fs = require("node:fs");
+const assert = require("node:assert/strict");
+
+const source = fs.readFileSync("correct-source.html", "utf8");
+const foodsStart = source.indexOf("const DEFAULT_FOODS = [");
+const foodsEnd = source.indexOf("];", foodsStart);
+assert(foodsStart >= 0 && foodsEnd > foodsStart, "Default food database not found");
+const foods = new Function(source.slice(foodsStart, foodsEnd + 2) + "; return DEFAULT_FOODS;")();
+
+const solverStart = source.indexOf("function buildNasaqDraftMealPlan(");
+const solverEnd = source.indexOf("\n        function applySmartMealPreset()", solverStart);
+assert(solverStart >= 0 && solverEnd > solverStart, "Meal solver not found");
+const buildDraft = new Function(source.slice(solverStart, solverEnd) + "; return buildNasaqDraftMealPlan;")();
+
+const exchangePlan = {
+  starches: { breakfast: 1 },
+  fruits: { breakfast: 1 },
+  vegetables: { breakfast: 1 },
+  milk_lowfat: { breakfast: 1 },
+  meat_lean: { breakfast: 1 },
+  fats: { breakfast: 1 }
+};
+const groupData = {
+  starches: { name: "النشويات", categories: ["starches"], nutrients: { cal: 80, p: 3, c: 15, f: 0.5, missing: [] } },
+  fruits: { name: "الفواكه", categories: ["fruits"], nutrients: { cal: 60, p: 0, c: 15, f: 0, missing: [] } },
+  vegetables: { name: "الخضروات", categories: ["vegetables"], nutrients: { cal: 25, p: 2, c: 5, f: 0, missing: [] } },
+  milk_lowfat: { name: "حليب منخفض الدسم", categories: ["dairy"], nutrients: { cal: 120, p: 8, c: 12, f: 5, missing: [] } },
+  meat_lean: { name: "لحوم قليلة الدهون", categories: ["proteins", "legumes"], nutrients: { cal: 55, p: 7, c: 0, f: 3, missing: [] } },
+  fats: { name: "الدهون", categories: ["fats", "nuts"], nutrients: { cal: 45, p: 0, c: 0, f: 5, missing: [] } }
+};
+const input = {
+  targets: { cal: 389.5, p: 20, c: 47, f: 13.5 },
+  exchangePlan, foods, activeSlots: [{ id: "breakfast", label: "الإفطار" }],
+  groupData, classifyFood: food => food.category, getPortion: food => food.portion,
+  isSourceVerified: food => /USDA FoodData Central/i.test(String(food.notes || "")) && /\bFDC\s*\d+/i.test(String(food.notes || ""))
+};
+const draft = buildDraft(input);
+assert.equal(draft.ok, true, "A healthy-adult sample with source-traceable foods should create a draft: " + draft.reason);
+assert(draft.energyGap <= 0.10, "Draft energy must remain within 10% of target");
+assert(Object.values(draft.deviations).every(value => value <= 0.15), "Draft macros must remain within 15% of target");
+const items = draft.meals.breakfast;
+assert.equal(items.length, 6, "Each enabled exchange group must contribute one item in this sample");
+assert(items.every(item => foods.some(food => food.id === item.sourceFoodId && input.isSourceVerified(food))), "Every generated food must have an explicit USDA FDC source ID");
+assert(items.some(item => item.sourceFoodId === "usda_milk_2pct"), "Milk group should select the traceable 2% milk record");
+assert(items.some(item => item.sourceFoodId === "usda_broccoli"), "Vegetable group should select the traceable broccoli record");
+
+const unverifiedOnly = buildDraft({...input, foods: foods.map(food => ({...food, notes: "تقدير غير موثق"}))});
+assert.equal(unverifiedOnly.ok, false, "Unverified food data must block meal drafting");
+const missingGroup = buildDraft({...input, groupData: {...groupData, milk_lowfat: {...groupData.milk_lowfat, nutrients: {...groupData.milk_lowfat.nutrients, missing: ["p"]}}}});
+assert.equal(missingGroup.ok, false, "A missing exchange nutrient must block meal drafting");
+console.log("Source-traceable meal draft integration checks passed; this test is a healthy-adult sample, not clinical validation.");
