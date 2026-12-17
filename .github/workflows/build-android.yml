@@ -174,7 +174,7 @@ jobs:
 
           # Keep the supplied Nasaq artwork: isolate the original green mark and its
           # enclosed white graduation details, recolor only the mark to white.
-          BRAND = (8, 127, 91, 255)
+          BRAND = (8, 75, 91, 255)
           cairosvg.svg2png(url="assets/nutriassist-logo.svg", write_to="assets/nutriassist-icon-source.png", output_width=512, output_height=512)
           rgb = np.array(Image.open("assets/nutriassist-icon-source.png").convert("RGB"))
           mx = rgb.max(axis=2).astype(np.int16)
@@ -204,7 +204,26 @@ jobs:
           target = 356
           scale = target / max(mark.size)
           mark = mark.resize((round(mark.width*scale), round(mark.height*scale)), Image.Resampling.LANCZOS)
-          canvas = Image.new("RGBA", (512,512), BRAND)
+          # Multicolor flowing background: emerald, blue, teal, violet and ghazal.
+          yy, xx = np.mgrid[0:512, 0:512]
+          u, v = xx / 511.0, yy / 511.0
+          stops = [(0.00, np.array([8, 105, 82.0])), (0.25, np.array([24, 105, 176.0])), (0.50, np.array([20, 157, 166.0])), (0.75, np.array([101, 62, 157.0])), (1.00, np.array([132, 28, 65.0]))]
+          t = u * 0.62 + v * 0.38
+          bg = np.zeros((512, 512, 3), dtype=np.float32)
+          for idx in range(len(stops) - 1):
+              t0, c0 = stops[idx]
+              t1, c1 = stops[idx + 1]
+              q = np.clip((t - t0) / (t1 - t0), 0, 1)
+              region = (t >= t0) & ((t <= t1) if idx < len(stops) - 2 else True)
+              bg[region] = (1 - q[region, None]) * c0 + q[region, None] * c1
+          wave_a = np.sin((v * 2.0 + 0.20 * np.sin(u * 6.5)) * 2 * np.pi)
+          wave_b = np.sin((v * 1.55 - u * 0.72 + 0.10 * np.cos(u * 8.0)) * 2 * np.pi)
+          glow = np.clip((wave_a + 0.45) / 2.0, 0, 1) * 0.13
+          shade = np.clip((wave_b + 0.50) / 2.0, 0, 1) * 0.12
+          bg = bg * (1 - shade[:, :, None]) + 255 * glow[:, :, None]
+          radius = np.sqrt((u - 0.5) ** 2 + (v - 0.5) ** 2)
+          bg *= (1 - 0.14 * np.clip(radius / 0.72, 0, 1))[:, :, None]
+          canvas = Image.fromarray(np.uint8(np.clip(bg, 0, 255)), "RGB").convert("RGBA")
           canvas.alpha_composite(mark, ((512-mark.width)//2, (512-mark.height)//2))
           canvas.save("assets/nutriassist-icon.png")
           src = canvas
@@ -238,7 +257,7 @@ jobs:
               with open(f"{folder}/ic_launcher_round.xml", "w") as f:
                   f.write('''<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-              <background android:drawable="@android:color/white"/>
+              <background android:drawable="@color/nasaq_icon_background"/>
               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
           </adaptive-icon>''')
           PY
