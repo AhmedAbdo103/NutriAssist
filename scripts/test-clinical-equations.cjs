@@ -311,6 +311,7 @@ assert.equal(incompleteTotals.c,15,"Known carbohydrate values must still be calc
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=false;
 assert.equal(exchangeHelpersSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=true;
+exchangeHelpersSandbox.setNasaqExchangeQuota("starches", 30);
 assert.equal(exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","1.25"),undefined,"Valid portion update should complete");
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,1,"User-entered portions must remain whole exchanges after re-render");
 exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","");
