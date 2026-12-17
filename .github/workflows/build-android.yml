@@ -30,21 +30,39 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Restore stable Android debug signing key
-        uses: actions/cache@v4
-        with:
-          path: ~/.android/debug.keystore
-          key: nutriassist-debug-signing-v1
-
-      - name: Prepare stable Android debug signing key
+      - name: Configure the existing Nasaq release signing certificate
+        env:
+          NASAQ_KEYSTORE_BASE64: ${{ secrets.NASAQ_KEYSTORE_BASE64 }}
+          NASAQ_STORE_PASSWORD: ${{ secrets.NASAQ_STORE_PASSWORD }}
+          NASAQ_KEY_PASSWORD: ${{ secrets.NASAQ_KEY_PASSWORD }}
+          NASAQ_KEY_ALIAS: ${{ secrets.NASAQ_KEY_ALIAS }}
         run: |
-          mkdir -p ~/.android
-          if [ -n "${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}" ]; then
-            echo "${{ secrets.ANDROID_DEBUG_KEYSTORE_BASE64 }}" | base64 --decode > ~/.android/debug.keystore
-          elif [ ! -s ~/.android/debug.keystore ]; then
-            keytool -genkeypair -v -keystore ~/.android/debug.keystore -storepass android -alias androiddebugkey -keypass android -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=NutriAssist Android,O=NutriAssist,C=YE"
-          fi
-          test -s ~/.android/debug.keystore
+          set -e
+          test -n "$NASAQ_KEYSTORE_BASE64" || (echo "Missing NASAQ_KEYSTORE_BASE64 secret" && exit 1)
+          test -n "$NASAQ_STORE_PASSWORD" || (echo "Missing NASAQ_STORE_PASSWORD secret" && exit 1)
+          test -n "$NASAQ_KEY_PASSWORD" || (echo "Missing NASAQ_KEY_PASSWORD secret" && exit 1)
+          test -n "$NASAQ_KEY_ALIAS" || (echo "Missing NASAQ_KEY_ALIAS secret" && exit 1)
+          echo "$NASAQ_KEYSTORE_BASE64" | base64 --decode > android/app/nasaq-release.jks
+          test -s android/app/nasaq-release.jks
+          keytool -list -keystore android/app/nasaq-release.jks -storepass "$NASAQ_STORE_PASSWORD" -alias "$NASAQ_KEY_ALIAS" >/dev/null
+          cat >> android/app/build.gradle <<'GRADLE'
+
+          android {
+              signingConfigs {
+                  release {
+                      storeFile file("nasaq-release.jks")
+                      storePassword System.getenv("NASAQ_STORE_PASSWORD")
+                      keyAlias System.getenv("NASAQ_KEY_ALIAS")
+                      keyPassword System.getenv("NASAQ_KEY_PASSWORD")
+                  }
+              }
+              buildTypes {
+                  release {
+                      signingConfig signingConfigs.release
+                  }
+              }
+          }
+          GRADLE
 
       - name: Set Android app version
         env:
@@ -351,13 +369,24 @@ jobs:
       - name: Sync web app
         run: npx cap sync android
 
-      - name: Build debug APK
+      - name: Build signed release APK
         working-directory: android
-        run: ./gradlew assembleDebug
+        env:
+          NASAQ_STORE_PASSWORD: ${{ secrets.NASAQ_STORE_PASSWORD }}
+          NASAQ_KEY_PASSWORD: ${{ secrets.NASAQ_KEY_PASSWORD }}
+          NASAQ_KEY_ALIAS: ${{ secrets.NASAQ_KEY_ALIAS }}
+        run: ./gradlew assembleRelease
 
-      - name: Upload APK
+      - name: Verify APK signature
+        run: |
+          APK="android/app/build/outputs/apk/release/app-release.apk"
+          test -s "$APK"
+          apksigner verify --verbose "$APK"
+          apksigner verify --print-certs "$APK"
+
+      - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: NutriAssist-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: Nasaq-signed-release-apk
+          path: android/app/build/outputs/apk/release/app-release.apk
           if-no-files-found: error
