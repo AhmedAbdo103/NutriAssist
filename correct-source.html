@@ -3550,8 +3550,13 @@ body{letter-spacing:0!important}
             mealSlotEnabled: { breakfast:true, snack1:true, lunch:true, snack2:true, dinner:true, snack3:true }
         };
 
+        function isNasaqGender(value) {
+            return value === 'male' || value === 'female';
+        }
+
         function getUserDisplayTitle(profile) {
             if (!profile || !profile.name) return '';
+            if (!isNasaqGender(profile.gender)) return profile.name;
             return profile.gender === 'female' ? `دكتورة/ ${profile.name}` : `دكتور/ ${profile.name}`;
         }
 
@@ -3989,7 +3994,8 @@ body{letter-spacing:0!important}
             document.getElementById('main-app-shell').classList.add('hidden');
             renderVerifiedLicenseNote();
             syncOnboardingDeveloperMode();
-            selectOnboardingGender(userProfile?.gender || '');
+            obGender = isNasaqGender(userProfile?.gender) ? userProfile.gender : '';
+            selectOnboardingGender(obGender);
             document.getElementById('ob-name').value = userProfile?.name || '';
 
             hideAuthError('ob-auth-error');
@@ -4077,7 +4083,7 @@ body{letter-spacing:0!important}
                 return;
             }
             document.getElementById('ob-name')?.classList.remove('na-field-invalid');
-            if (!obGender) { showToast('يرجى اختيار الجنس أولاً', 'warning'); document.querySelector('.ob-gender-btn')?.focus(); return; }
+            if (!isNasaqGender(obGender)) { showToast('يرجى اختيار الجنس أولاً', 'warning'); document.querySelector('.ob-gender-btn')?.focus(); return; }
             const dob = getDobFromPrefix('ob');
             if (!dob || calculateAgeFromDob(dob) === null) { showToast('أدخل تاريخ ميلاد صحيح'); return; }
             if (userProfile && userProfile.name) {
@@ -4680,7 +4686,8 @@ body{letter-spacing:0!important}
             if(phoneNumber)phoneNumber.value=savedPhone;
             updateNasaqProfilePhoneHint();
             ['logo','signature'].forEach(kind=>{const img=document.getElementById(kind==='logo'?'set-doctor-logo-preview':'set-doctor-signature-preview');const val=userProfile?.[kind==='logo'?'doctorLogo':'doctorSignature']||'';if(img){img.src=val;img.hidden=!val;}});
-            modalGender = userProfile?.gender || 'male';
+            // Always initialize the editor from the persisted profile; never infer a default gender.
+            modalGender = isNasaqGender(userProfile?.gender) ? userProfile.gender : '';
             selectModalGender(modalGender);
             setDobValues('set', userProfile?.dob || '');
             selectAccentColor(userProfile?.accent || currentAccent);
@@ -4792,10 +4799,11 @@ body{letter-spacing:0!important}
             if(phoneNumber && !validateNasaqProfilePhone(phoneCountryCode,phoneNumber)){
                 showToast(getNasaqProfilePhoneError(phoneCountryCode),'warning');return;
             }
-            const selectedGenderButton=[...document.querySelectorAll('.mod-gender-btn')].find(btn=>btn.classList.contains('border-brand-500'));
-            const savedGender=selectedGenderButton?.dataset?.modGender;
-            const genderToSave=['male','female'].includes(savedGender)?savedGender:modalGender;
-            if(!['male','female'].includes(genderToSave)){showToast('اختر الجنس قبل الحفظ.','warning');return;}
+            // The explicit selection state is the source of truth. DOM styling is presentation only.
+            const genderToSave = isNasaqGender(modalGender)
+                ? modalGender
+                : (isNasaqGender(userProfile?.gender) ? userProfile.gender : '');
+            if (!isNasaqGender(genderToSave)) { showToast('اختر الجنس قبل الحفظ.','warning'); return; }
             userProfile = {
                 ...userProfile,
                 name: val, gender: genderToSave,
