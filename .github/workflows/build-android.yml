@@ -45,19 +45,22 @@ jobs:
         run: |
           python3 - <<'PY'
           from pathlib import Path
-          root = Path("android")
+          roots = [Path("android"), Path("node_modules/@capacitor")]
           changed = 0
-          for path in root.rglob("*.gradle"):
-              source = path.read_text()
-              updated = source.replace(
-                  "mavenCentral()",
-                  'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }; mavenCentral()'
-              )
-              if updated != source:
-                  path.write_text(updated)
-                  changed += 1
+          for root in roots:
+              if not root.exists():
+                  continue
+              for path in root.rglob("*.gradle"):
+                  source = path.read_text()
+                  updated = source.replace(
+                      "mavenCentral()",
+                      'maven { url "https://maven-central.storage-download.googleapis.com/maven2" }; mavenCentral()'
+                  )
+                  if updated != source:
+                      path.write_text(updated)
+                      changed += 1
           if changed == 0:
-              raise SystemExit("No Gradle Maven Central repository declarations were found")
+              raise SystemExit("No Gradle Maven Central repository declarations were found in Android or Capacitor plugin sources")
           props = root / "gradle.properties"
           current = props.read_text() if props.exists() else ""
           for line in ("org.gradle.parallel=false", "org.gradle.workers.max=2"):
