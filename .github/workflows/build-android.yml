@@ -599,7 +599,7 @@ jobs:
         run: |
           npm run build:css
           mkdir -p www/assets
-          cp assets/nutriassist-logo.svg www/assets/nutriassist-logo.svg
+          cp assets/nasaq-logo-new.svg www/assets/nutriassist-logo.svg
           cp assets/nutriassist-mark-white.png www/assets/nutriassist-mark-white.png
           cp node_modules/lucide/dist/umd/lucide.js www/lucide.js
           test -s www/tailwind.css
