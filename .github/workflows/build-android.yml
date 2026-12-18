@@ -172,34 +172,13 @@ jobs:
           import numpy as np
           import os
 
-          # Keep the supplied Nasaq artwork: isolate the original green mark and its
-          # enclosed white graduation details, recolor only the mark to white.
-          BRAND = (8, 75, 91, 255)
-          cairosvg.svg2png(url="assets/nutriassist-logo.svg", write_to="assets/nutriassist-icon-source.png", output_width=512, output_height=512)
-          rgb = np.array(Image.open("assets/nutriassist-icon-source.png").convert("RGB"))
-          mx = rgb.max(axis=2).astype(np.int16)
-          mn = rgb.min(axis=2).astype(np.int16)
-          hsv = cv2.cvtColor(rgb, cv2.COLOR_RGB2HSV)
-          hue, saturation, value = hsv[:,:,0], hsv[:,:,1], hsv[:,:,2]
-          # The supplied mark uses several green/teal shades; select the full hue band.
-          green_mark = ((hue >= 30) & (hue <= 105) & (saturation >= 18) & (value >= 45)).astype(np.uint8)
-          ys, xs = np.where(green_mark > 0)
-          if len(xs) == 0:
-              raise SystemExit("Could not isolate the original Nasaq green mark; refusing to generate a substitute icon.")
-          x0, x1, y0, y1 = int(xs.min()), int(xs.max()), int(ys.min()), int(ys.max())
-          # Isolate the actual green symbol as one connected shape. Do not sample
-          # white pixels from the original rounded-square tile/background.
-          count, labels, stats, _ = cv2.connectedComponentsWithStats(green_mark, 8)
-          if count <= 1:
-              raise SystemExit("No connected Nasaq logo mark found.")
-          largest = 1 + int(np.argmax(stats[1:, cv2.CC_STAT_AREA]))
-          mask = (labels == largest).astype(np.uint8)
-          ys, xs = np.where(mask > 0)
-          if len(xs) == 0:
-              raise SystemExit("Nasaq logo mask is empty.")
-          crop = Image.fromarray((mask[y0:y1+1, x0:x1+1] * 255).astype(np.uint8), mode="L")
-          mark = Image.new("RGBA", crop.size, (255,255,255,0))
-          mark.putalpha(crop)
+          # Render the new supplied Nasaq white logo without recoloring or redrawing it.
+          cairosvg.svg2png(url="assets/nasaq-logo-new.svg", write_to="assets/nutriassist-mark-white.png", output_width=512, output_height=512)
+          mark = Image.open("assets/nutriassist-mark-white.png").convert("RGBA")
+          bbox = mark.getbbox()
+          if not bbox:
+              raise SystemExit("New Nasaq logo SVG rendered empty; refusing to build a substitute icon.")
+          mark = mark.crop(bbox)
           mark.save("assets/nutriassist-mark-white.png")
           target = 356
           scale = target / max(mark.size)
