@@ -9206,33 +9206,38 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 @media(max-width:380px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:48px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:44px!important}#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:42px!important;height:42px!important}#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:62px!important;height:46px!important}}
 @media(min-width:768px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:56px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:52px!important}}
 </style>
-<script id="nasaq-disease-reference-suggestions-v1">
+<script id="nasaq-disease-reference-suggestions-v2">
 (function(){
- const refs={
- ckd:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية في أمراض الكلى وتقييم البروتين والطاقة والشوارد.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة النظام الغذائي العلاجي لمرضى الكلى.'],['KDIGO','KDIGO Clinical Practice Guidelines','إرشادات مكملة','للمراجعة السريرية لتصنيف مرض الكلى المزمن والتوصيات الكلوية.'],['KDOQI','KDOQI Nutrition in CKD','إرشادات مكملة','إرشادات متخصصة للتغذية في مرض الكلى المزمن والغسيل.']],
- hypertension:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التدخل الغذائي وDASH والصوديوم.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
- gestational_hypertension:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التغذية العلاجية للحمل وارتفاع الضغط.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
- gestational_diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التغذية العلاجية لسكري الحمل.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
- malnutrition:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في تقييم سوء التغذية والتدخل الغذائي.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
- anemia:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التدخل الغذائي المرتبط بفقر الدم ونقص المغذيات.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
- diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية للسكري وتوزيع الكربوهيدرات.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']],
- type1_diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة عدّ الكربوهيدرات والتغذية العلاجية للسكري.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']],
- liver:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية لأمراض الكبد.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة النظام العلاجي.']],
- heart_failure:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية لقصور القلب والصوديوم والسوائل.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']]
+ const diseaseNames={ckd:'قصور الكلى',hypertension:'ارتفاع الضغط',diabetes:'السكري',type1_diabetes:'سكري النوع الأول',gestational_diabetes:'سكري الحمل',gestational_hypertension:'ارتفاع ضغط الحمل',liver:'أمراض الكبد',heart_failure:'قصور القلب / دهون',malnutrition:'سوء التغذية',anemia:'فقر الدم',obesity_loss:'السمنة'};
+ const verified={
+  ckd:[
+   {title:'Handbook of Nutrition and the Kidney',edition:'الطبعة الرابعة (4th ed.)، 2002',page:'صفحة الإحالة في الملف المتاح: U-19؛ صفحة الموضوع داخل الكتاب غير مثبتة',kind:'مرجع كتاب موثق في قائمة المراجع',note:'ورد ضمن مراجع قسم RENAL DIETS في CLINICAL DIET MANUAL. يلزم الرجوع إلى النسخة الأصلية لتحديد صفحات فصل المرض.'},
+   {title:'National Kidney Foundation — K/DOQI Clinical Practice Guidelines for Nutrition in Chronic Renal Failure',edition:'2001',page:'صفحة الإحالة في الملف المتاح: U-19؛ صفحات التوصيات في الدليل غير مستخرجة',kind:'إرشادات سريرية موثقة',note:'مذكور صراحة ضمن قائمة مراجع RENAL DIETS في الملف المتاح.'},
+   {title:'Beto JA, Bansal VK. Medical Nutrition Therapy in Chronic Kidney Failure: Integrating Clinical Practice Guidelines',edition:'Journal of the American Dietetic Association، 2004؛ 104:404–409',page:'404–409 (مدى صفحات المقال)',kind:'مقال علمي موثق',note:'مرجع منشور مذكور في قائمة مراجع RENAL DIETS.'},
+   {title:'Levey AS et al. Modification of Diet in Renal Disease Study',edition:'American Journal of Kidney Diseases، 1996؛ 27',page:'652–663',kind:'مقال علمي موثق',note:'مرجع متعلق بتقييد البروتين وتطور مرض الكلى، كما ورد في قائمة المراجع.'}
+  ]
  };
- const grid=document.getElementById('multi-disease-grid');if(!grid||document.getElementById('nasaq-disease-reference-suggestions'))return;
- const box=document.createElement('section');box.id='nasaq-disease-reference-suggestions';box.className='hidden mt-3 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/20 p-3 space-y-3';
- box.innerHTML='<div class="font-black text-sm">المراجع العلمية المقترحة للحالة</div><p class="text-[11px] leading-5">هذه مراجع للرجوع إليها قبل إعداد الخطة، وليست إثباتاً أن التوصيات مأخوذة منها. تحقق من النسخة والطبعة والصفحة بنفسك.</p><div id="nasaq-disease-reference-list" class="space-y-2"></div>';
+ const candidates={
+  ckd:['Krause','معوضة'],hypertension:['Krause','معوضة'],diabetes:['Krause','معوضة'],type1_diabetes:['Krause','معوضة'],gestational_diabetes:['Krause','معوضة'],gestational_hypertension:['Krause','معوضة'],liver:['Krause','معوضة'],heart_failure:['Krause','معوضة'],malnutrition:['Krause','معوضة'],anemia:['Krause','معوضة'],obesity_loss:['Krause','معوضة']
+ };
+ const grid=document.getElementById('multi-disease-grid');
+ if(!grid||document.getElementById('nasaq-disease-reference-suggestions'))return;
+ const box=document.createElement('section');box.id='nasaq-disease-reference-suggestions';box.className='mt-3 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/20 p-3 space-y-3';
+ box.innerHTML='<div class="font-black text-sm">المراجع العلمية للحالات المختارة</div><p class="text-[11px] leading-5">يعرض التطبيق هنا المراجع التي وردت في ملف المراجع المتاح، ويفصلها عن الكتب المرشحة التي لم تتوفر نسختها للتحقق. لا تُنسب أي توصية إلى كتاب دون مراجعة نصه.</p><div id="nasaq-disease-reference-list" class="space-y-3"></div>';
  grid.insertAdjacentElement('afterend',box);
+ function esc(v){return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
  window.updateNasaqDiseaseReferenceSuggestions=function(){
- const selected=[...document.querySelectorAll('#multi-disease-grid input[type=checkbox]:checked')].map(x=>x.value),seen=new Set(),items=[];
- selected.forEach(k=>(refs[k]||[]).forEach(x=>{if(!seen.has(x[0])){seen.add(x[0]);items.push(x)}}));
- box.classList.toggle('hidden',!items.length);
- const list=document.getElementById('nasaq-disease-reference-list');if(!list)return;
- list.innerHTML=items.map(x=>'<article class="rounded-xl border border-indigo-200 dark:border-indigo-800 bg-white/80 dark:bg-slate-900/60 p-3 space-y-1"><div class="flex justify-between gap-2"><strong class="text-xs">'+x[1]+'</strong><span class="text-[9px]">'+x[2]+'</span></div><p class="text-[11px] leading-5">'+x[3]+'</p><p class="text-[10px] opacity-80">الطبعة والصفحة غير مسجلتين؛ راجع النسخة الأصلية قبل التوثيق.</p><button type="button" data-ref="'+x[0]+'" class="px-3 py-2 rounded-lg bg-indigo-600 text-white text-[10px] font-bold">اختيار كمرجع معتمد</button></article>').join('');
- list.querySelectorAll('[data-ref]').forEach(b=>b.addEventListener('click',()=>{const s=document.getElementById('f-clinical-reference');if(s){s.value=b.dataset.ref;s.dispatchEvent(new Event('change',{bubbles:true}));}document.getElementById('f-clinical-reference-edition')?.focus();}));
+  const selected=[...grid.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
+  box.classList.toggle('hidden',!selected.length);
+  const list=document.getElementById('nasaq-disease-reference-list');if(!list)return;
+  if(!selected.length){list.innerHTML='';return;}
+  list.innerHTML=selected.map(key=>{
+   const name=diseaseNames[key]||key, entries=verified[key]||[];
+   const cards=entries.map(x=>'<article class="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-white/90 dark:bg-slate-900/70 p-3 space-y-1"><div class="text-[9px] font-bold text-emerald-700 dark:text-emerald-300">'+esc(x.kind)+'</div><strong class="block text-xs">'+esc(x.title)+'</strong><div class="text-[10px]"><b>الطبعة/بيانات النشر:</b> '+esc(x.edition)+'</div><div class="text-[10px]"><b>الصفحة:</b> '+esc(x.page)+'</div><p class="text-[10px] leading-5 opacity-80">'+esc(x.note)+'</p></article>').join('');
+   const maybe=(candidates[key]||[]).map(n=>'<span class="inline-block rounded-lg px-2 py-1 text-[10px] border border-amber-300 dark:border-amber-800">'+esc(n)+'</span>').join(' ');
+   return '<section class="rounded-xl border border-slate-200 dark:border-slate-700 p-2 space-y-2"><strong class="text-xs">'+esc(name)+'</strong>'+(cards||'<p class="text-[10px] text-amber-700 dark:text-amber-300">لا توجد إحالة موثقة لهذا المرض في الملف المتاح حتى الآن.</p>')+'<div class="pt-1"><div class="text-[10px] font-bold mb-1">كتب مرشحة للمراجعة — لم يتم التحقق من الطبعة أو الصفحة</div>'+maybe+'</div></section>';
+  }).join('');
  };
- const original=window.toggleDiseaseCard;if(typeof original==='function')window.toggleDiseaseCard=function(){const r=original.apply(this,arguments);window.updateNasaqDiseaseReferenceSuggestions();return r;};
  document.addEventListener('change',e=>{if(e.target?.matches('#multi-disease-grid input[type=checkbox]'))window.updateNasaqDiseaseReferenceSuggestions();});
  window.updateNasaqDiseaseReferenceSuggestions();
 })();
