@@ -1072,8 +1072,13 @@ body{letter-spacing:0!important}
 </style>
 
 <style id="nasaq-dynamic-brand-mark">
-/* The in-app Nasaq mark follows the user's selected accent and adapts automatically to light/dark mode. */
-.na-brand-mark-bg{background-color:rgb(var(--brand-700))!important;background-image:radial-gradient(ellipse at 18% 12%,rgb(var(--brand-300)/.92) 0%,transparent 48%),radial-gradient(ellipse at 88% 82%,rgb(var(--brand-500)/.9) 0%,transparent 54%),linear-gradient(135deg,rgb(var(--brand-500)),rgb(var(--brand-800)))!important;padding:5px!important;object-fit:contain!important;border:1px solid rgb(var(--brand-200)/.55);box-shadow:0 5px 16px rgb(var(--brand-900)/.18)}
+/* خلفية الشعار تتبدل مع اللون المختار، بينما يبقى ملف الشعار الأبيض نفسه ثابتاً. */
+.na-brand-mark-bg{background-color:rgb(var(--brand-700))!important;background-image:radial-gradient(ellipse at 18% 12%,rgb(var(--brand-300)/.96) 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,rgb(var(--brand-500)/.88) 0%,transparent 56%),linear-gradient(135deg,rgb(var(--brand-500)),rgb(var(--brand-800)))!important;padding:5px!important;object-fit:contain!important;border:1px solid rgb(var(--brand-200)/.6);box-shadow:0 5px 16px rgb(var(--brand-900)/.2)}
+html[data-accent="emerald"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#34d399 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#059669 0%,transparent 56%),linear-gradient(135deg,#10b981,#064e3b)!important}
+html[data-accent="blue"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#93c5fd 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#2563eb 0%,transparent 56%),linear-gradient(135deg,#3b82f6,#172554)!important}
+html[data-accent="teal"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#5eead4 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#0d9488 0%,transparent 56%),linear-gradient(135deg,#14b8a6,#134e4a)!important}
+html[data-accent="indigo"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#a5b4fc 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#6366f1 0%,transparent 56%),linear-gradient(135deg,#818cf8,#312e81)!important}
+html[data-accent="ghazal"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#fda4af 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#be123c 0%,transparent 56%),linear-gradient(135deg,#e11d48,#4c0519)!important}
 html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 </style>
 </head>
