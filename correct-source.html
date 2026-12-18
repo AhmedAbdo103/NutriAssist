@@ -9190,21 +9190,26 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 
 
 <style id="nasaq-user-adjustments-stage5">
-#screen-home #hero-greeting-card .relative.z-10 .flex.flex-wrap>span:has(>#hero-dob-display){display:none!important}
-#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:66px!important}
-#screen-home #hero-greeting-card #occasion-decor-layer{height:62px!important}
-#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:54px!important;height:54px!important;left:16px!important;bottom:4px!important}
-#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:82px!important;height:62px!important;bottom:0!important}
-#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{max-height:62px!important}
-#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-balloon{left:88px!important;width:42px!important;bottom:5px!important}
-@media(max-width:380px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:60px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:56px!important}#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:48px!important;height:48px!important}#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:72px!important;height:54px!important}}
-@media(min-width:768px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:72px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:68px!important}}
+/* إخفاء صف الميلاد بالكامل مع إبقاء بيانات الميلاد الداخلية لاحتفال يوم الميلاد */
+#screen-home #hero-greeting-card .na-greeting-meta{display:none!important}
+#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:52px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{height:48px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:46px!important;height:46px!important;left:12px!important;bottom:1px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:68px!important;height:50px!important;bottom:0!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{max-height:50px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-balloon{left:76px!important;width:36px!important;bottom:3px!important}
+@media(max-width:380px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:48px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:44px!important}#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:42px!important;height:42px!important}#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:62px!important;height:46px!important}}
+@media(min-width:768px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:56px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:52px!important}}
 </style>
 <script id="nasaq-disease-reference-suggestions-v1">
 (function(){
  const refs={
  ckd:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية في أمراض الكلى وتقييم البروتين والطاقة والشوارد.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة النظام الغذائي العلاجي لمرضى الكلى.'],['KDIGO','KDIGO Clinical Practice Guidelines','إرشادات مكملة','للمراجعة السريرية لتصنيف مرض الكلى المزمن والتوصيات الكلوية.'],['KDOQI','KDOQI Nutrition in CKD','إرشادات مكملة','إرشادات متخصصة للتغذية في مرض الكلى المزمن والغسيل.']],
- hypertension:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التدخل الغذائي وDASH والصوديوم.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي لمراجعة النظام الغذائي المناسب للحالة.']],
+ hypertension:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التدخل الغذائي وDASH والصوديوم.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
+ gestational_hypertension:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التغذية العلاجية للحمل وارتفاع الضغط.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
+ gestational_diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التغذية العلاجية لسكري الحمل.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
+ malnutrition:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في تقييم سوء التغذية والتدخل الغذائي.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
+ anemia:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','للبحث في التدخل الغذائي المرتبط بفقر الدم ونقص المغذيات.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي للمراجعة قبل إعداد الخطة.']],
  diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية للسكري وتوزيع الكربوهيدرات.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']],
  type1_diabetes:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة عدّ الكربوهيدرات والتغذية العلاجية للسكري.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة التدخل الغذائي.']],
  liver:[['Krause','Krause — Medical Nutrition Therapy','كتاب مرجعي','لمراجعة التغذية العلاجية لأمراض الكبد.'],['معوضة','كتاب معوضة','كتاب مرجعي','مرجع دراسي إضافي لمراجعة النظام العلاجي.']],
