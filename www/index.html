@@ -4985,17 +4985,22 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     : 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition text-slate-500 dark:text-slate-400';
             });
 
-            if (screenId === 'home') { renderPatients(); updateKPIs(); renderNasaqAppointmentDashboard(); }
-            if (screenId === 'profile') { renderProfilePatientDirectory(); renderProfileView(); renderNasaqAppointmentDashboard(); }
-            if (screenId === 'foods') {
-                renderNasaqWeeklyPlan();
-                try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
-                try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
-            }
-            if (screenId === 'learning') { renderNasaqQuiz(); }
-            if (screenId === 'about') { const rt=document.getElementById('nasaq-report-template'); if(rt)rt.value=localStorage.getItem('nasaq_report_template_v1')||'modern'; }
-            if (window.lucide) lucide.createIcons();
+            /* Render heavier screen content after the navigation frame so the tap and transition stay responsive. */
             window.scrollTo({ top: 0, behavior: 'auto' });
+            requestAnimationFrame(() => {
+                const activeScreen=document.getElementById(`screen-${screenId}`);
+                if(!activeScreen||activeScreen.classList.contains('hidden'))return;
+                if (screenId === 'home') { renderPatients(); updateKPIs(); renderNasaqAppointmentDashboard(); }
+                if (screenId === 'profile') { renderProfilePatientDirectory(); renderProfileView(); renderNasaqAppointmentDashboard(); }
+                if (screenId === 'foods') {
+                    renderNasaqWeeklyPlan();
+                    try { renderFoodDatabaseScreen(); } catch(e) { console.error('Food DB render failed',e); const c=document.getElementById('food-db-cards'); if(c)c.innerHTML='<p class="text-rose-600 text-sm p-4">تعذر عرض قاعدة الأغذية. أعد فتح القسم أو حدّث قاعدة البيانات.</p>'; }
+                    try { renderFoodExchangeDatabase(); } catch(e) { console.error('Food exchange render failed',e); }
+                }
+                if (screenId === 'learning') { renderNasaqQuiz(); }
+                if (screenId === 'about') { const rt=document.getElementById('nasaq-report-template'); if(rt)rt.value=localStorage.getItem('nasaq_report_template_v1')||'modern'; }
+                if (window.lucide) lucide.createIcons();
+            });
         }
 
 
