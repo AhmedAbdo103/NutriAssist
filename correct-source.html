@@ -9422,6 +9422,19 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 #nasaq-assistant-restore.is-visible{display:block}
 @media(prefers-reduced-motion:reduce){#nasaq-mobile-nav *,#nasaq-for-you-header,#nasaq-offline-assistant-launch{transition:none!important}}
 </style>
+/* Ensure bottom date rail anchors to the greeting card, not the text stack. */
+#screen-home #hero-greeting-card>.relative.z-10{position:static!important}
+/* Desktop navigation receives the same restrained glass and active-item language. */
+#main-app-shell nav[class*="md:flex"]{
+ background:rgba(20,34,39,.68)!important;border:1px solid rgba(255,255,255,.26)!important;
+ border-radius:20px!important;backdrop-filter:blur(20px) saturate(155%)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.22)!important
+}
+#main-app-shell .nav-pill{transition:background .22s ease,color .22s ease,transform .2s ease,box-shadow .22s ease!important}
+#main-app-shell .nav-pill.bg-brand-600{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.1))!important;border:1px solid rgba(255,255,255,.36)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgb(var(--brand-500)/.22)!important}
+#main-app-shell .nav-pill:active{transform:scale(.96)!important}
+
 <script id="nasaq-navigation-assistant-date-v2">
 (function(){
  'use strict';
