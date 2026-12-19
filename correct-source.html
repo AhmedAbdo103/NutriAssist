@@ -4378,7 +4378,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 case 'afternoon':
                     heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
                     if (badgeTextEl) badgeTextEl.textContent = 'نهار سعيد';
-                    greet = pick('afternoon', ['نهار سعيد','نهارك سعيد','نهار مليء بالإنجاز']) + person;
+                    greet = 'نهار سعيد' + person;
                     if (subtitleEl) subtitleEl.textContent = pick('afternoon-sub', [
                         'واصل التقدم؛ ما تفعله اليوم يبني نجاح الغد.',
                         'لا تستهن بخطواتك الصغيرة، فهي تصنع الفرق.',
@@ -9282,3 +9282,17 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
  },true);
 })();
 </script>
+
+<style id="nasaq-greeting-center-fix">
+/* Keep greeting compact, centered and independent from the date/decorative artwork. */
+#screen-home #hero-greeting-card>.relative.z-10{display:flex!important;flex-direction:column!important;align-items:center!important;gap:8px!important;width:100%!important;min-width:0!important}
+#screen-home #hero-greeting-card>.relative.z-10>div:first-child{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:8px!important;width:100%!important;min-width:0!important;text-align:center!important}
+#screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:first-child{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;width:100%!important;max-width:100%!important;min-width:0!important;text-align:center!important}
+#screen-home #hero-greeting-card #occasion-badge-pill{align-self:center!important;justify-content:center!important;margin-inline:auto!important}
+#screen-home #hero-greeting-card #greeting-title{display:block!important;width:100%!important;max-width:100%!important;margin:0!important;padding:0 54px!important;text-align:center!important;font-size:clamp(18px,4.8vw,23px)!important;line-height:1.35!important;letter-spacing:0!important;white-space:normal!important;overflow-wrap:normal!important;word-break:normal!important}
+#screen-home #hero-greeting-card #greeting-subtitle{display:block!important;width:100%!important;max-width:440px!important;margin:0 auto!important;padding:0 8px!important;text-align:center!important;font-size:11px!important;line-height:1.55!important}
+#screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:last-child{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:center!important;gap:6px!important;width:100%!important;max-width:100%!important;margin:0 auto!important;text-align:center!important}
+#screen-home #hero-greeting-card #hijri-date-display,#screen-home #hero-greeting-card #gregorian-date-display{display:block!important;text-align:center!important;white-space:normal!important;max-width:100%!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{left:10px!important;width:46px!important;height:46px!important}
+@media(max-width:380px){#screen-home #hero-greeting-card #greeting-title{padding-inline:48px!important;font-size:18px!important}#screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:last-child{gap:4px!important}}
+</style>
