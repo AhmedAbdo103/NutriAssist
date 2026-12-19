@@ -1072,8 +1072,13 @@ body{letter-spacing:0!important}
 </style>
 
 <style id="nasaq-dynamic-brand-mark">
-/* The in-app Nasaq mark follows the user's selected accent and adapts automatically to light/dark mode. */
-.na-brand-mark-bg{background-color:rgb(var(--brand-700))!important;background-image:radial-gradient(ellipse at 18% 12%,rgb(var(--brand-300)/.92) 0%,transparent 48%),radial-gradient(ellipse at 88% 82%,rgb(var(--brand-500)/.9) 0%,transparent 54%),linear-gradient(135deg,rgb(var(--brand-500)),rgb(var(--brand-800)))!important;padding:5px!important;object-fit:contain!important;border:1px solid rgb(var(--brand-200)/.55);box-shadow:0 5px 16px rgb(var(--brand-900)/.18)}
+/* خلفية الشعار تتبدل مع اللون المختار، بينما يبقى ملف الشعار الأبيض نفسه ثابتاً. */
+.na-brand-mark-bg{background-color:rgb(var(--brand-700))!important;background-image:radial-gradient(ellipse at 18% 12%,rgb(var(--brand-300)/.96) 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,rgb(var(--brand-500)/.88) 0%,transparent 56%),linear-gradient(135deg,rgb(var(--brand-500)),rgb(var(--brand-800)))!important;padding:5px!important;object-fit:contain!important;border:1px solid rgb(var(--brand-200)/.6);box-shadow:0 5px 16px rgb(var(--brand-900)/.2)}
+html[data-accent="emerald"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#34d399 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#059669 0%,transparent 56%),linear-gradient(135deg,#10b981,#064e3b)!important}
+html[data-accent="blue"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#93c5fd 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#2563eb 0%,transparent 56%),linear-gradient(135deg,#3b82f6,#172554)!important}
+html[data-accent="teal"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#5eead4 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#0d9488 0%,transparent 56%),linear-gradient(135deg,#14b8a6,#134e4a)!important}
+html[data-accent="indigo"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#a5b4fc 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#6366f1 0%,transparent 56%),linear-gradient(135deg,#818cf8,#312e81)!important}
+html[data-accent="ghazal"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#fda4af 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#be123c 0%,transparent 56%),linear-gradient(135deg,#e11d48,#4c0519)!important}
 html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 </style>
 </head>
@@ -1569,10 +1574,6 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
                                         <span id="occasion-badge-text">مساحة العمل التغذوي</span>
                                     </span>
-                                    <span class="inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-0.5 rounded-full bg-white/10 border border-white/15 text-white">
-                                        <i data-lucide="calendar" class="w-3.5 h-3.5 text-brand-300"></i>
-                                        <span id="hero-dob-display">تاريخ الميلاد: غير محدد</span>
-                                    </span>
                                 </div>
                                 <h1 id="greeting-title" class="text-xl sm:text-2xl font-black tracking-tight leading-snug">
                                     أهلاً بك
@@ -1580,6 +1581,10 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                                 <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">
                                     مساحة عملك لتقييم الحالات وبناء الخطط الغذائية ومتابعة المرضى.
                                 </p>
+                                <div class="na-greeting-meta" aria-live="polite">
+                                    <i data-lucide="calendar" aria-hidden="true"></i>
+                                    <span id="hero-dob-display">تاريخ الميلاد: غير محدد</span>
+                                </div>
                             </div>
 
                             <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 text-slate-200">
@@ -2018,13 +2023,16 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     </div>
 
                     <section class="rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/20 p-3 space-y-2">
-                        <div class="text-xs font-black text-indigo-900 dark:text-indigo-200">توثيق المرجع العلمي للحساب (اختياري)</div>
+                        <div class="text-xs font-black text-indigo-900 dark:text-indigo-200">توثيق المرجع العلمي المستخدم فعليًا (اختياري)</div><p class="text-[10px] leading-5 text-indigo-800 dark:text-indigo-200">لا تختر Krause أو معوضة لمجرد ظهور الحالة؛ اختر فقط المرجع الذي راجعته فعلًا. أدخل الطبعة ورقم الصفحة بعد التحقق من النسخة المستخدمة. إذا لم تتوفر البيانات، اترك الحقل فارغًا.</p>
                         <div class="grid grid-cols-2 gap-2">
                             <label class="text-[10px] font-bold">المرجع
-                                <select id="f-clinical-reference" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="">اختر المرجع المستخدم</option><option value="معوضة">معوضة</option><option value="Krause">Krause</option><option value="مرجع آخر">مرجع آخر</option></select>
+                                <select id="f-clinical-reference" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="">اختر المرجع المستخدم</option><option value="معوضة">كتاب معوضة</option><option value="Krause">Krause</option><option value="KDIGO">KDIGO Guidelines</option><option value="KDOQI">KDOQI Guidelines</option><option value="ESPEN">ESPEN Guidelines</option><option value="مرجع آخر">مرجع آخر</option></select>
+                            </label>
+                            <label class="text-[10px] font-bold">الطبعة
+                                <input id="f-clinical-reference-edition" type="text" maxlength="80" placeholder="أدخل الطبعة كما في المصدر" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
                             </label>
                             <label class="text-[10px] font-bold">رقم الصفحة
-                                <input id="f-clinical-reference-page" type="text" inputmode="numeric" maxlength="20" placeholder="مثال: 245" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
+                                <input id="f-clinical-reference-page" type="text" inputmode="numeric" maxlength="20" placeholder="لا تكتبها إلا بعد التحقق" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
                             </label>
                         </div>
                         <p class="text-[10px] leading-5 text-indigo-800 dark:text-indigo-200">أدخل المرجع والصفحة بعد الرجوع للمصدر الفعلي. لا يملأ التطبيق رقم صفحة تلقائيًا ولا يفترض مرجعًا لم يُستخدم.</p>
@@ -2238,7 +2246,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 <div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3><p class="text-[10px] text-slate-500">حدد إجمالي حصص كل مجموعة أولًا، ثم وزّعها يدويًا على الوجبات في الصفحة التالية. لا يغيّر ذلك أهداف الكارب أو البروتين أو الدهون.</p></div></div>
 <div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div>
 <div id="nasaq-exchange-quota-page" class="space-y-3"><div class="text-xs font-black">الصفحة الأولى: إجمالي الحصص المعتمدة</div><div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[680px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO</th><th>PRO</th><th>FAT</th><th>Kcal</th><th>الإجمالي</th><th>الموزع</th><th>المتبقي</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><button type="button" onclick="showNasaqExchangePage('distribution')" class="w-full rounded-xl bg-brand-600 text-white py-3 text-xs font-black">الانتقال إلى توزيع الحصص على الوجبات ←</button></div>
-<div id="nasaq-exchange-distribution-page" class="hidden space-y-3"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">الصفحة الثانية: توزيع الحصص على الوجبات</div><button type="button" onclick="showNasaqExchangePage('quota')" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-[10px] font-bold">→ رجوع للإجمالي</button></div><p class="text-[10px] text-slate-500">اكتب عدد الحصص في كل وجبة. إذا لم تتناول ألبانًا في الإفطار، اتركها صفرًا وخصص الحصة لوجبة أخرى. علامة (+) تعني إضافة حصة، ولا تُحسب الحصة مستخدمة إلا بعد تخصيصها فعليًا.</p><div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[700px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div></div>
+<div id="nasaq-exchange-distribution-page" class="hidden space-y-3"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">الصفحة الثانية: تسجيل استهلاك الحصص في الوجبات</div><button type="button" onclick="showNasaqExchangePage('quota')" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-[10px] font-bold">→ رجوع للإجمالي</button></div><p class="text-[10px] text-slate-500">هذه الصفحة لتسجيل ما استهلكه المريض فعلًا بعد اعتماد إجمالي الحصص في الصفحة الأولى. مثال: الألبان حصة واحدة، الخضروات 4، الفواكه 3. إذا تناول المريض زبادي أو حليبًا في الإفطار فاضغط (+) أمام الألبان في الإفطار؛ تصبح الحصة مستهلكة والمتبقي صفرًا. وإذا تناول خضروات في الغداء اضغط (+) أمام الخضروات في الغداء. لا يمكن تسجيل حصص أكثر من الإجمالي. إخفاء وجبة يمسح استهلاكها المسجل حتى لا تُحسب الحصة مرتين.<div class="overflow-x-auto"><table class="w-full text-[10px] min-w-[700px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div></div>
 <p class="text-[10px] text-amber-700 dark:text-amber-300 leading-5">التوزيع يدوي من الأخصائي. يمنع التطبيق تجاوز الإجمالي المعتمد، ولا يقترح حصصًا تلقائيًا. راجع الملاءمة السريرية قبل اعتماد الخطة.</p></section><div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
                     <div id="meals-accordion" class="space-y-2.5"></div>
                     <div id="type1-carb-panel" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-3">
@@ -4236,7 +4244,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 
             const hour = now.getHours();
             if (hour < 12) return 'morning';
-            if (hour < 17) return 'afternoon';
+            if (hour < 18) return 'afternoon';
             return 'evening';
         }
 
@@ -4325,11 +4333,9 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 
             if (userProfile?.dob) {
                 const age = calculateAgeFromDob(userProfile.dob, now);
-                if (dobDisplayEl) dobDisplayEl.textContent = age === null
-                    ? `تاريخ الميلاد: ${userProfile.dob}`
-                    : `تاريخ الميلاد: ${userProfile.dob} (${age} سنة)`;
+                if (dobDisplayEl) dobDisplayEl.textContent = '';
             } else {
-                if (dobDisplayEl) dobDisplayEl.textContent = 'تاريخ الميلاد: غير محدد';
+                if (dobDisplayEl) dobDisplayEl.textContent = '';
             }
 
             const activeOcc = detectAutomaticOccasion(now);
@@ -4371,8 +4377,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     break;
                 case 'afternoon':
                     heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
-                    if (badgeTextEl) badgeTextEl.textContent = 'وقت التميز';
-                    greet = pick('afternoon', ['مساء التميز','طاب مساؤك','مساء الطموح','مساء الإنجاز']) + person;
+                    if (badgeTextEl) badgeTextEl.textContent = 'نهار سعيد';
+                    greet = 'نهار سعيد' + person;
                     if (subtitleEl) subtitleEl.textContent = pick('afternoon-sub', [
                         'واصل التقدم؛ ما تفعله اليوم يبني نجاح الغد.',
                         'لا تستهن بخطواتك الصغيرة، فهي تصنع الفرق.',
@@ -4383,15 +4389,15 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     break;
                 case 'evening':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-indigo-950 to-brand-950 border-indigo-400/30';
-                    if (badgeTextEl) badgeTextEl.textContent = 'مساء التميز';
-                    greet = pick('evening', ['مساء التميز','مساء الطموح','مساء يليق بأحلامك','مساء الإصرار']) + person;
+                    if (badgeTextEl) badgeTextEl.textContent = 'مساء الخير';
+                    greet = pick('evening', ['مساء الخير','مساء الطموح','مساء يليق بأحلامك','مساء الإصرار']) + person;
                     if (subtitleEl) subtitleEl.textContent = pick('evening-sub', [
                         'قدّر ما أنجزته اليوم، واستعد لغدٍ أفضل.',
                         'كل محاولة صادقة تقرّبك من هدفك.',
                         'لا تجعل تعب اليوم ينسيك المسافة التي قطعتها.',
                         'اختم يومك بفخر، فالتقدم يستحق التقدير.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="na-night-moon" aria-hidden="true"><svg viewBox="0 0 96 96" width="68" height="68"><defs><linearGradient id="naMoonGradient" x1="18" y1="12" x2="78" y2="86" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF9DB"/><stop offset="1" stop-color="#D9E6FF"/></linearGradient></defs><path d="M66 13c-4 4-7 10-7 17 0 17 14 31 31 31 2 0 4-.2 6-.6C89 77 73 88 55 88 31 88 12 69 12 45 12 26 24 10 42 4c-1 3-1 6-1 9 0 22 18 40 40 40 5 0 10-1 14-3-7-20-20-34-29-37Z" fill="url(#naMoonGradient)" stroke="#FFFFFF" stroke-opacity=".7" stroke-width="2"/></svg></div><div class="na-night-stars" aria-hidden="true">✦　·　✧　·　⋆　✦</div><div class="na-night-stars na-night-stars-two" aria-hidden="true">·　✦　·　✧</div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="na-night-moon" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="naMoonGradientV2" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF9D8"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient></defs><path d="M43.8 5.8C28.7 8.1 17.2 21.1 17.2 36.8c0 12.4 7.5 23 18.2 27.3C16.5 65.8 1.5 51.1 1.5 32.9 1.5 14.8 16.2.1 34.4.1c3.3 0 6.5.5 9.4 1.4Z" fill="url(#naMoonGradientV2)" stroke="#FFFFFF" stroke-opacity=".78" stroke-width="1.4" transform="translate(6 0)"/></svg></div><div class="na-night-stars" aria-hidden="true">✦　·　✧　·　⋆　✦</div><div class="na-night-stars na-night-stars-two" aria-hidden="true">·　✦　·　✧</div>';
                     break;
                 case 'friday':
                     heroCard.className += 'bg-gradient-to-bl from-emerald-950 via-brand-900 to-amber-950 border-amber-400/40';
@@ -4883,7 +4889,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
-            if (target) target.classList.remove('hidden');
+            if (target) { target.classList.remove('hidden'); target.classList.remove('nasaq-screen-transition-in'); void target.offsetWidth; target.classList.add('nasaq-screen-transition-in'); }
 
             const activeNavScreen = screenId;
             document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -5330,9 +5336,9 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
  const box=document.getElementById('clinical-reference-disclosure');if(!box)return;
  const rows=[];
  if(meta)rows.push('<div><b>مرجع معادلة الطاقة:</b> '+escapePatientText(meta.ref||'غير محدد')+'</div>');
- if(diseases.includes('hypertension'))rows.push('<div><b>مرجع ارتفاع الضغط:</b> CLINICAL DIET MANUAL، Section K: Modifications in Sodium؛ ص 243: Sodium Restricted Diets، وص 246: DASH.</div>');
+ if(diseases.includes('hypertension'))rows.push('<div><b>الإحالة الموضوعية المتاحة لارتفاع ضغط الدم:</b> CLINICAL DIET MANUAL، Section K: Modifications in Sodium.</div><div class="text-amber-700 dark:text-amber-300">رقم الصفحة غير موثق في قاعدة التطبيق الحالية؛ لا تُعرض أرقام صفحات أو تُنسب إلى طبعة محددة قبل التحقق من النسخة الفعلية.</div>');
  if(!rows.length){box.classList.add('hidden');return;}
- box.classList.remove('hidden');box.innerHTML=rows.join('')+'<div class="mt-1 text-amber-700 dark:text-amber-300">رقم الصفحة غير موثق في قاعدة التطبيق الحالية؛ لن نخمن صفحة من Krause أو معوضة. يجب مطابقته مع النسخة المعتمدة من المرجع قبل إظهاره.</div>';
+ box.classList.remove('hidden');box.innerHTML=rows.join('')+'<div class="mt-1 text-amber-700 dark:text-amber-300">تنبيه توثيقي: بيانات المؤلف والناشر والطبعة غير مسجلة هنا؛ لذلك لا ننسب هذا المحتوى إلى Krause أو معوضة، ولا نعرض هذه الإحالة على أنها توثيق ببليوغرافي مكتمل قبل مطابقتها مع النسخة الفعلية.</div>';
 }
 function updateEquationHint() {
             const eqKey = document.getElementById('f-equation').value;
@@ -5592,7 +5598,7 @@ function updateEquationHint() {
                 subscapularSF: Number.isFinite(subscapularSF) && subscapularSF >= 0 ? subscapularSF : null,
                 neck: Number.isFinite(neck) && neck > 0 ? neck : null
             };
-            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases; consult.clinicalReference = document.getElementById('f-clinical-reference')?.value || ''; consult.clinicalReferencePage = String(document.getElementById('f-clinical-reference-page')?.value || '').trim();
+            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases; consult.clinicalReference = document.getElementById('f-clinical-reference')?.value || ''; consult.clinicalReferenceEdition = String(document.getElementById('f-clinical-reference-edition')?.value || '').trim(); consult.clinicalReferencePage = String(document.getElementById('f-clinical-reference-page')?.value || '').trim();
 
             const hM = height / 100;
             const bmi = parseFloat((weight / (hM * hM)).toFixed(1));
@@ -5696,7 +5702,7 @@ function updateEquationHint() {
             const hasGDM = selectedDiseases.includes('gestational_diabetes');
             const hasType1 = selectedDiseases.includes('type1_diabetes');
             const alertsHtml = [];
-            if (consult.clinicalReference) alertsHtml.push(`<div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-xs font-bold">المرجع الذي وثّقه المختص: ${escapeReportHtml(consult.clinicalReference)}${consult.clinicalReferencePage ? ' — الصفحة: '+escapeReportHtml(consult.clinicalReferencePage) : ' — لم يُحدد رقم الصفحة'}. تحقق من بيانات الطبعة والصفحة في المصدر الأصلي.</div>`);
+            if (consult.clinicalReference) alertsHtml.push(`<div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-xs font-bold">المرجع الذي وثّقه المختص: ${escapeReportHtml(consult.clinicalReference)}${consult.clinicalReferenceEdition ? ' — الطبعة: '+escapeReportHtml(consult.clinicalReferenceEdition) : ' — الطبعة غير مسجلة'}${consult.clinicalReferencePage ? ' — الصفحة: '+escapeReportHtml(consult.clinicalReferencePage) : ' — الصفحة غير مسجلة'}. هذه بيانات أدخلها المختص ويجب مطابقتها مع المصدر الأصلي.</div>`);
             if (hasGDM) alertsHtml.push('<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-bold">سكري الحمل: الحد المرجعي الأدنى للكربوهيدرات أثناء الحمل 175 جم يومياً، مع توزيعها على الوجبات وفق قراءات السكر وخطة العلاج.</div>');
             if (hasType1) alertsHtml.push('<div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold">سكري النوع الأول: تُحسب كربوهيدرات كل وجبة. جرعة الإنسولين لا تُحسب إلا باستخدام نسبة ICR موصوفة ومخصصة للمريض.</div>');
             if (maternalNote) {
@@ -6738,6 +6744,11 @@ function getFoodPatientPortion(food) {
             const enabled = consult.mealSlotEnabled[slotId] !== false;
             if (enabled && MEAL_SLOTS.filter(slot=>consult.mealSlotEnabled[slot.id] !== false).length <= 1) { showToast('يجب إبقاء وجبة أو سناك واحد على الأقل.','warning'); return; }
             consult.mealSlotEnabled[slotId] = !enabled;
+            if (enabled && nasaqExchangePlan && typeof nasaqExchangePlan === 'object') {
+                NASAQ_EXCHANGE_PLAN_GROUPS.forEach(groupId => {
+                    if (nasaqExchangePlan[groupId]) nasaqExchangePlan[groupId][slotId] = null;
+                });
+            }
             renderMealsList();
         }
 
@@ -6774,16 +6785,29 @@ function renderNasaqExchangePlanner(){
  [['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});
  body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id],remaining=quota===null?null:quota-sum;return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td><td class="text-center">'+g.carbs+'</td><td class="text-center">'+g.protein+'</td><td class="text-center">'+g.fat+'</td><td class="text-center">'+g.cal+'</td><td class="p-1"><input aria-label="إجمالي حصص '+g.name+'" type="number" min="0" max="60" step="1" value="'+(quota===null?'':quota)+'" placeholder="أدخل" onchange="updateNasaqExchangeQuota(\''+id+'\',this.value)" class="w-16 p-2 text-center rounded-lg border bg-transparent"></td><td class="text-center font-bold">'+sum+'</td><td class="text-center font-black '+(remaining!==null&&remaining<0?'text-rose-600':'text-emerald-600')+'">'+(remaining===null?'—':remaining)+'</td></tr>';}).join('');
  head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';
- mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td>'+active.map(m=>'<td class="p-1"><div class="flex items-center justify-center gap-1"><button type="button" aria-label="إضافة حصة '+g.name+' إلى '+m.label+'" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',1)" class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-700 font-black">+</button><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(nasaqExchangePlan[id]?.[m.id]!==null&&Number(nasaqExchangePlan[id]?.[m.id])>0?Number(nasaqExchangePlan[id][m.id]):'')+'" placeholder="0" onchange="updateNasaqExchangePortion(\''+id+'\',\''+m.id+'\',this.value)" class="w-12 p-2 text-center rounded-lg border bg-transparent"><button type="button" aria-label="إنقاص حصة '+g.name+' من '+m.label+'" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',-1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 font-black">−</button></div></td>').join('')+'</tr>';}).join('');
+ mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold">'+g.name+'</td>'+active.map(m=>'<td class="p-1"><div class="flex items-center justify-center gap-1"><button type="button" aria-label="تسجيل استهلاك حصة من '+g.name+' في '+m.label+'" title="تسجيل حصة مستخدمة من الإجمالي" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',1)" class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-700 font-black">+</button><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(nasaqExchangePlan[id]?.[m.id]!==null&&Number(nasaqExchangePlan[id]?.[m.id])>0?Number(nasaqExchangePlan[id][m.id]):'')+'" placeholder="0" onchange="updateNasaqExchangePortion(\''+id+'\',\''+m.id+'\',this.value)" class="w-12 p-2 text-center rounded-lg border bg-transparent"><button type="button" aria-label="إنقاص حصة '+g.name+' من '+m.label+'" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',-1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 font-black">−</button></div></td>').join('')+'</tr>';}).join('');
  updateNasaqExchangeSummary();
 }
 function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);if(isDistribution)renderNasaqExchangePlanner();}
 function updateNasaqExchangeQuota(id,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id))return;const q=String(value??'').trim()===''?null:Number(value);if(q!==null&&(!Number.isInteger(q)||q<0||q>60)){showToast('أدخل إجمالي حصص صحيحًا بين 0 و60.','warning');renderNasaqExchangePlanner();return;}const used=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);if(q!==null&&used>q){showToast('الإجمالي أقل من الحصص الموزعة بالفعل؛ عدّل التوزيع أولًا.','warning');renderNasaqExchangePlanner();return;}nasaqExchangeQuota[id]=q;renderNasaqExchangePlanner();}
 function stepNasaqExchangePortion(id,meal,delta){initializeNasaqExchangePlan();const current=Number(nasaqExchangePlan[id]?.[meal])||0;updateNasaqExchangePortion(id,meal,current+delta);}
-function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=String(value??'').trim()===''?0:Number(value);if(!Number.isInteger(n)||n<0||n>30){showToast('أدخل عدد حصص صحيحًا بين 0 و30.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(quota!==null&&quota!==undefined&&other+n>quota){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:n;renderNasaqExchangePlanner();}
+function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=String(value??'').trim()===''?0:Number(value);if(!Number.isInteger(n)||n<0||n>30){showToast('أدخل عدد حصص صحيحًا بين 0 و30.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(n>0&&(quota===null||quota===undefined)){showToast('أدخل إجمالي حصص المجموعة في الصفحة الأولى قبل توزيعها.','warning');renderNasaqExchangePlanner();return;}if(quota!==null&&quota!==undefined&&other+n>quota){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:n;renderNasaqExchangePlanner();}
 
 function calculateNasaqExchangeTotals(){const out={cal:0,c:0,p:0,f:0,missing:[],missingByMetric:{cal:[],c:[],p:[],f:[]},ranges:false},active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{const g=getNasaqExchangeGroup(id);if(!g)return;const n=getNasaqExchangeNutrients(g),q=active.reduce((a,m)=>a+(nasaqExchangePlan?.[id]?.[m.id]===null||nasaqExchangePlan?.[id]?.[m.id]===undefined?0:(Number(nasaqExchangePlan[id][m.id])||0)),0);if(!q)return;['cal','c','p','f'].forEach(k=>{if(n.missing.includes(k))out.missingByMetric[k].push(g.name);else out[k]+=n[k]*q;});if(n.missing.length)out.missing.push(g.name+' (قيم غير محددة: '+n.missing.join('/')+')');out.ranges=out.ranges||n.ranges;});return out;}
-        function updateNasaqExchangeSummary(){const el=document.getElementById('nasaq-exchange-summary');if(!el)return;const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':t?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / —';el.innerHTML='<b>الناتج مقابل الهدف:</b><br>السعرات: '+fmt(x.cal,g.cal,x.missingByMetric.cal)+' سعرة<br>الكربوهيدرات: '+fmt(x.c,g.c,x.missingByMetric.c)+' جم<br>البروتين: '+fmt(x.p,g.p,x.missingByMetric.p)+' جم<br>الدهون: '+fmt(x.f,g.f,x.missingByMetric.f)+' جم'+(x.missing.length?'<br><span class="text-amber-700">لا يمكن إكمال الحساب لوجود قيم ناقصة في: '+x.missing.join('، ')+'</span>':'')+(x.ranges?'<br><span class="text-amber-700">تم استخدام متوسط بعض نطاقات القيم.</span>':'')+'<br><span class="text-slate-500">مقارنة حسابية فقط؛ لا تعني اعتماد الخطة سريرياً.</span>';}
+        function updateNasaqExchangeSummary(){
+ const el=document.getElementById('nasaq-exchange-summary');if(!el)return;
+ initializeNasaqExchangePlan();
+ const active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
+ const usage=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{
+  const group=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id];
+  const rows=active.map(m=>({meal:m.label,count:Number(nasaqExchangePlan[id]?.[m.id])||0})).filter(x=>x.count>0);
+  const used=rows.reduce((sum,x)=>sum+x.count,0),remaining=quota===null||quota===undefined?null:quota-used;
+  const detail=rows.length?rows.map(x=>x.meal+': '+x.count).join(' • '):'لم تُستهلك حصص بعد';
+  return '<div class="flex flex-wrap items-center justify-between gap-1 py-1 border-b border-slate-200 dark:border-slate-700"><b>'+group.name+'</b><span>المستهلك: '+used+' / '+(quota===null||quota===undefined?'لم يُحدد الإجمالي':quota)+' • المتبقي: '+(remaining===null?'—':remaining)+'</span><small class="w-full text-slate-500">'+detail+'</small></div>';
+ }).join('');
+ const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':t?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / —';
+ el.innerHTML='<b>متابعة استهلاك الحصص — كل (+) يخصم من الإجمالي المعتمد</b><div class="mt-1">'+usage+'</div><b class="block mt-3">الناتج الغذائي مقابل الهدف:</b><br>السعرات: '+fmt(x.cal,g.cal,x.missingByMetric.cal)+' سعرة<br>الكربوهيدرات: '+fmt(x.c,g.c,x.missingByMetric.c)+' جم<br>البروتين: '+fmt(x.p,g.p,x.missingByMetric.p)+' جم<br>الدهون: '+fmt(x.f,g.f,x.missingByMetric.f)+' جم'+(x.missing.length?'<br><span class="text-amber-700">لا يمكن إكمال الحساب لوجود قيم ناقصة في: '+x.missing.join('، ')+'</span>':'')+(x.ranges?'<br><span class="text-amber-700">تم استخدام متوسط بعض نطاقات القيم.</span>':'')+'<br><span class="text-slate-500">مقارنة حسابية فقط؛ لا تعني اعتماد الخطة سريرياً.</span>';
+}
 
         function renderMealsList() {
             initializeNasaqExchangePlan();
@@ -6994,7 +7018,7 @@ function calculateNasaqExchangeTotals(){const out={cal:0,c:0,p:0,f:0,missing:[],
             let visit;
             try {
                 visit = {
-                    date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured', clinicalReference: consult.clinicalReference || '', clinicalReferencePage: consult.clinicalReferencePage || '',
+                    date: today, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured', clinicalReference: consult.clinicalReference || '', clinicalReferenceEdition: consult.clinicalReferenceEdition || '', clinicalReferencePage: consult.clinicalReferencePage || '',
                     exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null, exchangeQuota: nasaqExchangeQuota ? JSON.parse(JSON.stringify(nasaqExchangeQuota)) : {},
                     bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                     calories: consult.calories, fluidsLiters: consult.fluidsLiters,
@@ -8999,10 +9023,12 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   if(!nq)return {text:'اكتب سؤالك عن إحدى وظائف نَسَق وسأحاول إرشادك.',topic:null};
   if(restricted(q))return {text:'لا أستطيع كشف كلمات المرور أو أسرار التوقيع أو رموز التفعيل أو بيانات المرضى. أستطيع شرح استخدام الوظائف المصرح بها داخل التطبيق.',topic:null};
   if(outOfScope(q))return {text:'أنا '+(getPersona()?.assistantFemale?'مساعدة':'مساعد')+' مخصص لشرح نَسَق ووظائفه. يمكنك سؤالي عن التقييم أو الحسابات أو الأغذية أو البدائل أو المرضى أو ADIME أو التقارير أو التدريب.',topic:null};
-  let best=null,bestScore=0;
-  for(const item of knowledge){const sc=scoreTopic(q,item);if(sc>bestScore){best=item;bestScore=sc;}}
-  if(best&&bestScore>=3.0)return {text:String(best.answer||'لم أجد شرحًا كافيًا لهذا الموضوع بعد. حددي الشاشة أو الوظيفة التي تقصدينها.'),topic:best};
-  return {text:'لم أجد تطابقًا موثوقًا في دليل نَسَق لهذا السؤال، لذلك لن أفتح قسمًا بالتخمين ولن أقدّم إجابة عشوائية. اذكر اسم الشاشة أو الزر المقصود، أو أعد صياغة السؤال بكلمات أوضح.',topic:null};
+  if(/^(السلام عليكم|سلام عليكم|مرحبا|مرحباً|اهلا|اهلاً|صباح الخير|مساء الخير)$/.test(nq))return {text:'أهلًا بك. أنا مساعد نَسَق المحلي. أستطيع شرح وظائف التطبيق والموضوعات الغذائية الموجودة في دليله، ولا أتصل بخدمة ذكاء اصطناعي خارجية.',topic:null};
+  let ranked=knowledge.map(item=>({item,score:scoreTopic(q,item)})).sort((a,b)=>b.score-a.score);
+  const best=ranked[0],second=ranked[1];
+  if(best&&best.score>=4.0&&(!second||best.score-second.score>=1.25))return {text:String(best.item.answer||'لا توجد إجابة موثقة كافية لهذا الموضوع.'),topic:best.item};
+  if(best&&best.score>=3.0)return {text:'السؤال يحتمل أكثر من موضوع داخل نَسَق، ولا أريد فتح قسم غير مناسب. هل تقصد '+String(best.item.title||'الموضوع الأول')+' أم موضوعًا آخر؟ اكتب اسم الشاشة أو المصطلح المقصود.',topic:null};
+  return {text:'لم أجد تطابقًا موثوقًا في دليل نَسَق لهذا السؤال، لذلك لن أفتح قسمًا بالتخمين ولن أقدّم إجابة عشوائية. اذكر اسم الشاشة أو الزر المقصود، أو أعد صياغة السؤال بكلمات أوضح. إذا كان السؤال خارج نَسَق والتغذية السريرية فسأوضح أنني لا أملك إجابة متخصصة له.',topic:null};
  };
  const open=()=>{if(!refreshPersona()){return;}panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);};
  const shut=()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');if('speechSynthesis'in window)window.speechSynthesis.cancel();};
@@ -9126,3 +9152,344 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 #screen-home #hero-greeting-card.nasaq-occasion-card #occasion-decor-layer>div{top:auto!important;bottom:8px!important}
 #screen-home #hero-greeting-card.nasaq-occasion-card #hero-dob-display{position:relative!important;z-index:9!important}
 </style>
+
+
+<style id="nasaq-greeting-stage4">
+/* Stage 4: keep greeting text/date clear and move all occasion artwork to its own footer band */
+#screen-home #hero-greeting-card{position:relative!important;isolation:isolate!important;min-height:0!important;padding-bottom:116px!important;overflow:hidden!important}
+#screen-home #hero-greeting-card>.relative.z-10{position:relative!important;z-index:5!important;min-width:0!important}
+#screen-home #hero-greeting-card #greeting-title,#screen-home #hero-greeting-card #greeting-subtitle{position:relative!important;z-index:6!important;overflow-wrap:anywhere}
+#screen-home #hero-greeting-card #greeting-title{line-height:1.45!important;margin:0!important}
+#screen-home #hero-greeting-card #greeting-subtitle{line-height:1.7!important;margin:0!important}
+#screen-home #hero-greeting-card .na-greeting-meta{display:flex!important;align-items:center!important;gap:7px!important;width:fit-content!important;max-width:100%!important;min-height:26px!important;margin-top:2px!important;padding:4px 10px!important;border-radius:999px!important;position:relative!important;z-index:7!important;background:rgba(255,255,255,.13)!important;border:1px solid rgba(255,255,255,.22)!important;color:#fff!important;font-size:11px!important;font-weight:800!important;line-height:1.5!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important;white-space:normal!important}
+#screen-home #hero-greeting-card .na-greeting-meta i{width:13px;height:13px;flex:0 0 13px;color:#fff}
+#screen-home #hero-greeting-card #hero-dob-display{display:inline!important;position:static!important;max-width:100%!important;margin:0!important;padding:0!important;background:transparent!important;border:0!important;color:#fff!important;-webkit-text-fill-color:#fff!important;font-size:11px!important;font-weight:800!important;line-height:1.5!important;text-shadow:0 1px 2px rgba(0,0,0,.22)!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{position:absolute!important;inset:auto 0 0!important;height:108px!important;display:block!important;z-index:2!important;overflow:hidden!important;pointer-events:none!important}
+#screen-home #hero-greeting-card #birthday-confetti-layer{position:absolute!important;inset:0!important;z-index:3!important;pointer-events:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer>div{position:absolute!important;top:auto!important;bottom:5px!important;left:14px!important;right:auto!important;max-width:calc(100% - 28px)!important;pointer-events:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:78px!important;height:78px!important;left:18px!important;right:auto!important;bottom:10px!important;top:auto!important;display:grid!important;place-items:center!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun svg,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon svg{width:100%!important;height:100%!important;max-width:100%!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-sun-glow{left:0!important;right:auto!important;bottom:0!important;top:auto!important;width:112px!important;height:92px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars{left:8px!important;right:auto!important;top:8px!important;bottom:auto!important;width:126px!important;height:76px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{left:12px!important;right:auto!important;bottom:0!important;top:auto!important;width:118px!important;height:100px!important;max-width:42%!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{display:block!important;width:100%!important;height:auto!important;max-height:100px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-balloon{left:116px!important;right:auto!important;bottom:12px!important;top:auto!important;width:58px!important;max-width:22%!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-balloon svg{width:100%!important;height:auto!important;max-height:82px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .lantern-swing{left:22px!important;right:auto!important;bottom:7px!important;top:auto!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .crescent-orbit{left:78px!important;right:auto!important;bottom:42px!important;top:auto!important}
+@media(max-width:380px){
+#screen-home #hero-greeting-card{padding:13px!important;padding-bottom:108px!important}
+#screen-home #hero-greeting-card #greeting-title{font-size:20px!important}
+#screen-home #hero-greeting-card #greeting-subtitle{font-size:11px!important}
+#screen-home #hero-greeting-card .na-greeting-meta{font-size:10px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{height:100px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:68px!important;height:68px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:104px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-balloon{left:102px!important;width:48px!important}
+}
+@media(min-width:768px){#screen-home #hero-greeting-card{padding-bottom:122px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:114px!important}}
+@media(prefers-reduced-motion:reduce){#screen-home #hero-greeting-card #occasion-decor-layer *,#screen-home #hero-greeting-card #birthday-confetti-layer *{animation:none!important;transition:none!important}}
+</style>
+
+
+<style id="nasaq-user-adjustments-stage5">
+/* إخفاء صف الميلاد بالكامل مع إبقاء بيانات الميلاد الداخلية لاحتفال يوم الميلاد */
+#screen-home #hero-greeting-card .na-greeting-meta{display:none!important}
+#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:52px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{height:48px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:46px!important;height:46px!important;left:12px!important;bottom:1px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:68px!important;height:50px!important;bottom:0!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{max-height:50px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-balloon{left:76px!important;width:36px!important;bottom:3px!important}
+@media(max-width:380px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:48px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:44px!important}#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:42px!important;height:42px!important}#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{width:62px!important;height:46px!important}}
+@media(min-width:768px){#screen-home #hero-greeting-card,#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:56px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:52px!important}}
+</style>
+<script id="nasaq-disease-reference-suggestions-v2">
+(function(){
+ const diseaseNames={ckd:'قصور الكلى',hypertension:'ارتفاع الضغط',diabetes:'السكري',type1_diabetes:'سكري النوع الأول',gestational_diabetes:'سكري الحمل',gestational_hypertension:'ارتفاع ضغط الحمل',liver:'أمراض الكبد',heart_failure:'قصور القلب / دهون',malnutrition:'سوء التغذية',anemia:'فقر الدم',obesity_loss:'السمنة'};
+ const verified={
+  ckd:[
+   {title:'Handbook of Nutrition and the Kidney',edition:'الطبعة الرابعة (4th ed.)، 2002',page:'صفحة الإحالة في الملف المتاح: U-19؛ صفحة الموضوع داخل الكتاب غير مثبتة',kind:'مرجع كتاب موثق في قائمة المراجع',note:'ورد ضمن مراجع قسم RENAL DIETS في CLINICAL DIET MANUAL. يلزم الرجوع إلى النسخة الأصلية لتحديد صفحات فصل المرض.'},
+   {title:'National Kidney Foundation — K/DOQI Clinical Practice Guidelines for Nutrition in Chronic Renal Failure',edition:'2001',page:'صفحة الإحالة في الملف المتاح: U-19؛ صفحات التوصيات في الدليل غير مستخرجة',kind:'إرشادات سريرية موثقة',note:'مذكور صراحة ضمن قائمة مراجع RENAL DIETS في الملف المتاح.'},
+   {title:'Beto JA, Bansal VK. Medical Nutrition Therapy in Chronic Kidney Failure: Integrating Clinical Practice Guidelines',edition:'Journal of the American Dietetic Association، 2004؛ 104:404–409',page:'404–409 (مدى صفحات المقال)',kind:'مقال علمي موثق',note:'مرجع منشور مذكور في قائمة مراجع RENAL DIETS.'},
+   {title:'Levey AS et al. Modification of Diet in Renal Disease Study',edition:'American Journal of Kidney Diseases، 1996؛ 27',page:'652–663',kind:'مقال علمي موثق',note:'مرجع متعلق بتقييد البروتين وتطور مرض الكلى، كما ورد في قائمة المراجع.'}
+  ]
+ };
+ const candidates={
+  ckd:['Krause','معوضة'],hypertension:['Krause','معوضة'],diabetes:['Krause','معوضة'],type1_diabetes:['Krause','معوضة'],gestational_diabetes:['Krause','معوضة'],gestational_hypertension:['Krause','معوضة'],liver:['Krause','معوضة'],heart_failure:['Krause','معوضة'],malnutrition:['Krause','معوضة'],anemia:['Krause','معوضة'],obesity_loss:['Krause','معوضة']
+ };
+ const grid=document.getElementById('multi-disease-grid');
+ if(!grid||document.getElementById('nasaq-disease-reference-suggestions'))return;
+ const box=document.createElement('section');box.id='nasaq-disease-reference-suggestions';box.className='mt-3 rounded-2xl border border-indigo-200 dark:border-indigo-800 bg-indigo-50/70 dark:bg-indigo-950/20 p-3 space-y-3';
+ box.innerHTML='<div class="font-black text-sm">المراجع العلمية للحالات المختارة</div><p class="text-[11px] leading-5">يعرض التطبيق هنا المراجع التي وردت في ملف المراجع المتاح، ويفصلها عن الكتب المرشحة التي لم تتوفر نسختها للتحقق. لا تُنسب أي توصية إلى كتاب دون مراجعة نصه.</p><div id="nasaq-disease-reference-list" class="space-y-3"></div>';
+ grid.insertAdjacentElement('afterend',box);
+ function esc(v){return String(v??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));}
+ window.updateNasaqDiseaseReferenceSuggestions=function(){
+  const selected=[...grid.querySelectorAll('input[type=checkbox]:checked')].map(x=>x.value);
+  box.classList.toggle('hidden',!selected.length);
+  const list=document.getElementById('nasaq-disease-reference-list');if(!list)return;
+  if(!selected.length){list.innerHTML='';return;}
+  list.innerHTML=selected.map(key=>{
+   const name=diseaseNames[key]||key, entries=verified[key]||[];
+   const cards=entries.map(x=>'<article class="rounded-xl border border-emerald-200 dark:border-emerald-900 bg-white/90 dark:bg-slate-900/70 p-3 space-y-1"><div class="text-[9px] font-bold text-emerald-700 dark:text-emerald-300">'+esc(x.kind)+'</div><strong class="block text-xs">'+esc(x.title)+'</strong><div class="text-[10px]"><b>الطبعة/بيانات النشر:</b> '+esc(x.edition)+'</div><div class="text-[10px]"><b>الصفحة:</b> '+esc(x.page)+'</div><p class="text-[10px] leading-5 opacity-80">'+esc(x.note)+'</p></article>').join('');
+   const maybe=(candidates[key]||[]).map(n=>'<span class="inline-block rounded-lg px-2 py-1 text-[10px] border border-amber-300 dark:border-amber-800">'+esc(n)+'</span>').join(' ');
+   return '<section class="rounded-xl border border-slate-200 dark:border-slate-700 p-2 space-y-2"><strong class="text-xs">'+esc(name)+'</strong>'+(cards||'<p class="text-[10px] text-amber-700 dark:text-amber-300">لا توجد إحالة موثقة لهذا المرض في الملف المتاح حتى الآن.</p>')+'<div class="pt-1"><div class="text-[10px] font-bold mb-1">كتب مرشحة للمراجعة — لم يتم التحقق من الطبعة أو الصفحة</div>'+maybe+'</div></section>';
+  }).join('');
+ };
+ document.addEventListener('change',e=>{if(e.target?.matches('#multi-disease-grid input[type=checkbox]'))window.updateNasaqDiseaseReferenceSuggestions();});
+ window.updateNasaqDiseaseReferenceSuggestions();
+})();
+</script>
+
+
+<style id="nasaq-visual-motion-stage7">
+/* Compact, balanced greeting card: preserve the app's natural RTL layout. */
+#screen-home #hero-greeting-card{padding:16px!important;min-height:0!important}
+#screen-home #hero-greeting-card>.relative.z-10{display:flex!important;flex-direction:column!important;gap:9px!important;width:100%!important}
+#screen-home #hero-greeting-card>.relative.z-10>div:first-child{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important;width:100%!important}
+#screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:first-child{flex:1 1 auto!important;min-width:0!important;text-align:right!important}
+#screen-home #hero-greeting-card #occasion-badge-pill{max-width:100%!important;width:max-content!important}
+#screen-home #hero-greeting-card #greeting-title{display:block!important;margin:2px 0 0!important;padding:0!important;text-align:right!important;font-size:clamp(18px,4.5vw,22px)!important;line-height:1.4!important;white-space:normal!important;overflow-wrap:anywhere!important;word-break:normal!important}
+#screen-home #hero-greeting-card #greeting-subtitle{display:block!important;margin:3px 0 0!important;padding:0!important;max-width:100%!important;text-align:right!important;font-size:11px!important;line-height:1.55!important}
+#screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:last-child{display:flex!important;flex:0 0 auto!important;flex-direction:column!important;align-items:flex-start!important;justify-content:center!important;gap:5px!important;width:auto!important;max-width:42%!important;margin:0!important;text-align:right!important}
+#screen-home #hero-greeting-card #hijri-date-display,#screen-home #hero-greeting-card #gregorian-date-display{display:block!important;width:auto!important;max-width:100%!important;margin:0!important;padding:5px 8px!important;text-align:right!important;white-space:normal!important;line-height:1.35!important;border-radius:10px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{inset:0!important;height:100%!important;pointer-events:none!important;overflow:hidden!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{position:absolute!important;left:12px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:42px!important;height:42px!important;display:grid!important;place-items:center!important;filter:drop-shadow(0 3px 8px rgba(0,0,0,.2))!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun svg,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon svg{display:block!important;width:100%!important;height:100%!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-sun-glow{display:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars{left:58px!important;right:auto!important;top:30%!important;font-size:10px!important;letter-spacing:1px!important;opacity:.75!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars-two{top:62%!important;left:52px!important;font-size:8px!important;opacity:.5!important}
+@media(max-width:380px){
+ #screen-home #hero-greeting-card{padding:13px!important}
+ #screen-home #hero-greeting-card>.relative.z-10>div:first-child{gap:8px!important}
+ #screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:last-child{max-width:40%!important}
+ #screen-home #hero-greeting-card #hijri-date-display,#screen-home #hero-greeting-card #gregorian-date-display{font-size:10px!important;padding:4px 6px!important}
+ #screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:36px!important;height:36px!important;left:8px!important}
+}
+@media(prefers-reduced-motion:reduce){#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{animation:none!important}}
+</style>
+<script id="nasaq-visual-motion-stage7-script">
+(function(){
+ 'use strict';
+ document.addEventListener('click',function(event){
+  const button=event.target.closest('#main-app-shell button');
+  if(!button||button.disabled||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  button.classList.remove('nasaq-tap-feedback'); void button.offsetWidth; button.classList.add('nasaq-tap-feedback');
+  window.setTimeout(()=>button.classList.remove('nasaq-tap-feedback'),280);
+ },true);
+})();
+</script>
+
+
+<style id="nasaq-brand-refinement-v1">
+/* Nasaq design system: calm clinical surfaces, clear hierarchy, purposeful motion. */
+#main-app-shell{
+ --na-ui-radius:18px;
+ --na-ui-line:rgb(100 116 139 / .17);
+ --na-ui-surface:#fff;
+ --na-ui-surface-soft:#f7faf9;
+ --na-ui-ink:#172b2a;
+ --na-ui-muted:#60716f;
+ --na-ui-shadow:0 5px 18px rgb(15 45 52 / .055);
+}
+.dark #main-app-shell{
+ --na-ui-line:rgb(148 163 184 / .18);
+ --na-ui-surface:#142321;
+ --na-ui-surface-soft:#192b29;
+ --na-ui-ink:#edf5f2;
+ --na-ui-muted:#b3c4bf;
+ --na-ui-shadow:0 7px 22px rgb(0 0 0 / .18);
+}
+/* Retire blanket entrance/stagger motion; keep feedback and explicit state changes. */
+#main-app-shell .screen-enter,
+#main-app-shell .stagger-1,#main-app-shell .stagger-2,#main-app-shell .stagger-3,
+#main-app-shell .stagger-4,#main-app-shell .stagger-5,#main-app-shell .stagger-6,
+#screen-home > div.grid.grid-cols-1>button{animation:none!important;opacity:1!important;transform:none!important}
+#main-app-shell .card-3d{will-change:auto;transform:none;box-shadow:var(--na-ui-shadow);border-color:var(--na-ui-line)}
+#main-app-shell .card-3d:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgb(15 45 52 / .09);border-color:var(--na-ui-line)}
+.dark #main-app-shell .card-3d:hover{box-shadow:0 8px 22px rgb(0 0 0 / .24)}
+/* The header and navigation stay readable instead of relying on heavy blur. */
+#main-app-shell .glass-header{backdrop-filter:blur(7px) saturate(115%);-webkit-backdrop-filter:blur(7px) saturate(115%)}
+#main-app-shell>header{background:rgb(255 255 255 / .97)!important;border-color:var(--na-ui-line)!important}
+.dark #main-app-shell>header{background:rgb(17 32 30 / .97)!important;border-color:var(--na-ui-line)!important}
+#main-app-shell>nav.md\:hidden{background:rgb(255 255 255 / .98)!important;border-color:var(--na-ui-line)!important}
+.dark #main-app-shell>nav.md\:hidden{background:rgb(17 32 30 / .98)!important;border-color:var(--na-ui-line)!important}
+/* Use the selected brand accent, but reserve strong fills for primary actions. */
+#main-app-shell button:focus-visible,
+#main-app-shell a:focus-visible,
+#main-app-shell input:focus-visible,
+#main-app-shell select:focus-visible,
+#main-app-shell textarea:focus-visible,
+#na-side-drawer button:focus-visible{
+ outline:3px solid rgb(var(--brand-500)/.58)!important;outline-offset:3px!important
+}
+#main-app-shell button:disabled{cursor:not-allowed;opacity:.58}
+#main-app-shell button.bg-brand-600:hover,
+#main-app-shell button[class*="bg-brand-600"]:hover{background-color:rgb(var(--brand-700))!important;color:#fff!important}
+#main-app-shell button.bg-brand-600:focus-visible,
+#main-app-shell button[class*="bg-brand-600"]:focus-visible{box-shadow:0 0 0 4px rgb(var(--brand-500)/.2)!important}
+#main-app-shell .btn-shimmer::after{display:none!important}
+#main-app-shell .btn-shimmer{transition:background-color .16s ease,box-shadow .16s ease,transform .16s ease!important}
+/* Consistent surfaces and spacing without flattening clinically meaningful cards. */
+#main-app-shell .app-screen .bg-white:not(.keep-white){border-color:var(--na-ui-line)}
+#main-app-shell .app-screen .rounded-2xl.card-3d,
+#main-app-shell .app-screen .rounded-3xl.card-3d{border-radius:var(--na-ui-radius)!important}
+#main-app-shell .app-screen h1{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.35;font-weight:900;letter-spacing:-.025em}
+#main-app-shell .app-screen h2{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.45;font-weight:850}
+#main-app-shell .app-screen h3{font-size:1rem;line-height:1.5;font-weight:800}
+#main-app-shell .app-screen p{line-height:1.7}
+#main-app-shell .app-screen .text-slate-400,
+#main-app-shell .app-screen .text-gray-400{color:#64748b}
+.dark #main-app-shell .app-screen .text-slate-400,
+.dark #main-app-shell .app-screen .text-gray-400{color:#a8b8b4!important}
+/* Exchange tables use a quiet paper-like surface, not a decorative gradient. */
+#main-app-shell .na-exchange-card{background:#fbfcf8!important;border:1px solid #dce6df!important;color:#203b32!important;box-shadow:var(--na-ui-shadow)!important}
+.dark #main-app-shell .na-exchange-card{background:#172823!important;border-color:#344b40!important;color:#edf5ef!important}
+/* Keep the greeting's occasion color meaningful, but stop the perpetual gradient sweep. */
+#main-app-shell #hero-greeting-card.hero-animated-bg{background-size:auto!important;animation:none!important}
+#main-app-shell #hero-greeting-card .na-day-sun,
+#main-app-shell #hero-greeting-card .na-night-moon{animation:none!important}
+@media(hover:hover){
+ #main-app-shell button:not(:disabled):hover{filter:none}
+ #main-app-shell .mobile-nav-btn:hover{background-color:rgb(var(--brand-500)/.09)!important;color:rgb(var(--brand-700))!important}
+ .dark #main-app-shell .mobile-nav-btn:hover{background-color:rgb(var(--brand-400)/.15)!important;color:#e7fff4!important}
+}
+@media(max-width:767px){
+ #main-app-shell main{gap:14px}
+ #main-app-shell .app-screen{min-width:0}
+ #main-app-shell .app-screen .card-3d:hover{transform:none}
+}
+@media(min-width:768px){
+ #main-app-shell main{max-width:100%;margin-inline:auto}
+ #main-app-shell .app-screen{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #main-app-shell *,#main-app-shell *::before,#main-app-shell *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
+<style id="nasaq-navigation-assistant-date-v2">
+/* Restore the intended Liquid Glass navigation and selected-state treatment. */
+#nasaq-mobile-nav{
+ background:rgba(20,34,39,.68)!important;
+ border:1px solid rgba(255,255,255,.28)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.25)!important;
+ backdrop-filter:blur(22px) saturate(165%)!important;
+ -webkit-backdrop-filter:blur(22px) saturate(165%)!important;
+}
+#nasaq-mobile-nav .mobile-nav-btn{position:relative;border-radius:15px!important;transition:background .22s ease,color .22s ease,transform .2s cubic-bezier(.2,.8,.2,1),box-shadow .22s ease!important}
+#nasaq-mobile-nav .mobile-nav-btn:active{transform:scale(.91)!important}
+#nasaq-mobile-nav .mobile-nav-btn[aria-current="page"],
+#nasaq-mobile-nav .mobile-nav-btn.active,
+#nasaq-mobile-nav .mobile-nav-btn.text-brand-600{
+ background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.09))!important;
+ color:#fff!important;border:1px solid rgba(255,255,255,.38)!important;
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.28),0 4px 14px rgb(var(--brand-500)/.25)!important;
+}
+#nasaq-mobile-nav .mobile-nav-btn svg{transition:transform .24s cubic-bezier(.2,.8,.2,1),stroke-width .2s ease!important}
+#nasaq-mobile-nav .mobile-nav-btn[aria-current="page"] svg,
+#nasaq-mobile-nav .mobile-nav-btn.active svg{transform:translateY(-2px) scale(1.08)!important;stroke-width:2.5!important}
+#nasaq-mobile-nav .mobile-nav-btn:focus-visible{outline:2px solid rgb(var(--brand-300)/.95)!important;outline-offset:2px!important}
+#nasaq-for-you-header{background:linear-gradient(145deg,rgb(var(--brand-400)),rgb(var(--brand-700)))!important;color:#fff!important;border-color:rgb(var(--brand-200)/.6)!important;box-shadow:0 5px 16px rgb(var(--brand-600)/.3)!important;transition:background .22s ease,color .22s ease,box-shadow .22s ease,transform .2s ease!important}
+#nasaq-for-you-header:hover{background:linear-gradient(145deg,rgb(var(--brand-300)),rgb(var(--brand-600)))!important;color:#fff!important}
+.nasaq-for-you-icon{background:linear-gradient(145deg,rgb(var(--brand-400)),rgb(var(--brand-700)))!important;color:#fff!important;box-shadow:0 9px 22px rgb(var(--brand-600)/.28)!important;animation:none!important}
+.nasaq-for-you-kicker{color:rgb(var(--brand-700))!important}
+.dark .nasaq-for-you-kicker{color:rgb(var(--brand-200))!important}
+.nasaq-for-you-card{border-color:rgb(var(--brand-300)/.45)!important}
+.dark .nasaq-for-you-card{border-color:rgb(var(--brand-400)/.3)!important}
+/* Compact dates sit along the bottom edge: Gregorian under celestial art at left, Hijri opposite. */
+#screen-home #hero-greeting-card{position:relative!important;padding-bottom:48px!important}
+#screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:last-child{position:absolute!important;inset:auto 12px 9px 12px!important;display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:8px!important;width:auto!important;max-width:none!important;margin:0!important;pointer-events:none!important}
+#screen-home #hero-greeting-card #gregorian-date-display{order:0!important;margin-inline-start:62px!important;margin-inline-end:auto!important;text-align:left!important}
+#screen-home #hero-greeting-card #hijri-date-display{order:1!important;margin-inline-start:auto!important;margin-inline-end:0!important;text-align:right!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{top:auto!important;bottom:34px!important;left:14px!important;right:auto!important;width:42px!important;height:42px!important;transform:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars{top:auto!important;bottom:60px!important;left:58px!important}
+@media(max-width:380px){
+ #screen-home #hero-greeting-card{padding-bottom:44px!important}
+ #screen-home #hero-greeting-card>.relative.z-10>div:first-child>div:last-child{inset-inline:8px!important;bottom:7px!important;gap:4px!important}
+ #screen-home #hero-greeting-card #gregorian-date-display{margin-inline-start:48px!important;font-size:9px!important}
+ #screen-home #hero-greeting-card #hijri-date-display{font-size:9px!important;padding:4px 6px!important}
+ #screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,
+ #screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:36px!important;height:36px!important;left:8px!important;bottom:31px!important}
+}
+/* Assistant launcher can be dragged anywhere; long-press context menu offers hide/restore. */
+#nasaq-offline-assistant-launch{touch-action:none!important;cursor:grab!important;user-select:none!important;-webkit-user-select:none!important}
+#nasaq-offline-assistant-launch.na-assistant-dragging{cursor:grabbing!important;transition:none!important;filter:brightness(1.08)}
+#nasaq-assistant-float-menu{position:fixed;z-index:13010;display:none;gap:6px;padding:7px;border:1px solid rgb(var(--brand-300)/.55);border-radius:14px;background:rgba(18,35,38,.94);backdrop-filter:blur(16px);box-shadow:0 8px 24px #0004}
+#nasaq-assistant-float-menu.is-open{display:flex}
+#nasaq-assistant-float-menu button{border:0;border-radius:9px;padding:8px 10px;background:rgb(var(--brand-600));color:white;font:700 11px NutriCairo,Cairo,sans-serif}
+#nasaq-assistant-restore{position:fixed;z-index:13000;inset-inline-start:12px;bottom:calc(82px + env(safe-area-inset-bottom));display:none;border:1px solid rgb(var(--brand-300)/.5);border-radius:14px;padding:9px 12px;background:rgb(var(--brand-700));color:#fff;font:700 11px NutriCairo,Cairo,sans-serif}
+#nasaq-assistant-restore.is-visible{display:block}
+@media(prefers-reduced-motion:reduce){#nasaq-mobile-nav *,#nasaq-for-you-header,#nasaq-offline-assistant-launch{transition:none!important}}
+</style>
+/* Ensure bottom date rail anchors to the greeting card, not the text stack. */
+#screen-home #hero-greeting-card>.relative.z-10{position:static!important}
+/* Desktop navigation receives the same restrained glass and active-item language. */
+#main-app-shell nav[class*="md:flex"]{
+ background:rgba(20,34,39,.68)!important;border:1px solid rgba(255,255,255,.26)!important;
+ border-radius:20px!important;backdrop-filter:blur(20px) saturate(155%)!important;
+ -webkit-backdrop-filter:blur(20px) saturate(155%)!important;
+ box-shadow:0 10px 28px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.22)!important
+}
+#main-app-shell .nav-pill{transition:background .22s ease,color .22s ease,transform .2s ease,box-shadow .22s ease!important}
+#main-app-shell .nav-pill.bg-brand-600{background:linear-gradient(145deg,rgba(255,255,255,.28),rgba(255,255,255,.1))!important;border:1px solid rgba(255,255,255,.36)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.25),0 4px 14px rgb(var(--brand-500)/.22)!important}
+#main-app-shell .nav-pill:active{transform:scale(.96)!important}
+
+<script id="nasaq-navigation-assistant-date-v2-script">
+(function(){
+ 'use strict';
+ const launch=document.getElementById('nasaq-offline-assistant-launch');
+ if(!launch||launch.dataset.dragReady==='1')return;
+ launch.dataset.dragReady='1';
+ const key='nasaqAssistantLauncherPositionV2',hiddenKey='nasaqAssistantLauncherHiddenV2';
+ let pos=null,drag=null,hold=null,moved=false,menu;
+ const clamp=(v,min,max)=>Math.max(min,Math.min(max,v));
+ const apply=()=>{
+  try{pos=JSON.parse(localStorage.getItem(key)||'null')}catch(_){pos=null}
+  if(pos&&Number.isFinite(pos.x)&&Number.isFinite(pos.y)){
+   launch.style.left=clamp(pos.x,0,innerWidth-launch.offsetWidth)+'px';
+   launch.style.top=clamp(pos.y,0,innerHeight-launch.offsetHeight)+'px';
+   launch.style.right='auto';launch.style.bottom='auto';
+  }
+  const hidden=localStorage.getItem(hiddenKey)==='1';
+  launch.style.display=hidden?'none':'';
+  restore.classList.toggle('is-visible',hidden);
+ };
+ menu=document.createElement('div');menu.id='nasaq-assistant-float-menu';
+ menu.innerHTML='<button type="button" data-act="hide">إخفاء المساعد</button><button type="button" data-act="reset">إرجاع لمكانه</button>';
+ document.body.appendChild(menu);
+ const restore=document.createElement('button');restore.id='nasaq-assistant-restore';restore.type='button';restore.textContent='إظهار مساعد نَسَق';document.body.appendChild(restore);
+ const closeMenu=()=>menu.classList.remove('is-open');
+ const showMenu=(x,y)=>{menu.style.left=clamp(x,8,innerWidth-190)+'px';menu.style.top=clamp(y,8,innerHeight-60)+'px';menu.classList.add('is-open')};
+ menu.addEventListener('click',e=>{
+  const act=e.target.closest('button')?.dataset.act;if(!act)return;
+  if(act==='hide'){localStorage.setItem(hiddenKey,'1');launch.style.display='none';restore.classList.add('is-visible')}
+  if(act==='reset'){localStorage.removeItem(key);pos=null;launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom='';apply()}
+  closeMenu();
+ });
+ restore.addEventListener('click',()=>{localStorage.removeItem(hiddenKey);launch.style.display='';restore.classList.remove('is-visible');if(!pos){launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom=''}});
+ document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&e.target!==launch)closeMenu()});
+ launch.addEventListener('pointerdown',e=>{
+  if(e.button!==0)return;
+  moved=false;const rect=launch.getBoundingClientRect();
+  drag={id:e.pointerId,dx:e.clientX-rect.left,dy:e.clientY-rect.top,startX:e.clientX,startY:e.clientY};
+  hold=setTimeout(()=>{if(!moved&&drag){showMenu(e.clientX,e.clientY);drag=null}},750);
+ });
+ launch.addEventListener('pointermove',e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const dx=e.clientX-drag.startX,dy=e.clientY-drag.startY;
+  if(Math.abs(dx)+Math.abs(dy)>8){moved=true;clearTimeout(hold);launch.classList.add('na-assistant-dragging');}
+  if(moved){launch.style.left=clamp(e.clientX-drag.dx,0,innerWidth-launch.offsetWidth)+'px';launch.style.top=clamp(e.clientY-drag.dy,0,innerHeight-launch.offsetHeight)+'px';launch.style.right='auto';launch.style.bottom='auto';}
+ });
+ const finish=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  clearTimeout(hold);
+  if(moved){const r=launch.getBoundingClientRect();pos={x:r.left,y:r.top};localStorage.setItem(key,JSON.stringify(pos));setTimeout(()=>launch.classList.remove('na-assistant-dragging'),100);}
+  drag=null;
+ };
+ launch.addEventListener('pointerup',finish);launch.addEventListener('pointercancel',finish);
+ launch.addEventListener('contextmenu',e=>{e.preventDefault();showMenu(e.clientX,e.clientY)});
+ window.addEventListener('resize',()=>{if(pos){pos.x=clamp(pos.x,0,innerWidth-launch.offsetWidth);pos.y=clamp(pos.y,0,innerHeight-launch.offsetHeight);localStorage.setItem(key,JSON.stringify(pos));apply()}});
+ apply();
+})();
+</script>
