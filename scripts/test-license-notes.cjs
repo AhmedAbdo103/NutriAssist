@@ -88,7 +88,7 @@ assert(app.includes("window.NasaqOfflineAssistant?.refreshPersona?.()"), "Changi
 assert(app.includes("if(!refreshPersona()){return;}"), "Opening the assistant must re-check profile eligibility and persona");
 assert(app.includes("assistantFemale?/female|woman|zira|samantha|hoda|laila|layla|mariam|amira|google.*arabic/i.test(v.name):/male|man|david|mark|ahmed|hassan|google.*arabic.*male/i.test(v.name)"), "Speech voice selection must attempt to match the assistant persona");
 assert(app.includes("if(step.assistantIntro){const assistantFemale=userProfile?.gender==='male'"), "Introductory tour must use the account-specific assistant persona");
-assert(app.includes('class="na-assistant-robot-icon"'), "Assistant must use a distinctive nutrition robot icon rather than a generic flower");
+assert(app.includes('class="na-assistant-full-robot"') && app.includes('<svg viewBox="0 0 120 160"') && app.includes('<linearGradient id="naBotCoat"'), "Assistant must use a distinctive full-body nutrition doctor robot rather than a generic flower");
 for (const topic of ['gi-reflux','gi-diarrhea','gi-constipation','gi-ibs','celiac','lactose','renal-potassium','renal-phosphorus','liver','icu','refeeding','malnutrition','oncology','wounds','burns','anemia-iron','vitamin-d','hypertension','lipids','gout','food-allergy','dysphagia','enteral','parenteral','elderly','sports','micronutrients','hydration','pregnancy-gain','clinical-documentation']) {
   assert(app.includes("id:'"+topic+"'"), "Offline assistant knowledge topic is missing: "+topic);
 }
