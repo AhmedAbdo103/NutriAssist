@@ -1096,6 +1096,34 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
       @media(min-width:768px){#main-app-shell>main{padding-bottom:24px!important}#nasaq-mobile-nav{display:none!important}}
       @media(prefers-reduced-motion:reduce){#main-app-shell>main{scroll-behavior:auto!important}}
     </style>
+
+    <style id="nasaq-horizontal-overflow-guard-v2">
+      /* Prevent the RTL app canvas from being dragged wider than the device. */
+      *,*::before,*::after{box-sizing:border-box}
+      html,body{width:100%;max-width:100%;overflow-x:clip!important}
+      body{position:relative;overscroll-behavior-x:none}
+      #main-app-shell{width:100%!important;max-width:100%!important;min-width:0!important;margin-inline:0!important;overflow-x:clip!important}
+      #main-app-shell>header,#main-app-shell>nav,#main-app-shell>main{width:100%;max-width:100%;min-width:0}
+      #main-app-shell>header,#main-app-shell>header>div,#main-app-shell>header>div>*{min-width:0;max-width:100%}
+      #main-app-shell>header>div{flex-wrap:wrap!important}
+      #main-app-shell>main{overflow-x:clip!important}
+      #main-app-shell .app-screen{width:100%;max-width:100%;min-width:0;overflow-x:clip}
+      #main-app-shell .app-screen :is(.flex,.grid){min-width:0;max-width:100%}
+      #main-app-shell .app-screen :is(.flex,.grid)>*{min-width:0;max-width:100%}
+      #main-app-shell .app-screen :is(h1,h2,h3,h4,p,span,label,button,a){overflow-wrap:anywhere}
+      #main-app-shell .app-screen :is(input,select,textarea,button){max-width:100%}
+      #main-app-shell .app-screen img,#main-app-shell .app-screen svg,#main-app-shell .app-screen video{max-width:100%}
+      #nasaq-mobile-nav{left:8px!important;right:8px!important;inset-inline:8px!important;width:auto!important;max-width:none!important;min-width:0!important;overflow:hidden!important}
+      #nasaq-mobile-nav .mobile-nav-btn{min-width:0!important;max-width:100%!important}
+      /* Keep intentionally wide clinical tables scrollable inside their own wrapper. */
+      #main-app-shell .overflow-x-auto{max-width:100%;min-width:0;overflow-x:auto!important;overscroll-behavior-x:contain}
+      @media(max-width:767px){
+        #main-app-shell>header{position:relative!important;inset:auto!important}
+        #main-app-shell>header>div>button[onclick*="switchScreen('home')"]{min-width:0;max-width:100%}
+        #screen-home #hero-greeting-card{width:100%;max-width:100%;min-width:0;overflow:hidden}
+        #screen-home #nasaq-appointment-dashboard,#screen-home .grid{width:100%;max-width:100%;min-width:0}
+      }
+    </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
