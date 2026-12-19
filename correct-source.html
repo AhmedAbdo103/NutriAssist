@@ -9171,7 +9171,7 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
  const originalStart=window.startNasaqTutorial,originalRender=window.renderNasaqTutorialStep,originalFinish=window.finishNasaqTutorial;
  function setAssistantHidden(hidden){if(launch){launch.style.display=hidden?'none':'';launch.setAttribute('aria-hidden',hidden?'true':'false');launch.tabIndex=hidden?-1:0;}if(panel){if(hidden){panel.classList.remove('is-open');panel.style.display='none';panel.setAttribute('aria-hidden','true');}else{panel.style.display='';}}}
  if(typeof originalStart==='function')window.startNasaqTutorial=function(){document.body.classList.add('nasaq-tour-active');setAssistantHidden(true);return originalStart.apply(this,arguments);};
- if(typeof originalRender==='function')window.renderNasaqTutorialStep=function(){const step=window.NASAQ_TUTORIAL_STEPS?.[window.nasaqTutorialIndex];const assistantStep=!!step?.assistantIntro;document.body.classList.toggle('nasaq-tour-assistant-step',assistantStep);setAssistantHidden(!assistantStep);return originalRender.apply(this,arguments);};
+ if(typeof originalRender==='function')window.renderNasaqTutorialStep=function(){let step=null;try{if(typeof NASAQ_TUTORIAL_STEPS!=='undefined'&&typeof nasaqTutorialIndex!=='undefined')step=NASAQ_TUTORIAL_STEPS[nasaqTutorialIndex];}catch(_){}const assistantStep=!!step?.assistantIntro;document.body.classList.toggle('nasaq-tour-assistant-step',assistantStep);setAssistantHidden(!assistantStep);return originalRender.apply(this,arguments);};
  if(typeof originalFinish==='function')window.finishNasaqTutorial=function(){try{return originalFinish.apply(this,arguments);}finally{document.body.classList.remove('nasaq-tour-active','nasaq-tour-assistant-step');setAssistantHidden(false);}};
  function collapseOptionalAnthropometry(){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return;fields.classList.add('hidden');fields.style.setProperty('display','none','important');fields.setAttribute('aria-hidden','true');button.setAttribute('aria-expanded','false');button.textContent='＋ إضافة قياسات';}
  window.toggleAdditionalAnthropometry=function(forceOpen){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return false;const opening=typeof forceOpen==='boolean'?forceOpen:fields.getAttribute('aria-hidden')!=='false';fields.classList.toggle('hidden',!opening);fields.style.setProperty('display',opening?'block':'none','important');fields.setAttribute('aria-hidden',opening?'false':'true');button.setAttribute('aria-expanded',opening?'true':'false');button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';if(opening){requestAnimationFrame(()=>fields.scrollIntoView({behavior:'smooth',block:'nearest'}));if(window.lucide)window.lucide.createIcons({nodes:[fields]});}return opening;};
@@ -9579,3 +9579,41 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
  apply();
 })();
 </script>
+
+<style id="nasaq-ux-repair-dec2026-v1">
+/* Greeting hierarchy: copy first, dates below; Hijri right and Gregorian left. */
+#screen-home #hero-greeting-card>.nasaq-hero-content{display:flex!important;flex-direction:column!important;align-items:stretch!important;gap:9px!important}
+#screen-home #hero-greeting-card .nasaq-hero-heading{order:0!important}
+#screen-home #hero-greeting-card #greeting-subtitle{order:1!important;margin:0!important;text-align:right!important}
+#screen-home #hero-greeting-card .nasaq-hero-dates{order:2!important;position:static!important;inset:auto!important;display:flex!important;flex-direction:row!important;direction:rtl!important;justify-content:space-between!important;align-items:center!important;width:100%!important;margin:0!important;padding:0!important;gap:8px!important}
+#screen-home #hero-greeting-card #hijri-date-display{order:0!important;margin:0!important;text-align:right!important}
+#screen-home #hero-greeting-card #gregorian-date-display{order:1!important;margin:0!important;text-align:left!important}
+#screen-home #hero-greeting-card{padding-bottom:14px!important}
+#screen-home #hero-greeting-card .nasaq-hero-moon-space{flex:0 0 58px!important;width:58px!important;height:58px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{left:8px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:48px!important;height:48px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars{left:5px!important;right:auto!important;top:18%!important;bottom:auto!important}
+/* Assistant is visible only for its own tutorial spotlight step. */
+body.nasaq-tour-active.nasaq-tour-assistant-step #nasaq-offline-assistant-launch{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;z-index:2147483002!important}
+body.nasaq-tour-active.nasaq-tour-assistant-step #nasaq-offline-assistant-panel{display:none!important}
+body.nasaq-tour-active:not(.nasaq-tour-assistant-step) #nasaq-offline-assistant-launch,
+body.nasaq-tour-active:not(.nasaq-tour-assistant-step) #nasaq-offline-assistant-panel{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* Selected navigation in light mode: dark text on a soft brand surface. */
+html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.text-brand-600,
+html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn[aria-current="page"],
+html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.active{
+ color:rgb(var(--brand-800))!important;-webkit-text-fill-color:rgb(var(--brand-800))!important;
+ background:rgb(var(--brand-100)/.92)!important;border:1px solid rgb(var(--brand-300)/.8)!important;
+ box-shadow:0 3px 10px rgb(var(--brand-700)/.10)!important
+}
+html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.text-brand-600 svg,
+html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn[aria-current="page"] svg,
+html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.active svg{color:rgb(var(--brand-700))!important;stroke:rgb(var(--brand-700))!important}
+#na-side-drawer #na-drawer-assistant-toggle[aria-pressed="true"]{border-color:rgb(var(--brand-300)/.6)}
+#na-side-drawer #na-drawer-assistant-toggle[aria-pressed="false"]{opacity:.82}
+@media(prefers-reduced-motion:no-preference){
+ #main-app-shell .app-screen.nasaq-screen-transition-in{animation:naScreenIn .24s cubic-bezier(.2,.7,.25,1) both}
+ #main-app-shell .nav-pill,#main-app-shell .mobile-nav-btn{transition:background-color .18s ease,color .18s ease,transform .18s ease,box-shadow .18s ease!important}
+}
+@media(prefers-reduced-motion:reduce){#main-app-shell .app-screen.nasaq-screen-transition-in{animation:none!important}}
+</style>
