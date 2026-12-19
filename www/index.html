@@ -1165,6 +1165,46 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
  #screen-home #hero-greeting-card #gregorian-date-display{margin:0!important}
 }
 </style>
+
+<style id="nasaq-full-body-nutrition-robot-and-theme-card-v1">
+/* مساعد نَسَق: شخصية روبوت طبيب تغذية كاملة، وليست أيقونة داخل دائرة. */
+#nasaq-offline-assistant-launch{
+ width:112px!important;height:154px!important;min-width:0!important;min-height:0!important;
+ padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
+ background:transparent!important;box-shadow:none!important;color:#fff!important;
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ overflow:visible!important;touch-action:none!important;
+}
+#nasaq-offline-assistant-launch.hidden{display:none!important}
+#nasaq-offline-assistant-launch .na-assistant-full-robot{
+ display:block!important;width:100%!important;height:100%!important;
+ border:0!important;border-radius:0!important;padding:0!important;background:transparent!important;
+ filter:drop-shadow(0 8px 9px rgba(2,30,38,.28));
+ transform-origin:50% 90%;
+}
+#nasaq-offline-assistant-launch .na-assistant-full-robot svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
+@media(prefers-reduced-motion:no-preference){
+ #nasaq-offline-assistant-launch:not(.na-assistant-dragging) .na-assistant-full-robot{animation:naNutritionBotFloat 3.2s ease-in-out infinite}
+ @keyframes naNutritionBotFloat{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-5px) rotate(1deg)}}
+}
+#nasaq-offline-assistant-launch:active{transform:scale(.97)!important}
+#nasaq-offline-assistant-launch:focus-visible{outline:2px solid rgb(var(--brand-300))!important;outline-offset:2px!important;border-radius:18px!important}
+/* بطاقة الترحيب تتبع لون الثيم المختار في كل المناسبات والأوقات. */
+#screen-home #hero-greeting-card{
+ background-color:rgb(var(--brand-700))!important;
+ background-image:linear-gradient(128deg,rgb(var(--brand-500)) 0%,rgb(var(--brand-700)) 58%,rgb(var(--brand-900)) 100%)!important;
+ border-color:rgb(var(--brand-300)/.48)!important;
+ color:#fff!important;
+}
+.dark #screen-home #hero-greeting-card{
+ background-image:linear-gradient(128deg,rgb(var(--brand-700)) 0%,rgb(var(--brand-800)) 58%,rgb(var(--brand-950)) 100%)!important;
+ border-color:rgb(var(--brand-400)/.34)!important;
+}
+#screen-home #hero-greeting-card #greeting-title,
+#screen-home #hero-greeting-card #greeting-subtitle,
+#screen-home #hero-greeting-card #hijri-date-display,
+#screen-home #hero-greeting-card #gregorian-date-display{color:#fff!important}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -8767,7 +8807,44 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
 @media(min-width:700px){#nasaq-offline-assistant-panel{align-items:flex-end;justify-content:flex-start;padding-inline-start:18px}#nasaq-offline-assistant-card{height:min(720px,82dvh)}}
 @media(prefers-reduced-motion:no-preference){#nasaq-offline-assistant-card{animation:naAiIn .2s ease-out}@keyframes naAiIn{from{opacity:.7;transform:translateY(12px)}to{opacity:1;transform:none}}}
 </style>
-<button id="nasaq-offline-assistant-launch" class="hidden" type="button" aria-label="افتح مساعد نَسَق" aria-hidden="true"><span class="na-assistant-robot-icon" aria-hidden="true"><svg viewBox="0 0 48 48" role="img"><path d="M24 5v5M20 5h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="11" width="32" height="26" rx="9" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2"/><path d="M15 22a3 3 0 1 0 6 0 3 3 0 0 0-6 0Zm12 0a3 3 0 1 0 6 0 3 3 0 0 0-6 0Z" fill="currentColor"/><path d="M18 30c3.5 3 8.5 3 12 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M18 38v4m12-4v4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M35 33c5-1 7 2 6 6-4 1-7-1-6-6Z" fill="#a7f3d0" stroke="currentColor" stroke-width="1.3"/></svg></span></button>
+<button id="nasaq-offline-assistant-launch" class="hidden" type="button" aria-label="افتح مساعد نَسَق" aria-hidden="true">
+ <span class="na-assistant-full-robot" aria-hidden="true">
+  <svg viewBox="0 0 120 160" role="img" aria-label="روبوت طبيب تغذية">
+   <defs>
+    <linearGradient id="naBotMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".48" stop-color="#b8d4d7"/><stop offset="1" stop-color="#6c929c"/></linearGradient>
+    <linearGradient id="naBotCoat" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#cfe5e8"/></linearGradient>
+    <linearGradient id="naBotScrub" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#20b99b"/><stop offset="1" stop-color="#075b60"/></linearGradient>
+    <filter id="naBotShadow" x="-30%" y="-20%" width="160%" height="160%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#062b35" flood-opacity=".3"/></filter>
+   </defs>
+   <ellipse cx="60" cy="151" rx="34" ry="6" fill="#062b35" opacity=".2"/>
+   <g filter="url(#naBotShadow)" stroke="#315d68" stroke-width="2" stroke-linejoin="round">
+    <path d="M60 9V4m-8 5h16" fill="none" stroke="#d9f4f4" stroke-width="2.5" stroke-linecap="round"/>
+    <circle cx="60" cy="4" r="3" fill="#31d3b0" stroke="#eaffff"/>
+    <rect x="35" y="10" width="50" height="42" rx="16" fill="url(#naBotMetal)"/>
+    <rect x="40" y="17" width="40" height="27" rx="10" fill="#123746"/>
+    <ellipse cx="50" cy="29" rx="4" ry="5" fill="#62f4d4" stroke="none"/><ellipse cx="70" cy="29" rx="4" ry="5" fill="#62f4d4" stroke="none"/>
+    <path d="M52 38q8 6 16 0" fill="none" stroke="#e7ffff" stroke-width="2.2" stroke-linecap="round"/>
+    <circle cx="34" cy="31" r="5" fill="#8fb8c0"/><circle cx="86" cy="31" r="5" fill="#8fb8c0"/>
+    <path d="M54 52h12v9H54z" fill="#91b9c0"/>
+    <path d="M43 60q17-8 34 0l12 48-29 10-29-10z" fill="url(#naBotCoat)"/>
+    <path d="M48 60l12 13 12-13 8 45H40z" fill="url(#naBotScrub)" stroke="#285f66"/>
+    <path d="M43 62l-13 8-8 34q-1 6 5 8 6 1 8-5l12-27" fill="url(#naBotCoat)"/>
+    <path d="M77 62l13 8 8 34q1 6-5 8-6 1-8-5L73 80" fill="url(#naBotCoat)"/>
+    <circle cx="26" cy="111" r="6" fill="url(#naBotMetal)"/><circle cx="94" cy="111" r="6" fill="url(#naBotMetal)"/>
+    <path d="M60 75v28" fill="none" stroke="#d9f1f2" stroke-width="1.5"/>
+    <path d="M45 80l-6 23m36-23 6 23" fill="none" stroke="#9abec4" stroke-width="1.4"/>
+    <rect x="67" y="83" width="13" height="15" rx="3" fill="#eaf9f7" stroke="#4d7b82"/>
+    <path d="M73.5 86v9m-4.5-4.5h9" stroke="#0c9b7d" stroke-width="2.4" stroke-linecap="round"/>
+    <path d="M51 72q-12 7-6 20 5 8 15 7" fill="none" stroke="#0c6570" stroke-width="2.5"/>
+    <circle cx="60" cy="99" r="4" fill="#d9f7f2" stroke="#0c6570"/>
+    <path d="M45 116l-1 22h13l3-19m15-3 1 22H63l-3-19" fill="url(#naBotMetal)"/>
+    <path d="M43 137h14q4 0 4 5v4H38v-4q0-5 5-5Zm20 0h14q5 0 5 5v4H63v-4q0-5 0-5Z" fill="#173e4c"/>
+   </g>
+   <path d="M29 72l-5 8m67-8 5 8" stroke="#8be9d2" stroke-width="2" stroke-linecap="round"/>
+   <path d="M84 57q8 2 8 10" fill="none" stroke="#f3ffff" stroke-width="2" stroke-linecap="round"/>
+  </svg>
+ </span>
+</button>
 <section id="nasaq-offline-assistant-panel" aria-hidden="true" role="dialog" aria-modal="true" aria-label="مساعد نَسَق">
  <div id="nasaq-offline-assistant-card">
   <header id="nasaq-offline-assistant-head"><div class="na-ai-mark na-assistant-robot-icon" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M24 5v5M20 5h8" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><rect x="8" y="11" width="32" height="26" rx="9" fill="currentColor" opacity=".18" stroke="currentColor" stroke-width="2"/><circle cx="18" cy="22" r="3" fill="currentColor"/><circle cx="30" cy="22" r="3" fill="currentColor"/><path d="M18 30c3.5 3 8.5 3 12 0M18 38v4m12-4v4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M35 33c5-1 7 2 6 6-4 1-7-1-6-6Z" fill="#a7f3d0" stroke="currentColor" stroke-width="1.3"/></svg></div><div style="flex:1"><div id="nasaq-assistant-title" style="font-weight:900;font-size:15px">مساعد نَسَق</div><div id="nasaq-assistant-subtitle" style="font-size:10px;opacity:.86">رفيقك في استخدام نَسَق والتغذية السريرية</div></div><button id="nasaq-offline-assistant-close" type="button" aria-label="إغلاق" style="border:0;background:#ffffff20;color:white;border-radius:10px;padding:8px 11px">✕</button></header>
