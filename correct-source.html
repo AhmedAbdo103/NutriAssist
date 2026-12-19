@@ -9280,3 +9280,90 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 })();
 </script>
 
+
+<style id="nasaq-brand-refinement-v1">
+/* Nasaq design system: calm clinical surfaces, clear hierarchy, purposeful motion. */
+#main-app-shell{
+ --na-ui-radius:18px;
+ --na-ui-line:rgb(100 116 139 / .17);
+ --na-ui-surface:#fff;
+ --na-ui-surface-soft:#f7faf9;
+ --na-ui-ink:#172b2a;
+ --na-ui-muted:#60716f;
+ --na-ui-shadow:0 5px 18px rgb(15 45 52 / .055);
+}
+.dark #main-app-shell{
+ --na-ui-line:rgb(148 163 184 / .18);
+ --na-ui-surface:#142321;
+ --na-ui-surface-soft:#192b29;
+ --na-ui-ink:#edf5f2;
+ --na-ui-muted:#b3c4bf;
+ --na-ui-shadow:0 7px 22px rgb(0 0 0 / .18);
+}
+/* Retire blanket entrance/stagger motion; keep feedback and explicit state changes. */
+#main-app-shell .screen-enter,
+#main-app-shell .stagger-1,#main-app-shell .stagger-2,#main-app-shell .stagger-3,
+#main-app-shell .stagger-4,#main-app-shell .stagger-5,#main-app-shell .stagger-6,
+#screen-home > div.grid.grid-cols-1>button{animation:none!important;opacity:1!important;transform:none!important}
+#main-app-shell .card-3d{will-change:auto;transform:none;box-shadow:var(--na-ui-shadow);border-color:var(--na-ui-line)}
+#main-app-shell .card-3d:hover{transform:translateY(-1px);box-shadow:0 8px 22px rgb(15 45 52 / .09);border-color:var(--na-ui-line)}
+.dark #main-app-shell .card-3d:hover{box-shadow:0 8px 22px rgb(0 0 0 / .24)}
+/* The header and navigation stay readable instead of relying on heavy blur. */
+#main-app-shell .glass-header{backdrop-filter:blur(7px) saturate(115%);-webkit-backdrop-filter:blur(7px) saturate(115%)}
+#main-app-shell>header{background:rgb(255 255 255 / .97)!important;border-color:var(--na-ui-line)!important}
+.dark #main-app-shell>header{background:rgb(17 32 30 / .97)!important;border-color:var(--na-ui-line)!important}
+#main-app-shell>nav.md\:hidden{background:rgb(255 255 255 / .98)!important;border-color:var(--na-ui-line)!important}
+.dark #main-app-shell>nav.md\:hidden{background:rgb(17 32 30 / .98)!important;border-color:var(--na-ui-line)!important}
+/* Use the selected brand accent, but reserve strong fills for primary actions. */
+#main-app-shell button:focus-visible,
+#main-app-shell a:focus-visible,
+#main-app-shell input:focus-visible,
+#main-app-shell select:focus-visible,
+#main-app-shell textarea:focus-visible,
+#na-side-drawer button:focus-visible{
+ outline:3px solid rgb(var(--brand-500)/.58)!important;outline-offset:3px!important
+}
+#main-app-shell button:disabled{cursor:not-allowed;opacity:.58}
+#main-app-shell button.bg-brand-600:hover,
+#main-app-shell button[class*="bg-brand-600"]:hover{background-color:rgb(var(--brand-700))!important;color:#fff!important}
+#main-app-shell button.bg-brand-600:focus-visible,
+#main-app-shell button[class*="bg-brand-600"]:focus-visible{box-shadow:0 0 0 4px rgb(var(--brand-500)/.2)!important}
+#main-app-shell .btn-shimmer::after{display:none!important}
+#main-app-shell .btn-shimmer{transition:background-color .16s ease,box-shadow .16s ease,transform .16s ease!important}
+/* Consistent surfaces and spacing without flattening clinically meaningful cards. */
+#main-app-shell .app-screen .bg-white:not(.keep-white){border-color:var(--na-ui-line)}
+#main-app-shell .app-screen .rounded-2xl.card-3d,
+#main-app-shell .app-screen .rounded-3xl.card-3d{border-radius:var(--na-ui-radius)!important}
+#main-app-shell .app-screen h1{font-size:clamp(1.25rem,2.4vw,1.65rem);line-height:1.35;font-weight:900;letter-spacing:-.025em}
+#main-app-shell .app-screen h2{font-size:clamp(1.05rem,2vw,1.25rem);line-height:1.45;font-weight:850}
+#main-app-shell .app-screen h3{font-size:1rem;line-height:1.5;font-weight:800}
+#main-app-shell .app-screen p{line-height:1.7}
+#main-app-shell .app-screen .text-slate-400,
+#main-app-shell .app-screen .text-gray-400{color:#64748b}
+.dark #main-app-shell .app-screen .text-slate-400,
+.dark #main-app-shell .app-screen .text-gray-400{color:#a8b8b4!important}
+/* Exchange tables use a quiet paper-like surface, not a decorative gradient. */
+#main-app-shell .na-exchange-card{background:#fbfcf8!important;border:1px solid #dce6df!important;color:#203b32!important;box-shadow:var(--na-ui-shadow)!important}
+.dark #main-app-shell .na-exchange-card{background:#172823!important;border-color:#344b40!important;color:#edf5ef!important}
+/* Keep the greeting's occasion color meaningful, but stop the perpetual gradient sweep. */
+#main-app-shell #hero-greeting-card.hero-animated-bg{background-size:auto!important;animation:none!important}
+#main-app-shell #hero-greeting-card .na-day-sun,
+#main-app-shell #hero-greeting-card .na-night-moon{animation:none!important}
+@media(hover:hover){
+ #main-app-shell button:not(:disabled):hover{filter:none}
+ #main-app-shell .mobile-nav-btn:hover{background-color:rgb(var(--brand-500)/.09)!important;color:rgb(var(--brand-700))!important}
+ .dark #main-app-shell .mobile-nav-btn:hover{background-color:rgb(var(--brand-400)/.15)!important;color:#e7fff4!important}
+}
+@media(max-width:767px){
+ #main-app-shell main{gap:14px}
+ #main-app-shell .app-screen{min-width:0}
+ #main-app-shell .app-screen .card-3d:hover{transform:none}
+}
+@media(min-width:768px){
+ #main-app-shell main{max-width:100%;margin-inline:auto}
+ #main-app-shell .app-screen{min-width:0}
+}
+@media(prefers-reduced-motion:reduce){
+ #main-app-shell *,#main-app-shell *::before,#main-app-shell *::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}
+}
+</style>
