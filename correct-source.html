@@ -4393,9 +4393,13 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             const headerUserBadge = document.getElementById('header-user-badge');
             if (headerUserBadge) headerUserBadge.textContent = title;
 
+            let hijriDayOfMonth = 1;
             try {
                 const hijriReferenceDate = getHijriReferenceDate(now);
                 const arHijri = new Intl.DateTimeFormat('ar-SA-u-ca-islamic', { day: 'numeric', month: 'long', year: 'numeric' }).format(hijriReferenceDate);
+                const hijriDayPart = new Intl.DateTimeFormat('en-US-u-ca-islamic', { day: 'numeric' }).formatToParts(hijriReferenceDate).find(part => part.type === 'day');
+                const parsedHijriDay = Number(hijriDayPart?.value);
+                if (Number.isInteger(parsedHijriDay) && parsedHijriDay >= 1 && parsedHijriDay <= 30) hijriDayOfMonth = parsedHijriDay;
                 const hijriDisplayEl=document.getElementById('hijri-date-display');if(hijriDisplayEl)hijriDisplayEl.textContent=arHijri;
             } catch (_) {}
 
@@ -4575,6 +4579,32 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         'ابدأ من حيث أنت، واستمر بثقة نحو هدفك.',
                         'خطواتك الصغيرة اليوم تصنع إنجازاتك غداً.'
                     ]);
+            }
+
+            // Render the lunar phase from the same Hijri calendar date shown in the greeting.
+            if (decorLayer) {
+                const phaseDay = Math.min(30, Math.max(1, hijriDayOfMonth));
+                const shadowOffset = phaseDay <= 15
+                    ? -36 * (phaseDay - 1) / 14
+                    : 36 * (29 - phaseDay) / 14;
+                const moonShadowX = (32 + shadowOffset).toFixed(2);
+                const moonPhaseLabel = phaseDay <= 2 ? 'هلال بداية الشهر'
+                    : phaseDay <= 6 ? 'تزايد الهلال'
+                    : phaseDay <= 10 ? 'التربيع الأول'
+                    : phaseDay <= 13 ? 'أحدب متزايد'
+                    : phaseDay <= 16 ? 'بدر'
+                    : phaseDay <= 20 ? 'أحدب متناقص'
+                    : phaseDay <= 23 ? 'التربيع الأخير'
+                    : phaseDay <= 27 ? 'هلال آخر الشهر' : 'اقتران نهاية الشهر';
+                decorLayer.insertAdjacentHTML('beforeend',
+                    '<div class="na-hijri-phase-moon" role="img" aria-label="' + moonPhaseLabel + '، اليوم الهجري ' + phaseDay + '" title="' + moonPhaseLabel + '">' +
+                    '<svg viewBox="0 0 64 64" aria-hidden="true">' +
+                    '<defs><clipPath id="naHijriMoonClip"><circle cx="32" cy="32" r="28"/></clipPath>' +
+                    '<radialGradient id="naHijriMoonGlow"><stop offset="0" stop-color="#fff7d6"/><stop offset="1" stop-color="#dbeafe"/></radialGradient></defs>' +
+                    '<circle cx="32" cy="32" r="28" fill="url(#naHijriMoonGlow)"/>' +
+                    '<circle cx="' + moonShadowX + '" cy="32" r="28" fill="#17243f" clip-path="url(#naHijriMoonClip)"/>' +
+                    '<circle cx="32" cy="32" r="28" fill="none" stroke="#fff8df" stroke-opacity=".8" stroke-width="1.2"/>' +
+                    '</svg></div>');
             }
 
             const greetingTitleEl = document.getElementById('greeting-title');
@@ -9597,7 +9627,12 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 #screen-home #hero-greeting-card .nasaq-hero-moon-space{flex:0 0 58px!important;width:58px!important;height:58px!important}
 #screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,
 #screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{left:8px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:48px!important;height:48px!important}
-#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars{left:5px!important;right:auto!important;top:18%!important;bottom:auto!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars{left:5px!important;right:auto!important;top:8%!important;bottom:auto!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars-two{top:15%!important;bottom:auto!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{display:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-hijri-phase-moon{position:absolute!important;left:14px!important;right:auto!important;top:7px!important;bottom:auto!important;width:38px!important;height:38px!important;z-index:3!important;filter:drop-shadow(0 0 7px rgba(255,239,190,.52));pointer-events:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-hijri-phase-moon svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
+@media(max-width:380px){#screen-home #hero-greeting-card #occasion-decor-layer .na-hijri-phase-moon{left:9px!important;top:5px!important;width:33px!important;height:33px!important}}
 /* Assistant is visible only for its own tutorial spotlight step. */
 body.nasaq-tour-active.nasaq-tour-assistant-step #nasaq-offline-assistant-launch{display:flex!important;visibility:visible!important;opacity:1!important;pointer-events:none!important;z-index:2147483002!important}
 body.nasaq-tour-active.nasaq-tour-assistant-step #nasaq-offline-assistant-panel{display:none!important}
