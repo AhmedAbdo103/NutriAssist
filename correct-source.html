@@ -1540,6 +1540,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 <div class="na-drawer-heading"><div><div class="font-black text-lg">نَسَق</div><div class="text-xs opacity-65">القائمة الرئيسية</div></div><button type="button" class="na-drawer-close" onclick="closeNaDrawer()" aria-label="إغلاق"><i data-lucide="x"></i></button></div>
 <div class="na-drawer-section">الإعدادات والمساعدة</div>
 <button id="na-drawer-profile-settings" type="button" onclick="closeNaDrawer();openProfileSettingsModal()"><i data-lucide="user-round-cog"></i> بيانات الحساب</button>
+<button id="na-drawer-assistant-toggle" type="button" onclick="toggleNasaqAssistant()"><i data-lucide="bot"></i><span>إلغاء تفعيل مساعد نَسَق</span></button>
 <button type="button" onclick="closeNaDrawer();toggleTheme()"><i data-lucide="sun-moon"></i> تغيير المظهر</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('normals')"><i data-lucide="flask-conical"></i> التحاليل المرجعية</button>
 <button type="button" onclick="closeNaDrawer();switchScreen('learning')"><i data-lucide="graduation-cap"></i> مركز الاختبارات والتدريب</button>
@@ -1667,7 +1668,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                             <span id="hijri-date-display" dir="rtl" class="text-xs font-bold bg-white/10 px-3 py-1 rounded-xl border border-white/10"></span>
                             <span id="gregorian-date-display" dir="rtl" class="text-[11px] text-slate-300 font-medium"></span>
                         </div>
-                        <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">ابدأ بتقييم الحالة أو متابعة المريض.</p>
+                        <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">تابع ملفات المرضى وأدر التقييمات والخطط الغذائية من مكان واحد.</p>
                         <div class="na-greeting-meta" aria-live="polite" hidden>
                             <i data-lucide="calendar" aria-hidden="true"></i>
                             <span id="hero-dob-display">تاريخ الميلاد: غير محدد</span>
@@ -4969,7 +4970,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
-            if (target) { target.classList.remove('hidden'); target.classList.remove('nasaq-screen-transition-in'); void target.offsetWidth; target.classList.add('nasaq-screen-transition-in'); }
+            if (target) { target.classList.remove('hidden'); target.classList.remove('nasaq-screen-transition-in'); requestAnimationFrame(()=>{if(!target.classList.contains('hidden'))target.classList.add('nasaq-screen-transition-in');}); }
 
             const activeNavScreen = screenId;
             document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -5008,10 +5009,11 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             {icon:'clipboard-check',title:'التوثيق السريري ADIME / PES',text:'نظم التقييم والتشخيص والتدخل والمتابعة، وصغ تشخيص PES بصورة واضحة.',screen:'adime',target:'[data-nav="adime"]'},
             {icon:'graduation-cap',title:'مركز الاختبارات والتدريب ومحاكي الحالات',text:'هنا الاختبارات والتدريب الذاتي ومحاكي الحالات ومدقق الخطط والمريض الافتراضي ومختبر المعادلات. استخدم الحالات الافتراضية للتعلم فقط.',screen:'learning',target:'[data-nav="learning"]'},
             {icon:'folder-heart',title:'ملفات المرضى',text:'افتح ملفات المرضى لمراجعة بياناتهم وزياراتهم وقياساتهم والمتابعة والتقارير المتاحة.',screen:'profile',target:'[data-nav="profile"]'},
-            {icon:'sparkles',title:'مساعدة نَسَق',text:'هذه خطوة مخصصة لمساعدة نَسَق. بعد إنهاء الجولة ستجدين زر «مساعدة نَسَق» العائم أسفل الشاشة. افتحيه واكتبي سؤالك عن أقسام التطبيق أو خطوات الاستخدام أو البدائل. ستوضح لك المساعدة عندما لا تجد معلومة موثوقة بدل التخمين. لا ترسلي أسماء المرضى أو بياناتهم التعريفية أو أسرار التفعيل.',screen:'home',target:null},
+            {icon:'sparkles',title:'مساعدة نَسَق',text:'هذه خطوة مخصصة لمساعدة نَسَق. بعد إنهاء الجولة ستجدين زر «مساعدة نَسَق» العائم أسفل الشاشة. افتحيه واكتبي سؤالك عن أقسام التطبيق أو خطوات الاستخدام أو البدائل. ستوضح لك المساعدة عندما لا تجد معلومة موثوقة بدل التخمين. لا ترسلي أسماء المرضى أو بياناتهم التعريفية أو أسرار التفعيل.',screen:'home',target:'#nasaq-offline-assistant-launch'},
             {icon:'user-round-cog',title:'تعديل بيانات الحساب',text:'هذا هو المكان الصحيح لتعديل بياناتك. اضغط على خيار «بيانات الحساب» في القائمة الجانبية لفتح نموذج التعديل.',screen:'home',drawer:true,target:'#na-drawer-profile-settings'},
             {icon:'info',title:'عن نَسَق والتواصل',text:'من هذا الخيار تفتح معلومات التطبيق ووسائل التواصل والدعم.',screen:'home',drawer:true,target:'#na-drawer-about'},
-            {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضعين الليلي والنهاري، وزر علامة الاستفهام يعيد الجولة متى احتجت إليها.',screen:'home',target:'#nasaq-header-shortcuts'}
+            {icon:'palette',title:'المظهر والجولة التعريفية',text:'زر المظهر يبدّل بين الوضعين الليلي والنهاري، وزر علامة الاستفهام يعيد الجولة متى احتجت إليها.',screen:'home',target:'#nasaq-header-shortcuts'},
+            {icon:'heart',title:'من أجلك',text:'هذا الاختصار يفتح مساحة «من أجلك» التي تعرض محتوى وإرشادات مساندة داخل نَسَق. اضغط عليه عندما تريد استعراضها.',screen:'home',target:'#nasaq-for-you-header'}
         ];
         let nasaqTutorialIndex=0;
         let nasaqTutorialLayoutTimer=null;
@@ -8677,7 +8679,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   const icon=button.querySelector('[data-lucide="chevron-down"],[data-lucide="chevron-up"]');
   if(icon){icon.setAttribute('data-lucide',opening?'chevron-up':'chevron-down');if(window.lucide)lucide.createIcons();}
  };
- const conciseHomeCopy=()=>{const p=document.getElementById('greeting-subtitle');const copy='ابدأ بتقييم الحالة أو متابعة المريض.';if(p&&p.textContent!==copy)p.textContent=copy;};
+ const conciseHomeCopy=()=>{const p=document.getElementById('greeting-subtitle');const copy='تابع ملفات المرضى وأدر التقييمات والخطط الغذائية من مكان واحد.';if(p&&p.textContent!==copy)p.textContent=copy;};
  const removeVisibleSourceLabels=()=>{
   document.querySelectorAll('#main-app-shell p,#main-app-shell small,#main-app-shell li').forEach(el=>{
    const t=(el.textContent||'').trim();
@@ -8768,9 +8770,11 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   let session=false;try{session=localStorage.getItem('nutriassist_session_active_v1')==='1';}catch(_){}
   return !!(p&&String(p.name||'').trim()&&['male','female'].includes(p.gender)&&p.dob&&session&&shell&&!shell.classList.contains('hidden')&&(!onboarding||onboarding.classList.contains('hidden'))&&(!activation||activation.classList.contains('hidden')));
  };
+ const assistantEnabled=()=>{try{return localStorage.getItem('nasaqAssistantEnabledV1')!=='0';}catch(_){return true;}};
  const refreshPersona=()=>{
-  const persona=getPersona(),visible=!!persona&&profileReady();
+  const persona=getPersona(),visible=!!persona&&profileReady()&&assistantEnabled();
   launch.classList.toggle('hidden',!visible);launch.setAttribute('aria-hidden',String(!visible));launch.style.display=visible?'flex':'none';
+  const drawerToggle=document.getElementById('na-drawer-assistant-toggle');if(drawerToggle){const label=drawerToggle.querySelector('span');if(label)label.textContent=assistantEnabled()?'إلغاء تفعيل مساعد نَسَق':'تفعيل مساعد نَسَق';drawerToggle.setAttribute('aria-pressed',String(assistantEnabled()));}
   if(!visible){if(panel.classList.contains('is-open')){panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');}return false;}
   launch.dataset.persona=persona.assistantFemale?'female':'male';
   if(titleNode)titleNode.textContent=persona.title;
@@ -9112,6 +9116,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  };
  const open=()=>{if(!refreshPersona()){return;}panel.classList.add('is-open');panel.setAttribute('aria-hidden','false');setTimeout(()=>input.focus(),80);};
  const shut=()=>{panel.classList.remove('is-open');panel.setAttribute('aria-hidden','true');if('speechSynthesis'in window)window.speechSynthesis.cancel();};
+ window.toggleNasaqAssistant=()=>{const enable=!assistantEnabled();try{localStorage.setItem('nasaqAssistantEnabledV1',enable?'1':'0');localStorage.removeItem('nasaqAssistantLauncherHiddenV2');}catch(_){}if(!enable)shut();refreshPersona();const button=document.getElementById('na-drawer-assistant-toggle');if(button){const label=button.querySelector('span');if(label)label.textContent=enable?'إلغاء تفعيل مساعد نَسَق':'تفعيل مساعد نَسَق';button.setAttribute('aria-pressed',String(enable));}if(window.lucide)lucide.createIcons();};
  launch.addEventListener('click',open);close?.addEventListener('click',shut);
  panel.addEventListener('click',e=>{if(e.target===panel)shut();});
  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&panel.classList.contains('is-open'))shut();});
@@ -9166,8 +9171,8 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
  const originalStart=window.startNasaqTutorial,originalRender=window.renderNasaqTutorialStep,originalFinish=window.finishNasaqTutorial;
  function setAssistantHidden(hidden){if(launch){launch.style.display=hidden?'none':'';launch.setAttribute('aria-hidden',hidden?'true':'false');launch.tabIndex=hidden?-1:0;}if(panel){if(hidden){panel.classList.remove('is-open');panel.style.display='none';panel.setAttribute('aria-hidden','true');}else{panel.style.display='';}}}
  if(typeof originalStart==='function')window.startNasaqTutorial=function(){document.body.classList.add('nasaq-tour-active');setAssistantHidden(true);return originalStart.apply(this,arguments);};
- if(typeof originalRender==='function')window.renderNasaqTutorialStep=function(){setAssistantHidden(true);return originalRender.apply(this,arguments);};
- if(typeof originalFinish==='function')window.finishNasaqTutorial=function(){try{return originalFinish.apply(this,arguments);}finally{document.body.classList.remove('nasaq-tour-active');setAssistantHidden(false);}};
+ if(typeof originalRender==='function')window.renderNasaqTutorialStep=function(){const step=window.NASAQ_TUTORIAL_STEPS?.[window.nasaqTutorialIndex];const assistantStep=!!step?.assistantIntro;document.body.classList.toggle('nasaq-tour-assistant-step',assistantStep);setAssistantHidden(!assistantStep);return originalRender.apply(this,arguments);};
+ if(typeof originalFinish==='function')window.finishNasaqTutorial=function(){try{return originalFinish.apply(this,arguments);}finally{document.body.classList.remove('nasaq-tour-active','nasaq-tour-assistant-step');setAssistantHidden(false);}};
  function collapseOptionalAnthropometry(){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return;fields.classList.add('hidden');fields.style.setProperty('display','none','important');fields.setAttribute('aria-hidden','true');button.setAttribute('aria-expanded','false');button.textContent='＋ إضافة قياسات';}
  window.toggleAdditionalAnthropometry=function(forceOpen){const fields=document.getElementById('additional-anthropometry-fields'),button=document.getElementById('toggle-additional-anthropometry');if(!fields||!button)return false;const opening=typeof forceOpen==='boolean'?forceOpen:fields.getAttribute('aria-hidden')!=='false';fields.classList.toggle('hidden',!opening);fields.style.setProperty('display',opening?'block':'none','important');fields.setAttribute('aria-hidden',opening?'false':'true');button.setAttribute('aria-expanded',opening?'true':'false');button.textContent=opening?'− إخفاء القياسات':'＋ إضافة قياسات';if(opening){requestAnimationFrame(()=>fields.scrollIntoView({behavior:'smooth',block:'nearest'}));if(window.lucide)window.lucide.createIcons({nodes:[fields]});}return opening;};
  const anthropometryButton=document.getElementById('toggle-additional-anthropometry');if(anthropometryButton&&!anthropometryButton.dataset.bound){anthropometryButton.dataset.bound='true';anthropometryButton.addEventListener('click',()=>window.toggleAdditionalAnthropometry());}
@@ -9532,8 +9537,9 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
    launch.style.right='auto';launch.style.bottom='auto';
   }
   const hidden=localStorage.getItem(hiddenKey)==='1';
-  launch.style.display=hidden?'none':'';
-  restore.classList.toggle('is-visible',hidden);
+  const enabled=localStorage.getItem('nasaqAssistantEnabledV1')!=='0';
+  launch.style.display=hidden||!enabled?'none':'';
+  restore.classList.toggle('is-visible',hidden&&enabled);
  };
  menu=document.createElement('div');menu.id='nasaq-assistant-float-menu';
  menu.innerHTML='<button type="button" data-act="hide">إخفاء المساعد</button><button type="button" data-act="reset">إرجاع لمكانه</button>';
@@ -9547,7 +9553,7 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
   if(act==='reset'){localStorage.removeItem(key);pos=null;launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom='';apply()}
   closeMenu();
  });
- restore.addEventListener('click',()=>{localStorage.removeItem(hiddenKey);launch.style.display='';restore.classList.remove('is-visible');if(!pos){launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom=''}});
+ restore.addEventListener('click',()=>{localStorage.removeItem(hiddenKey);const enabled=localStorage.getItem('nasaqAssistantEnabledV1')!=='0';launch.style.display=enabled?'':'none';restore.classList.remove('is-visible');if(!pos){launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom=''}});
  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&e.target!==launch)closeMenu()});
  launch.addEventListener('pointerdown',e=>{
   if(e.button!==0)return;
