@@ -183,7 +183,7 @@ jobs:
               raise SystemExit("New Nasaq logo SVG rendered empty; refusing to build a substitute icon.")
           mark = mark.crop(bbox)
           mark.save("assets/nutriassist-mark-white.png")
-          target = 356
+          target = 282
           scale = target / max(mark.size)
           mark = mark.resize((round(mark.width*scale), round(mark.height*scale)), Image.Resampling.LANCZOS)
           # Multicolor flowing background: emerald, blue, teal, violet and ghazal.
