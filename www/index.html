@@ -1124,6 +1124,47 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         #screen-home #nasaq-appointment-dashboard,#screen-home .grid{width:100%;max-width:100%;min-width:0}
       }
     </style>
+
+<style id="nasaq-welcome-card-layout-v3">
+/* ترتيب بطاقة الترحيب: عنوان مستقل، تاريخان متقابلان، ثم الوصف */
+#screen-home #hero-greeting-card{position:relative;isolation:isolate;overflow:hidden!important}
+#screen-home #hero-greeting-card>.nasaq-hero-content{position:relative;z-index:10;width:100%;max-width:100%;min-width:0;gap:12px}
+#screen-home #hero-greeting-card .nasaq-hero-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;max-width:100%;min-width:0}
+#screen-home #hero-greeting-card .nasaq-hero-heading-copy{flex:1 1 auto;min-width:0;max-width:100%;text-align:right}
+#screen-home #hero-greeting-card #greeting-title{display:block;width:100%;min-width:0;max-width:100%;margin:7px 0 0;text-align:right;line-height:1.55!important;overflow-wrap:anywhere;white-space:normal}
+#screen-home #hero-greeting-card .nasaq-hero-moon-space{display:block;flex:0 0 76px;width:76px;height:76px;pointer-events:none}
+#screen-home #hero-greeting-card .nasaq-hero-dates{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;max-width:100%;min-width:0;flex-wrap:wrap}
+#screen-home #hero-greeting-card #hijri-date-display,
+#screen-home #hero-greeting-card #gregorian-date-display{display:inline-flex;align-items:center;justify-content:center;min-width:0;max-width:100%;white-space:normal;overflow-wrap:anywhere;text-align:center;line-height:1.6;padding:6px 10px!important}
+#screen-home #hero-greeting-card #hijri-date-display{order:0;margin-inline-end:auto}
+#screen-home #hero-greeting-card #gregorian-date-display{order:1;margin-inline-start:auto}
+#screen-home #hero-greeting-card #greeting-subtitle{display:block;width:100%;max-width:100%;min-width:0;margin:0!important;padding-top:2px;text-align:right;line-height:1.8!important;overflow-wrap:anywhere}
+#screen-home #hero-greeting-card .na-greeting-meta[hidden]{display:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{z-index:2;overflow:hidden;pointer-events:none}
+#screen-home #hero-greeting-card #occasion-decor-layer>div{max-width:32%;max-height:72%;pointer-events:none}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon,
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun{left:10px!important;right:auto!important;top:8px!important;bottom:auto!important;width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-night-stars{left:6px!important;right:auto!important;top:70px!important;max-width:30%;overflow:hidden}
+#screen-home #hero-greeting-card #birthday-confetti-layer{z-index:3;overflow:hidden;pointer-events:none}
+@media(max-width:520px){
+ #screen-home #hero-greeting-card{padding:14px!important}
+ #screen-home #hero-greeting-card>.nasaq-hero-content{gap:11px}
+ #screen-home #hero-greeting-card .nasaq-hero-heading{gap:7px}
+ #screen-home #hero-greeting-card .nasaq-hero-moon-space{flex-basis:58px;width:58px;height:58px}
+ #screen-home #hero-greeting-card #greeting-title{font-size:clamp(19px,5.2vw,23px)!important;line-height:1.6!important}
+ #screen-home #hero-greeting-card .nasaq-hero-dates{gap:6px}
+ #screen-home #hero-greeting-card #hijri-date-display,
+ #screen-home #hero-greeting-card #gregorian-date-display{font-size:10px!important;padding:5px 8px!important}
+ #screen-home #hero-greeting-card #greeting-subtitle{font-size:12px!important;line-height:1.8!important}
+ #screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon,
+ #screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun{width:54px!important;height:54px!important;max-width:54px!important;max-height:54px!important;left:8px!important;top:8px!important}
+}
+@media(max-width:350px){
+ #screen-home #hero-greeting-card .nasaq-hero-dates{justify-content:flex-start}
+ #screen-home #hero-greeting-card #hijri-date-display,
+ #screen-home #hero-greeting-card #gregorian-date-display{margin:0!important}
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -1609,31 +1650,27 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <path class="ecg-wave" d="M0 25 H40 L50 10 L62 42 L75 5 L88 45 L98 25 H140 L150 15 L160 35 L170 25 H200" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
                     </svg>
 
-                    <div class="relative z-10 flex flex-col gap-3.5">
-                        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                            <div class="space-y-1.5">
+                    <div class="relative z-10 flex min-w-0 flex-col gap-3.5 nasaq-hero-content">
+                        <div class="nasaq-hero-heading" dir="rtl">
+                            <div class="nasaq-hero-heading-copy">
                                 <div class="flex flex-wrap items-center gap-2">
                                     <span id="occasion-badge-pill" class="inline-flex items-center gap-1.5 text-[11px] font-black px-3 py-0.5 rounded-full bg-white/15 border border-white/20 text-white shadow-xs">
                                         <i data-lucide="sparkles" class="w-3.5 h-3.5 text-amber-300"></i>
                                         <span id="occasion-badge-text">مساحة العمل التغذوي</span>
                                     </span>
                                 </div>
-                                <h1 id="greeting-title" class="text-xl sm:text-2xl font-black tracking-tight leading-snug">
-                                    أهلاً بك
-                                </h1>
-                                <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">
-                                    مساحة عملك لتقييم الحالات وبناء الخطط الغذائية ومتابعة المرضى.
-                                </p>
-                                <div class="na-greeting-meta" aria-live="polite">
-                                    <i data-lucide="calendar" aria-hidden="true"></i>
-                                    <span id="hero-dob-display">تاريخ الميلاد: غير محدد</span>
-                                </div>
+                                <h1 id="greeting-title" class="text-xl sm:text-2xl font-black tracking-tight leading-snug">أهلاً بك</h1>
                             </div>
-
-                            <div class="flex sm:flex-col items-center sm:items-end justify-between gap-1 shrink-0 text-slate-200">
-                                <span id="hijri-date-display" class="text-xs font-bold bg-white/10 px-3 py-1 rounded-xl border border-white/10"></span>
-                                <span id="gregorian-date-display" class="text-[11px] text-slate-300 font-medium"></span>
-                            </div>
+                            <span class="nasaq-hero-moon-space" aria-hidden="true"></span>
+                        </div>
+                        <div class="nasaq-hero-dates" dir="ltr" aria-live="polite">
+                            <span id="hijri-date-display" dir="rtl" class="text-xs font-bold bg-white/10 px-3 py-1 rounded-xl border border-white/10"></span>
+                            <span id="gregorian-date-display" dir="rtl" class="text-[11px] text-slate-300 font-medium"></span>
+                        </div>
+                        <p id="greeting-subtitle" class="text-xs sm:text-sm text-slate-200/90 font-medium">ابدأ بتقييم الحالة أو متابعة المريض.</p>
+                        <div class="na-greeting-meta" aria-live="polite" hidden>
+                            <i data-lucide="calendar" aria-hidden="true"></i>
+                            <span id="hero-dob-display">تاريخ الميلاد: غير محدد</span>
                         </div>
                     </div>
                 </div>
