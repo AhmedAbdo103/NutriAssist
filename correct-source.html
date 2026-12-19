@@ -4244,7 +4244,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 
             const hour = now.getHours();
             if (hour < 12) return 'morning';
-            if (hour < 17) return 'afternoon';
+            if (hour < 18) return 'afternoon';
             return 'evening';
         }
 
@@ -4333,11 +4333,9 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 
             if (userProfile?.dob) {
                 const age = calculateAgeFromDob(userProfile.dob, now);
-                if (dobDisplayEl) dobDisplayEl.textContent = age === null
-                    ? `تاريخ الميلاد: ${userProfile.dob}`
-                    : `تاريخ الميلاد: ${userProfile.dob} (${age} سنة)`;
+                if (dobDisplayEl) dobDisplayEl.textContent = '';
             } else {
-                if (dobDisplayEl) dobDisplayEl.textContent = 'تاريخ الميلاد: غير محدد';
+                if (dobDisplayEl) dobDisplayEl.textContent = '';
             }
 
             const activeOcc = detectAutomaticOccasion(now);
@@ -4379,8 +4377,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     break;
                 case 'afternoon':
                     heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
-                    if (badgeTextEl) badgeTextEl.textContent = 'وقت التميز';
-                    greet = pick('afternoon', ['مساء التميز','طاب مساؤك','مساء الطموح','مساء الإنجاز']) + person;
+                    if (badgeTextEl) badgeTextEl.textContent = 'نهار سعيد';
+                    greet = pick('afternoon', ['نهار سعيد','نهارك سعيد','نهار مليء بالإنجاز']) + person;
                     if (subtitleEl) subtitleEl.textContent = pick('afternoon-sub', [
                         'واصل التقدم؛ ما تفعله اليوم يبني نجاح الغد.',
                         'لا تستهن بخطواتك الصغيرة، فهي تصنع الفرق.',
@@ -4391,8 +4389,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     break;
                 case 'evening':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-indigo-950 to-brand-950 border-indigo-400/30';
-                    if (badgeTextEl) badgeTextEl.textContent = 'مساء التميز';
-                    greet = pick('evening', ['مساء التميز','مساء الطموح','مساء يليق بأحلامك','مساء الإصرار']) + person;
+                    if (badgeTextEl) badgeTextEl.textContent = 'مساء الخير';
+                    greet = pick('evening', ['مساء الخير','مساء الطموح','مساء يليق بأحلامك','مساء الإصرار']) + person;
                     if (subtitleEl) subtitleEl.textContent = pick('evening-sub', [
                         'قدّر ما أنجزته اليوم، واستعد لغدٍ أفضل.',
                         'كل محاولة صادقة تقرّبك من هدفك.',
@@ -4891,7 +4889,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             }
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
-            if (target) target.classList.remove('hidden');
+            if (target) { target.classList.remove('hidden'); target.classList.remove('nasaq-screen-transition-in'); void target.offsetWidth; target.classList.add('nasaq-screen-transition-in'); }
 
             const activeNavScreen = screenId;
             document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -9244,80 +9242,43 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 </script>
 
 
-<style id="nasaq-visual-motion-stage6">
-/* Stage 6: compact greeting, theme-aware action, liquid-glass navigation */
-#screen-home #hero-greeting-card{padding:14px 16px!important;padding-bottom:70px!important;min-height:0!important}
+<style id="nasaq-visual-motion-stage7">
+#screen-home #hero-greeting-card{padding:14px 16px!important;padding-bottom:76px!important;min-height:0!important}
 #screen-home #hero-greeting-card .na-greeting-meta{display:none!important}
-#screen-home #hero-greeting-card .relative.z-10>div:first-child{align-items:flex-start!important;gap:10px!important}
-#screen-home #hero-greeting-card .relative.z-10>div:first-child>.space-y-1\.5{flex:1 1 auto!important;min-width:0!important}
-#screen-home #hero-greeting-card #greeting-title{margin:0!important}
-#screen-home #hero-greeting-card #greeting-subtitle{margin-bottom:5px!important}
-#screen-home #hero-greeting-card .nasaq-date-stack{display:flex!important;flex-direction:row!important;flex-wrap:wrap!important;align-items:center!important;gap:5px!important;margin-top:4px!important}
-#screen-home #hero-greeting-card .nasaq-date-stack #hijri-date-display{display:inline-flex!important;width:max-content!important;max-width:100%!important;font-size:10px!important;padding:3px 8px!important}
-#screen-home #hero-greeting-card .nasaq-date-stack #gregorian-date-display{font-size:10px!important;opacity:.86!important}
-#screen-home #hero-greeting-card #occasion-decor-layer{height:64px!important;inset:auto 0 0!important;z-index:2!important}
-#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-celestial{position:absolute!important;left:14px!important;top:4px!important;bottom:auto!important;width:58px!important;height:58px!important;display:grid!important;place-items:center!important;filter:drop-shadow(0 5px 13px rgba(0,0,0,.3))!important;animation:nasaqCelestialFloat 5s ease-in-out infinite!important}
-#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-celestial svg{width:100%!important;height:100%!important}
-@keyframes nasaqCelestialFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-#nasaq-for-you-header{background:rgb(var(--brand-500)/.12)!important;border-color:rgb(var(--brand-500)/.38)!important;color:rgb(var(--brand-600))!important;box-shadow:0 3px 12px rgb(var(--brand-500)/.12)!important}
-.dark #nasaq-for-you-header{color:rgb(var(--brand-300))!important;background:rgb(var(--brand-500)/.18)!important}
-#nasaq-mobile-nav{background:rgba(14,22,32,.68)!important;border:1px solid rgba(255,255,255,.25)!important;backdrop-filter:blur(24px) saturate(165%)!important;-webkit-backdrop-filter:blur(24px) saturate(165%)!important;box-shadow:0 12px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22)!important}
-#nasaq-mobile-nav .mobile-nav-btn{position:relative!important;border:1px solid transparent!important;border-radius:16px!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s ease,color .28s ease,box-shadow .28s ease!important;overflow:hidden!important}
-#nasaq-mobile-nav .mobile-nav-btn.bg-brand-500\/10,#nasaq-mobile-nav .mobile-nav-btn.text-brand-600,#nasaq-mobile-nav .mobile-nav-btn[aria-current="page"]{background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.08))!important;border-color:rgba(255,255,255,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 15px rgb(var(--brand-500)/.22)!important;color:rgb(var(--brand-500))!important;transform:translateY(-2px)!important}
-#nasaq-mobile-nav .mobile-nav-btn:active{transform:scale(.92)!important}
-#main-app-shell>nav.hidden.md\:flex>div{background:rgba(18,28,38,.66)!important;border:1px solid rgba(255,255,255,.22)!important;backdrop-filter:blur(20px) saturate(160%)!important;-webkit-backdrop-filter:blur(20px) saturate(160%)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.2),0 8px 25px rgba(0,0,0,.09)!important}
-#main-app-shell .nav-pill{border-radius:14px!important;transition:all .28s cubic-bezier(.2,.8,.2,1)!important}
-#main-app-shell .nav-pill.bg-brand-600{background:linear-gradient(145deg,rgba(255,255,255,.24),rgba(255,255,255,.07))!important;border:1px solid rgba(255,255,255,.3)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 16px rgb(var(--brand-500)/.2)!important}
-#main-app-shell button:not(.mobile-nav-btn):not(.nav-pill):not(#nasaq-for-you-header){transition:transform .18s ease,box-shadow .22s ease!important}
-#main-app-shell button:active{transform:scale(.975)}
-@media(max-width:380px){#screen-home #hero-greeting-card{padding:12px!important;padding-bottom:66px!important}#screen-home #hero-greeting-card #occasion-decor-layer{height:60px!important}#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-celestial{width:50px!important;height:50px!important}}
-@media(prefers-reduced-motion:reduce){#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-celestial,#nasaq-mobile-nav .mobile-nav-btn,#main-app-shell .nav-pill{animation:none!important;transition:none!important}}
+#screen-home #hero-greeting-card .relative.z-10>div:first-child{display:flex!important;flex-direction:row!important;align-items:center!important;justify-content:space-between!important;gap:12px!important}
+#screen-home #hero-greeting-card .relative.z-10>div:first-child>div:first-child{flex:1 1 auto!important;min-width:0!important}
+#screen-home #hero-greeting-card .relative.z-10>div:first-child>div:last-child{flex:0 0 auto!important;align-items:flex-end!important;gap:5px!important}
+#screen-home #hero-greeting-card #hijri-date-display,#screen-home #hero-greeting-card #gregorian-date-display{display:block!important;max-width:100%!important;text-align:right!important;white-space:normal!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{height:100%!important;inset:0!important;z-index:2!important;pointer-events:none!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{position:absolute!important;left:13px!important;right:auto!important;top:50%!important;bottom:auto!important;transform:translateY(-50%)!important;width:58px!important;height:58px!important;display:grid!important;place-items:center!important;animation:nasaqCelestialFloat 5s ease-in-out infinite!important;filter:drop-shadow(0 5px 12px rgba(0,0,0,.25))!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun svg,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon svg{width:100%!important;height:100%!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-sun-glow{display:none!important}
+#nasaq-for-you-header{background:rgb(var(--brand-100)/.78)!important;border-color:rgb(var(--brand-400)/.55)!important;color:rgb(var(--brand-700))!important;box-shadow:0 4px 14px rgb(var(--brand-500)/.2)!important}
+.dark #nasaq-for-you-header{background:rgb(var(--brand-900)/.65)!important;border-color:rgb(var(--brand-400)/.45)!important;color:rgb(var(--brand-200))!important}
+.nasaq-for-you-icon{background:linear-gradient(145deg,rgb(var(--brand-400)),rgb(var(--brand-700)))!important;box-shadow:0 9px 24px rgb(var(--brand-600)/.3)!important}
+.nasaq-for-you-kicker{color:rgb(var(--brand-700))!important}
+.dark .nasaq-for-you-kicker{color:rgb(var(--brand-200))!important}
+.nasaq-for-you-card{border-color:rgb(var(--brand-300)/.4)!important}
+#nasaq-mobile-nav{background:rgba(14,22,32,.70)!important;border:1px solid rgba(255,255,255,.25)!important;backdrop-filter:blur(24px) saturate(165%)!important;-webkit-backdrop-filter:blur(24px) saturate(165%)!important;box-shadow:0 12px 36px rgba(0,0,0,.22),inset 0 1px 0 rgba(255,255,255,.22)!important}
+#nasaq-mobile-nav .mobile-nav-btn,#main-app-shell .nav-pill{border-radius:15px!important;transition:transform .28s cubic-bezier(.2,.8,.2,1),background .28s ease,color .28s ease,box-shadow .28s ease!important}
+#nasaq-mobile-nav .mobile-nav-btn:active,#main-app-shell .nav-pill:active{transform:scale(.93)!important}
+#nasaq-mobile-nav .mobile-nav-btn.text-brand-600,#nasaq-mobile-nav .mobile-nav-btn[aria-current="page"],#main-app-shell .nav-pill.bg-brand-600{background:linear-gradient(145deg,rgba(255,255,255,.25),rgba(255,255,255,.08))!important;border:1px solid rgba(255,255,255,.34)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 4px 16px rgb(var(--brand-500)/.24)!important}
+.app-screen.nasaq-screen-transition-in{animation:nasaqScreenSlideIn .28s cubic-bezier(.2,.75,.25,1) both}
+#main-app-shell button.nasaq-tap-feedback{animation:nasaqTapFeedback .24s ease-out}
+@keyframes nasaqCelestialFloat{0%,100%{margin-top:0}50%{margin-top:-4px}}
+@keyframes nasaqScreenSlideIn{from{opacity:.55;transform:translateY(9px) scale(.995);filter:blur(1px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}
+@keyframes nasaqTapFeedback{0%{transform:scale(1)}45%{transform:scale(.955);filter:brightness(1.12)}100%{transform:scale(1);filter:brightness(1)}}
+@media(max-width:380px){#screen-home #hero-greeting-card{padding:12px!important;padding-bottom:70px!important}#screen-home #hero-greeting-card .relative.z-10>div:first-child>div:last-child{max-width:43%!important}#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{width:48px!important;height:48px!important}}
+@media(prefers-reduced-motion:reduce){.app-screen.nasaq-screen-transition-in,#main-app-shell button.nasaq-tap-feedback,#screen-home #hero-greeting-card #occasion-decor-layer .na-day-sun,#screen-home #hero-greeting-card #occasion-decor-layer .na-night-moon{animation:none!important;transition:none!important}}
 </style>
-<script id="nasaq-visual-motion-stage6">
+<script id="nasaq-visual-motion-stage7">
 (function(){
  'use strict';
- const card=document.getElementById('hero-greeting-card');
- if(!card)return;
- function syncGreetingLayout(){
-  const dob=document.getElementById('hero-dob-display');
-  const meta=dob?.closest('.na-greeting-meta');
-  if(meta)meta.style.setProperty('display','none','important');
-  const greeting=card.querySelector('.relative.z-10>div:first-child>.space-y-1\\.5')||card.querySelector('.relative.z-10 .space-y-1\\.5');
-  const hijri=document.getElementById('hijri-date-display');
-  const greg=document.getElementById('gregorian-date-display');
-  if(greeting&&hijri&&greg){
-   let stack=greeting.querySelector('.nasaq-date-stack');
-   if(!stack){stack=document.createElement('div');stack.className='nasaq-date-stack';stack.setAttribute('aria-label','التاريخ الحالي');greeting.appendChild(stack);}
-   if(hijri.parentElement!==stack)stack.appendChild(hijri);
-   if(greg.parentElement!==stack)stack.appendChild(greg);
-  }
-  const layer=document.getElementById('occasion-decor-layer');
-  if(layer){
-   layer.querySelectorAll('.nasaq-celestial').forEach(el=>el.remove());
-   const hour=new Date().getHours();
-   const isDay=hour>=6&&hour<18;
-   const celestial=document.createElement('div');
-   celestial.className='nasaq-celestial';
-   celestial.setAttribute('aria-hidden','true');
-   celestial.innerHTML=isDay
-    ? '<svg viewBox="0 0 96 96" fill="none"><circle cx="48" cy="48" r="19" fill="#FFD76A"/><circle cx="48" cy="48" r="29" stroke="#FFE9A8" stroke-width="3"/><g stroke="#FFE9A8" stroke-width="5" stroke-linecap="round"><path d="M48 3v12M48 81v12M3 48h12M81 48h12M16 16l9 9M71 71l9 9M80 16l-9 9M25 71l-9 9"/></g></svg>'
-    : '<svg viewBox="0 0 96 96"><defs><linearGradient id="nasaqStage6Moon" x1="15" y1="8" x2="80" y2="88"><stop stop-color="#FFF9DB"/><stop offset="1" stop-color="#C8D8FF"/></linearGradient></defs><path d="M67 9C47 18 39 42 49 62c8 16 25 23 42 18-9 10-23 16-39 13C25 90 7 69 9 44 11 20 31 2 55 3c4 0 8 2 12 6Z" fill="url(#nasaqStage6Moon)" stroke="#fff" stroke-width="2"/><g fill="#fff"><path d="M76 8l2 6 6 2-6 2-2 6-2-6-6-2 6-2z"/><circle cx="21" cy="23" r="2"/><circle cx="83" cy="48" r="2"/></g></svg>';
-   layer.appendChild(celestial);
-  }
- }
- const original=window.renderSmartGreeting;
- if(typeof original==='function'&&!original.__nasaqStage6){
-  const wrapped=function(){const result=original.apply(this,arguments);try{syncGreetingLayout();}catch(e){console.warn('Nasaq greeting layout:',e);}return result;};
-  wrapped.__nasaqStage6=true;
-  window.renderSmartGreeting=wrapped;
- }
- syncGreetingLayout();
- document.addEventListener('click',function(e){
-  const nav=e.target.closest('#nasaq-mobile-nav .mobile-nav-btn,#main-app-shell .nav-pill');
-  if(!nav)return;
-  document.querySelectorAll('#nasaq-mobile-nav .mobile-nav-btn,#main-app-shell .nav-pill').forEach(b=>b.removeAttribute('aria-current'));
-  const key=nav.getAttribute('data-nav');
-  if(key)document.querySelectorAll('[data-nav="'+key+'"]').forEach(b=>b.setAttribute('aria-current','page'));
+ document.addEventListener('click',function(event){
+  const button=event.target.closest('#main-app-shell button');
+  if(!button||button.disabled||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  button.classList.remove('nasaq-tap-feedback'); void button.offsetWidth; button.classList.add('nasaq-tap-feedback');
+  window.setTimeout(()=>button.classList.remove('nasaq-tap-feedback'),280);
  },true);
 })();
 </script>
