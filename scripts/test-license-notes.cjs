@@ -89,6 +89,12 @@ assert(app.includes("if(!refreshPersona()){return;}"), "Opening the assistant mu
 assert(app.includes("assistantFemale?/female|woman|zira|samantha|hoda|laila|layla|mariam|amira|google.*arabic/i.test(v.name):/male|man|david|mark|ahmed|hassan|google.*arabic.*male/i.test(v.name)"), "Speech voice selection must attempt to match the assistant persona");
 assert(app.includes("if(step.assistantIntro){const assistantFemale=userProfile?.gender==='male'"), "Introductory tour must use the account-specific assistant persona");
 assert(app.includes('class="na-assistant-full-robot"') && app.includes('<svg viewBox="0 0 120 160"') && app.includes('<linearGradient id="naBotCoat"'), "Assistant must use a distinctive full-body nutrition doctor robot rather than a generic flower");
+assert(app.includes("const femaleRobotMarkup=") && app.includes("aria-label=\"روبوت دكتورة تغذية\""), "Male users must receive a visibly female doctor robot");
+assert(app.includes("if(launcherRobot)launcherRobot.innerHTML=persona.assistantFemale?femaleRobotMarkup:maleRobotMarkup"), "Assistant launcher must render the robot matching the user's opposite-gender persona");
+assert(app.includes("if(headRobot){headRobot.innerHTML=persona.assistantFemale?femaleHeadSvg:maleHeadSvg"), "Assistant panel avatar must also match the selected persona");
+assert(app.includes("if (decorLayer && activeOcc === 'evening')"), "Hijri lunar phase must appear only at night and not overlap daytime or occasion artwork");
+assert(!app.includes("border-radius:50%!important}\n#nasaq-offline-assistant-launch .na-assistant-robot-icon"), "Legacy circular assistant launcher styling must be removed");
+assert(app.includes("#nasaq-offline-assistant-launch{width:112px!important;height:154px!important") && app.includes("border-radius:0!important;background:transparent!important"), "Assistant launcher must remain full-body and outside any circle");
 for (const topic of ['gi-reflux','gi-diarrhea','gi-constipation','gi-ibs','celiac','lactose','renal-potassium','renal-phosphorus','liver','icu','refeeding','malnutrition','oncology','wounds','burns','anemia-iron','vitamin-d','hypertension','lipids','gout','food-allergy','dysphagia','enteral','parenteral','elderly','sports','micronutrients','hydration','pregnancy-gain','clinical-documentation']) {
   assert(app.includes("id:'"+topic+"'"), "Offline assistant knowledge topic is missing: "+topic);
 }
