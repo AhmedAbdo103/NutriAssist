@@ -8872,7 +8872,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
  const welcomeNode=document.getElementById('nasaq-assistant-welcome');
  const launcherRobot=launch.querySelector('.na-assistant-full-robot');
  const headRobot=document.querySelector('#nasaq-offline-assistant-head .na-assistant-robot-icon');
- const maleRobotMarkup=launcherRobot?.innerHTML||'';
+ const maleRobotMarkup=(launcherRobot?.innerHTML||'').replace('<rect x="40" y="17" width="40" height="27" rx="10" fill="#123746"/>','<path d="M38 27Q37 13 50 11Q69 7 81 20L78 25Q68 18 58 20Q47 18 40 29Z" fill="#164b59" stroke="#315d68" stroke-width="1.5"/><rect x="40" y="17" width="40" height="27" rx="10" fill="#123746"/>');
  const femaleRobotMarkup=`<svg viewBox="0 0 120 160" role="img" aria-label="روبوت دكتورة تغذية">
   <defs>
    <linearGradient id="naBotMetal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f8ffff"/><stop offset=".48" stop-color="#b8d4d7"/><stop offset="1" stop-color="#6c929c"/></linearGradient>
@@ -8886,6 +8886,9 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
    <path d="M33 30Q29 10 48 8Q71 1 86 19Q91 29 86 47L82 54 38 54 32 45Z" fill="#164b59" stroke="#315d68"/>
    <rect x="35" y="14" width="50" height="43" rx="17" fill="url(#naBotMetal)"/>
    <path d="M35 28Q35 10 54 9Q74 7 84 23L79 28Q70 21 60 23Q48 20 39 31Z" fill="#164b59" stroke="none"/>
+   <path d="M35 22Q27 30 32 49L39 55 43 35M84 22Q94 30 88 49L81 55 77 35" fill="#164b59" stroke="#315d68" stroke-width="1.8"/>
+   <path d="M77 10Q70 3 65 10Q62 15 71 19Q62 23 68 28Q75 31 80 22Q88 28 93 22Q96 15 85 14Q91 6 84 3Q79 1 77 10Z" fill="#ff75b7" stroke="#a92f72" stroke-width="2" stroke-linejoin="round"/>
+   <circle cx="80" cy="16" r="3.2" fill="#ffd6eb" stroke="#a92f72" stroke-width="1.2"/>
    <path d="M34 27Q29 40 34 55L41 58 43 39M86 26Q92 40 86 55L79 58 77 39" fill="#164b59" stroke="#315d68"/>
    <rect x="40" y="21" width="40" height="28" rx="10" fill="#123746"/>
    <ellipse cx="50" cy="33" rx="4" ry="5" fill="#62f4d4" stroke="none"/><ellipse cx="70" cy="33" rx="4" ry="5" fill="#62f4d4" stroke="none"/>
@@ -8907,7 +8910,7 @@ body.na-workspace-student #nasaq-finance-dashboard{display:none!important}
   <path d="M29 75l-5 8m67-8 5 8" stroke="#8be9d2" stroke-width="2" stroke-linecap="round"/>
  </svg>`;
  const maleHeadSvg='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4v4" stroke="#d9f4f4" stroke-width="2.5" stroke-linecap="round"/><circle cx="24" cy="4" r="2.5" fill="#31d3b0"/><rect x="7" y="10" width="34" height="29" rx="10" fill="#b8d4d7" stroke="#315d68" stroke-width="2"/><rect x="11" y="15" width="26" height="18" rx="6" fill="#123746"/><circle cx="18" cy="23" r="2.5" fill="#62f4d4"/><circle cx="30" cy="23" r="2.5" fill="#62f4d4"/><path d="M18 29q6 4 12 0" fill="none" stroke="#e7ffff" stroke-width="1.8" stroke-linecap="round"/></svg>';
- const femaleHeadSvg='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24Q4 5 23 4Q43 3 42 23L40 39 34 42 32 29 16 29 14 42 8 38Z" fill="#164b59" stroke="#315d68" stroke-width="1.5"/><rect x="10" y="10" width="28" height="27" rx="10" fill="#b8d4d7" stroke="#315d68" stroke-width="1.5"/><path d="M10 21Q13 7 24 8Q34 7 38 19L33 18Q24 13 14 23Z" fill="#164b59"/><rect x="14" y="17" width="20" height="14" rx="5" fill="#123746"/><circle cx="20" cy="23" r="2" fill="#62f4d4"/><circle cx="28" cy="23" r="2" fill="#62f4d4"/><path d="M20 28q4 3 8 0" fill="none" stroke="#e7ffff" stroke-width="1.6" stroke-linecap="round"/></svg>';
+ const femaleHeadSvg='<svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 24Q4 5 23 4Q43 3 42 23L40 39 34 42 32 29 16 29 14 42 8 38Z" fill="#164b59" stroke="#315d68" stroke-width="1.5"/><rect x="10" y="10" width="28" height="27" rx="10" fill="#b8d4d7" stroke="#315d68" stroke-width="1.5"/><path d="M10 21Q13 7 24 8Q34 7 38 19L33 18Q24 13 14 23Z" fill="#164b59"/><path d="M31 7Q25 0 22 8Q18 13 26 16Q19 20 24 25Q30 28 34 19Q41 24 45 18Q47 12 38 11Q42 5 36 3Q32 2 31 7Z" fill="#ff75b7" stroke="#a92f72" stroke-width="1.4"/><circle cx="34" cy="14" r="2.2" fill="#ffd6eb"/><rect x="14" y="17" width="20" height="14" rx="5" fill="#123746"/><circle cx="20" cy="23" r="2" fill="#62f4d4"/><circle cx="28" cy="23" r="2" fill="#62f4d4"/><path d="M20 28q4 3 8 0" fill="none" stroke="#e7ffff" stroke-width="1.6" stroke-linecap="round"/></svg>';
  const getPersona=()=>{
   const profile=typeof userProfile!=='undefined'&&userProfile&&typeof userProfile==='object'?userProfile:null;
   if(!profile||!String(profile.name||'').trim()||!['male','female'].includes(profile.gender))return null;
@@ -9375,7 +9378,7 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 </style>
 <style id="nasaq-profile-gender-assistant-layout-v1">
 /* Gender-matched doctor robot: the character itself changes; no circular launcher or avatar. */
-#nasaq-offline-assistant-launch{width:112px!important;height:154px!important;min-width:112px!important;min-height:154px!important;justify-content:center!important;align-items:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#nasaq-offline-assistant-launch{width:78px!important;height:104px!important;min-width:78px!important;min-height:104px!important;justify-content:center!important;align-items:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 #nasaq-offline-assistant-launch .na-assistant-full-robot{display:block!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:transparent!important;filter:drop-shadow(0 8px 9px rgba(2,30,38,.28))}
 #nasaq-offline-assistant-launch .na-assistant-full-robot svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
 #nasaq-offline-assistant-launch #nasaq-assistant-launch-label{display:none!important}
