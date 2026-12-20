@@ -88,6 +88,7 @@ assert(app.includes("window.NasaqOfflineAssistant?.refreshPersona?.()"), "Changi
 assert(app.includes("if(!refreshPersona()){return;}"), "Opening the assistant must re-check profile eligibility and persona");
 assert(app.includes("assistantFemale?/female|woman|zira|samantha|hoda|laila|layla|mariam|amira|google.*arabic/i.test(v.name):/male|man|david|mark|ahmed|hassan|google.*arabic.*male/i.test(v.name)"), "Speech voice selection must attempt to match the assistant persona");
 assert(app.includes("if(step.assistantIntro){const assistantFemale=userProfile?.gender==='male'"), "Introductory tour must use the account-specific assistant persona");
+assert(app.includes("if(step.assistantHelp){const userFemale=userProfile?.gender==='female'") && app.includes("بعد إنهاء الجولة ستجدين زر «مساعدة نَسَق»") && app.includes("بعد إنهاء الجولة ستجد زر «مساعدة نَسَق»"), "Assistant help tutorial must address female and male users with matching Arabic grammar");
 assert(app.includes('class="na-assistant-full-robot"') && app.includes('<svg viewBox="0 0 120 160"') && app.includes('<linearGradient id="naBotCoat"'), "Assistant must use a distinctive full-body nutrition doctor robot rather than a generic flower");
 assert(app.includes("const femaleRobotMarkup=") && app.includes("aria-label=\"روبوت دكتورة تغذية\""), "Male users must receive a visibly female doctor robot");
 assert(app.includes('fill="#ff75b7"') && app.includes('a92f72'), "Female doctor robot must have a distinctive pink hair bow");
