@@ -97,7 +97,7 @@ assert(app.includes("if(launcherRobot)launcherRobot.innerHTML=persona.assistantF
 assert(app.includes("if(headRobot){headRobot.innerHTML=persona.assistantFemale?femaleHeadSvg:maleHeadSvg"), "Assistant panel avatar must also match the selected persona");
 assert(app.includes("if (decorLayer && activeOcc === 'evening')"), "Hijri lunar phase must appear only at night and not overlap daytime or occasion artwork");
 assert(!app.includes("border-radius:50%!important}\n#nasaq-offline-assistant-launch .na-assistant-robot-icon"), "Legacy circular assistant launcher styling must be removed");
-assert(app.includes("#nasaq-offline-assistant-launch{width:112px!important;height:154px!important") && app.includes("border-radius:0!important;background:transparent!important"), "Assistant launcher must remain full-body and outside any circle");
+assert(app.includes("#nasaq-offline-assistant-launch{width:78px!important;height:104px!important") && app.includes("border-radius:0!important;background:transparent!important"), "Compact assistant launcher must remain full-body and outside any circle");
 for (const topic of ['gi-reflux','gi-diarrhea','gi-constipation','gi-ibs','celiac','lactose','renal-potassium','renal-phosphorus','liver','icu','refeeding','malnutrition','oncology','wounds','burns','anemia-iron','vitamin-d','hypertension','lipids','gout','food-allergy','dysphagia','enteral','parenteral','elderly','sports','micronutrients','hydration','pregnancy-gain','clinical-documentation']) {
   assert(app.includes("id:'"+topic+"'"), "Offline assistant knowledge topic is missing: "+topic);
 }
