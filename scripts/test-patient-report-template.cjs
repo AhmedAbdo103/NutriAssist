@@ -30,3 +30,52 @@ const image = fs.readFileSync('assets/wafaa-hand-portion.webp');
 assert.equal(image.toString('ascii', 0, 4), 'RIFF', 'Hand illustration must be a valid WebP asset');
 assert.equal(image.toString('ascii', 8, 12), 'WEBP', 'Hand illustration must be a valid WebP asset');
 console.log('PASS: eight-page patient report structure, page size, dynamic data, privacy, and original hand image');
+
+const profileExport = source.slice(source.indexOf('async function exportPatientPlanPDF'), source.indexOf('function renderProfileView'));
+assert(profileExport.includes('latest.exchangePlan') && profileExport.includes('latest.exchangeQuota'), 'Patient profile export must hydrate the selected patient latest saved exchange plan');
+assert(profileExport.includes('latest.meals') && profileExport.includes('latest.macros'), 'Patient profile export must use the selected patient latest saved meals and macros');
+assert(profileExport.includes('finally{') && profileExport.includes('nasaqExchangePlan=previousExchangePlan'), 'Patient export must restore the currently open consultation and exchange state after printing');
+assert(source.includes('onclick="exportPatientPlanPDF(consult.patientId)"'), 'Patient profile must expose a dedicated food-plan PDF action');
+assert(source.includes('ملف الخطة الغذائية PDF') && source.includes('طباعة سجل المريض'), 'Patient profile must distinguish the food plan PDF from the visit-history printout');
+
+const energyStart = source.indexOf('function applyNasaqEnergyAdjustment(){');
+const energyEnd = source.indexOf('function onCaloriesManualEdit()', energyStart);
+assert(energyStart >= 0 && energyEnd > energyStart, 'Clinical energy adjustment handler must exist');
+const energyFn = source.slice(energyStart, energyEnd);
+assert(energyFn.includes('populationRestricted') && energyFn.includes('consult.popGroup===\'maternal\''), 'General energy adjustments must remain restricted for pediatric and maternal groups');
+assert(energyFn.includes('needsClinicalReason=diseases.length>0&&value!==0'), 'Disease cases must require a documented clinical rationale rather than being categorically blocked');
+assert(energyFn.includes('clinicalReason.length<12'), 'Clinical rationale must be substantive');
+assert(energyFn.includes('diseases.includes(\'obesity_loss\')'), 'Positive energy surplus must not conflict with an active obesity weight-loss goal');
+assert(source.includes('id="nasaq-energy-adjustment-clinical-reason"') && source.includes('applyNasaqEnergyAdjustment()'), 'Clinical rationale input must re-evaluate the selected adjustment as the specialist types');
+assert(source.includes('calorieAdjustmentReason: consult.calorieAdjustmentReason ||'), 'Clinical rationale must be stored with the patient visit');
+assert(source.includes('consult.calorieAdjustmentReason'), 'Clinical rationale must be included in the patient report');
+
+// Exercise the actual handler with a small DOM/consult stub: disease + rationale allows +300/+500;
+// missing rationale does not apply; pregnancy and obesity weight-loss conflicts stay blocked.
+const vm = require('node:vm');
+function runEnergyAdjustment({value, diseases=[], popGroup='adult', age=35, rationale='سبب سريري موثق ومراجع للحالة'}){
+  const elements={
+    'nasaq-energy-adjustment':{value:String(value)},
+    'nasaq-energy-adjustment-clinical-reason':{value:rationale},
+    'nasaq-energy-adjustment-reason':{textContent:''},
+    'out-calories-input':{value:''},
+    'out-fiber':{textContent:''}
+  };
+  const context={consult:{baseTee:2000,calories:2000,age,ageUnit:'years',popGroup,diseases,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{}};
+  vm.runInNewContext(energyFn+';this.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;',context);
+  context.applyNasaqEnergyAdjustment();
+  return {consult:context.consult,elements};
+}
+for(const value of [300,500]){
+  const result=runEnergyAdjustment({value,diseases:['diabetes']});
+  assert.equal(result.consult.calories,2000+value,'Disease case with documented rationale should apply '+value+' kcal');
+  assert.equal(result.consult.calorieAdjustment,value,'Applied energy adjustment must be stored');
+}
+const missingReason=runEnergyAdjustment({value:500,diseases:['diabetes'],rationale:''});
+assert.equal(missingReason.consult.calories,2000,'Disease adjustment without rationale must not be applied');
+assert.equal(missingReason.elements['nasaq-energy-adjustment'].value,'500','Selected adjustment must remain selected while waiting for rationale');
+const pregnancy=runEnergyAdjustment({value:300,diseases:[],popGroup:'maternal'});
+assert.equal(pregnancy.consult.calories,2000,'General adjustment must remain blocked for maternal population');
+const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss']});
+assert.equal(obesity.consult.calories,2000,'Positive surplus must be blocked when obesity weight-loss goal is active');
+
