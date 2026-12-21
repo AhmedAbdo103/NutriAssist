@@ -7590,7 +7590,7 @@ function calculateNasaqExchangeTotals(){
 
         function getNasaqExercisePlanFromForm(){
             const enabled=!!document.getElementById('include-exercise-plan')?.checked;
-            return {enabled,type:String(document.getElementById('exercise-plan-type')?.value||''),days:Number(document.getElementById('exercise-days')?.value)||null,minutes:Number(document.getElementById('exercise-minutes')?.value)||null,strengthDays:Number(document.getElementById('exercise-strength-days')?.value)||null,activities:Array.from(document.querySelectorAll('.exercise-choice:checked')).map(el=>String(el.value||'')),note:String(document.getElementById('exercise-plan-note')?.value||'').trim()};
+            return {enabled,type:String(document.getElementById('exercise-plan-type')?.value||''),days:Number(document.getElementById('exercise-days')?.value)||null,minutes:Number(document.getElementById('exercise-minutes')?.value)||null,strengthDays:Number(document.getElementById('exercise-strength-days')?.value)||null,activities:Array.from(document.querySelectorAll?.('.exercise-choice:checked')||[]).map(el=>String(el.value||'')),note:String(document.getElementById('exercise-plan-note')?.value||'').trim()};
         }
 
         function saveConsultRecord() {
