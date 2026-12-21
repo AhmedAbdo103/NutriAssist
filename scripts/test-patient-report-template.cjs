@@ -91,7 +91,7 @@ assert.equal(missingReason.elements['nasaq-energy-adjustment'].value,'500','Sele
 const pregnancy=runEnergyAdjustment({value:300,diseases:[],popGroup:'maternal'});
 assert.equal(pregnancy.consult.calories,2000,'General adjustment must remain blocked for maternal population');
 const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss'],rationale:'مبرر سريري موثق'});
-assert.equal(obesity.consult.calories,2300,'A diagnosis alone must not block a clinician-selected adjustment when rationale is documented, except an active weight-loss goal');
+assert.equal(obesity.consult.calories,2000,'Positive surplus must remain blocked for an active obesity weight-loss goal');
 const customDisease=runEnergyAdjustment({value:500,customDiseases:['مرض مزمن'],rationale:''});
 assert.equal(customDisease.consult.calories,2000,'Custom disease without rationale must not apply an adjustment');
 
