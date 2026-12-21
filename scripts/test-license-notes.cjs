@@ -120,7 +120,27 @@ assert(app.includes('رقم الصفحة غير موثق في قاعدة الت�
 assert(app.includes("Section K: Modifications in Sodium") && app.includes("رقم الصفحة غير موثق في قاعدة التطبيق الحالية") && !app.includes("ص 243: Sodium Restricted Diets، وص 246: DASH"), "Hypertension attribution must not invent unverified edition page numbers");
 
 
-assert(app.includes('CHO للحصة') && app.includes('الناتج بعد الضرب') && app.includes("n.c*quota") && app.includes("n.cal*quota"), "Approved exchange servings must multiply per-serving nutrients and calories into visible totals");
+assert(app.includes('CHO / الإجمالي') && app.includes('PRO / الإجمالي') && app.includes('الإجمالي: ') && app.includes('function calculateNasaqExchangeQuotaTotal') && app.includes('cell(\'cal\',g.cal)'), "Approved exchange servings must show per-serving values and multiplied totals in the visible nutrient columns");
+const quotaHelperStart = app.indexOf("function calculateNasaqExchangeQuotaTotal(");
+const quotaHelperEnd = app.indexOf("\\nfunction initializeNasaqExchangePlan", quotaHelperStart);
+assert(quotaHelperStart >= 0 && quotaHelperEnd > quotaHelperStart, "Could not locate exchange quota multiplication helper");
+const quotaSandbox = {};
+vm.createContext(quotaSandbox);
+vm.runInContext(app.slice(quotaHelperStart, quotaHelperEnd) + "\\nthis.calculateNasaqExchangeQuotaTotal = calculateNasaqExchangeQuotaTotal;", quotaSandbox);
+const threeServings = quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal:120, missing:[] }, 3);
+assert.equal(JSON.stringify(threeServings), JSON.stringify({ c:36, p:24, f:15, cal:360 }), "Three approved servings must multiply all known per-serving nutrients exactly once");
+const oneServing = quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal:120, missing:[] }, 1);
+assert.equal(JSON.stringify(oneServing), JSON.stringify({ c:12, p:8, f:5, cal:120 }), "One approved serving must preserve the per-serving values");
+const missingServing = quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal:120, missing:["p","cal"] }, 3);
+assert.equal(JSON.stringify(missingServing), JSON.stringify({ c:36, p:null, f:15, cal:null }), "Missing nutrient values must remain unspecified, not be converted to zero");
+const zeroQuota = quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal:120, missing:[] }, 0);
+assert.equal(JSON.stringify(zeroQuota), JSON.stringify({ c:0, p:0, f:0, cal:0 }), "An explicitly approved zero quota must produce zero totals");
+assert.equal(quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal:120, missing:[] }, null), null, "An unspecified quota must not be treated as zero");
+const maternalAdjustmentIndex = app.indexOf("maternalNote = `تمت إضافة +");
+const completeBaselineIndex = app.indexOf("consult.baseTee = tee;", maternalAdjustmentIndex);
+assert(maternalAdjustmentIndex >= 0 && completeBaselineIndex > maternalAdjustmentIndex, "Restricted profile reset must preserve maternal energy additions in the baseline");
+assert(app.includes("const restricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(consult.diseases||[]).length>0"), "Optional energy surplus must remain blocked for pediatric, maternal, and disease profiles");
+assert(app.includes("consult.calories=Math.max(1,Math.round(consult.baseTee+value))") && app.includes("recomputeMacrosUI();"), "Optional energy adjustment must recalculate final calories and macro targets");
 assert(app.includes('المعتمد: \'') && app.includes('المتبقي: \'') && app.includes('min-w-[150px]') && app.includes('whitespace-nowrap'), "Meal distribution rows must show approved and remaining servings beside unwrapped group names");
 assert(app.includes('id="food-picker-search"') && app.includes('function normalizeFoodPickerText') && app.includes('function renderFoodPickerList') && app.includes("activeFoodPickerFilter!=='suggested'"), "Meal food picker must support live normalized search and combined suggestion filtering");
 assert(app.includes('مقترح لوجبة ') && app.includes('بقية الأطعمة') && app.includes('clearFoodPickerSearch()'), "Food picker must separate meal suggestions from other foods and offer a clear-search control");
