@@ -40,7 +40,7 @@ function runEnergyAdjustment({popGroup="adult",diseases=[],value=0}){
  const calls={macros:0};
  const sandbox={consult:{popGroup,diseases,baseTee:2000,calories:2000,fiber:28,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{calls.macros++;},Math,Number};
  vm.createContext(sandbox);
- vm.runInContext(adjustmentFunction+"\\nthis.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;",sandbox);
+ vm.runInContext(adjustmentFunction+"\nthis.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;",sandbox);
  sandbox.applyNasaqEnergyAdjustment();
  return {consult:sandbox.consult,elements,calls};
 }
