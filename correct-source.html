@@ -4660,7 +4660,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             if(window.__nasaqMidnightRefreshTimer)clearTimeout(window.__nasaqMidnightRefreshTimer);
             const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,2);
             window.__nasaqMidnightRefreshTimer=setTimeout(()=>{try{renderSmartGreeting();}catch(error){console.warn('Nasaq date refresh failed:',error);}scheduleNasaqMidnightRefresh();},Math.max(1000,next.getTime()-now.getTime()));
-            if(!window.__nasaqMidnightVisibilityBound){window.__nasaqMidnightVisibilityBound=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const current=new Date(),key=[current.getFullYear(),String(current.getMonth()+1).padStart(2,'0'),String(current.getDate()).padStart(2,'0').join('-');if(window.__nasaqLastRenderedLocalDay!==key){try{renderSmartGreeting();}catch(error){console.warn('Nasaq date resume refresh failed:',error);}scheduleNasaqMidnightRefresh();}});}
+            if(!window.__nasaqMidnightVisibilityBound){window.__nasaqMidnightVisibilityBound=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const current=new Date(),key=[current.getFullYear(),String(current.getMonth()+1).padStart(2,'0'),String(current.getDate()).padStart(2,'0')].join('-');if(window.__nasaqLastRenderedLocalDay!==key){try{renderSmartGreeting();}catch(error){console.warn('Nasaq date resume refresh failed:',error);}scheduleNasaqMidnightRefresh();}});}
         }
 
         function nasaqPickDailyGreeting(key, items) {
