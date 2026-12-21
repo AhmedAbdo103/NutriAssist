@@ -2543,7 +2543,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                     <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                         <h3 class="text-sm font-black text-slate-900 dark:text-white">قاعدة الأغذية حسب المجموعات</h3>
-                        <input type="text" id="food-db-search" oninput="renderFoodDatabaseScreen()" placeholder="بحث عن طعام..." class="w-full sm:w-56 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                        <input type="text" id="food-db-search" oninput="foodDbVisibleLimit=36;renderFoodDatabaseScreen()" placeholder="بحث عن طعام..." class="w-full sm:w-56 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                     </div>
                     <div id="food-category-tabs" class="flex flex-nowrap gap-2" aria-label="مجموعات الأغذية"></div>
                     <div id="food-db-category-heading"><h4 id="food-db-selected-category">الأصناف</h4><span id="food-db-category-count" class="text-[10px] text-slate-500"></span></div>
@@ -6878,6 +6878,7 @@ function getFoodPatientPortion(food) {
             return 'حصة منزلية تقديرية؛ يحدد حجمها حسب الصنف والتحضير';
         }
 
+        let foodDbVisibleLimit = 36;
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
             const safeFoods = Array.isArray(foodsDB) ? foodsDB : [];
@@ -6915,7 +6916,8 @@ function getFoodPatientPortion(food) {
             if (headingCount) headingCount.textContent = list.length + ' صنف';
             const cards = document.getElementById('food-db-cards');
             if (!cards) { console.error('NutriAssist: food-db-cards container is missing'); return; }
-            cards.innerHTML = list.map(item => {
+            const visibleList = list.slice(0, foodDbVisibleLimit);
+            cards.innerHTML = visibleList.map(item => {
                 const category = FOOD_CATEGORIES.find(entry => entry.id === item.category);
                 const complete = Number.isFinite(item.cal) && [item.p, item.c, item.f].every(Number.isFinite);
                 const shown = value => Number.isFinite(value) ? value : 'غير متوفر';
@@ -6935,9 +6937,18 @@ function getFoodPatientPortion(food) {
                     </div>
                 </div>`;
             }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
+            if (list.length > visibleList.length) {
+                cards.insertAdjacentHTML('beforeend', '<button type="button" data-food-load-more class="col-span-full w-full py-3 rounded-xl border border-brand-500/30 bg-brand-50 dark:bg-darkbg-800 text-brand-700 dark:text-brand-300 text-xs font-extrabold">عرض المزيد من الأغذية (' + visibleList.length + ' من ' + list.length + ')</button>');
+            }
             if (!cards.dataset.foodActionsBound) {
                 cards.dataset.foodActionsBound = 'true';
                 cards.addEventListener('click', event => {
+                    const more = event.target.closest('[data-food-load-more]');
+                    if (more && cards.contains(more)) {
+                        foodDbVisibleLimit += 36;
+                        renderFoodDatabaseScreen();
+                        return;
+                    }
                     const button = event.target.closest('[data-food-add]');
                     if (!button || button.disabled || !cards.contains(button)) return;
                     const quantity = button.parentElement.querySelector('[data-food-qty]')?.value;
@@ -6945,10 +6956,11 @@ function getFoodPatientPortion(food) {
                 });
             }
             if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons({ nodes: [tabs, cards].filter(Boolean) });
+                if (tabs) window.lucide.createIcons({ root: tabs });
+                window.lucide.createIcons({ root: cards });
             }
         }
-        function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
+        function setFoodCategory(category) { activeFoodCategory=category; foodDbVisibleLimit=36; renderFoodDatabaseScreen(); }
         function setFoodWorkspaceTab(tab) {
             const allowed=['database','exchanges','interactions'];
             if(!allowed.includes(tab))return;
