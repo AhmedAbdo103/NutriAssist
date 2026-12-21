@@ -4428,6 +4428,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         function getNasaqMoonShadowOffset(hijriDay, monthLength = 30) {
             const length = Math.max(29, Math.min(30, Number(monthLength) || 30));
             const day = Math.max(1, Math.min(length, Math.round(Number(hijriDay) || 1)));
+            if (day === 1) return 0;
             if (day <= 15) return -56 * (day - 1) / 14;
             return 56 * (length - day) / Math.max(1, length - 15);
         }
