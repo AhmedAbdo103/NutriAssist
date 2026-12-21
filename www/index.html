@@ -5849,7 +5849,6 @@ function updateEquationHint() {
             animateNumberValue(bmrOutput, consult.bmr, 0, 650);
             if (bmrOutput) bmrOutput.dataset.calculatedValue = String(consult.bmr);
             let tee = isDirectKcal ? consult.bmr : Math.round(consult.bmr * activity);
-            consult.baseTee = tee;
             consult.calorieAdjustment = 0;
             const energyAdjustmentSelect=document.getElementById('nasaq-energy-adjustment');
             if(energyAdjustmentSelect)energyAdjustmentSelect.value='0';
@@ -5863,6 +5862,8 @@ function updateEquationHint() {
                 tee += (mMods[mStage] || 0);
                 maternalNote = `تمت إضافة +${mMods[mStage]} سعرة لمرحلة الحمل/الرضاعة.`;
             }
+            // Store the complete baseline after population-specific energy additions; restricted users must return to this value.
+            consult.baseTee = tee;
 
             let totalCalMod = 0;
             let pPct = 20, cPct = 50, fPct = 30;
