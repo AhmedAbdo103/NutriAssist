@@ -54,7 +54,7 @@ assert(source.includes('calorieAdjustmentReason: consult.calorieAdjustmentReason
 assert(source.includes('consult.calorieAdjustmentReason'), 'Clinical rationale must be included in the patient report');
 assert(source.includes("onclick=\"exportPatientPlanPDF('${p.id}')\""), 'Patient directory cards must expose the plan PDF action directly');
 assert(source.includes('function getNasaqExercisePlanFromForm()'), 'Exercise instructions must be captured as part of the saved visit');
-assert(source.includes('exercisePlan: getNasaqExercisePlanFromForm()'), 'Saved patient visit must persist its own exercise instructions');
+assert(source.includes("exercisePlan: typeof getNasaqExercisePlanFromForm === 'function' ? getNasaqExercisePlanFromForm()"), 'Saved patient visit must persist its own exercise instructions while tolerating legacy/test contexts');
 assert(source.includes('exercisePlan:latest.exercisePlan||{enabled:false}'), 'Patient PDF export must hydrate exercise instructions from that patient visit, not another open screen');
 assert(source.includes('popGroup:latest.popGroup||patient.popGroup||\'adult\''), 'Patient PDF must retain the saved population group');
 assert(source.includes('grid-template-columns:repeat(3,minmax(0,1fr))'), 'Daily meals page must use the three-column layout of the reference');
