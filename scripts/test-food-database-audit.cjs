@@ -41,6 +41,13 @@ vm.runInNewContext(source.slice(scalerStart, scalerEnd) + "\nthis.scaleNasaqFood
 assert.deepEqual(JSON.parse(JSON.stringify(scalerSandbox.scaleNasaqFoodPortion(egg, 1))), {ok:true,quantity:1,nutrients:{cal:75,p:7,c:0,f:5}}, "One egg must calculate as one complete portion");
 assert.deepEqual(JSON.parse(JSON.stringify(scalerSandbox.scaleNasaqFoodPortion(egg, 2))), {ok:true,quantity:2,nutrients:{cal:150,p:14,c:0,f:10}}, "Two eggs must scale every nutrient exactly twice");
 assert.equal(scalerSandbox.scaleNasaqFoodPortion({...egg,cal:null}, 1).ok, false, "Missing calories must not silently become zero");
+assert.equal(scalerSandbox.scaleNasaqFoodPortion(foods.find(food => food.id === "f2"), 1).reason, "unverified-source", "USDA-only entries must not be accepted while awaiting approved regional-source verification");
+const mulwah = foods.find(food => food.id === "ye_malawah");
+assert.deepEqual([mulwah.cal,mulwah.p,mulwah.c,mulwah.f],[302.08,9.987,56.713,3.92], "Mulwah must use the measured C1 Yemen bread sample");
+assert.match(mulwah.notes,/10\.1155\/2009\/975960/);
+const branMulwah = foods.find(food => food.id === "ye_mulwah_bran");
+assert.deepEqual([branMulwah.cal,branMulwah.p,branMulwah.c,branMulwah.f],[290.29,11.39,51.8,4.17]);
+
 assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
 assert.equal(counts["claimed-lab-analysis"], 0, "Unverified lab-analysis claims must remain separately counted");
 assert.equal(counts["yemeni-lab-study-listed"], 5, "Five Yemeni lab-study foods must be verified by DOI");
@@ -57,6 +64,8 @@ assert(source.includes("isSourceVerified:food=>['exchange-pdf-listed','published
 
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
 assert.equal(manifest.recordCount, foods.length, "Review queue must cover every food");
+assert.equal(manifest.statusCounts["yemeni-bread-study-listed"], 11);
+assert.equal(manifest.statusCounts["yemeni-lab-study-listed"], 5);
 assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 19, "Review queue must count explicit FDC identifiers");
 assert.equal(manifest.statusCounts["usda-source-label-no-fdc-id"], 92, "Review queue must distinguish USDA labels without FDC identifiers");
 console.log("Food database integrity and provenance gates passed; scientific item-by-item verification remains open.");
