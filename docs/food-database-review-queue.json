@@ -1,7 +1,7 @@
 {
   "title": "NutriAssist food database review queue",
   "generatedFromBranch": "feature/nutriassist-clinical-v2",
-  "recordCount": 282,
+  "recordCount": 368,
   "warning": "This is a provenance triage manifest, not proof of independent scientific verification. All listed values must match the exact sample, location, preparation state and portion in the cited study or بدائل.pdf.",
   "statusCounts": {
     "usda-fdc-id-listed": 19,
@@ -10,9 +10,9 @@
     "estimated": 53,
     "usda-source-label-no-fdc-id": 92,
     "published-study-listed": 61,
-    "exchange-pdf-listed": 1,
-    "yemeni-lab-study-listed": 5,
-    "yemeni-bread-study-listed": 12
+    "exchange-pdf-listed": 0,
+    "yemeni-lab-study-listed": 0,
+    "yemeni-bread-study-listed": 0
   },
   "records": [
     {
@@ -3962,6 +3962,1210 @@
       },
       "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة C2، لكل 100 جم.",
       "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_nonfat_1",
+      "name": "حليب (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 90,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 1.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 10؛ حصة واحدة من مجموعة حليب خالي الدسم؛ الطاقة 90 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 0–3 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_nonfat_2",
+      "name": "حليب مركز (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 90,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 1.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 10؛ حصة واحدة من مجموعة حليب خالي الدسم؛ الطاقة 90 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 0–3 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_nonfat_3",
+      "name": "حليب جاف (بودرة) (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1/3 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 90,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 1.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 10؛ حصة واحدة من مجموعة حليب خالي الدسم؛ الطاقة 90 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 0–3 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_nonfat_4",
+      "name": "لبن رائب / زبادي (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 90,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 1.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 10؛ حصة واحدة من مجموعة حليب خالي الدسم؛ الطاقة 90 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 0–3 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_nonfat_5",
+      "name": "حليب الصويا (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 90,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 1.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 10؛ حصة واحدة من مجموعة حليب خالي الدسم؛ الطاقة 90 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 0–3 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_lowfat_1",
+      "name": "حليب (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب منخفض الدسم؛ الطاقة 120 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_lowfat_2",
+      "name": "حليب مركز (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب منخفض الدسم؛ الطاقة 120 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_lowfat_3",
+      "name": "حليب جاف (بودرة) (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1/3 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب منخفض الدسم؛ الطاقة 120 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_lowfat_4",
+      "name": "لبن رائب / زبادي (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب منخفض الدسم؛ الطاقة 120 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_lowfat_5",
+      "name": "حليب الصويا (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 120,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب منخفض الدسم؛ الطاقة 120 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_whole_1",
+      "name": "حليب (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 150,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 8
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب كامل الدسم؛ الطاقة 150 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 8 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_whole_2",
+      "name": "حليب مركز (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 150,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 8
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب كامل الدسم؛ الطاقة 150 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 8 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_whole_3",
+      "name": "حليب جاف (بودرة) (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1/3 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 150,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 8
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب كامل الدسم؛ الطاقة 150 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 8 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_whole_4",
+      "name": "لبن رائب / زبادي (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 150,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 8
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب كامل الدسم؛ الطاقة 150 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 8 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_milk_whole_5",
+      "name": "حليب الصويا (حصة بدائل)",
+      "category": "dairy",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 150,
+        "protein_g": 8,
+        "carbohydrate_g": 12,
+        "fat_g": 8
+      },
+      "sourceNote": "بدائل.pdf، صفحة 11؛ حصة واحدة من مجموعة حليب كامل الدسم؛ الطاقة 150 سعرة، بروتين 8 جم، كربوهيدرات 12 جم، دهون 8 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_vegetables_1",
+      "name": "خضروات مطبوخة (حصة بدائل)",
+      "category": "vegetables",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 2,
+        "carbohydrate_g": 5,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 9؛ حصة واحدة من مجموعة الخضروات غير النشوية؛ الطاقة 25 سعرة، بروتين 2 جم، كربوهيدرات 5 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_vegetables_2",
+      "name": "عصير خضروات (حصة بدائل)",
+      "category": "vegetables",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 2,
+        "carbohydrate_g": 5,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 9؛ حصة واحدة من مجموعة الخضروات غير النشوية؛ الطاقة 25 سعرة، بروتين 2 جم، كربوهيدرات 5 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_vegetables_3",
+      "name": "خضروات طازجة (حصة بدائل)",
+      "category": "vegetables",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 25,
+        "protein_g": 2,
+        "carbohydrate_g": 5,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 9؛ حصة واحدة من مجموعة الخضروات غير النشوية؛ الطاقة 25 سعرة، بروتين 2 جم، كربوهيدرات 5 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_1",
+      "name": "تفاح صغير غير مقشر (حصة بدائل)",
+      "category": "fruits",
+      "portion": "حبة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_2",
+      "name": "موزة صغيرة أو نصف موزة متوسطة (حصة بدائل)",
+      "category": "fruits",
+      "portion": "حبة صغيرة أو نصف متوسطة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_3",
+      "name": "كيوي (حصة بدائل)",
+      "category": "fruits",
+      "portion": "حبة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_4",
+      "name": "برتقال (حصة بدائل)",
+      "category": "fruits",
+      "portion": "حبة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_5",
+      "name": "جريب فروت (حصة بدائل)",
+      "category": "fruits",
+      "portion": "1/2 حبة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_6",
+      "name": "عنب صغير (حصة بدائل)",
+      "category": "fruits",
+      "portion": "17 حبة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_7",
+      "name": "تين طازج صغير (حصة بدائل)",
+      "category": "fruits",
+      "portion": "3 حبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_8",
+      "name": "تين مجفف صغير (حصة بدائل)",
+      "category": "fruits",
+      "portion": "3 حبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_9",
+      "name": "توت (حصة بدائل)",
+      "category": "fruits",
+      "portion": "3/4 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_10",
+      "name": "تمر طازج متوسط الحجم (حصة بدائل)",
+      "category": "fruits",
+      "portion": "3 حبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_11",
+      "name": "مانجا صغيرة (حصة بدائل)",
+      "category": "fruits",
+      "portion": "1/2 حبة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_12",
+      "name": "كرز (حصة بدائل)",
+      "category": "fruits",
+      "portion": "12 حبة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_13",
+      "name": "كمثرى كبيرة (حصة بدائل)",
+      "category": "fruits",
+      "portion": "1/2 حبة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_14",
+      "name": "أناناس طازج (حصة بدائل)",
+      "category": "fruits",
+      "portion": "3/4 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_15",
+      "name": "برقوق (حصة بدائل)",
+      "category": "fruits",
+      "portion": "حبتان",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_16",
+      "name": "فراولة (حصة بدائل)",
+      "category": "fruits",
+      "portion": "1 1/4 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_17",
+      "name": "بطيخ (حصة بدائل)",
+      "category": "fruits",
+      "portion": "1 1/4 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_18",
+      "name": "شمام (حصة بدائل)",
+      "category": "fruits",
+      "portion": "1 كوب مكعبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_19",
+      "name": "بابايا (حصة بدائل)",
+      "category": "fruits",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fruits_20",
+      "name": "زبيب (حصة بدائل)",
+      "category": "fruits",
+      "portion": "2 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 7؛ حصة واحدة من مجموعة الفواكه؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون 0 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_1",
+      "name": "خبز صغير (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/2 رغيف",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_2",
+      "name": "خبز كبير (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/4 رغيف",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_3",
+      "name": "الحبوب (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_4",
+      "name": "دقيق جاف (حصة بدائل)",
+      "category": "starches",
+      "portion": "3 ملاعق كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_5",
+      "name": "المكرونة / الأرز (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/3 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_6",
+      "name": "الذرة (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_7",
+      "name": "البطاطا (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/2 حبة متوسطة أو 1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_8",
+      "name": "القرع / اليقطين (حصة بدائل)",
+      "category": "starches",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_starches_9",
+      "name": "بسكويت صغير (حصة بدائل)",
+      "category": "starches",
+      "portion": "6 حبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 80,
+        "protein_g": 3,
+        "carbohydrate_g": 15,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 3؛ حصة واحدة من مجموعة النشويات؛ الطاقة 80 سعرة، بروتين 3 جم، كربوهيدرات 15 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_1",
+      "name": "عسل (حصة بدائل)",
+      "category": "starches",
+      "portion": "1 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_2",
+      "name": "سكر المائدة (حصة بدائل)",
+      "category": "starches",
+      "portion": "1 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_3",
+      "name": "مربى (حصة بدائل)",
+      "category": "starches",
+      "portion": "1 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_4",
+      "name": "محلول سكري (حصة بدائل)",
+      "category": "starches",
+      "portion": "1 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_5",
+      "name": "بسكويت محشي بالكريما (حصة بدائل)",
+      "category": "starches",
+      "portion": "حبتان",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_6",
+      "name": "حليب بالشوكولاتة (حصة بدائل)",
+      "category": "starches",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_7",
+      "name": "مشروبات الطاقة (حصة بدائل)",
+      "category": "starches",
+      "portion": "1 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_8",
+      "name": "آيس كريم (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_other_carbs_9",
+      "name": "جيلاتين (حصة بدائل)",
+      "category": "starches",
+      "portion": "1/2 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 60,
+        "protein_g": 0,
+        "carbohydrate_g": 15,
+        "fat_g": 0
+      },
+      "sourceNote": "بدائل.pdf، صفحة 5؛ حصة واحدة من مجموعة الكربوهيدرات الأخرى؛ الطاقة 60 سعرة، بروتين — جم، كربوهيدرات 15 جم، دهون — جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_very_lean_1",
+      "name": "صدر دجاج منزوع الجلد (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 13؛ حصة واحدة من مجموعة لحوم قليلة الدهون جداً؛ الطاقة 35 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_very_lean_2",
+      "name": "سمك أبيض قليل الدهون (مثل القد) (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 13؛ حصة واحدة من مجموعة لحوم قليلة الدهون جداً؛ الطاقة 35 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_very_lean_3",
+      "name": "تونا معلبة بالماء ومصفاة (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 13؛ حصة واحدة من مجموعة لحوم قليلة الدهون جداً؛ الطاقة 35 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_very_lean_4",
+      "name": "جمبري (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 13؛ حصة واحدة من مجموعة لحوم قليلة الدهون جداً؛ الطاقة 35 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_very_lean_5",
+      "name": "جبن خالي الدسم (حصة بدائل)",
+      "category": "proteins",
+      "portion": "1/4 كوب",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 13؛ حصة واحدة من مجموعة لحوم قليلة الدهون جداً؛ الطاقة 35 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_very_lean_6",
+      "name": "بياض البيض (حصة بدائل)",
+      "category": "proteins",
+      "portion": "بياض بيضتين",
+      "nutrientsPerListedPortion": {
+        "kcal": 35,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 0.5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 13؛ حصة واحدة من مجموعة لحوم قليلة الدهون جداً؛ الطاقة 35 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 0–1 جم. لأغراض الحساب العددي فقط، مُثّل نطاق الدهون بمتوسط حدّيه.",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_lean_1",
+      "name": "لحم بقر بعد إزالة الدهن (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 55,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 3
+      },
+      "sourceNote": "بدائل.pdf، صفحة 14؛ حصة واحدة من مجموعة لحوم قليلة الدهون؛ الطاقة 55 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 3 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_lean_2",
+      "name": "لحم خروف (فخذ أو ساق) (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 55,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 3
+      },
+      "sourceNote": "بدائل.pdf، صفحة 14؛ حصة واحدة من مجموعة لحوم قليلة الدهون؛ الطاقة 55 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 3 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_lean_3",
+      "name": "دجاج (ساق بدون جلد أو صدر مع جلد) (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 55,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 3
+      },
+      "sourceNote": "بدائل.pdf، صفحة 14؛ حصة واحدة من مجموعة لحوم قليلة الدهون؛ الطاقة 55 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 3 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_lean_4",
+      "name": "لحم إوز / أرنب (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 55,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 3
+      },
+      "sourceNote": "بدائل.pdf، صفحة 14؛ حصة واحدة من مجموعة لحوم قليلة الدهون؛ الطاقة 55 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 3 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_lean_5",
+      "name": "تونا معلبة بالزيت (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 55,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 3
+      },
+      "sourceNote": "بدائل.pdf، صفحة 14؛ حصة واحدة من مجموعة لحوم قليلة الدهون؛ الطاقة 55 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 3 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_medium_1",
+      "name": "باقي أجزاء لحم البقر (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 75,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم متوسطة الدهون؛ الطاقة 75 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_medium_2",
+      "name": "لحم خروف (الأضلاع) (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 75,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم متوسطة الدهون؛ الطاقة 75 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_medium_3",
+      "name": "دجاج مفروم (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 75,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم متوسطة الدهون؛ الطاقة 75 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_medium_4",
+      "name": "سمك مقلي (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 75,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم متوسطة الدهون؛ الطاقة 75 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_medium_6",
+      "name": "جبنة بيضاء (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 75,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم متوسطة الدهون؛ الطاقة 75 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_medium_7",
+      "name": "لبنة (حصة بدائل)",
+      "category": "proteins",
+      "portion": "1 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 75,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم متوسطة الدهون؛ الطاقة 75 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_high_1",
+      "name": "جبن قابل للدهن (حصة بدائل)",
+      "category": "proteins",
+      "portion": "30 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 100,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 8
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم عالية الدهون؛ الطاقة 100 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 8 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_meat_high_2",
+      "name": "نقانق دجاج أو لحم عالية الدهن (حصة بدائل)",
+      "category": "proteins",
+      "portion": "إصبع",
+      "nutrientsPerListedPortion": {
+        "kcal": 100,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 8
+      },
+      "sourceNote": "بدائل.pdf، صفحة 15؛ حصة واحدة من مجموعة لحوم عالية الدهون؛ الطاقة 100 سعرة، بروتين 7 جم، كربوهيدرات 0 جم، دهون 8 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_1",
+      "name": "أفوكادو متوسطة الحجم (حصة بدائل)",
+      "category": "fats",
+      "portion": "2 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_2",
+      "name": "الزيوت (حصة بدائل)",
+      "category": "fats",
+      "portion": "1 ملعقة صغيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_3",
+      "name": "زيتون أسود (حصة بدائل)",
+      "category": "fats",
+      "portion": "8 حبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_4",
+      "name": "زيتون أخضر (حصة بدائل)",
+      "category": "fats",
+      "portion": "10 حبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_5",
+      "name": "مكسرات (كاجو، لوز، فستق) (حصة بدائل)",
+      "category": "fats",
+      "portion": "6 حبات",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_6",
+      "name": "زبدة الفول السوداني (حصة بدائل)",
+      "category": "fats",
+      "portion": "1/2 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_7",
+      "name": "حبوب السمسم / الكتان / الحبة السوداء (حصة بدائل)",
+      "category": "fats",
+      "portion": "1 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_8",
+      "name": "طحينة (حصة بدائل)",
+      "category": "fats",
+      "portion": "2 ملعقة صغيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_9",
+      "name": "زبدة (حصة بدائل)",
+      "category": "fats",
+      "portion": "1 ملعقة صغيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_10",
+      "name": "جوز الهند (حصة بدائل)",
+      "category": "fats",
+      "portion": "1 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "pdf_exchange_fats_11",
+      "name": "قشطة (حصة بدائل)",
+      "category": "fats",
+      "portion": "2 ملعقة كبيرة",
+      "nutrientsPerListedPortion": {
+        "kcal": 45,
+        "protein_g": 0,
+        "carbohydrate_g": 0,
+        "fat_g": 5
+      },
+      "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
+      "triageStatus": "exchange-pdf-listed"
     }
   ],
   "duplicateTitleGroupCount": 30,
