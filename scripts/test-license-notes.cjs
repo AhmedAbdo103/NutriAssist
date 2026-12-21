@@ -147,6 +147,6 @@ assert(app.includes('id="food-picker-search"') && app.includes('function normali
 assert(app.includes('مقترح لوجبة ') && app.includes('بقية الأطعمة') && app.includes('clearFoodPickerSearch()'), "Food picker must separate meal suggestions from other foods and offer a clear-search control");
 assert(app.includes('id="nasaq-calorie-adjustment"') && app.includes('<option value="300">+300 سعرة') && app.includes('<option value="500">+500 سعرة') && app.includes('التعديل الإضافي (اختياري)'), "Assessment must retain optional +300 and +500 kcal adjustments");
 assert(app.includes('function scheduleNasaqMidnightRefresh') && app.includes('window.__nasaqLastRenderedLocalDay') && app.includes("document.addEventListener('visibilitychange'"), "Home greeting dates must refresh at local midnight and when the app resumes after midnight");
-assert(app.includes('width:68px!important;height:90px!important'), "Floating Nasaq assistant must remain compact");
+assert(app.includes('width:56px!important;height:74px!important'), "Floating Nasaq assistant must remain compact");
 
 console.log("License issuer custom message, signed payload, and post-onboarding rendering checks passed.");
