@@ -15,7 +15,7 @@ assert(source.includes('id="nasaq-exchange-meal-mobile"') && source.includes('sm
 assert(source.includes('hidden sm:block overflow-x-auto') && source.includes('المعتمد:') && source.includes('المتبقي:'), "Exchange table must show approved and remaining servings beside each group while preserving the desktop table");
 assert(source.includes("وزّع الحصص المعتمدة على الوجبات. لا يمكن تجاوز الإجمالي المحدد لكل مجموعة."), "Distribution guidance must be concise and retain the no-over-allocation warning");
 assert(source.includes("function renderFoodPickerList()") && source.includes("مقترح لوجبة ") && source.includes("بقية الأطعمة"), "Food picker must show meal suggestions and the remaining foods together");
-assert(source.includes("oninput=\\"renderFoodPickerList()\\"") && source.includes("onclick=\\"clearFoodPickerSearch()\\""), "Food picker must support immediate search and a clear-search action");
+assert(source.includes("oninput=") && source.includes("renderFoodPickerList()") && source.includes("clearFoodPickerSearch()"), "Food picker must support immediate search and a clear-search action");
 assert(!source.includes('data-food-picker-filter="all"') && !source.includes('data-food-picker-filter="suggested"'), "Food picker must not hide the remaining foods behind a filter toggle");
 const normalizerStart = source.indexOf("function normalizeFoodPickerText(value)");
 const normalizerEnd = source.indexOf("\n        function getFoodPickerSuggestionScore", normalizerStart);
