@@ -1169,7 +1169,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 <style id="nasaq-full-body-nutrition-robot-and-theme-card-v1">
 /* مساعد نَسَق: شخصية روبوت طبيب تغذية كاملة، وليست أيقونة داخل دائرة. */
 #nasaq-offline-assistant-launch{
- width:56px!important;height:74px!important;min-width:0!important;min-height:0!important;
+ width:39px!important;height:52px!important;min-width:39px!important;min-height:52px!important;
  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
  background:transparent!important;box-shadow:none!important;color:#fff!important;
  display:flex!important;align-items:center!important;justify-content:center!important;
@@ -4425,6 +4425,29 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             return age >= 0 ? age : null;
         }
 
+        function getNasaqMoonShadowOffset(hijriDay, monthLength = 30) {
+            const length = Math.max(29, Math.min(30, Number(monthLength) || 30));
+            const day = Math.max(1, Math.min(length, Math.round(Number(hijriDay) || 1)));
+            if (day <= 15) return -56 * (day - 1) / 14;
+            return 56 * (length - day) / Math.max(1, length - 15);
+        }
+
+        function getNasaqHijriMonthLength(referenceDate) {
+            try {
+                const formatter = new Intl.DateTimeFormat('en-US-u-ca-islamic', { month: 'numeric', year: 'numeric' });
+                const parts = formatter.formatToParts(referenceDate);
+                const month = parts.find(part => part.type === 'month')?.value;
+                const year = parts.find(part => part.type === 'year')?.value;
+                for (let offset = 1; offset <= 30; offset++) {
+                    const nextDate = new Date(referenceDate.getFullYear(), referenceDate.getMonth(), referenceDate.getDate() + offset);
+                    const nextParts = formatter.formatToParts(nextDate);
+                    if (nextParts.find(part => part.type === 'month')?.value !== month ||
+                        nextParts.find(part => part.type === 'year')?.value !== year) return offset;
+                }
+            } catch (_) {}
+            return 30;
+        }
+
         function renderSmartGreeting() {
             const now = new Date();
             window.__nasaqLastRenderedLocalDay=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
@@ -4626,9 +4649,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             // birthdays and other occasions keep their own artwork without celestial overlap.
             if (decorLayer && activeOcc === 'evening') {
                 const phaseDay = Math.min(30, Math.max(1, hijriDayOfMonth));
-                const shadowOffset = phaseDay <= 15
-                    ? -36 * (phaseDay - 1) / 14
-                    : 36 * (29 - phaseDay) / 14;
+                const hijriMonthLength = getNasaqHijriMonthLength(getHijriReferenceDate(now));
+                const shadowOffset = getNasaqMoonShadowOffset(phaseDay, hijriMonthLength);
                 const moonShadowX = (32 + shadowOffset).toFixed(2);
                 const moonPhaseLabel = phaseDay <= 2 ? 'هلال بداية الشهر'
                     : phaseDay <= 6 ? 'تزايد الهلال'
@@ -6858,48 +6880,73 @@ function getFoodPatientPortion(food) {
 
         function renderFoodDatabaseScreen() {
             const q = (document.getElementById('food-db-search')?.value || '').trim().toLowerCase();
-            const safeFoods = Array.isArray(foodsDB) ? foodsDB.filter(f => f && typeof f === 'object') : [];
+            const safeFoods = Array.isArray(foodsDB) ? foodsDB : [];
             const nutrient = value => value == null || value === '' || !Number.isFinite(Number(value)) ? null : Number(value);
-            const all = safeFoods.map((f,index)=>({...f,id:String(f.id||('food-'+index)),title:String(f.title||f.name||'صنف غذائي'),portion:String(f.portion||'الحصة غير محددة'),patientPortion:getFoodPatientPortion(f),cal:nutrient(f.cal),p:nutrient(f.p),c:nutrient(f.c),f:nutrient(f.f),category:getFoodCategory(f)}));
-            const counts = FOOD_CATEGORIES.map(c=>({...c,count:all.filter(f=>f.category===c.id).length}));
-            const tabs=document.getElementById('food-category-tabs');
-            if(tabs) tabs.innerHTML = '<button type="button" aria-pressed="'+(activeFoodCategory==='all')+'" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory==='all'?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'"><i data-lucide="layers" class="w-4 h-4"></i><span>الكل ('+all.length+')</span></button>'+counts.map(c=>'<button type="button" aria-pressed="'+(activeFoodCategory===c.id)+'" onclick="setFoodCategory(\''+c.id+'\')" class="px-3 py-2 rounded-xl text-xs font-extrabold '+(activeFoodCategory===c.id?'bg-brand-600 text-white':'bg-slate-100 dark:bg-darkbg-800')+'"><i data-lucide="'+c.icon+'" class="w-4 h-4"></i><span>'+c.name+' ('+c.count+')</span></button>').join('')
-            const selectedCategory=FOOD_CATEGORIES.find(c=>c.id===activeFoodCategory);
-            const heading=document.getElementById('food-db-selected-category');
-            const headingCount=document.getElementById('food-db-category-count');
-            if(heading) heading.textContent='الأصناف'+(selectedCategory?' • '+selectedCategory.name:'');
-            if(headingCount) headingCount.textContent=all.filter(f=>(activeFoodCategory==='all'||f.category===activeFoodCategory)&&(f.title.toLowerCase().includes(q)||String(f.notes||'').toLowerCase().includes(q))).length+' صنف';
-            const list = all.filter(f => (activeFoodCategory==='all'||f.category===activeFoodCategory) && (f.title.toLowerCase().includes(q) || String(f.notes||'').toLowerCase().includes(q)));
-            const cards=document.getElementById('food-db-cards');
-            if(!cards){console.error('NutriAssist: food-db-cards container is missing');return;}
+            const countsByCategory = Object.create(null);
+            const list = [];
+            let totalCount = 0;
+            for (let index = 0; index < safeFoods.length; index++) {
+                const f = safeFoods[index];
+                if (!f || typeof f !== 'object') continue;
+                const item = {
+                    ...f,
+                    id: String(f.id || ('food-' + index)),
+                    title: String(f.title || f.name || 'صنف غذائي'),
+                    portion: String(f.portion || 'الحصة غير محددة'),
+                    patientPortion: getFoodPatientPortion(f),
+                    cal: nutrient(f.cal), p: nutrient(f.p), c: nutrient(f.c), f: nutrient(f.f),
+                    category: getFoodCategory(f)
+                };
+                totalCount++;
+                countsByCategory[item.category] = (countsByCategory[item.category] || 0) + 1;
+                if ((activeFoodCategory === 'all' || item.category === activeFoodCategory) &&
+                    (item.title.toLowerCase().includes(q) || String(item.notes || '').toLowerCase().includes(q))) {
+                    list.push(item);
+                }
+            }
+            const tabs = document.getElementById('food-category-tabs');
+            if (tabs) tabs.innerHTML =
+                '<button type="button" aria-pressed="' + (activeFoodCategory === 'all') + '" onclick="setFoodCategory(\'all\')" class="px-3 py-2 rounded-xl text-xs font-extrabold ' + (activeFoodCategory === 'all' ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-darkbg-800') + '"><i data-lucide="layers" class="w-4 h-4"></i><span>الكل (' + totalCount + ')</span></button>' +
+                FOOD_CATEGORIES.map(category => '<button type="button" aria-pressed="' + (activeFoodCategory === category.id) + '" onclick="setFoodCategory(\'' + category.id + '\')" class="px-3 py-2 rounded-xl text-xs font-extrabold ' + (activeFoodCategory === category.id ? 'bg-brand-600 text-white' : 'bg-slate-100 dark:bg-darkbg-800') + '"><i data-lucide="' + category.icon + '" class="w-4 h-4"></i><span>' + category.name + ' (' + (countsByCategory[category.id] || 0) + ')</span></button>').join('');
+            const selectedCategory = FOOD_CATEGORIES.find(category => category.id === activeFoodCategory);
+            const heading = document.getElementById('food-db-selected-category');
+            const headingCount = document.getElementById('food-db-category-count');
+            if (heading) heading.textContent = 'الأصناف' + (selectedCategory ? ' • ' + selectedCategory.name : '');
+            if (headingCount) headingCount.textContent = list.length + ' صنف';
+            const cards = document.getElementById('food-db-cards');
+            if (!cards) { console.error('NutriAssist: food-db-cards container is missing'); return; }
             cards.innerHTML = list.map(item => {
-                const category=FOOD_CATEGORIES.find(c=>c.id===item.category);
-                const complete=Number.isFinite(item.cal)&&[item.p,item.c,item.f].every(Number.isFinite);
-                const shown=value=>Number.isFinite(value)?value:'غير متوفر';
-                const safeId=escapeReportHtml(item.id);
-                const foodSource=String(item.source|| (item.id.startsWith('usda_')?'USDA FoodData Central':'غير موثق داخل قاعدة البيانات'));
-                return `<div data-source-notes="${escapeReportHtml(item.notes||'')}" class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
+                const category = FOOD_CATEGORIES.find(entry => entry.id === item.category);
+                const complete = Number.isFinite(item.cal) && [item.p, item.c, item.f].every(Number.isFinite);
+                const shown = value => Number.isFinite(value) ? value : 'غير متوفر';
+                const safeId = escapeReportHtml(item.id);
+                const foodSource = String(item.source || (item.id.startsWith('usda_') ? 'USDA FoodData Central' : 'غير موثق داخل قاعدة البيانات'));
+                return `<div data-source-notes="${escapeReportHtml(item.notes || '')}" class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
-                        <div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="inline-flex items-center gap-1.5 text-[10px] text-brand-600 font-bold"><i data-lucide="${category?.icon||'utensils'}" class="w-3.5 h-3.5"></i>${category?.name||'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
-                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal)?'سعرة':''}</span></div>
-                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p)?'جم':''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c)?'جم':''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f)?'جم':''}</span></div>
-                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(String(item.notes||'').replace(/المصدر:\s*[^.]+\.?/g,'').trim())}</p><span class="sr-only" aria-hidden="true">المصدر: ${escapeReportHtml(foodSource)}</span>
+                        <div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="inline-flex items-center gap-1.5 text-[10px] text-brand-600 font-bold"><i data-lucide="${category?.icon || 'utensils'}" class="w-3.5 h-3.5"></i>${category?.name || 'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal) ? 'سعرة' : ''}</span></div>
+                        <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p) ? 'جم' : ''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c) ? 'جم' : ''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f) ? 'جم' : ''}</span></div>
+                        <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(String(item.notes || '').replace(/المصدر:\\s*[^.]+\\.?/g, '').trim())}</p><span class="sr-only" aria-hidden="true">المصدر: ${escapeReportHtml(foodSource)}</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
                         <input data-food-qty="${safeId}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" class="w-20 p-2 rounded-lg bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-center text-xs font-black">
-                        <button type="button" data-food-add="${safeId}" ${complete?'':'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} class="flex-1 py-2 rounded-xl ${complete?'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400':'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete?'+ إضافة للوجبة':'أكمل القيم أولاً'}</button>
+                        <button type="button" data-food-add="${safeId}" ${complete ? '' : 'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} class="flex-1 py-2 rounded-xl ${complete ? 'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400' : 'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete ? '+ إضافة للوجبة' : 'أكمل القيم أولاً'}</button>
                     </div>
                 </div>`;
             }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
-            cards.querySelectorAll('[data-food-add]').forEach(button => {
-                button.addEventListener('click', () => {
-                    const foodId=button.dataset.foodAdd;
-                    const quantity=cards.querySelector('[data-food-qty="'+CSS.escape(foodId)+'"]')?.value;
-                    addFoodDirectlyToLunch(foodId,quantity);
+            if (!cards.dataset.foodActionsBound) {
+                cards.dataset.foodActionsBound = 'true';
+                cards.addEventListener('click', event => {
+                    const button = event.target.closest('[data-food-add]');
+                    if (!button || button.disabled || !cards.contains(button)) return;
+                    const quantity = button.parentElement.querySelector('[data-food-qty]')?.value;
+                    addFoodDirectlyToLunch(button.dataset.foodAdd, quantity);
                 });
-            });
-            if(window.lucide) lucide.createIcons();
+            }
+            if (window.lucide && typeof window.lucide.createIcons === 'function') {
+                window.lucide.createIcons({ nodes: [tabs, cards].filter(Boolean) });
+            }
         }
         function setFoodCategory(category) { activeFoodCategory=category; renderFoodDatabaseScreen(); }
         function setFoodWorkspaceTab(tab) {
@@ -9448,7 +9495,7 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
 </style>
 <style id="nasaq-profile-gender-assistant-layout-v1">
 /* Gender-matched doctor robot: the character itself changes; no circular launcher or avatar. */
-#nasaq-offline-assistant-launch{width:78px!important;height:104px!important;min-width:78px!important;min-height:104px!important;justify-content:center!important;align-items:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
+#nasaq-offline-assistant-launch{width:39px!important;height:52px!important;min-width:39px!important;min-height:52px!important;justify-content:center!important;align-items:center!important;padding:0!important;border:0!important;border-radius:0!important;background:transparent!important;box-shadow:none!important;overflow:visible!important}
 #nasaq-offline-assistant-launch .na-assistant-full-robot{display:block!important;width:100%!important;height:100%!important;border:0!important;border-radius:0!important;background:transparent!important;filter:drop-shadow(0 8px 9px rgba(2,30,38,.28))}
 #nasaq-offline-assistant-launch .na-assistant-full-robot svg{display:block!important;width:100%!important;height:100%!important;overflow:visible!important}
 #nasaq-offline-assistant-launch #nasaq-assistant-launch-label{display:none!important}
