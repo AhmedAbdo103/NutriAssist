@@ -334,6 +334,8 @@ assert.equal(currentPlan.starches.lunch,30,"Legacy over-limit portions must be c
 assert.equal(currentPlan.starches.dinner,null,"Negative legacy portions must remain unassigned");
 assert.equal(currentPlan.starches.snack1,null,"New meal slots must remain blank until the specialist assigns a portion");
 exchangeHelpersSandbox.FOOD_EXCHANGE_DB[0].protein="";
+const missingPerServing=exchangeHelpersSandbox.getNasaqExchangeNutrients(exchangeHelpersSandbox.FOOD_EXCHANGE_DB[0]);
+assert.equal(missingPerServing.p,null,"Missing per-serving nutrient values must render as undefined rather than zero");
 exchangeHelpersSandbox.setNasaqExchangePlan(currentPlan);
 currentPlan.starches={breakfast:1,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
 currentPlan.fruits={breakfast:0,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
