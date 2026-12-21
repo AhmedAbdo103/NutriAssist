@@ -7279,14 +7279,22 @@ function calculateNasaqExchangeTotals(){
         function renderFoodPickerList(){
  const host=document.getElementById('food-presets-container');if(!host)return;
  const q=normalizeFoodPickerText(document.getElementById('food-picker-search')?.value||'');
+ const approved=['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'];
  const rows=foodsDB.map((item,idx)=>({item,idx,score:getFoodPickerSuggestionScore(item,activeMealSlot)}))
   .filter(x=>!q||normalizeFoodPickerText([x.item.title,x.item.portion,x.item.patientPortion,x.item.category].join(' ')).includes(q));
  const suggested=rows.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||String(a.item.title).localeCompare(String(b.item.title),'ar'));
  const others=rows.filter(x=>x.score<=0).sort((a,b)=>String(a.item.title).localeCompare(String(b.item.title),'ar'));
- const card=x=>'<div class="w-full text-right p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs"><div class="min-w-0 flex-1"><div class="font-bold">'+escapePatientText(x.item.title)+'</div><div class="text-[10px] text-slate-500">'+escapePatientText(getFoodPatientPortion(x.item))+' • '+(x.item.cal??'—')+' سعرة للحصة</div></div><input id="meal-food-qty-'+x.idx+'" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" aria-label="عدد الحصص" class="w-16 p-2 rounded-lg text-center bg-slate-50 dark:bg-darkbg-800 border border-slate-300 dark:border-slate-700"><button type="button" onclick="pickPresetFood('+x.idx+',document.getElementById(\'meal-food-qty-'+x.idx+'\').value)" class="px-3 py-2 rounded-lg bg-brand-600 text-white font-black shrink-0">إضافة</button></div>';
+ const card=x=>{
+  const verified=approved.includes(x.item.sourceStatus);
+  const sourceLabel=verified?'مصدر موثق':'بانتظار التحقق من المصدر';
+  const sourceClass=verified?'text-emerald-700 dark:text-emerald-300':'text-amber-700 dark:text-amber-300';
+  const controls=verified
+   ? '<input id="meal-food-qty-'+x.idx+'" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" aria-label="عدد الحصص" class="w-16 p-2 rounded-lg text-center bg-slate-50 dark:bg-darkbg-800 border border-slate-300 dark:border-slate-700"><button type="button" onclick="pickPresetFood('+x.idx+',document.getElementById(\'meal-food-qty-'+x.idx+'\').value)" class="px-3 py-2 rounded-lg bg-brand-600 text-white font-black shrink-0">إضافة</button>'
+   : '<span class="px-2 py-2 rounded-lg bg-amber-50 dark:bg-amber-950/30 text-amber-700 dark:text-amber-300 text-[10px] font-black shrink-0">غير معتمد</span>';
+  return '<div class="w-full text-right p-2.5 rounded-xl border border-slate-200 dark:border-slate-800 flex items-center gap-2 text-xs"><div class="min-w-0 flex-1"><div class="font-bold">'+escapePatientText(x.item.title)+'</div><div class="text-[10px] text-slate-500">'+escapePatientText(getFoodPatientPortion(x.item))+' • '+(x.item.cal??'—')+' سعرة للحصة</div><div class="text-[9px] font-bold '+sourceClass+'">'+sourceLabel+'</div></div>'+controls+'</div>';
+ };
  host.innerHTML=(suggested.length?'<div class="text-[10px] font-black text-brand-700 dark:text-brand-300 px-1 py-1">مقترح لوجبة '+escapePatientText(document.getElementById('picker-meal-name')?.textContent||'')+'</div>'+suggested.map(card).join(''):'')+(others.length?'<div class="text-[10px] font-black text-slate-500 px-1 py-1">بقية الأطعمة</div>'+others.map(card).join(''):'')+(!rows.length?'<p class="text-center text-xs text-slate-500 py-6">لا توجد أطعمة مطابقة للبحث.</p>':'');
 }
-
         function setFoodPickerFilter(filter){activeFoodPickerFilter=filter==='suggested'?'suggested':'all';document.querySelectorAll('[data-food-picker-filter]').forEach(btn=>{const active=btn.dataset.foodPickerFilter===activeFoodPickerFilter;btn.classList.toggle('bg-brand-600',active);btn.classList.toggle('text-white',active);btn.classList.toggle('bg-slate-100',!active);});renderFoodPickerList();}
         function clearFoodPickerSearch(){const input=document.getElementById('food-picker-search');if(input){input.value='';renderFoodPickerList();input.focus();}}
         function openFoodPicker(slotId,label){activeMealSlot=slotId;activeFoodPickerFilter='all';document.getElementById('picker-meal-name').textContent=label;const search=document.getElementById('food-picker-search');if(search)search.value='';renderFoodPickerList();document.getElementById('food-picker-modal').classList.remove('hidden');if(window.lucide)lucide.createIcons();}
