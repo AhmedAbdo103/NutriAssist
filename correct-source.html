@@ -3702,6 +3702,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         DEFAULT_FOODS.forEach(food => {
             const note=String(food.notes||'');
             food.sourceStatus=/بدائل\.pdf\s*[،,]?\s*صفحة\s*\d+/i.test(note)?'exchange-pdf-listed':
+                /10\.1155\/2009\/975960/i.test(note)?'yemeni-bread-study-listed':
                 /USDA FoodData Central/i.test(note)?'reference-listed':
                 /Bawadi|قائمة بدائل الأطباق الأردنية المنشورة 2009/i.test(note)?'published-study-listed':
                 /10\.1155\/2009\/975960/i.test(note)?'yemeni-bread-study-listed':
@@ -7090,7 +7091,7 @@ function getFoodPatientPortion(food) {
             const item = foodsDB.find(f => f.id === foodId);
             if (!item) return;
             const scaled = scaleNasaqFoodPortion(item, quantity);
-            if (!scaled.ok) { showToast(scaled.reason==='quantity'?'أدخل عدد حصص بين 0.25 و20.':'لا يمكن إضافة هذا الصنف قبل اكتمال السعرات والماكروز الموثقة.','warning'); return; }
+            if (!scaled.ok) { showToast(scaled.reason==='quantity'?'أدخل عدد حصص بين 0.25 و20.':scaled.reason==='unverified-source'?'مصدر هذا الصنف غير معتمد بعد، ولا يمكن احتسابه سريريًا.':'لا يمكن إضافة هذا الصنف قبل اكتمال السعرات والماكروز الموثقة.','warning'); return; }
             const qty=scaled.quantity,n=scaled.nutrients;
             consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${getFoodPatientPortion(item)})`, cal:n.cal, p:n.p, c:n.c, f:n.f });
             renderMealsList();
@@ -7296,6 +7297,8 @@ function calculateNasaqExchangeTotals(){
         function scaleNasaqFoodPortion(food, quantity) {
             const qty=Number(quantity);
             if(!food||!Number.isFinite(qty)||qty<0.25||qty>20) return {ok:false,reason:'quantity'};
+            const approvedSourceStatuses=['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'];
+            if(!approvedSourceStatuses.includes(food.sourceStatus)) return {ok:false,reason:'unverified-source'};
             const nutrients={};
             for(const key of ['cal','p','c','f']){
                 const value=food[key];
@@ -7309,7 +7312,7 @@ function calculateNasaqExchangeTotals(){
             const f = foodsDB[idx];
             if (!f) return;
             const scaled=scaleNasaqFoodPortion(f,quantity);
-            if(!scaled.ok){showToast(scaled.reason==='quantity'?'أدخل عدد حصص من 0.25 إلى 20.':'بيانات هذا الصنف غير مكتملة ولا يمكن حساب حصته.','warning');return;}
+            if(!scaled.ok){showToast(scaled.reason==='quantity'?'أدخل عدد حصص من 0.25 إلى 20.':scaled.reason==='unverified-source'?'هذا الصنف لم يُعتمد مصدره الغذائي بعد، لذلك لا يمكن إدخاله في الحساب السريري.':'بيانات هذا الصنف غير مكتملة ولا يمكن حساب حصته.','warning');return;}
             const n=scaled.nutrients,qty=scaled.quantity;
             consult.meals[activeMealSlot].push({title:`${f.title} — ${qty} × (${getFoodPatientPortion(f)})`,cal:n.cal,p:n.p,c:n.c,f:n.f});
             renderMealsList();
@@ -7399,7 +7402,7 @@ function calculateNasaqExchangeTotals(){
             });
             const draft=buildNasaqDraftMealPlan({
                 targets,exchangePlan:nasaqExchangePlan,foods:foodsDB,activeSlots:active,groupData,
-                classifyFood:getFoodCategory,getPortion:getFoodPatientPortion,isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||'')) && /\bFDC\s*\d+/i.test(String(food.notes||''))
+                classifyFood:getFoodCategory,getPortion:getFoodPatientPortion,isSourceVerified:food=>['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'].includes(food.sourceStatus)
             });
             if(!draft.ok){showToast(draft.reason,'warning');return;}
             openConfirmDialog(
