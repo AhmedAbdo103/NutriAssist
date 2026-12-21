@@ -1205,6 +1205,30 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 #screen-home #hero-greeting-card #hijri-date-display,
 #screen-home #hero-greeting-card #gregorian-date-display{color:#fff!important}
 </style>
+
+    <style id="nasaq-motion-and-scroll-stability-v2">
+      /* Calm, consistent motion across navigation and interactive controls. */
+      @keyframes naScreenEnterV2{0%{opacity:0;transform:translate3d(0,12px,0)}100%{opacity:1;transform:translate3d(0,0,0)}}
+      @keyframes naPanelEnterV2{0%{opacity:0;transform:translate3d(0,8px,0) scale(.985)}100%{opacity:1;transform:translate3d(0,0,0) scale(1)}}
+      #main-app-shell .app-screen.nasaq-screen-transition-in{animation:naScreenEnterV2 .28s cubic-bezier(.2,.75,.25,1) both!important;}
+      #main-app-shell .app-screen.nasaq-screen-transition-in .card-3d{animation:naPanelEnterV2 .32s cubic-bezier(.2,.75,.25,1) both;}
+      #main-app-shell button,#main-app-shell [role="button"]{ -webkit-tap-highlight-color:transparent; }
+      @media(prefers-reduced-motion:no-preference){
+        #main-app-shell button:not(:disabled),#main-app-shell [role="button"]{transition:transform .16s ease,box-shadow .2s ease,background-color .2s ease,border-color .2s ease,color .2s ease;}
+        #main-app-shell button:not(:disabled):active,#main-app-shell [role="button"]:active{transform:scale(.975);}
+        #main-app-shell .app-screen .card-3d{transition:box-shadow .22s ease,border-color .22s ease;}
+        #na-side-drawer .na-drawer-panel{transition:transform .3s cubic-bezier(.2,.8,.2,1)!important;}
+        .modal-animate{animation:naPanelEnterV2 .24s cubic-bezier(.2,.75,.25,1) both;}
+      }
+      /* Android WebView: keep one predictable vertical scroll owner and avoid clipped composited text. */
+      #main-app-shell>main{min-height:0!important;overflow-y:auto!important;overflow-x:hidden!important;-webkit-overflow-scrolling:touch;overscroll-behavior-y:contain;touch-action:pan-y;transform:none!important;will-change:auto!important;}
+      #main-app-shell .app-screen{min-height:min-content;backface-visibility:visible;}
+      #main-app-shell .app-screen :is(p,span,label,small,strong,b,li,td,th){text-rendering:auto;}
+      @media(prefers-reduced-motion:reduce){
+        #main-app-shell .app-screen.nasaq-screen-transition-in,#main-app-shell .app-screen.nasaq-screen-transition-in .card-3d,.modal-animate{animation:none!important;}
+        #main-app-shell button:not(:disabled),#main-app-shell [role="button"]{transition:none!important;}
+      }
+    </style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -5328,8 +5352,10 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     : 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition text-slate-500 dark:text-slate-400';
             });
 
-            /* Render heavier screen content after the navigation frame so the tap and transition stay responsive. */
-            window.scrollTo({ top: 0, behavior: 'auto' });
+            /* The app scrolls inside its main flex container, not the window. Reset the real scroll owner on navigation. */
+            const appScroller = document.querySelector('#main-app-shell > main');
+            if (appScroller) { appScroller.scrollTop = 0; appScroller.scrollLeft = 0; }
+            else window.scrollTo({ top: 0, behavior: 'auto' });
             requestAnimationFrame(() => {
                 const activeScreen=document.getElementById(`screen-${screenId}`);
                 if(!activeScreen||activeScreen.classList.contains('hidden'))return;
