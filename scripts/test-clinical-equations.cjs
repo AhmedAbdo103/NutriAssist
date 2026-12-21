@@ -281,7 +281,7 @@ const exchangeHelpersSandbox = { consult: { calories: 2000, macros: { cG: 250, p
   {id:"fats",name:"دهون",carbs:"0",protein:"0",fat:"5",cal:"45"}
 ] };
 vm.createContext(exchangeHelpersSandbox);
-vm.runInContext(source.slice(exchangeBlockStart, exchangeBlockEnd) + "\nthis.exchangeNumericValue=exchangeNumericValue;this.getNasaqExchangeNutrients=getNasaqExchangeNutrients;this.initializeNasaqExchangePlan=initializeNasaqExchangePlan;this.calculateNasaqExchangeTotals=calculateNasaqExchangeTotals;this.updateNasaqExchangePortion=updateNasaqExchangePortion;this.setNasaqExchangePlan=value=>{nasaqExchangePlan=value;};this.setNasaqExchangeQuota=(id,value)=>{nasaqExchangeQuota[id]=value;};this.getNasaqExchangePlan=()=>nasaqExchangePlan;", exchangeHelpersSandbox);
+vm.runInContext(source.slice(exchangeBlockStart, exchangeBlockEnd) + "\nthis.exchangeNumericValue=exchangeNumericValue;this.getNasaqExchangeNutrients=getNasaqExchangeNutrients;this.getNasaqExchangeTargets=getNasaqExchangeTargets;this.calculateNasaqExchangeQuotaTotal=calculateNasaqExchangeQuotaTotal;this.initializeNasaqExchangePlan=initializeNasaqExchangePlan;this.calculateNasaqExchangeTotals=calculateNasaqExchangeTotals;this.updateNasaqExchangePortion=updateNasaqExchangePortion;this.setNasaqExchangePlan=value=>{nasaqExchangePlan=value;};this.setNasaqExchangeQuota=(id,value)=>{nasaqExchangeQuota[id]=value;};this.getNasaqExchangePlan=()=>nasaqExchangePlan;", exchangeHelpersSandbox);
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeHelpersSandbox.exchangeNumericValue("1,5"))), {value:1.5,reported:true,range:false}, "Decimal comma must be parsed as a decimal, not two values");
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeHelpersSandbox.exchangeNumericValue("١٥٫٥"))), {value:15.5,reported:true,range:false}, "Arabic-Indic digits and decimal separator must parse");
 assert.deepEqual(JSON.parse(JSON.stringify(exchangeHelpersSandbox.exchangeNumericValue("1,5–2,5"))), {value:2,reported:true,range:true}, "Decimal-comma ranges must average correctly");
@@ -306,8 +306,25 @@ currentPlan.starches={breakfast:1,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
 currentPlan.fruits={breakfast:0,snack1:0,lunch:0,snack2:0,dinner:0,snack3:0};
 const incompleteTotals=exchangeHelpersSandbox.calculateNasaqExchangeTotals();
 assert(incompleteTotals.missingByMetric.p.includes("نشويات"),"Missing protein value must be tracked against the affected metric");
-assert.equal(incompleteTotals.p,0,"Missing protein must not be silently added as zero while appearing complete");
+assert.equal(incompleteTotals.p,null,"Missing protein must remain undefined instead of being converted to zero");
 assert.equal(incompleteTotals.c,15,"Known carbohydrate values must still be calculated");
+const quotaMath=exchangeHelpersSandbox.calculateNasaqExchangeQuotaTotal({c:30,p:5,f:2,cal:120,missing:[]},3);
+assert.deepEqual(JSON.parse(JSON.stringify(quotaMath)),{c:90,p:15,f:6,cal:360},"Three approved servings must multiply each per-serving nutrient exactly once");
+exchangeHelpersSandbox.FOOD_EXCHANGE_DB[0]={id:"starches",name:"نشويات",carbs:"30",protein:"5",fat:"2",cal:"120"};
+exchangeHelpersSandbox.setNasaqExchangeQuota("starches",3);
+exchangeHelpersSandbox.setNasaqExchangePlan({starches:{breakfast:1,lunch:2}});
+const threeServingTotals=exchangeHelpersSandbox.calculateNasaqExchangeTotals();
+assert.equal(threeServingTotals.cal,360,"A 1+2 meal allocation must total three servings, not multiply the approved quota twice");
+assert.equal(threeServingTotals.c,90,"Three servings must total 90 g carbohydrate");
+assert.equal(threeServingTotals.p,15,"Three servings must total 15 g protein");
+assert.equal(threeServingTotals.f,6,"Three servings must total 6 g fat");
+exchangeHelpersSandbox.consult.calories=null;
+exchangeHelpersSandbox.consult.macros={targetsSet:true,cG:null,pG:undefined,fG:""};
+const undefinedTargets=exchangeHelpersSandbox.getNasaqExchangeTargets();
+assert.deepEqual(JSON.parse(JSON.stringify(undefinedTargets)),{cal:null,c:null,p:null,f:null},"Missing assessment targets must remain undefined, not zero");
+exchangeHelpersSandbox.consult.calories=2000;
+exchangeHelpersSandbox.consult.macros={targetsSet:false,cG:250,pG:100,fG:67};
+
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=false;
 assert.equal(exchangeHelpersSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=true;
