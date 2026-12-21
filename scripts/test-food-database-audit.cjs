@@ -11,12 +11,12 @@ const statusStart = source.indexOf("DEFAULT_FOODS.forEach(food => {", end + 2);
 const statusEnd = source.indexOf("const MEAL_SLOTS", statusStart);
 assert(statusStart >= 0 && statusEnd > statusStart, "Food provenance classification block missing");
 vm.runInNewContext(source.slice(statusStart, statusEnd), { DEFAULT_FOODS: foods });
-assert.equal(foods.length, 271, "Unexpected default food record count");
+assert.equal(foods.length, 282, "Unexpected default food record count");
 assert(foods.every(food => food && food.id && food.title && food.category), "Every default food must have an explicit category and identity");
 assert.equal(new Set(foods.map(food => food.id)).size, foods.length, "Food IDs must be unique");
 for (const food of foods) {
   for (const key of ["cal", "p", "c", "f"]) assert(Number.isFinite(Number(food[key])) && Number(food[key]) >= 0, food.id + " has invalid " + key);
-  assert(["reference-listed","exchange-pdf-listed","published-study-listed","claimed-lab-analysis","yemeni-lab-study-listed","estimated","unverified"].includes(food.sourceStatus), food.id + " must have a provenance status");
+  assert(["reference-listed","exchange-pdf-listed","published-study-listed","claimed-lab-analysis","yemeni-lab-study-listed","yemeni-bread-study-listed","estimated","unverified"].includes(food.sourceStatus), food.id + " must have a provenance status");
 }
 const counts = {};
 for (const food of foods) counts[food.sourceStatus] = (counts[food.sourceStatus] || 0) + 1;
@@ -42,8 +42,10 @@ assert.deepEqual(JSON.parse(JSON.stringify(scalerSandbox.scaleNasaqFoodPortion(e
 assert.deepEqual(JSON.parse(JSON.stringify(scalerSandbox.scaleNasaqFoodPortion(egg, 2))), {ok:true,quantity:2,nutrients:{cal:150,p:14,c:0,f:10}}, "Two eggs must scale every nutrient exactly twice");
 assert.equal(scalerSandbox.scaleNasaqFoodPortion({...egg,cal:null}, 1).ok, false, "Missing calories must not silently become zero");
 assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
-assert.equal(counts["claimed-lab-analysis"], 5, "Local lab-analysis claims must remain separately counted");
-assert.equal(counts.estimated, 54, "Estimated foods must remain explicitly identified");
+assert.equal(counts["claimed-lab-analysis"], 0, "Unverified lab-analysis claims must remain separately counted");
+assert.equal(counts["yemeni-lab-study-listed"], 5, "Five Yemeni lab-study foods must be verified by DOI");
+assert.equal(counts["yemeni-bread-study-listed"], 11, "Yemeni bread study samples must be counted separately");
+assert.equal(counts.estimated, 53, "Estimated foods must remain explicitly identified");
 assert.equal(counts.unverified, 39, "Unverified foods must remain explicitly identified");
 
 const generatorStart = source.indexOf("function buildNasaqDraftMealPlan(");
