@@ -30,7 +30,7 @@ const adjustmentStart=source.indexOf("function applyNasaqEnergyAdjustment(){");
 const adjustmentEnd=source.indexOf("function onCaloriesManualEdit()",adjustmentStart);
 assert(adjustmentStart>=0&&adjustmentEnd>adjustmentStart,"Calorie adjustment function boundaries missing");
 const adjustmentFunction=source.slice(adjustmentStart,adjustmentEnd);
-function runEnergyAdjustment({popGroup="adult",diseases=[],value=0}){
+function runEnergyAdjustment({popGroup="adult",diseases=[],age=undefined,ageUnit="years",value=0}){
  const elements={
   "nasaq-energy-adjustment":{value:String(value)},
   "nasaq-energy-adjustment-reason":{textContent:""},
@@ -38,7 +38,7 @@ function runEnergyAdjustment({popGroup="adult",diseases=[],value=0}){
   "out-fiber":{textContent:""}
  };
  const calls={macros:0};
- const sandbox={consult:{popGroup,diseases,baseTee:2000,calories:2000,fiber:28,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{calls.macros++;},Math,Number};
+ const sandbox={consult:{popGroup,diseases,age,ageUnit,baseTee:2000,calories:2000,fiber:28,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{calls.macros++;},Math,Number};
  vm.createContext(sandbox);
  vm.runInContext(adjustmentFunction+"\nthis.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;",sandbox);
  sandbox.applyNasaqEnergyAdjustment();
@@ -50,7 +50,7 @@ for(const value of [0,300,500]){
  assert.equal(adjusted.consult.fiber,Math.round(((2000+value)/1000)*14),"Fiber must be recalculated from final calories: "+value);
  assert.equal(adjusted.calls.macros,1,"Macro targets must be recalculated after the energy adjustment");
 }
-for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal",diseases:[]},{popGroup:"adult",diseases:["kidney"]}]){
+for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal",diseases:[]},{popGroup:"adult",diseases:["kidney"]},{popGroup:"adult",diseases:[],age:16,ageUnit:"years"}]){
  const blocked=runEnergyAdjustment({...restricted,value:500});
  assert.equal(blocked.consult.calories,2000,"Clinically restricted cases must retain the base estimate");
  assert.equal(blocked.elements["nasaq-energy-adjustment"].value,"0","Restricted cases must reset the optional addition to zero");
