@@ -51,7 +51,7 @@ assert.deepEqual([branMulwah.cal,branMulwah.p,branMulwah.c,branMulwah.f],[290.29
 assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
 assert.equal(counts["claimed-lab-analysis"], 0, "Unverified lab-analysis claims must remain separately counted");
 assert.equal(counts["yemeni-lab-study-listed"], 5, "Five Yemeni lab-study foods must be verified by DOI");
-assert.equal(counts["yemeni-bread-study-listed"], 11, "Yemeni bread study samples must be counted separately");
+assert.equal(counts["yemeni-bread-study-listed"], 12, "Yemeni bread study samples must be counted separately");
 assert.equal(counts.estimated, 53, "Estimated foods must remain explicitly identified");
 assert.equal(counts.unverified, 39, "Unverified foods must remain explicitly identified");
 
@@ -64,7 +64,7 @@ assert(source.includes("isSourceVerified:food=>['exchange-pdf-listed','published
 
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
 assert.equal(manifest.recordCount, foods.length, "Review queue must cover every food");
-assert.equal(manifest.statusCounts["yemeni-bread-study-listed"], 11);
+assert.equal(manifest.statusCounts["yemeni-bread-study-listed"], 12);
 assert.equal(manifest.statusCounts["yemeni-lab-study-listed"], 5);
 assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 19, "Review queue must count explicit FDC identifiers");
 assert.equal(manifest.statusCounts["usda-source-label-no-fdc-id"], 92, "Review queue must distinguish USDA labels without FDC identifiers");
