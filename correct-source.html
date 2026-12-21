@@ -7072,7 +7072,7 @@ function calculateNasaqExchangeTotals(){
         }
 
         let activeFoodPickerFilter='all';
-        function normalizeFoodPickerText(value){return String(value??'').normalize('NFKD').toLowerCase().replace(/[\\u064B-\\u065F\\u0670\\u06D6-\\u06ED\\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\\s\\u200B-\\u200D\\uFEFF]+/g,'').trim();}
+        function normalizeFoodPickerText(value){return String(value??'').normalize('NFKD').toLowerCase().replace(/[\u064B-\u065F\u0670\u06D6-\u06ED\u0640]/g,'').replace(/[أإآٱ]/g,'ا').replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/ى/g,'ي').replace(/ة/g,'ه').replace(/[\s\u200B-\u200D\uFEFF]+/g,'').trim();}
         function getFoodPickerSuggestionScore(food,slotId){
             const tags=Array.isArray(food.mealTags)?food.mealTags.map(x=>String(x).toLowerCase()):[];
             if(tags.includes(slotId)||tags.includes(slotId.replace(/\\d+$/,'')))return 10;
