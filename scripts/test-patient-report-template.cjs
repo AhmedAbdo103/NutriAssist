@@ -80,6 +80,8 @@ for(const value of [300,500]){
   assert.equal(result.consult.calories,2000+value,'Disease case with documented rationale should apply '+value+' kcal');
   assert.equal(result.consult.calorieAdjustment,value,'Applied energy adjustment must be stored');
 }
+const conciseReason=runEnergyAdjustment({value:300,diseases:['malnutrition'],rationale:'زيادة وزن'});
+assert.equal(conciseReason.consult.calories,2300,'A concise but meaningful clinical rationale should allow a documented +300 kcal adjustment');
 const missingReason=runEnergyAdjustment({value:500,diseases:['diabetes'],rationale:''});
 assert.equal(missingReason.consult.calories,2000,'Disease adjustment without rationale must not be applied');
 assert.equal(missingReason.elements['nasaq-energy-adjustment'].value,'500','Selected adjustment must remain selected while waiting for rationale');
