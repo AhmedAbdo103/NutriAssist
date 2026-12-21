@@ -22,6 +22,10 @@ assert(printFn.includes("'1440pt 810pt'"), 'Patient report page size must be 144
 assert(printFn.includes("assets/wafaa-hand-portion.webp"), 'Print flow must load the original hand illustration');
 assert(printFn.includes('if (isWafaaPatientPlan && !handPortionImage)'), 'Missing hand image must stop export rather than omit page four');
 
+const buildWorkflow = fs.readFileSync('.github/workflows/build-android.yml', 'utf8');
+assert(buildWorkflow.includes('new PrintAttributes.MediaSize("NASAQ_16_9","Nasaq 16:9",20000,11250)'), 'Android native print must use the exact 20×11.25 inch patient report page');
+assert(buildWorkflow.includes('new PrintAttributes.Margins(0,0,0,0)'), 'Patient report native print must not impose A4 margins');
+
 const image = fs.readFileSync('assets/wafaa-hand-portion.webp');
 assert.equal(image.toString('ascii', 0, 4), 'RIFF', 'Hand illustration must be a valid WebP asset');
 assert.equal(image.toString('ascii', 8, 12), 'WEBP', 'Hand illustration must be a valid WebP asset');
