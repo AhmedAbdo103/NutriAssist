@@ -633,3 +633,28 @@ assert.equal(rollbackBackup.storage.hijri,"1","Rollback must restore the prior H
 assert.equal(rollbackBackup.storage.nutriassist_adime_old,"old-note","Rollback must restore prior patient notes");
 assert.equal(rollbackBackup.storage.nutriassist_adime_p1,undefined,"Rollback must remove partially imported notes");
 assert.equal(rollbackBackup.sandbox.clinicDB.patients[0].id,"old","Failed restore must not mutate live patient database");
+
+
+// Phase 3: floating doctor remains a full, draggable character, only more compact.
+assert(source.includes("width:56px!important;height:74px!important"), "Floating assistant must use the compact footprint");
+assert(source.includes("const femaleRobotMarkup=") && source.includes("#ff75b7") && source.includes("const maleRobotMarkup="), "Female bow/hair and male hairstyle variants must remain available");
+assert(source.includes("na-assistant-full-robot") && source.includes("touch-action:none!important"), "Compact assistant must retain its full-body artwork and drag interaction");
+assert(source.includes("openAssistant") || source.includes("openNasaqAssistant") || source.includes("nasaq-offline-assistant-panel"), "Assistant chat panel must remain present");
+
+// Date refresh: midnight timer plus foreground/resume events must refresh all date-derived greeting content.
+assert(source.includes("function getNasaqLocalDayKey(date)"), "A stable local-day key helper must exist");
+assert(source.includes("function refreshNasaqDateIfNeeded(reason)"), "Date refresh must compare the current local day with the last rendered day");
+assert(source.includes("new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,2)"), "Midnight refresh must target the next local day without changing Hijri conversion");
+assert(source.includes("document.addEventListener('visibilitychange'") && source.includes("document.addEventListener('resume'") && source.includes("window.addEventListener('focus'") && source.includes("window.addEventListener('pageshow'"), "Date refresh must recover after backgrounding, native resume and page restoration");
+assert(source.includes("getHijriReferenceDate(now)") && source.includes("gregorian-date-display") && source.includes("detectAutomaticOccasion(now)") && source.includes("greeting-title"), "Date refresh must continue updating Hijri/Gregorian dates, weekday, greeting and occasion through the existing renderer");
+
+const dayKeyStart=source.indexOf("function getNasaqLocalDayKey(date)");
+const dayKeyEnd=source.indexOf("\\n        function refreshNasaqDateIfNeeded",dayKeyStart);
+assert(dayKeyStart>=0&&dayKeyEnd>dayKeyStart,"Local-day helper boundaries missing");
+const dayKeyFn=source.slice(dayKeyStart,dayKeyEnd);
+const dateSandbox={Date};
+vm.createContext(dateSandbox);
+vm.runInContext(dayKeyFn+"\\nthis.getNasaqLocalDayKey=getNasaqLocalDayKey;",dateSandbox);
+assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2026,11,21,23,59,59)),"2026-12-21","Local day key must remain on the current day before midnight");
+assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2026,11,22,0,0,2)),"2026-12-22","Local day key must advance immediately after midnight");
+assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2027,0,1,0,0,2)),"2027-01-01","Local day key must handle month/year rollover");
