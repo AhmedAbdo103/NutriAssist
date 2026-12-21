@@ -16,7 +16,7 @@ assert(foods.every(food => food && food.id && food.title && food.category), "Eve
 assert.equal(new Set(foods.map(food => food.id)).size, foods.length, "Food IDs must be unique");
 for (const food of foods) {
   for (const key of ["cal", "p", "c", "f"]) assert(Number.isFinite(Number(food[key])) && Number(food[key]) >= 0, food.id + " has invalid " + key);
-  assert(["reference-listed","exchange-pdf-listed","published-study-listed","claimed-lab-analysis","estimated","unverified"].includes(food.sourceStatus), food.id + " must have a provenance status");
+  assert(["reference-listed","exchange-pdf-listed","published-study-listed","claimed-lab-analysis","yemeni-lab-study-listed","estimated","unverified"].includes(food.sourceStatus), food.id + " must have a provenance status");
 }
 const counts = {};
 for (const food of foods) counts[food.sourceStatus] = (counts[food.sourceStatus] || 0) + 1;
