@@ -6287,6 +6287,7 @@ function updateEquationHint() {
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
             // A diagnosis alone must not remove the specialist's choice; all diagnosed cases require a documented rationale.
             const needsClinicalReason=(diseases.length>0||customDiseases.length>0)&&value!==0;
+            const conflictsWithWeightLoss=value>0&&diseases.includes('obesity_loss');
             const resetAdjustment=message=>{
               const select=document.getElementById('nasaq-energy-adjustment');if(select)select.value='0';
               consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
@@ -6295,6 +6296,8 @@ function updateEquationHint() {
             };
             if(value!==0&&populationRestricted){
               resetAdjustment('لم يُطبق التعديل العام؛ الأطفال والحمل والرضاعة يحتاجون تقديرًا خاصًا مناسبًا للفئة.');
+            }else if(conflictsWithWeightLoss){
+              resetAdjustment('لا يُطبق فائض الطاقة مع وجود هدف علاجي نشط لخفض الوزن؛ غيّر الهدف أو راجع التقييم قبل اعتماد الزيادة.');
             }else if(needsClinicalReason&&clinicalReason.length<6){
               consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
               consult.calories=Math.round(consult.baseTee);
