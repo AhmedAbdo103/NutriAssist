@@ -2,29 +2,30 @@
   "title": "NutriAssist food database review queue",
   "generatedFromBranch": "feature/nutriassist-clinical-v2",
   "recordCount": 271,
-  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. Only records with a matching food form and explicit USDA FDC identifier are candidates for the experimental meal-draft selector; all clinical use still requires dietitian review.",
+  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. The exchange-PDF record is tied to the exact serving shown in بدائل.pdf; other records still require item-by-item verification before clinical use.",
   "statusCounts": {
-    "usda-fdc-id-listed": 20,
+    "usda-fdc-id-listed": 19,
     "unverified": 39,
     "claimed-lab-analysis": 5,
     "estimated": 54,
     "usda-source-label-no-fdc-id": 92,
-    "published-study-listed": 61
+    "published-study-listed": 61,
+    "exchange-pdf-listed": 1
   },
   "records": [
     {
       "id": "f1",
-      "name": "2 بيضة مسلوقة متوسطة",
+      "name": "بيضة مسلوقة متوسطة",
       "category": "proteins",
-      "portion": "100 جم (حبتان)",
+      "portion": "بيضة واحدة متوسطة",
       "nutrientsPerListedPortion": {
-        "kcal": 155,
-        "protein_g": 12.6,
-        "carbohydrate_g": 1.12,
-        "fat_g": 10.6
+        "kcal": 75,
+        "protein_g": 7,
+        "carbohydrate_g": 0,
+        "fat_g": 5
       },
-      "sourceNote": "مطبوخ؛ USDA FoodData Central؛ FDC 173424؛ لكل 100 جم",
-      "triageStatus": "usda-fdc-id-listed"
+      "sourceNote": "بدائل.pdf، صفحة 15؛ مجموعة اللحوم متوسطة الدهون: البيضة الواحدة = 7 جم بروتين و5 جم دهون و75 سعرة حرارية.",
+      "triageStatus": "exchange-pdf-listed"
     },
     {
       "id": "f2",
