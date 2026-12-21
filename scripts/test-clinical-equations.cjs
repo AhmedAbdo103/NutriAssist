@@ -18,10 +18,10 @@ assert(source.includes("function renderFoodPickerList()") && source.includes("م
 assert(source.includes("oninput=\\"renderFoodPickerList()\\"") && source.includes("onclick=\\"clearFoodPickerSearch()\\""), "Food picker must support immediate search and a clear-search action");
 assert(!source.includes('data-food-picker-filter="all"') && !source.includes('data-food-picker-filter="suggested"'), "Food picker must not hide the remaining foods behind a filter toggle");
 const normalizerStart = source.indexOf("function normalizeFoodPickerText(value)");
-const normalizerEnd = source.indexOf("\\n        function getFoodPickerSuggestionScore", normalizerStart);
+const normalizerEnd = source.indexOf("\n        function getFoodPickerSuggestionScore", normalizerStart);
 assert(normalizerStart >= 0 && normalizerEnd > normalizerStart, "Food search normalizer must exist");
 const normalizerSandbox = {};
-vm.runInNewContext(source.slice(normalizerStart, normalizerEnd) + "\\nthis.normalizeFoodPickerText = normalizeFoodPickerText;", normalizerSandbox);
+vm.runInNewContext(source.slice(normalizerStart, normalizerEnd) + "\nthis.normalizeFoodPickerText = normalizeFoodPickerText;", normalizerSandbox);
 assert.equal(normalizerSandbox.normalizeFoodPickerText("  إِبْرِيقُ  قَهْوَة  "), "ابريققهوه", "Search normalization must ignore Arabic diacritics, hamza and extra spaces");
 assert.equal(normalizerSandbox.normalizeFoodPickerText("مسؤول"), "مسوول", "Search normalization must normalize waw hamza");
 assert.equal(normalizerSandbox.normalizeFoodPickerText("مسئول"), "مسيول", "Search normalization must normalize ya hamza");
