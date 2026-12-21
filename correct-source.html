@@ -7538,6 +7538,7 @@ function calculateNasaqExchangeTotals(){
 
         async function printNutriAssistPDF(jobName) {
             const area = document.getElementById('print-area');
+            const isWafaaPatientPlan = String(jobName || '') === 'نسق-الخطة-الغذائية';
             if (!area || !area.innerHTML.trim()) {
                 showToast('لا توجد بيانات جاهزة للطباعة.', 'warning');
                 return false;
@@ -7562,10 +7563,30 @@ function calculateNasaqExchangeTotals(){
                     return '';
                 }
             };
-            const [cairoRegular, cairoBold] = await Promise.all([
+            const embedPrintImage = async (assetPath, mimeType) => {
+                try {
+                    const response = await fetch(new URL(assetPath, document.baseURI).href);
+                    if (!response.ok) throw new Error('تعذر تحميل الصورة المرجعية: ' + assetPath);
+                    const bytes = new Uint8Array(await response.arrayBuffer());
+                    let binary = '';
+                    for (let offset = 0; offset < bytes.length; offset += 0x8000) {
+                        binary += String.fromCharCode(...bytes.subarray(offset, Math.min(bytes.length, offset + 0x8000)));
+                    }
+                    return 'data:' + mimeType + ';base64,' + btoa(binary);
+                } catch (error) {
+                    console.error('Patient report image could not be embedded:', assetPath, error);
+                    return '';
+                }
+            };
+            const [cairoRegular, cairoBold, handPortionImage] = await Promise.all([
                 embedPrintFont('fonts/cairo-arabic-400-normal.woff2'),
-                embedPrintFont('fonts/cairo-arabic-700-normal.woff2')
+                embedPrintFont('fonts/cairo-arabic-700-normal.woff2'),
+                isWafaaPatientPlan ? embedPrintImage('assets/wafaa-hand-portion.webp', 'image/webp') : Promise.resolve('')
             ]);
+            if (isWafaaPatientPlan && !handPortionImage) {
+                showToast('تعذر تحميل رسم تقدير الحصة باليد؛ أوقفنا التصدير حتى لا يصدر ملف ناقص.','error');
+                return false;
+            }
             const cairoRegularSource = cairoRegular || new URL('fonts/cairo-arabic-400-normal.woff2', document.baseURI).href;
             const cairoBoldSource = cairoBold || new URL('fonts/cairo-arabic-700-normal.woff2', document.baseURI).href;
             // Self-contained branded A4 styles: Android's native print WebView
@@ -7598,10 +7619,10 @@ function calculateNasaqExchangeTotals(){
                 .nasaq-template-preview table{width:100%;border-collapse:collapse;margin-top:7px;font-size:8px}
                 .nasaq-template-preview td,.nasaq-template-preview th{border:1px solid #d5dde2;padding:4px;text-align:center}
                 .nasaq-preview-minimal td,.nasaq-preview-minimal th{border-left:0;border-right:0}
-\n                @page{size:${/سند\s*(قبض|صرف)/.test(String(jobName||''))?'80mm 180mm':'A4'};margin:${/سند\s*(قبض|صرف)/.test(String(jobName||''))?'4mm':'12mm 13mm'}}
+\n                @page{size:${isWafaaPatientPlan?'1440pt 810pt':(/سند\s*(قبض|صرف)/.test(String(jobName||''))?'80mm 180mm':'A4')};margin:${isWafaaPatientPlan?'0':(/سند\s*(قبض|صرف)/.test(String(jobName||''))?'4mm':'12mm 13mm')}}
                 *{box-sizing:border-box;-webkit-print-color-adjust:exact;print-color-adjust:exact}
                 /* A quiet, consistent frame is repeated by Chromium on every printed page. */
-                @media print{body::before{content:"";position:fixed;inset:3mm;border:1.2px solid #a9c9bb;border-radius:2mm;pointer-events:none;z-index:9999}}
+                @media print{body::before{${isWafaaPatientPlan?'display:none!important;':'content:"";position:fixed;inset:3mm;border:1.2px solid #a9c9bb;border-radius:2mm;pointer-events:none;z-index:9999;'}}}
                 body{position:relative}
                 /* The page border is drawn once by body::before; do not add a second content-sized frame. */
                 .na-print-report{border:0;border-radius:0;padding:0;min-height:0;background:#fff}
@@ -7616,6 +7637,7 @@ function calculateNasaqExchangeTotals(){
                 .na-report-meta{display:flex;justify-content:space-around;gap:10px;flex-wrap:wrap;padding:10px 12px;background:#eaf3ee;font-size:9pt;color:#314c45}
                 .na-report-meta span{white-space:nowrap}
                 html,body{margin:0;padding:0;background:#fff;color:#20343a;font-family:NutriCairo,Tahoma,Arial,sans-serif;font-size:${/سند\s*(قبض|صرف)/.test(String(jobName||''))?'10pt':'11pt'};line-height:1.75}
+                ${isWafaaPatientPlan?'.na-wafaa-report{width:1440pt!important;margin:0!important;padding:0!important}.na-wafaa-page{position:relative;width:1440pt!important;height:810pt!important;min-height:810pt!important;max-height:810pt!important;overflow:hidden!important;break-after:page!important;page-break-after:always!important;margin:0!important;padding:34pt 48pt!important;background:#fff!important;display:flex;flex-direction:column;gap:13pt}.na-wafaa-page:last-child{break-after:auto!important;page-break-after:auto!important}.na-wafaa-page h1,.na-wafaa-page h2{margin:0 0 8pt!important}.na-wafaa-page h1{font-size:32pt!important}.na-wafaa-page h2{font-size:22pt!important}.na-wafaa-page p,.na-wafaa-page td,.na-wafaa-page th{font-size:13pt!important}.na-wafaa-page table{margin:0!important}.na-wafaa-page .na-wafaa-muted{color:#718096}.na-wafaa-page .na-wafaa-cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12pt}.na-wafaa-page .na-wafaa-card{border:1px solid #d6e5df;border-radius:16pt;padding:14pt;background:#fbfdfc;break-inside:avoid}.na-wafaa-page .na-wafaa-food-photo{height:80pt;border:1px dashed #bfd3ca;border-radius:12pt;background:#f2f7f4;display:flex;align-items:center;justify-content:center;color:#718096;font-size:10pt;margin-bottom:8pt}.na-wafaa-page .na-wafaa-hand-image{width:100%;height:auto;max-height:650pt;object-fit:contain;display:block;margin:auto}.na-wafaa-page .na-wafaa-cover{justify-content:center;text-align:center;background:linear-gradient(135deg,#eef7f2,#fff 62%,#f4f8f6)}.na-wafaa-page .na-wafaa-pill{display:inline-block;padding:6pt 13pt;border-radius:999pt;background:#e8f3ed;color:#155743;font-weight:900}.na-wafaa-page .na-wafaa-empty{padding:18pt;border:1px dashed #cbd5d1;border-radius:14pt;text-align:center;color:#64748b}.na-wafaa-page .na-wafaa-footer{margin-top:auto;border-top:1px solid #dbe7e1;padding-top:8pt;font-size:9pt;color:#6b7d75;display:flex;justify-content:space-between}.na-wafaa-page .na-report-sign{margin-top:auto}.na-wafaa-page img{max-width:100%}' : ''}
                 .na-print-report{width:100%;font-family:NutriCairo,Tahoma,Arial,sans-serif;color:#20343a;text-align:center;direction:rtl}
                 /* Unified centered typography for every medical and financial printout */
                 .na-print-report h1,.na-print-report h2,.na-print-report h3,
@@ -7702,12 +7724,17 @@ function calculateNasaqExchangeTotals(){
             `;
 
 
-            const reportBody = area.innerHTML.trim();
+            let reportBody = area.innerHTML.trim();
             const reportContent = reportBody.startsWith('<div class="na-print-report"') && reportBody.endsWith('</div>')
                 ? reportBody.slice(reportBody.indexOf('>')+1, reportBody.length-6)
                 : reportBody;
+            const safeReportContent = isWafaaPatientPlan ? reportContent.replace(/src=["']nasaq-hand-portion["']/g, 'src="' + handPortionImage + '"') : reportContent;
+            if (isWafaaPatientPlan && !safeReportContent.includes(handPortionImage)) {
+                showToast('لم يتم إدراج رسم اليد في التقرير؛ أوقفنا التصدير لمنع فقدان الصفحة الرابعة.','error');
+                return false;
+            }
             const selectedReportTemplate=['modern','classic','minimal'].includes(localStorage.getItem('nasaq_report_template_v1'))?localStorage.getItem('nasaq_report_template_v1'):'modern';
-            const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report" data-report-template="'+selectedReportTemplate+'" dir="rtl">'+reportContent+'</main>';
+            const reportHtml = '<style>'+reportStyles+'</style><main class="na-print-report'+(isWafaaPatientPlan?' na-wafaa-report':'')+'" data-report-template="'+selectedReportTemplate+'" dir="rtl">'+safeReportContent+'</main>';
             if (plugin && typeof plugin.printReport === 'function') {
                 try {
                     const result = await plugin.printReport({ jobName: jobName || 'نسق', html: reportHtml });
