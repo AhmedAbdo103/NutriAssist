@@ -7599,7 +7599,7 @@ function calculateNasaqExchangeTotals(){
             let visit;
             try {
                 visit = {
-                    date: today, popGroup: consult.popGroup || 'adult', exercisePlan: getNasaqExercisePlanFromForm(), weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured', clinicalReference: consult.clinicalReference || '', clinicalReferenceEdition: consult.clinicalReferenceEdition || '', clinicalReferencePage: consult.clinicalReferencePage || '',
+                    date: today, popGroup: consult.popGroup || 'adult', exercisePlan: typeof getNasaqExercisePlanFromForm === 'function' ? getNasaqExercisePlanFromForm() : {enabled:false}, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured', clinicalReference: consult.clinicalReference || '', clinicalReferenceEdition: consult.clinicalReferenceEdition || '', clinicalReferencePage: consult.clinicalReferencePage || '',
                     exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null, exchangeQuota: nasaqExchangeQuota ? JSON.parse(JSON.stringify(nasaqExchangeQuota)) : {},
                     bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                     calories: consult.calories, fluidsLiters: consult.fluidsLiters,
