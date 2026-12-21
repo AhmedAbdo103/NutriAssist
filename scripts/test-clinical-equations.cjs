@@ -324,6 +324,7 @@ const undefinedTargets=exchangeHelpersSandbox.getNasaqExchangeTargets();
 assert.deepEqual(JSON.parse(JSON.stringify(undefinedTargets)),{cal:null,c:null,p:null,f:null},"Missing assessment targets must remain undefined, not zero");
 exchangeHelpersSandbox.consult.calories=2000;
 exchangeHelpersSandbox.consult.macros={targetsSet:false,cG:250,pG:100,fG:67};
+exchangeHelpersSandbox.setNasaqExchangePlan({starches:{breakfast:1,lunch:0}});
 
 exchangeHelpersSandbox.consult.mealSlotEnabled.breakfast=false;
 assert.equal(exchangeHelpersSandbox.calculateNasaqExchangeTotals().c,0,"Disabled meal portions must not contribute to totals");
