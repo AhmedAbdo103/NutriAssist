@@ -4,6 +4,8 @@ name: Build NutriAssist Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/nutriassist-clinical-v2]
 
 concurrency:
   group: nutriassist-android-build
@@ -504,7 +506,9 @@ jobs:
                                   submitted[0]=true;
                                   view.postDelayed(()->{
                                       try {
-                                          PrintAttributes attrs=new PrintAttributes.Builder().setMediaSize(PrintAttributes.MediaSize.ISO_A4).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setMinMargins(new PrintAttributes.Margins(36,36,36,36)).build();
+                                          PrintAttributes.MediaSize reportMediaSize = "نسق-الخطة-الغذائية".equals(name) ? new PrintAttributes.MediaSize("NASAQ_16_9","Nasaq 16:9",20000,11250) : PrintAttributes.MediaSize.ISO_A4;
+                                          PrintAttributes.Margins reportMargins = "نسق-الخطة-الغذائية".equals(name) ? new PrintAttributes.Margins(0,0,0,0) : new PrintAttributes.Margins(36,36,36,36);
+                                          PrintAttributes attrs=new PrintAttributes.Builder().setMediaSize(reportMediaSize).setColorMode(PrintAttributes.COLOR_MODE_COLOR).setMinMargins(reportMargins).build();
                                           final PrintDocumentAdapter webAdapter=view.createPrintDocumentAdapter(name);
                                           PrintDocumentAdapter managedAdapter=new PrintDocumentAdapter(){
                                               @Override public void onStart(){webAdapter.onStart();}
