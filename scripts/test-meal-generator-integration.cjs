@@ -32,7 +32,7 @@ const input = {
   targets: { cal: 389.5, p: 20, c: 47, f: 13.5 },
   exchangePlan, foods, activeSlots: [{ id: "breakfast", label: "الإفطار" }],
   groupData, classifyFood: food => food.category, getPortion: food => food.portion,
-  isSourceVerified: food => /USDA FoodData Central/i.test(String(food.notes || "")) && /\bFDC\s*\d+/i.test(String(food.notes || ""))
+  isSourceVerified: food => ["exchange-pdf-listed","published-study-listed","yemeni-lab-study-listed","yemeni-bread-study-listed"].includes(food.sourceStatus)
 };
 const draft = buildDraft(input);
 assert.equal(draft.ok, true, "A healthy-adult sample with source-traceable foods should create a draft: " + draft.reason);
