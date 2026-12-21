@@ -40,7 +40,7 @@ assert(draft.energyGap <= 0.10, "Draft energy must remain within 10% of target")
 assert(Object.values(draft.deviations).every(value => value <= 0.15), "Draft macros must remain within 15% of target");
 const items = draft.meals.breakfast;
 assert.equal(items.length, 6, "Each enabled exchange group must contribute one item in this sample");
-assert(items.every(item => foods.some(food => food.id === item.sourceFoodId && input.isSourceVerified(food))), "Every generated food must have an explicit USDA FDC source ID");
+assert(items.every(item => foods.some(food => food.id === item.sourceFoodId && input.isSourceVerified(food))), "Every generated food must have an approved PDF or regional source");
 assert(items.some(item => item.sourceFoodId === "usda_milk_2pct"), "Milk group should select the traceable 2% milk record");
 assert(items.some(item => item.sourceFoodId === "usda_broccoli"), "Vegetable group should select the traceable broccoli record");
 
