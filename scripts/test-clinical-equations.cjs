@@ -300,6 +300,7 @@ for (const fn of ["exchangeNumericValue","getNasaqExchangeTargets","renderNasaqE
 assert(source.includes("FOOD_EXCHANGE_DB.find(g=>g.id===id)") && source.includes("milk_lowfat") && source.includes("meat_lean"), "Exchange planner must reuse existing reference exchange groups");
 assert(source.includes("nasaq-exchange-meal-body") && source.includes("onchange=\"updateNasaqExchangePortion"), "Exchange portions must be editable for each meal");
 assert(source.includes("توزيع يدوي من الأخصائي") && source.includes("مقارنة حسابية فقط"), "Exchange distribution must be manual and clearly distinguished from clinical approval");
+assert(source.includes("formatExchangeTotal=value=>value===null||!Number.isFinite(value)?'غير محدد'"), "Printed exchange reports must display missing nutrient totals as undefined, not zero");
 
 const exchangeBlockStart = source.indexOf("const NASAQ_EXCHANGE_PLAN_GROUPS=");
 const exchangeBlockEnd = source.indexOf("function updateNasaqExchangeSummary()", exchangeBlockStart);
