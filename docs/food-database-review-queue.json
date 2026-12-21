@@ -1,17 +1,18 @@
 {
   "title": "NutriAssist food database review queue",
   "generatedFromBranch": "feature/nutriassist-clinical-v2",
-  "recordCount": 271,
-  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. The exchange-PDF record is tied to the exact serving shown in بدائل.pdf; other records still require item-by-item verification before clinical use.",
+  "recordCount": 282,
+  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. All listed values must match the exact sample, location, preparation state and portion in the cited study or بدائل.pdf.",
   "statusCounts": {
     "usda-fdc-id-listed": 19,
     "unverified": 39,
     "claimed-lab-analysis": 0,
-    "estimated": 54,
+    "estimated": 53,
     "usda-source-label-no-fdc-id": 92,
     "published-study-listed": 61,
     "exchange-pdf-listed": 1,
-    "yemeni-lab-study-listed": 5
+    "yemeni-lab-study-listed": 5,
+    "yemeni-bread-study-listed": 11
   },
   "records": [
     {
@@ -310,17 +311,17 @@
     },
     {
       "id": "ye_malawah",
-      "name": "ملوّح يمني",
+      "name": "ملوّح يمني بدون نخالة (C1)",
       "category": "yemeni",
       "portion": "100 جم",
       "nutrientsPerListedPortion": {
-        "kcal": 346,
-        "protein_g": 7,
-        "carbohydrate_g": 43,
-        "fat_g": 17
+        "kcal": 302.08,
+        "protein_g": 9.987,
+        "carbohydrate_g": 56.713,
+        "fat_g": 3.92
       },
-      "sourceNote": "تقدير لوصفة معتادة؛ يعتمد على كمية الزيت أو السمن. المصدر: Me Nutrition.",
-      "triageStatus": "estimated"
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ عينة C1، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
     },
     {
       "id": "ye_shafout",
@@ -3807,6 +3808,160 @@
       },
       "sourceNote": "ماء جوز الهند دون سكر مضاف؛ USDA FoodData Central؛ القيم محسوبة لحصة منزلية مرجعية",
       "triageStatus": "usda-source-label-no-fdc-id"
+    },
+    {
+      "id": "ye_mufroud_hodeidah",
+      "name": "مفروود أبيض (الحديدة)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 283.36,
+        "protein_g": 11.021,
+        "carbohydrate_g": 58.649,
+        "fat_g": 0.52
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة A1، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_mufroud_aden",
+      "name": "مفروود أبيض (عدن)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 286.03,
+        "protein_g": 10.709,
+        "carbohydrate_g": 59.201,
+        "fat_g": 0.71
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة B1، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_brown_flat_hodeidah",
+      "name": "خبز مسطح بني (الحديدة)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 286.68,
+        "protein_g": 11.407,
+        "carbohydrate_g": 58.013,
+        "fat_g": 1
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة A2، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_brown_flat_aden",
+      "name": "خبز مسطح بني (عدن)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 287.03,
+        "protein_g": 11.36,
+        "carbohydrate_g": 57.81,
+        "fat_g": 1.15
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة B2، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_pan_bread_hodeidah",
+      "name": "خبز بان (الحديدة)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 275.99,
+        "protein_g": 11.255,
+        "carbohydrate_g": 53.625,
+        "fat_g": 1.83
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة A3، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_pan_bread_aden",
+      "name": "خبز بان (عدن)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 267.83,
+        "protein_g": 11.278,
+        "carbohydrate_g": 54.172,
+        "fat_g": 0.67
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة B3، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_samouli_hodeidah",
+      "name": "خبز صامولي (الحديدة)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 264.16,
+        "protein_g": 11.284,
+        "carbohydrate_g": 53.676,
+        "fat_g": 0.48
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة A4، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_samouli_aden",
+      "name": "خبز صامولي (عدن)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 265.39,
+        "protein_g": 10.499,
+        "carbohydrate_g": 54.521,
+        "fat_g": 0.59
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة B4، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_sliced_loaf_hodeidah",
+      "name": "توست أبيض (الحديدة)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 278.36,
+        "protein_g": 10.369,
+        "carbohydrate_g": 50.311,
+        "fat_g": 3.96
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة A5، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_sliced_loaf_aden",
+      "name": "توست أبيض (عدن)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 273.03,
+        "protein_g": 10.501,
+        "carbohydrate_g": 51.569,
+        "fat_g": 2.75
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة B5، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
+    },
+    {
+      "id": "ye_mulwah_bran",
+      "name": "ملوّح يمني بالنخالة (C2)",
+      "category": "starches",
+      "portion": "100 جم",
+      "nutrientsPerListedPortion": {
+        "kcal": 290.29,
+        "protein_g": 11.39,
+        "carbohydrate_g": 51.8,
+        "fat_g": 4.17
+      },
+      "sourceNote": "Al-Mussali & Al-Gahri (2009), Journal of Chemistry 6(2):437–444, Table 1 p.441, DOI 10.1155/2009/975960؛ العينة C2، لكل 100 جم.",
+      "triageStatus": "yemeni-bread-study-listed"
     }
   ],
   "duplicateTitleGroupCount": 30,
