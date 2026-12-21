@@ -92,13 +92,13 @@ assert(app.includes("if(step.assistantHelp){const userFemale=userProfile?.gender
 assert(app.includes('class="na-assistant-full-robot"') && app.includes('<svg viewBox="0 0 120 160"') && app.includes('<linearGradient id="naBotCoat"'), "Assistant must use a distinctive full-body nutrition doctor robot rather than a generic flower");
 assert(app.includes("const femaleRobotMarkup=") && app.includes("aria-label=\"روبوت دكتورة تغذية\""), "Male users must receive a visibly female doctor robot");
 assert(app.includes('fill="#ff75b7"') && app.includes('a92f72'), "Female doctor robot must have a distinctive pink hair bow");
-assert(app.includes('width:56px!important;height:74px!important;min-width:0!important;min-height:0!important'), "Floating doctor robot must use the newly reduced compact footprint");
+assert(app.includes('width:39px!important;height:52px!important;min-width:39px!important;min-height:52px!important'), "Floating doctor robot must use the approved compact 39x52 footprint");
 assert(app.includes('Q37 13 50 11Q69 7 81 20'), "Male doctor robot must have a distinct masculine short hairstyle");
 assert(app.includes("if(launcherRobot)launcherRobot.innerHTML=persona.assistantFemale?femaleRobotMarkup:maleRobotMarkup"), "Assistant launcher must render the robot matching the user's opposite-gender persona");
 assert(app.includes("if(headRobot){headRobot.innerHTML=persona.assistantFemale?femaleHeadSvg:maleHeadSvg"), "Assistant panel avatar must also match the selected persona");
 assert(app.includes("if (decorLayer && activeOcc === 'evening')"), "Hijri lunar phase must appear only at night and not overlap daytime or occasion artwork");
 assert(!app.includes("border-radius:50%!important}\n#nasaq-offline-assistant-launch .na-assistant-robot-icon"), "Legacy circular assistant launcher styling must be removed");
-assert(app.includes("#nasaq-offline-assistant-launch{\n width:56px!important;height:74px!important;min-width:0!important;min-height:0!important;") && app.includes("border-radius:0!important;background:transparent!important"), "Compact assistant launcher must remain full-body and outside any circle");
+assert(app.includes("#nasaq-offline-assistant-launch{width:39px!important;height:52px!important;min-width:39px!important;min-height:52px!important;") && app.includes("border-radius:0!important;background:transparent!important"), "Compact assistant launcher must remain full-body at 39x52 and outside any circle");
 for (const topic of ['gi-reflux','gi-diarrhea','gi-constipation','gi-ibs','celiac','lactose','renal-potassium','renal-phosphorus','liver','icu','refeeding','malnutrition','oncology','wounds','burns','anemia-iron','vitamin-d','hypertension','lipids','gout','food-allergy','dysphagia','enteral','parenteral','elderly','sports','micronutrients','hydration','pregnancy-gain','clinical-documentation']) {
   assert(app.includes("id:'"+topic+"'"), "Offline assistant knowledge topic is missing: "+topic);
 }
