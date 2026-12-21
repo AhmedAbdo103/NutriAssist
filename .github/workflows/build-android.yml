@@ -528,8 +528,10 @@ jobs:
           JAVA
       - name: Sync source and bundled Arabic font
         run: |
-          mkdir -p www/fonts
+          mkdir -p www/fonts www/assets
           cp correct-source.html www/index.html
+          cp assets/wafaa-hand-portion.webp www/assets/wafaa-hand-portion.webp
+          test -s www/assets/wafaa-hand-portion.webp
           for weight in 400 500 600 700 800 900; do
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "www/fonts/cairo-arabic-${weight}-normal.woff2"
           done
