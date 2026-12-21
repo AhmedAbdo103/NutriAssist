@@ -1169,7 +1169,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 <style id="nasaq-full-body-nutrition-robot-and-theme-card-v1">
 /* مساعد نَسَق: شخصية روبوت طبيب تغذية كاملة، وليست أيقونة داخل دائرة. */
 #nasaq-offline-assistant-launch{
- width:68px!important;height:90px!important;min-width:0!important;min-height:0!important;
+ width:56px!important;height:74px!important;min-width:0!important;min-height:0!important;
  padding:0!important;margin:0!important;border:0!important;border-radius:0!important;
  background:transparent!important;box-shadow:none!important;color:#fff!important;
  display:flex!important;align-items:center!important;justify-content:center!important;
@@ -4656,11 +4656,31 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             if (window.lucide) lucide.createIcons();
         }
 
+        function getNasaqLocalDayKey(date){
+            const current=date instanceof Date?date:new Date();
+            return [current.getFullYear(),String(current.getMonth()+1).padStart(2,'0'),String(current.getDate()).padStart(2,'0')].join('-');
+        }
+
+        function refreshNasaqDateIfNeeded(reason){
+            if(reason==='visibilitychange'&&document.visibilityState!=='visible')return;
+            const currentDay=getNasaqLocalDayKey(new Date());
+            if(window.__nasaqLastRenderedLocalDay!==currentDay){
+                try{renderSmartGreeting();}catch(error){console.warn('Nasaq date refresh failed ('+(reason||'resume')+'):',error);}
+            }
+            scheduleNasaqMidnightRefresh();
+        }
+
         function scheduleNasaqMidnightRefresh(){
             if(window.__nasaqMidnightRefreshTimer)clearTimeout(window.__nasaqMidnightRefreshTimer);
             const now=new Date(),next=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1,0,0,2);
-            window.__nasaqMidnightRefreshTimer=setTimeout(()=>{try{renderSmartGreeting();}catch(error){console.warn('Nasaq date refresh failed:',error);}scheduleNasaqMidnightRefresh();},Math.max(1000,next.getTime()-now.getTime()));
-            if(!window.__nasaqMidnightVisibilityBound){window.__nasaqMidnightVisibilityBound=true;document.addEventListener('visibilitychange',()=>{if(document.visibilityState!=='visible')return;const current=new Date(),key=[current.getFullYear(),String(current.getMonth()+1).padStart(2,'0'),String(current.getDate()).padStart(2,'0')].join('-');if(window.__nasaqLastRenderedLocalDay!==key){try{renderSmartGreeting();}catch(error){console.warn('Nasaq date resume refresh failed:',error);}scheduleNasaqMidnightRefresh();}});}
+            window.__nasaqMidnightRefreshTimer=setTimeout(()=>refreshNasaqDateIfNeeded('midnight-timer'),Math.max(1000,next.getTime()-now.getTime()));
+            if(!window.__nasaqMidnightRefreshEventsBound){
+                window.__nasaqMidnightRefreshEventsBound=true;
+                document.addEventListener('visibilitychange',()=>refreshNasaqDateIfNeeded('visibilitychange'));
+                document.addEventListener('resume',()=>refreshNasaqDateIfNeeded('native-resume'));
+                window.addEventListener('focus',()=>refreshNasaqDateIfNeeded('focus'));
+                window.addEventListener('pageshow',()=>refreshNasaqDateIfNeeded('pageshow'));
+            }
         }
 
         function nasaqPickDailyGreeting(key, items) {
