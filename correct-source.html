@@ -8619,6 +8619,16 @@ function calculateNasaqExchangeTotals(){
             renderNasaqPatientLedger(p);
             renderNasaqPatientContinuity(p);
             const patientActions = document.getElementById('p-view-name').parentElement.parentElement.querySelector('.flex.flex-wrap');
+            if (patientActions && !document.getElementById('p-patient-plan-pdf-btn')) {
+                const planPdfBtn = document.createElement('button');
+                planPdfBtn.id = 'p-patient-plan-pdf-btn'; planPdfBtn.type = 'button';
+                planPdfBtn.className = 'bg-emerald-600 text-white border border-emerald-700/20 text-xs font-extrabold px-4 py-2.5 rounded-xl shadow-sm disabled:opacity-40 disabled:cursor-not-allowed';
+                planPdfBtn.textContent = 'طباعة الخطة الغذائية PDF';
+                planPdfBtn.disabled = !Array.isArray(p.visits) || p.visits.length === 0;
+                planPdfBtn.title = planPdfBtn.disabled ? 'احفظ زيارة للمريض أولاً' : 'إصدار ملف الخطة الغذائية من 8 صفحات';
+                planPdfBtn.onclick = () => exportPatientPlanPDF(p.id);
+                patientActions.insertBefore(planPdfBtn, patientActions.firstChild);
+            }
             if (patientActions && !document.getElementById('p-edit-file-btn')) {
                 const editBtn = document.createElement('button');
                 editBtn.id = 'p-edit-file-btn'; editBtn.type = 'button';
