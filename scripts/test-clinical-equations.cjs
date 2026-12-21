@@ -270,7 +270,7 @@ assert.equal(categorySandbox.getFoodCategory({title:"زبدة فول سودان�
 
 assert(source.includes("حصة منزلية (كوب / ملعقة / حبة / قطعة)"), "Custom food form must request a household serving");
 assert(source.includes("getFoodPatientPortion(item)") && source.includes("getFoodPatientPortion(f)"), "Meal builder and picker must display household serving labels");
-assert.match(source, /const\s+foodSource\s*=\s*String\(item\.source\s*\|\|\s*\(item\.id\.startsWith\('usda_'\)\s*\?\s*'USDA FoodData Central'\s*:\s*'غير موثق داخل قاعدة البيانات'\)\)/, "Food cards must distinguish USDA-sourced foods from foods whose source is not documented");
+assert(source.includes("const sourceApproved = isNasaqFoodSourceVerified(item)") && source.includes("const foodSource = sourceApproved ? 'مصدر معتمد' : 'بانتظار التحقق من المصدر'"), "Food cards must distinguish approved sources from foods awaiting verification");
 assert(source.includes("المصدر: ${escapeReportHtml(foodSource)}"), "Food source provenance must be visible and escaped in the food database");
 assert(source.includes("لا تستخدم الوزن بالجرام في وصف الحصة"), "Custom food form must reject gram-based serving descriptions");
 assert(source.includes("\\b(?:جم|غرام|جرام|كجم|كيلوجرام|g|kg)\\b/i.test(portion)"), "Custom food gram validation must use real word boundaries");
