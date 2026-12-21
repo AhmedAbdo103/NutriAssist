@@ -419,11 +419,11 @@ const draftFoods = [
   {id:"chicken",title:"دجاج مشوي",portion:"30 جم",category:"proteins",cal:55,p:7,c:0,f:3,sourceStatus:"published-study-listed",notes:"مرجع منشور مطابق"},
 ];
 const draftGroups = {
-  starches:{name:"نشويات",categories:["starches"],nutrients:{cal:100,p:3,c:20,f:1}},
-  meat_lean:{name:"لحوم قليلة الدهن",categories:["proteins"],nutrients:{cal:100,p:20,c:0,f:2}}
+  starches:{name:"نشويات",categories:["starches"],nutrients:{cal:80,p:3,c:15,f:0.5}},
+  meat_lean:{name:"لحوم قليلة الدهن",categories:["proteins"],nutrients:{cal:55,p:7,c:0,f:3}}
 };
 const draftInput = {
-  targets:{cal:1000,p:100,c:100,f:15},
+  targets:{cal:675,p:50,c:75,f:17.5},
   exchangePlan:{starches:{breakfast:2.5,lunch:2.5},meat_lean:{breakfast:2.5,lunch:2.5}},
   foods:draftFoods,
   activeSlots:[{id:"breakfast",label:"الإفطار"},{id:"lunch",label:"الغداء"}],
@@ -436,7 +436,7 @@ const validDraft=draftSandbox.buildNasaqDraftMealPlan(draftInput);
 assert.equal(validDraft.ok,true,"A feasible adult meal draft must be produced");
 assert.equal(validDraft.meals.breakfast.length,2,"Breakfast draft must contain the allocated food groups");
 assert.equal(validDraft.meals.lunch.length,2,"Lunch draft must contain the allocated food groups");
-assert.equal(Math.round(validDraft.totals.cal),1000,"Draft calories must follow the exchange energy allocation");
+assert.equal(Math.round(validDraft.totals.cal),675,"Draft calories must follow the PDF exchange energy allocation");
 assert.ok(validDraft.meals.breakfast.every(item=>item.sourceFoodId&&item.quantity>0&&item.portion),"Draft items must retain traceable food and portion metadata");
 const exactBasisDraft=draftSandbox.buildNasaqDraftMealPlan({...draftInput,foods:draftFoods.map(food=>({...food,portion:"100 جم"})),getPortion:()=>"كوب منزلي تقديري"});
 assert.equal(exactBasisDraft.ok,true,"A valid draft must remain generatable with a raw gram serving basis");
