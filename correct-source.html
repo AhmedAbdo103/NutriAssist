@@ -7446,7 +7446,7 @@ function calculateNasaqExchangeTotals(){
                     if(!food || !food.title || typeof isSourceVerified!=='function' || !isSourceVerified(food) || ![food.cal,food.p,food.c,food.f].every(v=>Number.isFinite(Number(v))) || Number(food.cal)<=0 || [food.p,food.c,food.f].some(v=>Number(v)<0)) return false;
                     return categories.includes(classifyFood(food)) && String(getPortion(food)||'').trim().length>0;
                 });
-                if(!pool.length) return fail('لا توجد أغذية ذات مصدر USDA موثق في مجموعة '+group.name+'؛ استُبعدت الأصناف التقديرية أو غير الموثقة.');
+                if(!pool.length) return fail('لا توجد أغذية ذات مصدر معتمد في مجموعة '+group.name+'؛ استُبعدت الأصناف التقديرية أو غير الموثقة.');
                 for (const {slot,count} of counts) {
                     const exchangeKcal=Number(n.cal)*count;
                     const expected={p:Number(n.p)*count,c:Number(n.c)*count,f:Number(n.f)*count};
