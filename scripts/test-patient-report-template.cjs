@@ -45,11 +45,19 @@ assert(energyStart >= 0 && energyEnd > energyStart, 'Clinical energy adjustment 
 const energyFn = source.slice(energyStart, energyEnd);
 assert(energyFn.includes('populationRestricted') && energyFn.includes('consult.popGroup===\'maternal\''), 'General energy adjustments must remain restricted for pediatric and maternal groups');
 assert(energyFn.includes('needsClinicalReason=diseases.length>0&&value!==0'), 'Disease cases must require a documented clinical rationale rather than being categorically blocked');
-assert(energyFn.includes('clinicalReason.length<12'), 'Clinical rationale must be substantive');
+assert(energyFn.includes('clinicalReason.length<6'), 'A concise documented clinical rationale must be sufficient for disease cases');
 assert(energyFn.includes('diseases.includes(\'obesity_loss\')'), 'Positive energy surplus must not conflict with an active obesity weight-loss goal');
 assert(source.includes('id="nasaq-energy-adjustment-clinical-reason"') && source.includes('applyNasaqEnergyAdjustment()'), 'Clinical rationale input must re-evaluate the selected adjustment as the specialist types');
 assert(source.includes('calorieAdjustmentReason: consult.calorieAdjustmentReason ||'), 'Clinical rationale must be stored with the patient visit');
 assert(source.includes('consult.calorieAdjustmentReason'), 'Clinical rationale must be included in the patient report');
+assert(source.includes("onclick=\"exportPatientPlanPDF('${p.id}')\""), 'Patient directory cards must expose the plan PDF action directly');
+assert(source.includes('function getNasaqExercisePlanFromForm()'), 'Exercise instructions must be captured as part of the saved visit');
+assert(source.includes('exercisePlan: getNasaqExercisePlanFromForm()'), 'Saved patient visit must persist its own exercise instructions');
+assert(source.includes('exercisePlan:latest.exercisePlan||{enabled:false}'), 'Patient PDF export must hydrate exercise instructions from that patient visit, not another open screen');
+assert(source.includes('popGroup:latest.popGroup||patient.popGroup||\'adult\''), 'Patient PDF must retain the saved population group');
+assert(source.includes('grid-template-columns:repeat(3,minmax(0,1fr))'), 'Daily meals page must use the three-column layout of the reference');
+assert(source.includes('#f1d9f3') && source.includes('#9b168f'), 'Patient report must use the lavender/magenta visual identity of the Wafaa reference');
+
 
 // Exercise the actual handler with a small DOM/consult stub: disease + rationale allows +300/+500;
 // missing rationale does not apply; pregnancy and obesity weight-loss conflicts stay blocked.
