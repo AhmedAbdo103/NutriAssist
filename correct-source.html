@@ -2309,7 +2309,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">الاحتياج الأساسي المحسوب هو نقطة البداية. يمكن للأخصائي اختيار تعديل تدريجي عند وجود هدف واضح، ثم متابعة الاستجابة.</p>
                         <label for="nasaq-energy-adjustment" class="block text-xs font-bold">التعديل الإضافي (اختياري)</label>
                         <select id="nasaq-energy-adjustment" onchange="applyNasaqEnergyAdjustment()" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
-                          <option value="0">بدون تعديل — الاحتياج الأساسي</option>
+                          <option value="0" selected>بدون تعديل — الاحتياج الأساسي</option>
                           <option value="300">+300 سعرة — فائض تدريجي</option>
                           <option value="500">+500 سعرة — فائض أكبر</option>
                           <option value="-300">−300 سعرة — عجز تدريجي</option>
@@ -6928,12 +6928,17 @@ function getFoodPatientPortion(food) {
         function getNasaqExchangeTargets() {
             const macros = consult && consult.macros ? consult.macros : {};
             const targetsSet = macros.targetsSet === true;
-            const calories = Number(consult && consult.calories);
+            const readDefined = value => {
+                if (value === null || value === undefined || String(value).trim() === '') return null;
+                const number = Number(value);
+                return Number.isFinite(number) ? number : null;
+            };
+            const calories = readDefined(consult && consult.calories);
             return {
-                cal: Number.isFinite(calories) && calories > 0 ? calories : 0,
-                c: targetsSet ? (Number(macros.cG) || 0) : null,
-                p: targetsSet ? (Number(macros.pG) || 0) : null,
-                f: targetsSet ? (Number(macros.fG) || 0) : null
+                cal: calories !== null && calories > 0 ? calories : null,
+                c: targetsSet ? readDefined(macros.cG) : null,
+                p: targetsSet ? readDefined(macros.pG) : null,
+                f: targetsSet ? readDefined(macros.fG) : null
             };
         }
         function getNasaqExchangeGroup(id){return FOOD_EXCHANGE_DB.find(g=>g.id===id);}
@@ -6951,10 +6956,10 @@ function calculateNasaqExchangeQuotaTotal(n,quota){if(quota===null||quota===unde
 function renderNasaqExchangePlanner(){
  const body=document.getElementById('nasaq-exchange-totals-body'),head=document.getElementById('nasaq-exchange-meal-head'),mb=document.getElementById('nasaq-exchange-meal-body');if(!body||!head||!mb)return;
  initializeNasaqExchangePlan();const t=getNasaqExchangeTargets(),active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
- [['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});
- body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id],remaining=quota===null?null:quota-sum,n=getNasaqExchangeNutrients(g),total=calculateNasaqExchangeQuotaTotal(n,quota),fmt=v=>v===null?'غير محدد':Number.isFinite(v)?(Math.round(v*10)/10):'غير محدد',cell=(key,value)=>'<td class="text-center px-1 py-2 whitespace-nowrap"><span class="block text-slate-500">'+fmt(value)+' / حصة</span><b class="block text-brand-700 dark:text-brand-300">'+(total===null?'الإجمالي: أدخل الحصص':'الإجمالي: '+fmt(total[key]))+'</b></td>';return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold whitespace-nowrap">'+g.name+'</td>'+cell('c',n.c)+cell('p',n.p)+cell('f',n.f)+cell('cal',n.cal)+'<td class="p-1 text-center"><input aria-label="إجمالي حصص '+g.name+'" type="number" min="0" max="60" step="1" value="'+(quota===null?'':quota)+'" placeholder="أدخل" onchange="updateNasaqExchangeQuota(\\''+id+'\\',this.value)" class="w-16 p-2 text-center rounded-lg border bg-transparent"><small class="block text-slate-500">الموزع '+sum+' • المتبقي '+(remaining===null?'—':remaining)+'</small></td></tr>';}).join('');
+ [['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'غير محدد':(v?String(Math.round(v*10)/10):'0');});
+ body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id],remaining=quota===null?null:quota-sum,n=getNasaqExchangeNutrients(g),total=calculateNasaqExchangeQuotaTotal(n,quota),fmt=v=>v===null?'غير محدد':Number.isFinite(v)?(Math.round(v*10)/10):'غير محدد',cell=(key,value)=>'<td class="text-center px-1 py-2 whitespace-nowrap"><span class="block text-slate-500">'+fmt(value)+' / حصة</span><b class="block text-brand-700 dark:text-brand-300">'+(total===null?'الإجمالي: أدخل الحصص':'الإجمالي: '+fmt(total[key]))+'</b></td>';return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold whitespace-nowrap">'+g.name+'</td>'+cell('c',n.c)+cell('p',n.p)+cell('f',n.f)+cell('cal',n.cal)+'<td class="p-1 text-center"><input aria-label="إجمالي حصص '+g.name+'" type="number" min="0" max="60" step="1" value="'+(quota===null?'':quota)+'" placeholder="أدخل" onchange="updateNasaqExchangeQuota(\''+id+'\',this.value)" class="w-16 p-2 text-center rounded-lg border bg-transparent"><small class="block text-slate-500">الموزع '+sum+' • المتبقي '+(remaining===null?'—':remaining)+'</small></td></tr>';}).join('');
  head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';
- mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id],used=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),remaining=quota===null?null:quota-used;return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold whitespace-nowrap min-w-[150px]" title="'+g.name+'"><span>'+g.name+'</span><span class="block text-[9px] font-normal text-slate-500">المعتمد: '+(quota===null?'—':quota)+' • المتبقي: '+(remaining===null?'—':remaining)+'</span></td>'+active.map(m=>'<td class="p-1"><div class="flex items-center justify-center gap-1"><button type="button" aria-label="تسجيل استهلاك حصة من '+g.name+' في '+m.label+'" title="تسجيل حصة مستخدمة من الإجمالي" onclick="stepNasaqExchangePortion(\\''+id+'\\',\\''+m.id+'\\',1)" class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-700 font-black shrink-0">+</button><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(nasaqExchangePlan[id]?.[m.id]!==null&&Number(nasaqExchangePlan[id]?.[m.id])>0?Number(nasaqExchangePlan[id][m.id]):'')+'" placeholder="0" onchange="updateNasaqExchangePortion(\\''+id+'\\',\\''+m.id+'\\',this.value)" class="w-12 p-2 text-center rounded-lg border bg-transparent"><button type="button" aria-label="إنقاص حصة '+g.name+' من '+m.label+'" onclick="stepNasaqExchangePortion(\\''+id+'\\',\\''+m.id+'\\',-1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 font-black shrink-0">−</button></div></td>').join('')+'</tr>';}).join('');
+ mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id],used=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),remaining=quota===null?null:quota-used;return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold whitespace-nowrap min-w-[150px]" title="'+g.name+'"><span>'+g.name+'</span><span class="block text-[9px] font-normal text-slate-500">المعتمد: '+(quota===null?'—':quota)+' • المتبقي: '+(remaining===null?'—':remaining)+'</span></td>'+active.map(m=>'<td class="p-1"><div class="flex items-center justify-center gap-1"><button type="button" aria-label="تسجيل استهلاك حصة من '+g.name+' في '+m.label+'" title="تسجيل حصة مستخدمة من الإجمالي" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',1)" class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-700 font-black shrink-0">+</button><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(nasaqExchangePlan[id]?.[m.id]!==null&&Number(nasaqExchangePlan[id]?.[m.id])>0?Number(nasaqExchangePlan[id][m.id]):'')+'" placeholder="0" onchange="updateNasaqExchangePortion(\''+id+'\',\''+m.id+'\',this.value)" class="w-12 p-2 text-center rounded-lg border bg-transparent"><button type="button" aria-label="إنقاص حصة '+g.name+' من '+m.label+'" onclick="stepNasaqExchangePortion(\''+id+'\',\''+m.id+'\',-1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 font-black shrink-0">−</button></div></td>').join('')+'</tr>';}).join('');
  updateNasaqExchangeSummary();
 }
 function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);if(isDistribution)renderNasaqExchangePlanner();}
@@ -6962,7 +6967,24 @@ function updateNasaqExchangeQuota(id,value){initializeNasaqExchangePlan();if(!NA
 function stepNasaqExchangePortion(id,meal,delta){initializeNasaqExchangePlan();const current=Number(nasaqExchangePlan[id]?.[meal])||0;updateNasaqExchangePortion(id,meal,current+delta);}
 function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=String(value??'').trim()===''?0:Number(value);if(!Number.isInteger(n)||n<0||n>30){showToast('أدخل عدد حصص صحيحًا بين 0 و30.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(n>0&&(quota===null||quota===undefined)){showToast('أدخل إجمالي حصص المجموعة في الصفحة الأولى قبل توزيعها.','warning');renderNasaqExchangePlanner();return;}if(quota!==null&&quota!==undefined&&other+n>quota){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:n;renderNasaqExchangePlanner();}
 
-function calculateNasaqExchangeTotals(){const out={cal:0,c:0,p:0,f:0,missing:[],missingByMetric:{cal:[],c:[],p:[],f:[]},ranges:false},active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{const g=getNasaqExchangeGroup(id);if(!g)return;const n=getNasaqExchangeNutrients(g),q=active.reduce((a,m)=>a+(nasaqExchangePlan?.[id]?.[m.id]===null||nasaqExchangePlan?.[id]?.[m.id]===undefined?0:(Number(nasaqExchangePlan[id][m.id])||0)),0);if(!q)return;['cal','c','p','f'].forEach(k=>{if(n.missing.includes(k))out.missingByMetric[k].push(g.name);else out[k]+=n[k]*q;});if(n.missing.length)out.missing.push(g.name+' (قيم غير محددة: '+n.missing.join('/')+')');out.ranges=out.ranges||n.ranges;});return out;}
+function calculateNasaqExchangeTotals(){
+ const out={cal:0,c:0,p:0,f:0,missing:[],missingByMetric:{cal:[],c:[],p:[],f:[]},ranges:false};
+ const active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
+ NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{
+  const g=getNasaqExchangeGroup(id);if(!g)return;
+  const n=getNasaqExchangeNutrients(g);
+  const portions=active.reduce((sum,m)=>sum+(nasaqExchangePlan?.[id]?.[m.id]===null||nasaqExchangePlan?.[id]?.[m.id]===undefined?0:(Number(nasaqExchangePlan[id][m.id])||0)),0);
+  if(!portions)return;
+  ['cal','c','p','f'].forEach(key=>{
+   if(n.missing.includes(key))out.missingByMetric[key].push(g.name);
+   else out[key]+=n[key]*portions;
+  });
+  if(n.missing.length)out.missing.push(g.name+' (قيم غير محددة: '+n.missing.join('/')+')');
+  out.ranges=out.ranges||n.ranges;
+ });
+ ['cal','c','p','f'].forEach(key=>{if(out.missingByMetric[key].length)out[key]=null;});
+ return out;
+}
         function updateNasaqExchangeSummary(){
  const el=document.getElementById('nasaq-exchange-summary');if(!el)return;
  initializeNasaqExchangePlan();
@@ -6974,7 +6996,7 @@ function calculateNasaqExchangeTotals(){const out={cal:0,c:0,p:0,f:0,missing:[],
   const detail=rows.length?rows.map(x=>x.meal+': '+x.count).join(' • '):'لم تُستهلك حصص بعد';
   return '<div class="flex flex-wrap items-center justify-between gap-1 py-1 border-b border-slate-200 dark:border-slate-700"><b>'+group.name+'</b><span>المستهلك: '+used+' / '+(quota===null||quota===undefined?'لم يُحدد الإجمالي':quota)+' • المتبقي: '+(remaining===null?'—':remaining)+'</span><small class="w-full text-slate-500">'+detail+'</small></div>';
  }).join('');
- const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':t?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / —';
+ const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':v===null?'غير محدد':t===null?' '+Math.round(v)+' / هدف غير محدد':t>0?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / 0';
  el.innerHTML='<b>متابعة استهلاك الحصص — كل (+) يخصم من الإجمالي المعتمد</b><div class="mt-1">'+usage+'</div><b class="block mt-3">الناتج الغذائي مقابل الهدف:</b><br>السعرات: '+fmt(x.cal,g.cal,x.missingByMetric.cal)+' سعرة<br>الكربوهيدرات: '+fmt(x.c,g.c,x.missingByMetric.c)+' جم<br>البروتين: '+fmt(x.p,g.p,x.missingByMetric.p)+' جم<br>الدهون: '+fmt(x.f,g.f,x.missingByMetric.f)+' جم'+(x.missing.length?'<br><span class="text-amber-700">لا يمكن إكمال الحساب لوجود قيم ناقصة في: '+x.missing.join('، ')+'</span>':'')+(x.ranges?'<br><span class="text-amber-700">تم استخدام متوسط بعض نطاقات القيم.</span>':'')+'<br><span class="text-slate-500">مقارنة حسابية فقط؛ لا تعني اعتماد الخطة سريرياً.</span>';
 }
 
