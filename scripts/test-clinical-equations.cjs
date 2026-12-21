@@ -283,7 +283,7 @@ for (const id of ["usda_blueberries_raw","usda_raspberries_raw","usda_edamame_co
 assert(!source.includes("\npt>\n"), "Stray malformed text must not remain in the document head");
 assert(source.indexOf('<body ') < source.indexOf('id="developer-welcome"'), "Developer welcome overlay must be inside the body");
 assert(source.includes('${escapeReportHtml(item.title)}') && source.includes('${escapeReportHtml(item.patientPortion)}') && source.includes("${escapeReportHtml(String(item.notes || '').replace(/المصدر:\\s*[^.]+\\.?/g, '').trim())}"), "Food title, patient portion, and notes must be escaped before rendering");
-assert(source.includes('data-food-add=') && source.includes("button.addEventListener('click'"), "Food cards must use delegated-safe data attributes rather than inline JavaScript");
+assert(source.includes('data-food-add=') && source.includes("cards.addEventListener('click'"), "Food cards must use delegated-safe data attributes and one container-level click listener");
 assert(source.includes('role="status" aria-live="polite"'), "Interaction results must announce updates accessibly");
 assert(source.includes(".app-screen select") && source.includes("background-image:url("), "App pickers must use the themed modern control system");
 assert(source.includes("macros: { pPct: 20, cPct: 50, fPct: 30"), "Default macro distribution must match the manual's 20/50/30 reference pattern");
