@@ -76,6 +76,9 @@ const generatorEnd = source.indexOf("\n        function applySmartMealPreset()",
 assert(generatorStart >= 0 && generatorEnd > generatorStart, "Meal draft generator boundaries missing");
 const generator = source.slice(generatorStart, generatorEnd);
 assert(generator.includes("typeof isSourceVerified!=='function' || !isSourceVerified(food)"), "Meal generator must fail closed without a food source verifier");
+assert(generator.includes("food.hiddenFromPicker"), "Hidden duplicate records must not enter meal generation");
+assert(source.includes("f.hiddenFromPicker") && source.includes("!x.item.hiddenFromPicker"), "Hidden duplicate records must not appear in food search or database list");
+assert(source.includes("السعرات غير معتمدة من المرجع"), "Unverified food calories must not be displayed as trusted values");
 assert(source.includes("isSourceVerified:food=>['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'].includes(food.sourceStatus)"), "Meal generator must use only approved PDF and published regional sources");
 
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
