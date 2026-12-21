@@ -46,9 +46,9 @@ const energyEnd = source.indexOf('function onCaloriesManualEdit()', energyStart)
 assert(energyStart >= 0 && energyEnd > energyStart, 'Clinical energy adjustment handler must exist');
 const energyFn = source.slice(energyStart, energyEnd);
 assert(energyFn.includes('populationRestricted') && energyFn.includes('consult.popGroup===\'maternal\''), 'General energy adjustments must remain restricted for pediatric and maternal groups');
-assert(energyFn.includes('needsClinicalReason=diseases.length>0&&value!==0'), 'Disease cases must require a documented clinical rationale rather than being categorically blocked');
+assert(energyFn.includes('needsClinicalReason=(diseases.length>0||customDiseases.length>0)&&value!==0'), 'Diagnosed and custom disease cases must require a documented clinical rationale');
 assert(energyFn.includes('clinicalReason.length<6'), 'A concise documented clinical rationale must be sufficient for disease cases');
-assert(energyFn.includes('diseases.includes(\'obesity_loss\')'), 'Positive energy surplus must not conflict with an active obesity weight-loss goal');
+assert(energyFn.includes('customDiseases.length>0'), 'Custom diagnoses must also require a documented clinical rationale');
 assert(source.includes('id="nasaq-energy-adjustment-clinical-reason"') && source.includes('applyNasaqEnergyAdjustment()'), 'Clinical rationale input must re-evaluate the selected adjustment as the specialist types');
 assert(source.includes('calorieAdjustmentReason: consult.calorieAdjustmentReason ||'), 'Clinical rationale must be stored with the patient visit');
 assert(source.includes('consult.calorieAdjustmentReason'), 'Clinical rationale must be included in the patient report');
@@ -62,9 +62,9 @@ assert(source.includes('#f1d9f3') && source.includes('#9b168f'), 'Patient report
 
 
 // Exercise the actual handler with a small DOM/consult stub: disease + rationale allows +300/+500;
-// missing rationale does not apply; pregnancy and obesity weight-loss conflicts stay blocked.
+// missing rationale does not apply; pediatric and maternal populations remain restricted.
 const vm = require('node:vm');
-function runEnergyAdjustment({value, diseases=[], popGroup='adult', age=35, rationale='سبب سريري موثق ومراجع للحالة'}){
+function runEnergyAdjustment({value, diseases=[], customDiseases=[], popGroup='adult', age=35, rationale='سبب سريري موثق ومراجع للحالة'}){
   const elements={
     'nasaq-energy-adjustment':{value:String(value)},
     'nasaq-energy-adjustment-clinical-reason':{value:rationale},
@@ -72,7 +72,7 @@ function runEnergyAdjustment({value, diseases=[], popGroup='adult', age=35, rati
     'out-calories-input':{value:''},
     'out-fiber':{textContent:''}
   };
-  const context={consult:{baseTee:2000,calories:2000,age,ageUnit:'years',popGroup,diseases,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{}};
+  const context={consult:{baseTee:2000,calories:2000,age,ageUnit:'years',popGroup,diseases,customDiseases,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{}};
   vm.runInNewContext(energyFn+';this.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;',context);
   context.applyNasaqEnergyAdjustment();
   return {consult:context.consult,elements};
@@ -89,6 +89,8 @@ assert.equal(missingReason.consult.calories,2000,'Disease adjustment without rat
 assert.equal(missingReason.elements['nasaq-energy-adjustment'].value,'500','Selected adjustment must remain selected while waiting for rationale');
 const pregnancy=runEnergyAdjustment({value:300,diseases:[],popGroup:'maternal'});
 assert.equal(pregnancy.consult.calories,2000,'General adjustment must remain blocked for maternal population');
-const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss']});
-assert.equal(obesity.consult.calories,2000,'Positive surplus must be blocked when obesity weight-loss goal is active');
+const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss'],rationale:'مبرر سريري موثق'});
+assert.equal(obesity.consult.calories,2300,'A diagnosis alone must not block a clinician-selected adjustment when rationale is documented');
+const customDisease=runEnergyAdjustment({value:500,customDiseases:['مرض مزمن'],rationale:''});
+assert.equal(customDisease.consult.calories,2000,'Custom disease without rationale must not apply an adjustment');
 
