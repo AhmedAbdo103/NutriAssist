@@ -7110,7 +7110,7 @@ function getFoodPatientPortion(food) {
             let totalCount = 0;
             for (let index = 0; index < safeFoods.length; index++) {
                 const f = safeFoods[index];
-                if (!f || typeof f !== 'object') continue;
+                if (!f || typeof f !== 'object' || f.hiddenFromPicker) continue;
                 const item = {
                     ...f,
                     id: String(f.id || ('food-' + index)),
@@ -7389,7 +7389,7 @@ function calculateNasaqExchangeTotals(){
  const q=normalizeFoodPickerText(document.getElementById('food-picker-search')?.value||'');
  const approved=food=>isNasaqFoodSourceVerified(food);
  const rows=foodsDB.map((item,idx)=>({item,idx,score:getFoodPickerSuggestionScore(item,activeMealSlot)}))
-  .filter(x=>!q||normalizeFoodPickerText([x.item.title,x.item.portion,x.item.patientPortion,x.item.category].join(' ')).includes(q));
+  .filter(x=>!x.item.hiddenFromPicker&&(!q||normalizeFoodPickerText([x.item.title,x.item.portion,x.item.patientPortion,x.item.category].join(' ')).includes(q)));
  const suggested=rows.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||String(a.item.title).localeCompare(String(b.item.title),'ar'));
  const others=rows.filter(x=>x.score<=0).sort((a,b)=>String(a.item.title).localeCompare(String(b.item.title),'ar'));
  const card=x=>{
@@ -7463,7 +7463,7 @@ function calculateNasaqExchangeTotals(){
                 rangesUsed=rangesUsed||!!n.ranges;
                 const categories=Array.isArray(group.categories)?group.categories:[group.categories];
                 const pool=foods.filter(food=>{
-                    if(!food || !food.title || typeof isSourceVerified!=='function' || !isSourceVerified(food) || ![food.cal,food.p,food.c,food.f].every(v=>Number.isFinite(Number(v))) || Number(food.cal)<=0 || [food.p,food.c,food.f].some(v=>Number(v)<0)) return false;
+                    if(!food || food.hiddenFromPicker || !food.title || typeof isSourceVerified!=='function' || !isSourceVerified(food) || ![food.cal,food.p,food.c,food.f].every(v=>Number.isFinite(Number(v))) || Number(food.cal)<=0 || [food.p,food.c,food.f].some(v=>Number(v)<0)) return false;
                     return categories.includes(classifyFood(food)) && String(getPortion(food)||'').trim().length>0;
                 });
                 if(!pool.length) return fail('لا توجد أغذية ذات مصدر معتمد في مجموعة '+group.name+'؛ استُبعدت الأصناف التقديرية أو غير الموثقة.');
