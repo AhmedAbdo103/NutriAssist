@@ -45,10 +45,11 @@ const adjustmentStart=source.indexOf("function applyNasaqEnergyAdjustment(){");
 const adjustmentEnd=source.indexOf("function onCaloriesManualEdit()",adjustmentStart);
 assert(adjustmentStart>=0&&adjustmentEnd>adjustmentStart,"Calorie adjustment function boundaries missing");
 const adjustmentFunction=source.slice(adjustmentStart,adjustmentEnd);
-function runEnergyAdjustment({popGroup="adult",diseases=[],age=undefined,ageUnit="years",value=0}){
+function runEnergyAdjustment({popGroup="adult",diseases=[],age=undefined,ageUnit="years",value=0,clinicalReason="مبرر سريري واضح وموثق للحالة"} ){
  const elements={
   "nasaq-energy-adjustment":{value:String(value)},
   "nasaq-energy-adjustment-reason":{textContent:""},
+  "nasaq-energy-adjustment-clinical-reason":{value:clinicalReason},
   "out-calories-input":{value:""},
   "out-fiber":{textContent:""}
  };
@@ -65,12 +66,22 @@ for(const value of [0,300,500]){
  assert.equal(adjusted.consult.fiber,Math.round(((2000+value)/1000)*14),"Fiber must be recalculated from final calories: "+value);
  assert.equal(adjusted.calls.macros,1,"Macro targets must be recalculated after the energy adjustment");
 }
-for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal",diseases:[]},{popGroup:"adult",diseases:["kidney"]},{popGroup:"adult",diseases:[],age:16,ageUnit:"years"}]){
+for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal",diseases:[]},{popGroup:"adult",diseases:[],age:16,ageUnit:"years"}]){
  const blocked=runEnergyAdjustment({...restricted,value:500});
- assert.equal(blocked.consult.calories,2000,"Clinically restricted cases must retain the base estimate");
- assert.equal(blocked.elements["nasaq-energy-adjustment"].value,"0","Restricted cases must reset the optional addition to zero");
+ assert.equal(blocked.consult.calories,2000,"Pediatric and maternal cases must retain the base estimate");
+ assert.equal(blocked.elements["nasaq-energy-adjustment"].value,"0","Pediatric and maternal cases must reset the optional addition to zero");
  assert.match(blocked.elements["nasaq-energy-adjustment-reason"].textContent,/لم يُطبق/,"Restricted cases must explain why the addition was blocked");
 }
+for(const value of [300,500]){
+ const allowed=runEnergyAdjustment({diseases:["kidney"],value});
+ assert.equal(allowed.consult.calories,2000+value,"A disease case with a documented clinical rationale may use the selected energy addition");
+ assert.equal(allowed.consult.calorieAdjustment,value,"The selected disease-case energy addition must be stored");
+}
+const missingClinicalReason=runEnergyAdjustment({diseases:["kidney"],value:500,clinicalReason:""});
+assert.equal(missingClinicalReason.consult.calories,2000,"A disease-case adjustment without a clinical rationale must not be applied");
+assert.equal(missingClinicalReason.elements["nasaq-energy-adjustment"].value,"500","Keep the selected value while waiting for the specialist rationale");
+const obesitySurplus=runEnergyAdjustment({diseases:["obesity_loss"],value:300});
+assert.equal(obesitySurplus.consult.calories,2000,"Do not apply a positive surplus against an active obesity weight-loss goal");
 
 assert(!source.includes('<span>المزيد</span>'), "Redundant more navigation entry must be removed when the side drawer is available");
 assert(source.includes("selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male'"), "App entry must preserve the saved profile sex instead of forcing a default female selection");
