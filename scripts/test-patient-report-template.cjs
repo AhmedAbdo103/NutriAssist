@@ -36,7 +36,9 @@ const profileExport = source.slice(source.indexOf('async function exportPatientP
 assert(profileExport.includes('latest.exchangePlan') && profileExport.includes('latest.exchangeQuota'), 'Patient profile export must hydrate the selected patient latest saved exchange plan');
 assert(profileExport.includes('latest.meals') && profileExport.includes('latest.macros'), 'Patient profile export must use the selected patient latest saved meals and macros');
 assert(profileExport.includes('finally{') && profileExport.includes('nasaqExchangePlan=previousExchangePlan'), 'Patient export must restore the currently open consultation and exchange state after printing');
-assert(source.includes('onclick="exportPatientPlanPDF(consult.patientId)"'), 'Patient profile must expose a dedicated food-plan PDF action');
+assert(source.includes("planPdfBtn.id = 'p-patient-plan-pdf-btn'"), 'Patient profile must expose a dedicated food-plan PDF action');
+assert(source.includes('planPdfBtn.onclick = () => exportPatientPlanPDF(p.id)'), 'Patient profile PDF action must export the currently opened patient, not the last edited patient');
+assert(source.includes("planPdfBtn.textContent = 'طباعة الخطة الغذائية PDF'"), 'Patient profile PDF action must be clearly labeled');
 assert(source.includes('ملف الخطة الغذائية PDF') && source.includes('طباعة سجل المريض'), 'Patient profile must distinguish the food plan PDF from the visit-history printout');
 
 const energyStart = source.indexOf('function applyNasaqEnergyAdjustment(){');
