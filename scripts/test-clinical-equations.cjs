@@ -649,12 +649,12 @@ assert(source.includes("document.addEventListener('visibilitychange'") && source
 assert(source.includes("getHijriReferenceDate(now)") && source.includes("gregorian-date-display") && source.includes("detectAutomaticOccasion(now)") && source.includes("greeting-title"), "Date refresh must continue updating Hijri/Gregorian dates, weekday, greeting and occasion through the existing renderer");
 
 const dayKeyStart=source.indexOf("function getNasaqLocalDayKey(date)");
-const dayKeyEnd=source.indexOf("\\n        function refreshNasaqDateIfNeeded",dayKeyStart);
+const dayKeyEnd=source.indexOf("\n        function refreshNasaqDateIfNeeded",dayKeyStart);
 assert(dayKeyStart>=0&&dayKeyEnd>dayKeyStart,"Local-day helper boundaries missing");
 const dayKeyFn=source.slice(dayKeyStart,dayKeyEnd);
 const dateSandbox={Date};
 vm.createContext(dateSandbox);
-vm.runInContext(dayKeyFn+"\\nthis.getNasaqLocalDayKey=getNasaqLocalDayKey;",dateSandbox);
+vm.runInContext(dayKeyFn+"\nthis.getNasaqLocalDayKey=getNasaqLocalDayKey;",dateSandbox);
 assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2026,11,21,23,59,59)),"2026-12-21","Local day key must remain on the current day before midnight");
 assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2026,11,22,0,0,2)),"2026-12-22","Local day key must advance immediately after midnight");
 assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2027,0,1,0,0,2)),"2027-01-01","Local day key must handle month/year rollover");
