@@ -49,7 +49,7 @@ const branMulwah = foods.find(food => food.id === "ye_mulwah_bran");
 assert.deepEqual([branMulwah.cal,branMulwah.p,branMulwah.c,branMulwah.f],[290.29,11.39,51.8,4.17]);
 
 assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
-assert.equal(counts["claimed-lab-analysis"], 0, "Unverified lab-analysis claims must remain separately counted");
+assert.equal(counts["claimed-lab-analysis"] || 0, 0, "Unverified lab-analysis claims must remain separately counted");
 assert.equal(counts["yemeni-lab-study-listed"], 5, "Five Yemeni lab-study foods must be verified by DOI");
 assert.equal(counts["yemeni-bread-study-listed"], 12, "Yemeni bread study samples must be counted separately");
 assert.equal(counts.estimated, 53, "Estimated foods must remain explicitly identified");
