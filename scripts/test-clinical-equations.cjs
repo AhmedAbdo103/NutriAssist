@@ -648,7 +648,7 @@ assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(15,29),-56,"Full moon mus
 assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(16,29),52,"Waning phase must begin near full moon");
 assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(29,29),0,"A 29-day Hijri month must finish at new moon");
 assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(30,30),0,"A 30-day Hijri month must finish at new moon");
-assert(source.includes("window.lucide.createIcons({ nodes: [tabs, cards].filter(Boolean) })") && source.includes("cards.dataset.foodActionsBound"), "Food screen must scope icon rendering and use one delegated action listener");
+assert(source.includes("window.lucide.createIcons({ root: tabs })") && source.includes("window.lucide.createIcons({ root: cards })") && source.includes("cards.dataset.foodActionsBound") && source.includes("foodDbVisibleLimit += 36") && source.includes("list.slice(0, foodDbVisibleLimit)"), "Food screen must scope icon rendering and use one delegated action listener");
 assert(source.includes("const femaleRobotMarkup=") && source.includes("#ff75b7") && source.includes("const maleRobotMarkup="), "Female bow/hair and male hairstyle variants must remain available");
 assert(source.includes("na-assistant-full-robot") && source.includes("touch-action:none!important"), "Compact assistant must retain its full-body artwork and drag interaction");
 assert(source.includes("openAssistant") || source.includes("openNasaqAssistant") || source.includes("nasaq-offline-assistant-panel"), "Assistant chat panel must remain present");
