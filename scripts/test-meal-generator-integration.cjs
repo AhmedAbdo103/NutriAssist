@@ -1,11 +1,16 @@
 const fs = require("node:fs");
 const assert = require("node:assert/strict");
+const vm = require("node:vm");
 
 const source = fs.readFileSync("correct-source.html", "utf8");
 const foodsStart = source.indexOf("const DEFAULT_FOODS = [");
 const foodsEnd = source.indexOf("];", foodsStart);
 assert(foodsStart >= 0 && foodsEnd > foodsStart, "Default food database not found");
 const foods = new Function(source.slice(foodsStart, foodsEnd + 2) + "; return DEFAULT_FOODS;")();
+const statusStart = source.indexOf("DEFAULT_FOODS.forEach(food => {", foodsEnd + 2);
+const statusEnd = source.indexOf("const MEAL_SLOTS", statusStart);
+assert(statusStart >= 0 && statusEnd > statusStart, "Food provenance classifier not found");
+vm.runInNewContext(source.slice(statusStart, statusEnd), { DEFAULT_FOODS: foods });
 
 const solverStart = source.indexOf("function buildNasaqDraftMealPlan(");
 const solverEnd = source.indexOf("\n        function applySmartMealPreset()", solverStart);
@@ -41,10 +46,10 @@ assert(Object.values(draft.deviations).every(value => value <= 0.15), "Draft mac
 const items = draft.meals.breakfast;
 assert.equal(items.length, 6, "Each enabled exchange group must contribute one item in this sample");
 assert(items.every(item => foods.some(food => food.id === item.sourceFoodId && input.isSourceVerified(food))), "Every generated food must have an approved PDF or regional source");
-assert(items.some(item => item.sourceFoodId === "usda_milk_2pct"), "Milk group should select the traceable 2% milk record");
-assert(items.some(item => item.sourceFoodId === "usda_broccoli"), "Vegetable group should select the traceable broccoli record");
+assert(items.some(item => String(item.sourceFoodId).startsWith("pdf_exchange_milk_lowfat_")), "Milk group should select a low-fat serving from بدائل.pdf");
+assert(items.some(item => String(item.sourceFoodId).startsWith("pdf_exchange_vegetables_")), "Vegetable group should select a vegetable serving from بدائل.pdf");
 
-const unverifiedOnly = buildDraft({...input, foods: foods.map(food => ({...food, notes: "تقدير غير موثق"}))});
+const unverifiedOnly = buildDraft({...input, foods: foods.map(food => ({...food, notes: "تقدير غير موثق", sourceStatus: "estimated"}))});
 assert.equal(unverifiedOnly.ok, false, "Unverified food data must block meal drafting");
 const missingGroup = buildDraft({...input, groupData: {...groupData, milk_lowfat: {...groupData.milk_lowfat, nutrients: {...groupData.milk_lowfat.nutrients, missing: ["p"]}}}});
 assert.equal(missingGroup.ok, false, "A missing exchange nutrient must block meal drafting");
