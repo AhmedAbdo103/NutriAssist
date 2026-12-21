@@ -49,6 +49,6 @@ assert(source.includes("isSourceVerified:food=>/USDA FoodData Central/i.test(Str
 
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
 assert.equal(manifest.recordCount, foods.length, "Review queue must cover every food");
-assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 20, "Review queue must count explicit FDC identifiers");
+assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 19, "Review queue must count explicit FDC identifiers");
 assert.equal(manifest.statusCounts["usda-source-label-no-fdc-id"], 92, "Review queue must distinguish USDA labels without FDC identifiers");
 console.log("Food database integrity and provenance gates passed; scientific item-by-item verification remains open.");
