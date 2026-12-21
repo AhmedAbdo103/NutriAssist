@@ -7121,21 +7121,22 @@ function getFoodPatientPortion(food) {
             const visibleList = list.slice(0, foodDbVisibleLimit);
             cards.innerHTML = visibleList.map(item => {
                 const category = FOOD_CATEGORIES.find(entry => entry.id === item.category);
-                const complete = Number.isFinite(item.cal) && [item.p, item.c, item.f].every(Number.isFinite);
-                const shown = value => Number.isFinite(value) ? value : 'غير متوفر';
+                const sourceApproved = isNasaqFoodSourceVerified(item);
+                const complete = sourceApproved && Number.isFinite(item.cal) && [item.p, item.c, item.f].every(Number.isFinite);
+                const shown = value => !sourceApproved ? 'غير معتمد' : (Number.isFinite(value) ? value : 'غير متوفر');
                 const safeId = escapeReportHtml(item.id);
-                const foodSource = String(item.source || (item.id.startsWith('usda_') ? 'USDA FoodData Central' : 'غير موثق داخل قاعدة البيانات'));
+                const foodSource = sourceApproved ? 'مصدر معتمد' : 'بانتظار التحقق من المصدر';
                 return `<div data-source-notes="${escapeReportHtml(item.notes || '')}" class="card-3d p-4 rounded-2xl bg-slate-50 dark:bg-darkbg-800/70 border border-slate-200/80 dark:border-slate-700/70 flex flex-col justify-between gap-2">
                     <div class="space-y-1.5">
                         <div class="flex items-start justify-between gap-2"><div class="min-w-0"><span class="inline-flex items-center gap-1.5 text-[10px] text-brand-600 font-bold"><i data-lucide="${category?.icon || 'utensils'}" class="w-3.5 h-3.5"></i>${category?.name || 'أغذية'}</span><h4 class="text-xs sm:text-sm font-black text-slate-900 dark:text-white">${escapeReportHtml(item.title)}</h4><span class="text-[11px] text-slate-500">${escapeReportHtml(item.patientPortion)}</span></div>
-                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${Number.isFinite(item.cal) ? 'سعرة' : ''}</span></div>
+                        <span class="text-xs font-black px-2.5 py-1 rounded-lg bg-brand-500/15 text-brand-700 dark:text-brand-300 shrink-0">${shown(item.cal)} ${sourceApproved && Number.isFinite(item.cal) ? 'سعرة' : ''}</span></div>
                         <div class="grid grid-cols-3 gap-1 text-[10px] font-bold text-center py-1.5 bg-white dark:bg-darkbg-900 rounded-xl"><span class="text-brand-600">P: ${shown(item.p)}${Number.isFinite(item.p) ? 'جم' : ''}</span><span class="text-sky-600">C: ${shown(item.c)}${Number.isFinite(item.c) ? 'جم' : ''}</span><span class="text-amber-600">F: ${shown(item.f)}${Number.isFinite(item.f) ? 'جم' : ''}</span></div>
                         <p class="text-[10px] text-slate-500 dark:text-slate-400">${escapeReportHtml(String(item.notes || '').replace(/المصدر:\s*[^.]+\.?/g, '').trim())}</p><span class="sr-only" aria-hidden="true">المصدر: ${escapeReportHtml(foodSource)}</span>
                     </div>
                     <div class="flex items-center gap-2">
                         <label class="text-[10px] font-bold text-slate-500 whitespace-nowrap">عدد الحصص</label>
                         <input data-food-qty="${safeId}" type="number" min="0.25" max="20" step="0.25" value="1" inputmode="decimal" class="w-20 p-2 rounded-lg bg-white dark:bg-darkbg-900 border border-slate-200 dark:border-slate-700 text-center text-xs font-black">
-                        <button type="button" data-food-add="${safeId}" ${complete ? '' : 'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} class="flex-1 py-2 rounded-xl ${complete ? 'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400' : 'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete ? '+ إضافة للوجبة' : 'أكمل القيم أولاً'}</button>
+                        <button type="button" data-food-add="${safeId}" ${complete ? '' : 'disabled title="لا يمكن إدراج صنف ناقص القيم في حساب الوجبة"'} class="flex-1 py-2 rounded-xl ${complete ? 'bg-white dark:bg-darkbg-900 hover:bg-brand-600 hover:text-white text-brand-600 dark:text-brand-400' : 'bg-slate-200 dark:bg-darkbg-700 text-slate-400 cursor-not-allowed'} border border-brand-500/30 text-xs font-extrabold transition">${complete ? '+ إضافة للوجبة' : (sourceApproved ? 'أكمل القيم أولاً' : 'غير معتمد')}</button>
                     </div>
                 </div>`;
             }).join('') || '<p class="col-span-full text-center text-xs text-slate-500 py-6">لا توجد أصناف في هذه المجموعة حسب البحث.</p>';
@@ -7366,13 +7367,13 @@ function calculateNasaqExchangeTotals(){
         function renderFoodPickerList(){
  const host=document.getElementById('food-presets-container');if(!host)return;
  const q=normalizeFoodPickerText(document.getElementById('food-picker-search')?.value||'');
- const approved=['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'];
+ const approved=food=>isNasaqFoodSourceVerified(food);
  const rows=foodsDB.map((item,idx)=>({item,idx,score:getFoodPickerSuggestionScore(item,activeMealSlot)}))
   .filter(x=>!q||normalizeFoodPickerText([x.item.title,x.item.portion,x.item.patientPortion,x.item.category].join(' ')).includes(q));
  const suggested=rows.filter(x=>x.score>0).sort((a,b)=>b.score-a.score||String(a.item.title).localeCompare(String(b.item.title),'ar'));
  const others=rows.filter(x=>x.score<=0).sort((a,b)=>String(a.item.title).localeCompare(String(b.item.title),'ar'));
  const card=x=>{
-  const verified=approved.includes(x.item.sourceStatus);
+  const verified=approved(x.item);
   const sourceLabel=verified?'مصدر موثق':'بانتظار التحقق من المصدر';
   const sourceClass=verified?'text-emerald-700 dark:text-emerald-300':'text-amber-700 dark:text-amber-300';
   const controls=verified
@@ -7389,11 +7390,14 @@ function calculateNasaqExchangeTotals(){
             document.getElementById('food-picker-modal').classList.add('hidden');
         }
 
+        function isNasaqFoodSourceVerified(food) {
+            return ['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'].includes(food?.sourceStatus);
+        }
+
         function scaleNasaqFoodPortion(food, quantity) {
             const qty=Number(quantity);
             if(!food||!Number.isFinite(qty)||qty<0.25||qty>20) return {ok:false,reason:'quantity'};
-            const approvedSourceStatuses=['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'];
-            if(!approvedSourceStatuses.includes(food.sourceStatus)) return {ok:false,reason:'unverified-source'};
+            if(!isNasaqFoodSourceVerified(food)) return {ok:false,reason:'unverified-source'};
             const nutrients={};
             for(const key of ['cal','p','c','f']){
                 const value=food[key];
