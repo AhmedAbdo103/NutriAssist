@@ -6944,7 +6944,7 @@ function getFoodPatientPortion(food) {
             };
         }
         function getNasaqExchangeGroup(id){return FOOD_EXCHANGE_DB.find(g=>g.id===id);}
-        function getNasaqExchangeNutrients(g){const a={c:exchangeNumericValue(g.carbs),p:exchangeNumericValue(g.protein),f:exchangeNumericValue(g.fat),cal:exchangeNumericValue(g.cal)};return {c:a.c.value,p:a.p.value,f:a.f.value,cal:a.cal.value,missing:Object.keys(a).filter(k=>!a[k].reported),ranges:Object.values(a).some(x=>x.range)};}
+        function getNasaqExchangeNutrients(g){const a={c:exchangeNumericValue(g.carbs),p:exchangeNumericValue(g.protein),f:exchangeNumericValue(g.fat),cal:exchangeNumericValue(g.cal)};return {c:a.c.reported?a.c.value:null,p:a.p.reported?a.p.value:null,f:a.f.reported?a.f.value:null,cal:a.cal.reported?a.cal.value:null,missing:Object.keys(a).filter(k=>!a[k].reported),ranges:Object.values(a).some(x=>x.range)};}
 function calculateNasaqExchangeQuotaTotal(n,quota){if(quota===null||quota===undefined||quota==='')return null;return {c:n.missing.includes('c')?null:n.c*quota,p:n.missing.includes('p')?null:n.p*quota,f:n.missing.includes('f')?null:n.f*quota,cal:n.missing.includes('cal')?null:n.cal*quota};}
         function initializeNasaqExchangePlan(){
  if(!nasaqExchangePlan||typeof nasaqExchangePlan!=='object')nasaqExchangePlan={};
