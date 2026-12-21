@@ -53,7 +53,7 @@ const generatorEnd = source.indexOf("\n        function applySmartMealPreset()",
 assert(generatorStart >= 0 && generatorEnd > generatorStart, "Meal draft generator boundaries missing");
 const generator = source.slice(generatorStart, generatorEnd);
 assert(generator.includes("typeof isSourceVerified!=='function' || !isSourceVerified(food)"), "Meal generator must fail closed without a food source verifier");
-assert(source.includes("isSourceVerified:food=>/USDA FoodData Central/i.test(String(food.notes||'')) && /\\bFDC\\s*\\d+/i.test(String(food.notes||''))"), "Meal generator must require an explicit USDA FDC identifier");
+assert(source.includes("isSourceVerified:food=>['exchange-pdf-listed','published-study-listed','yemeni-lab-study-listed','yemeni-bread-study-listed'].includes(food.sourceStatus)"), "Meal generator must use only approved PDF and published regional sources");
 
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
 assert.equal(manifest.recordCount, foods.length, "Review queue must cover every food");
