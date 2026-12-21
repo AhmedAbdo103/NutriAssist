@@ -21,6 +21,7 @@ const printFn = source.slice(printStart, printEnd);
 assert(printFn.includes("'1440pt 810pt'"), 'Patient report page size must be 1440×810 pt');
 assert(printFn.includes("assets/wafaa-hand-portion.webp"), 'Print flow must load the original hand illustration');
 assert(printFn.includes('if (isWafaaPatientPlan && !handPortionImage)'), 'Missing hand image must stop export rather than omit page four');
+assert(printFn.includes('if (!isWafaaPatientPlan) prepareNutriAssistReportLayout(jobName)'), 'The eight-page patient plan must not receive an extra generic header page');
 
 const buildWorkflow = fs.readFileSync('.github/workflows/build-android.yml', 'utf8');
 assert(buildWorkflow.includes('new PrintAttributes.MediaSize("NASAQ_16_9","Nasaq 16:9",20000,11250)'), 'Android native print must use the exact 20×11.25 inch patient report page');
