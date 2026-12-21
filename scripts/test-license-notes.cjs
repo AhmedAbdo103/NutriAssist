@@ -120,7 +120,7 @@ assert(app.includes('رقم الصفحة غير موثق في قاعدة الت�
 assert(app.includes("Section K: Modifications in Sodium") && app.includes("رقم الصفحة غير موثق في قاعدة التطبيق الحالية") && !app.includes("ص 243: Sodium Restricted Diets، وص 246: DASH"), "Hypertension attribution must not invent unverified edition page numbers");
 
 
-assert(app.includes('CHO / الإجمالي') && app.includes('PRO / الإجمالي') && app.includes('الإجمالي: ') && app.includes('function calculateNasaqExchangeQuotaTotal') && app.includes('cell(\'cal\',g.cal)'), "Approved exchange servings must show per-serving values and multiplied totals in the visible nutrient columns");
+assert(app.includes('CHO / الإجمالي') && app.includes('PRO / الإجمالي') && app.includes('الإجمالي: ') && app.includes('function calculateNasaqExchangeQuotaTotal') && app.includes('cell(\'cal\',n.cal)'), "Approved exchange servings must show per-serving values and multiplied totals in the visible nutrient columns");
 const quotaHelperStart = app.indexOf("function calculateNasaqExchangeQuotaTotal(");
 const quotaHelperEnd = app.indexOf("\\nfunction initializeNasaqExchangePlan", quotaHelperStart);
 assert(quotaHelperStart >= 0 && quotaHelperEnd > quotaHelperStart, "Could not locate exchange quota multiplication helper");
