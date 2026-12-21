@@ -2342,7 +2342,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">سبب سريري مختصر للتعديل (إلزامي عند وجود مرض — 6 أحرف على الأقل)</label>
                         <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="if(document.getElementById('nasaq-energy-adjustment')?.value!=='0')applyNasaqEnergyAdjustment()" placeholder="مثال: دعم زيادة الوزن بعد تقييم سوء التغذية..." class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
                         <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">لم يتم اختيار تعديل إضافي.</p>
-                        <p class="text-[10px] text-amber-700 dark:text-amber-300">وجود مرض لا يمنع التعديل تلقائيًا؛ عند وجود مرض يلزم مبرر سريري ومراجعة الأخصائي. لا تُستخدم هذه الخيارات العامة للأطفال أو الحمل والرضاعة، أو عند خطر إعادة التغذية أو الحالات الحرجة دون خطة متخصصة.</p>
+                        <p class="text-[10px] text-amber-700 dark:text-amber-300">يختار الأخصائي التعديل أو يتركه دون تغيير. وجود تشخيص مرضي وحده لا يلغي الخيار، لكن يلزم توثيق المبرر السريري عند وجود مرض. راجع توافق الزيادة أو العجز مع الهدف العلاجي؛ لا تُستخدم الخيارات العامة للأطفال أو الحمل والرضاعة أو خطر إعادة التغذية أو الحالات الحرجة دون خطة متخصصة.</p>
                     </div>
 
                     <div class="flex items-center gap-3">
@@ -6282,10 +6282,11 @@ function updateEquationHint() {
             const ageYears=Number.isFinite(enteredAge)&&enteredAge>0?(consult.ageUnit==='months'?enteredAge/12:enteredAge):null;
             const populationRestricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18);
             const diseases=Array.isArray(consult.diseases)?consult.diseases:[];
+            const customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
             const clinicalReason=String(document.getElementById('nasaq-energy-adjustment-clinical-reason')?.value||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
-            const conflictsWithWeightLoss=value>0&&diseases.includes('obesity_loss');
-            const needsClinicalReason=diseases.length>0&&value!==0;
+            // A diagnosis alone must not remove the specialist's choice; all diagnosed cases require a documented rationale.
+            const needsClinicalReason=(diseases.length>0||customDiseases.length>0)&&value!==0;
             const resetAdjustment=message=>{
               const select=document.getElementById('nasaq-energy-adjustment');if(select)select.value='0';
               consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
@@ -6294,8 +6295,6 @@ function updateEquationHint() {
             };
             if(value!==0&&populationRestricted){
               resetAdjustment('لم يُطبق التعديل العام؛ الأطفال والحمل والرضاعة يحتاجون تقديرًا خاصًا مناسبًا للفئة.');
-            }else if(value!==0&&conflictsWithWeightLoss){
-              resetAdjustment('لا يمكن اختيار فائض طاقة مع تشخيص السمنة بهدف إنقاص الوزن؛ راجع الهدف العلاجي أولًا.');
             }else if(needsClinicalReason&&clinicalReason.length<6){
               consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
               consult.calories=Math.round(consult.baseTee);
