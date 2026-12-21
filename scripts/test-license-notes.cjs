@@ -122,7 +122,8 @@ assert(app.includes("Section K: Modifications in Sodium") && app.includes("رق�
 
 assert(app.includes('CHO / الإجمالي') && app.includes('PRO / الإجمالي') && app.includes('الإجمالي: ') && app.includes('function calculateNasaqExchangeQuotaTotal') && app.includes('cell(\'cal\',n.cal)'), "Approved exchange servings must show per-serving values and multiplied totals in the visible nutrient columns");
 const quotaHelperStart = app.indexOf("function calculateNasaqExchangeQuotaTotal(");
-const quotaHelperEnd = app.indexOf("\nfunction initializeNasaqExchangePlan", quotaHelperStart);
+const quotaHelperBoundary = app.slice(quotaHelperStart).match(/\n\s*function initializeNasaqExchangePlan/);
+const quotaHelperEnd = quotaHelperBoundary ? quotaHelperStart + quotaHelperBoundary.index : -1;
 assert(quotaHelperStart >= 0 && quotaHelperEnd > quotaHelperStart, "Could not locate exchange quota multiplication helper");
 const quotaSandbox = {};
 vm.createContext(quotaSandbox);
@@ -139,7 +140,7 @@ assert.equal(quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal
 const maternalAdjustmentIndex = app.indexOf("maternalNote = `تمت إضافة +");
 const completeBaselineIndex = app.indexOf("consult.baseTee = tee;", maternalAdjustmentIndex);
 assert(maternalAdjustmentIndex >= 0 && completeBaselineIndex > maternalAdjustmentIndex, "Restricted profile reset must preserve maternal energy additions in the baseline");
-assert(app.includes("const restricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(consult.diseases||[]).length>0"), "Optional energy surplus must remain blocked for pediatric, maternal, and disease profiles");
+assert(app.includes("const enteredAge=Number(consult.age);") && app.includes("consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18)||(consult.diseases||[]).length>0"), "Optional energy surplus must remain blocked for underage, pediatric, maternal, and disease profiles");
 assert(app.includes("consult.calories=Math.max(1,Math.round(consult.baseTee+value))") && app.includes("recomputeMacrosUI();"), "Optional energy adjustment must recalculate final calories and macro targets");
 assert(app.includes('المعتمد: \'') && app.includes('المتبقي: \'') && app.includes('min-w-[150px]') && app.includes('whitespace-nowrap'), "Meal distribution rows must show approved and remaining servings beside unwrapped group names");
 assert(app.includes('id="food-picker-search"') && app.includes('function normalizeFoodPickerText') && app.includes('function renderFoodPickerList') && app.includes("activeFoodPickerFilter!=='suggested'"), "Meal food picker must support live normalized search and combined suggestion filtering");
