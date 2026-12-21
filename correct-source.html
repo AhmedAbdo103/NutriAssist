@@ -7814,42 +7814,137 @@ function calculateNasaqExchangeTotals(){
 
         function exportPlanToPDF() {
             const area = document.getElementById('print-area');
-            const sup = escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
-            const patient = escapeReportHtml(consult.name || 'غير محدد');
-            const totals = consult.meals;
-            const measurementRows = [['الطول',consult.height+' سم ('+(consult.heightSource==='estimated'?'تقديري':'مقاس مباشرة')+')'],['الوزن',consult.weight+' كجم'],['BMI',consult.bmi+' — '+(consult.bmiLabel||'')],['محيط الخصر',consult.waist?consult.waist+' سم':'—'],['محيط الورك',consult.measurements?.hip?consult.measurements.hip+' سم':'—'],['MUAC للبالغين',consult.measurements?.adultMuac?consult.measurements.adultMuac+' سم':'—'],['محيط الساق',consult.measurements?.calf?consult.measurements.calf+' سم':'—'],['ثنية ثلاثية الرؤوس',consult.measurements?.tricepsSF!=null?consult.measurements.tricepsSF+' مم':'—'],['ثنية تحت لوح الكتف',consult.measurements?.subscapularSF!=null?consult.measurements.subscapularSF+' مم':'—']];
-            let exchangeReportHtml='';
-            if(nasaqExchangePlan){
-                const activeExchangeMeals=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
-                const exchangeRows=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id);const n=getNasaqExchangeNutrients(g);const count=activeExchangeMeals.reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);const quota=nasaqExchangeQuota[id];return '<tr><td>'+escapeReportHtml(g.name)+'</td><td>'+(quota===null||quota===undefined?'—':quota)+'</td><td>'+count.toFixed(1)+'</td><td>'+g.carbs+'</td><td>'+g.protein+'</td><td>'+g.fat+'</td><td>'+g.cal+'</td></tr>';}).join('');
-                const exchangeMealRows=activeExchangeMeals.map(m=>'<tr><td>'+escapeReportHtml(m.label)+'</td>'+NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>'<td>'+(Number(nasaqExchangePlan[id]?.[m.id])||0).toFixed(1)+'</td>').join('')+'</tr>').join('');
-                const exchangeTotals=calculateNasaqExchangeTotals();
-                const formatExchangeTotal=value=>value===null||!Number.isFinite(value)?'غير محدد':Number(value).toFixed(1);
-                const incompleteExchangeMetrics=Object.keys(exchangeTotals.missingByMetric).filter(key=>exchangeTotals.missingByMetric[key].length);
-                exchangeReportHtml='<h2>جدول البدائل الغذائية وتوزيع الحصص</h2><table><thead><tr><th>المجموعة</th><th>الإجمالي المعتمد</th><th>الموزع</th><th>CHO/حصة</th><th>PRO/حصة</th><th>FAT/حصة</th><th>Kcal/حصة</th></tr></thead><tbody>'+exchangeRows+'</tbody></table><table><thead><tr><th>الوجبة</th>'+NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>'<th>'+escapeReportHtml(getNasaqExchangeGroup(id).name)+'</th>').join('')+'</tr></thead><tbody>'+exchangeMealRows+'</tbody></table><p>ناتج البدائل: '+formatExchangeTotal(exchangeTotals.cal)+' سعرة، كربوهيدرات '+formatExchangeTotal(exchangeTotals.c)+' جم، بروتين '+formatExchangeTotal(exchangeTotals.p)+' جم، دهون '+formatExchangeTotal(exchangeTotals.f)+' جم.'+(incompleteExchangeMetrics.length?' توجد قيم غذائية غير محددة؛ لم تُحوّل إلى أصفار.':'')+' هذا ملخص حسابي للبدائل وليس اعتماداً سريرياً مستقلاً.</p>';
-            }
-            area.innerHTML = '<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>الخطة الغذائية اليومية والتقييم التغذوي</h1><p>اسم المريض: <strong>'+patient+'</strong></p><p>السعرات المستهدفة: <strong>'+consult.calories+' سعرة</strong></p><p>البروتين: '+consult.macros.pG+' جم | الكربوهيدرات: '+consult.macros.cG+' جم | الدهون: '+consult.macros.fG+' جم</p>'+reportClinicianBlock(sup)+'</div><h2>القياسات والتقييم الأنثروبومتري</h2><table><thead><tr><th>المؤشر</th><th>القيمة</th></tr></thead><tbody>'+measurementRows.map(r=>'<tr><td>'+escapeReportHtml(r[0])+'</td><td>'+escapeReportHtml(r[1])+'</td></tr>').join('')+'</tbody></table>'+
-                MEAL_SLOTS.map(slot=>'<h2>'+slot.label+'</h2><table><thead><tr><th>الصنف</th><th>السعرات</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>'+
-                    ((totals[slot.id]||[]).map(item=>'<tr><td>'+escapeReportHtml(item.title)+'</td><td>'+item.cal+'</td><td>'+item.p+'</td><td>'+item.c+'</td><td>'+item.f+'</td></tr>').join('')||'<tr><td colspan="5">لم تتم إضافة أصناف</td></tr>')+'</tbody></table>').join('')+
-                exchangeReportHtml+
-                (consult.diseases.includes('type1_diabetes') ? '<h2>توزيع الكربوهيدرات — سكري النوع الأول</h2><table><thead><tr><th>الوجبة</th><th>كربوهيدرات (جم)</th><th>تغطية ICR* (وحدة)</th></tr></thead><tbody>'+MEAL_SLOTS.map(slot=>{const carbs=(totals[slot.id]||[]).reduce((n,it)=>n+Number(it.c||0),0);const ratio=Number(document.getElementById('type1-icr')?.value);return '<tr><td>'+slot.label+'</td><td>'+carbs.toFixed(1)+'</td><td>'+(ratio>0?(carbs/ratio).toFixed(2):'—')+'</td></tr>';}).join('')+'</tbody></table><p>* تقدير حسابي للتغطية حسب ICR المدخل فقط، ولا يشمل جرعة التصحيح أو الإنسولين الفعال.</p>' : '')+
-                (document.getElementById('include-exercise-plan')?.checked ? '<h2>خطة النشاط البدني والتمارين</h2><p>'+escapeReportHtml(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent||'')+' — '+escapeReportHtml(document.getElementById('exercise-days')?.value||'—')+' أيام أسبوعياً، '+escapeReportHtml(document.getElementById('exercise-minutes')?.value||'—')+' دقيقة للجلسة، ومقاومة '+escapeReportHtml(document.getElementById('exercise-strength-days')?.value||'—')+' أيام أسبوعياً.</p><p>التمارين: '+escapeReportHtml(Array.from(document.querySelectorAll('.exercise-choice:checked')).map(x=>x.value).join('، ')||'لم تحدد')+'</p><p>'+escapeReportHtml(document.getElementById('exercise-plan-note')?.value||'')+'</p>' : '')+
-                '</div>';
-            printNutriAssistPDF('نسق-الخطة-الغذائية');
-        }
+            if (!area) { showToast('تعذر تجهيز ملف المريض للطباعة.','error'); return false; }
+            const patientId = String(consult.patientId || '');
+            const patientRecord = (clinicDB.patients || []).find(p => String(p.id) === patientId) || {};
+            const readPatientJson = (key) => {
+                try { return JSON.parse(localStorage.getItem(key) || '{}') || {}; } catch (_) { return {}; }
+            };
+            const intake = readPatientJson('nutriassist_intake_' + (patientId || 'general'));
+            const adime = readPatientJson('nutriassist_adime_' + (patientId || 'general'));
+            const follow = patientRecord.followUp || {};
+            const sup = escapeReportHtml(getUserDisplayTitle(userProfile) || 'NutriAssist');
+            const esc = value => escapeReportHtml(value == null || value === '' ? 'لم يتم تحديد' : String(value));
+            const show = value => esc(String(value == null ? '' : value).trim() || 'لم يتم تحديد');
+            const nowLabel = new Date().toLocaleDateString('ar');
+            const macros = consult.macros || {};
+            const visits = Array.isArray(patientRecord.visits) ? patientRecord.visits.slice().sort((a,b)=>String(a.date||'').localeCompare(String(b.date||''))) : [];
+            const page = (number, title, body, extraClass) =>
+                '<section class="na-wafaa-page ' + (extraClass || '') + '" data-page="' + number + '">' +
+                (title ? '<h2>' + esc(title) + '</h2>' : '') + body +
+                '<div class="na-wafaa-footer"><span>نَسَق — ملف المريض</span><span>' + number + ' / 8</span></div></section>';
 
-        // =====================================================================
-        // 7. التوثيق والتدريب وسجل المرضى
-        // =====================================================================
-        const INTAKE_QUESTION_GROUPS = [
-            {title:'البيانات الأساسية',items:['الاسم','العمر','الجنس','الطول (سم)','الوزن الحالي (كجم)','أعلى وزن سابق (كجم)','أقل وزن سابق (كجم)','هل الوزن ثابت أم يزيد أم ينقص؟','ما الهدف من الزيارة؟']},
-            {title:'التاريخ المرضي',items:['هل لديك أمراض مشخصة؟ وما هي؟','متى تم تشخيصها؟','هل أجريت عمليات جراحية؟','هل يوجد تاريخ مرضي في العائلة؟']},
-            {title:'الأدوية والمكملات',items:['ما الأدوية المستخدمة؟','ما جرعات الأدوية؟','هل تستخدم مكملات أو فيتامينات؟ وما هي؟']},
-            {title:'الأعراض والحساسية',items:['هل تعاني من إمساك أو إسهال؟','هل تعاني من انتفاخ أو غازات أو حرقة؟','هل تعاني من تعب أو خمول أو جوع شديد؟','هل تعاني من فقدان شهية أو تساقط شعر أو اضطراب نوم؟','أعراض أخرى','هل لديك حساسية من أطعمة؟','هل لديك حساسية من أدوية؟']},
-            {title:'النشاط والنوم ونمط الحياة',items:['هل تمارس الرياضة؟ كم مرة أسبوعياً؟','ما مدة التمرين ونوعه؟','ما طبيعة العمل؟','كم ساعة تنام؟ وهل النوم متواصل؟','هل تستيقظ ليلاً؟ وهل تشعر بالنشاط صباحاً؟','هل تدخن؟','كم تشرب من الماء يومياً؟','كم تتناول من القهوة أو مشروبات الطاقة؟','ما مستوى التوتر؟']},
-            {title:'التاريخ الغذائي والالتزام',items:['صف يومك الغذائي بالتفصيل','كم وجبة تتناول يومياً؟','هل تتناول وجبات خفيفة؟','كم مرة تأكل خارج المنزل؟','هل تشرب مشروبات محلاة؟','هل توجد أطعمة لا تحبها أو تتجنبها؟','هل سبق واتبعت نظاماً غذائياً؟','ما الذي نجح معك؟','ما الصعوبات التي تواجهك؟']},
-            {title:'أسئلة خاصة بتكيس المبايض عند الحاجة',items:['هل الدورة الشهرية منتظمة؟ وكم مدتها؟','هل تتأخر الدورة أو يكون النزيف غزيراً؟','هل توجد زيادة شعر أو حب شباب أو تساقط شعر؟','هل يوجد اسوداد في الرقبة أو الإبط؟','هل توجد صعوبة في نزول الوزن؟','هل تخططين للحمل؟ وهل سبق الحمل أو الإجهاض؟','متى شُخّص التكيس وكيف تم التشخيص؟','هل تستخدمين ميتفورمين أو موانع حمل أو إينوزيتول أو علاجاً هرمونياً؟','تحاليل متوفرة (HbA1c، سكر صائم، إنسولين، HOMA-IR، Vitamin D، Ferritin، B12، دهون الدم، TSH، هرمونات المبايض)']}
-        ];
+            const coverBody =
+                '<div class="na-wafaa-cover">' +
+                    '<span class="na-wafaa-pill">خطة غذائية شخصية</span>' +
+                    '<h1>برنامجك الغذائي</h1>' +
+                    '<p style="font-size:19pt;font-weight:900">المريض: ' + show(consult.name) + '</p>' +
+                    '<div class="na-wafaa-cards">' +
+                        '<div class="na-wafaa-card"><p class="na-wafaa-muted">السعرات المستهدفة</p><h2>' + show(consult.calories) + ' سعرة</h2></div>' +
+                        '<div class="na-wafaa-card"><p class="na-wafaa-muted">تاريخ إعداد الخطة</p><h2>' + esc(nowLabel) + '</h2></div>' +
+                        '<div class="na-wafaa-card"><p class="na-wafaa-muted">البروتين</p><h2>' + show(macros.pG) + ' جم</h2></div>' +
+                        '<div class="na-wafaa-card"><p class="na-wafaa-muted">الكربوهيدرات والدهون</p><h2>' + show(macros.cG) + ' جم كربوهيدرات · ' + show(macros.fG) + ' جم دهون</h2></div>' +
+                    '</div>' +
+                    '<div class="na-wafaa-card"><p>الطول: ' + show(consult.height) + ' سم · الوزن: ' + show(consult.weight) + ' كجم · BMI: ' + show(consult.bmiLabel || consult.bmi) + '</p></div>' +
+                    reportClinicianBlock(sup) +
+                '</div>';
+            const instructionRows = [
+                ['التدخل التغذوي المعتمد', adime.intervention],
+                ['الحساسية الغذائية', intake['هل لديك حساسية من أطعمة؟']],
+                ['الأطعمة المتجنبة أو غير المرغوبة', intake['هل توجد أطعمة لا تحبها أو تتجنبها؟']],
+                ['القيود أو الصعوبات', follow.barriers || intake['ما الصعوبات التي تواجهك؟']],
+                ['ملاحظات الاستقبال', follow.intakeSummary || intake['صف يومك الغذائي بالتفصيل']]
+            ];
+            const instructionsBody = '<div class="na-wafaa-cards">' + instructionRows.map(row =>
+                '<div class="na-wafaa-card"><h3>' + esc(row[0]) + '</h3><p style="white-space:pre-wrap">' + show(row[1]) + '</p></div>'
+            ).join('') + '</div><p class="na-wafaa-muted">تُطبق التعليمات المسجلة لهذه الحالة فقط. أي معلومة غير مدخلة تظهر بوضوح على أنها غير محددة.</p>';
+
+            let exchangeBody = '<div class="na-wafaa-empty">لم يتم إعداد جدول بدائل غذائية لهذه الخطة بعد.</div>';
+            if (nasaqExchangePlan && Array.isArray(NASAQ_EXCHANGE_PLAN_GROUPS)) {
+                const activeExchangeMeals = NASAQ_EXCHANGE_MEALS.filter(m => consult.mealSlotEnabled?.[m.id] !== false);
+                const exchangeRows = NASAQ_EXCHANGE_PLAN_GROUPS.map(id => {
+                    const g = getNasaqExchangeGroup(id);
+                    const count = activeExchangeMeals.reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);
+                    const quota = nasaqExchangeQuota?.[id];
+                    return '<tr><td>' + esc(g.name) + '</td><td>' + (quota == null ? '—' : quota) + '</td><td>' + count.toFixed(1) + '</td><td>' + g.cal + '</td><td>' + g.protein + '</td><td>' + g.carbs + '</td><td>' + g.fat + '</td></tr>';
+                }).join('');
+                const mealRows = activeExchangeMeals.map(m =>
+                    '<tr><td>' + esc(m.label) + '</td>' + NASAQ_EXCHANGE_PLAN_GROUPS.map(id =>
+                        '<td>' + (Number(nasaqExchangePlan[id]?.[m.id])||0).toFixed(1) + '</td>'
+                    ).join('') + '</tr>'
+                ).join('');
+                const totals = calculateNasaqExchangeTotals();
+                const fmt = value => value == null || !Number.isFinite(Number(value)) ? 'غير محدد' : Number(value).toFixed(1);
+                exchangeBody =
+                    '<h3>إجمالي الحصص حسب المجموعة</h3>' +
+                    '<table><thead><tr><th>المجموعة</th><th>المعتمد</th><th>الموزع</th><th>سعرة/حصة</th><th>بروتين</th><th>كربوهيدرات</th><th>دهون</th></tr></thead><tbody>' + exchangeRows + '</tbody></table>' +
+                    '<h3>توزيع الحصص على الوجبات</h3>' +
+                    '<table><thead><tr><th>الوجبة</th>' + NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>'<th>' + esc(getNasaqExchangeGroup(id).name) + '</th>').join('') + '</tr></thead><tbody>' + mealRows + '</tbody></table>' +
+                    '<div class="na-wafaa-card"><strong>ملخص البدائل:</strong> ' + fmt(totals.cal) + ' سعرة · بروتين ' + fmt(totals.p) + ' جم · كربوهيدرات ' + fmt(totals.c) + ' جم · دهون ' + fmt(totals.f) + ' جم</div>';
+            }
+
+            const mealCards = MEAL_SLOTS.map(slot => {
+                const items = Array.isArray(consult.meals?.[slot.id]) ? consult.meals[slot.id] : [];
+                const itemsHtml = items.length ? items.map(item =>
+                    '<div class="na-wafaa-card"><div class="na-wafaa-food-photo">الصورة غير مرفقة لهذا الصنف</div>' +
+                    '<h3>' + esc(item.title) + '</h3><p>السعرات: ' + show(item.cal) + ' · البروتين: ' + show(item.p) + ' جم</p>' +
+                    '<p>الكربوهيدرات: ' + show(item.c) + ' جم · الدهون: ' + show(item.f) + ' جم</p></div>'
+                ).join('') : '<div class="na-wafaa-empty">لم تتم إضافة أصناف لهذه الوجبة.</div>';
+                return '<div class="na-wafaa-card"><h3>' + esc(slot.label) + '</h3>' + itemsHtml + '</div>';
+            }).join('');
+            const supplementRows = Object.entries(intake).filter(([key,value]) => /مكمل|فيتامين/.test(key) && String(value||'').trim());
+            const medicationRows = Object.entries(intake).filter(([key,value]) => /دواء|الأدوية|جرعات/.test(key) && String(value||'').trim());
+            const supplementsBody =
+                '<h3>المكملات والفيتامينات</h3>' +
+                (supplementRows.length ? '<table><thead><tr><th>السؤال</th><th>الإجابة المسجلة</th></tr></thead><tbody>' + supplementRows.map(row=>'<tr><td>'+esc(row[0])+'</td><td>'+show(row[1])+'</td></tr>').join('') + '</tbody></table>' : '<div class="na-wafaa-empty">لم يتم تسجيل مكملات أو فيتامينات لهذه الحالة.</div>') +
+                '<h3>الأدوية المسجلة في الاستقبال</h3>' +
+                (medicationRows.length ? '<table><thead><tr><th>السؤال</th><th>الإجابة المسجلة</th></tr></thead><tbody>' + medicationRows.map(row=>'<tr><td>'+esc(row[0])+'</td><td>'+show(row[1])+'</td></tr>').join('') + '</tbody></table>' : '<div class="na-wafaa-empty">لم يتم تسجيل أدوية في استبيان الاستقبال.</div>');
+
+            const exerciseEnabled = !!document.getElementById('include-exercise-plan')?.checked;
+            const exerciseBody = exerciseEnabled ?
+                '<div class="na-wafaa-cards">' +
+                '<div class="na-wafaa-card"><h3>نوع النشاط</h3><p>'+show(document.getElementById('exercise-plan-type')?.selectedOptions?.[0]?.textContent)+'</p></div>' +
+                '<div class="na-wafaa-card"><h3>عدد الأيام</h3><p>'+show(document.getElementById('exercise-days')?.value)+' أيام أسبوعياً</p></div>' +
+                '<div class="na-wafaa-card"><h3>مدة الجلسة</h3><p>'+show(document.getElementById('exercise-minutes')?.value)+' دقيقة</p></div>' +
+                '<div class="na-wafaa-card"><h3>المقاومة</h3><p>'+show(document.getElementById('exercise-strength-days')?.value)+' أيام أسبوعياً</p></div>' +
+                '</div><p><strong>الأنشطة:</strong> '+esc(Array.from(document.querySelectorAll('.exercise-choice:checked')).map(x=>x.value).join('، ')||'لم تحدد')+'</p>' +
+                '<p style="white-space:pre-wrap">'+show(document.getElementById('exercise-plan-note')?.value)+'</p>'
+                : '<div class="na-wafaa-empty">لم يتم إدراج خطة تمارين في هذه النسخة من ملف المريض.</div>';
+            const notesBody =
+                '<div class="na-wafaa-cards">' +
+                '<div class="na-wafaa-card"><h3>التقييم الغذائي</h3><p style="white-space:pre-wrap">'+show(adime.assessment)+'</p></div>' +
+                '<div class="na-wafaa-card"><h3>التشخيص الغذائي</h3><p style="white-space:pre-wrap">'+show(adime.diagnosis)+'</p></div>' +
+                '<div class="na-wafaa-card"><h3>التدخل الغذائي</h3><p style="white-space:pre-wrap">'+show(adime.intervention)+'</p></div>' +
+                '<div class="na-wafaa-card"><h3>المتابعة والتقييم</h3><p style="white-space:pre-wrap">'+show(adime.monitoring)+'</p></div>' +
+                '</div><h3>خطة النشاط البدني</h3>'+exerciseBody;
+
+            const visitRows = visits.length ? visits.slice(-6).reverse().map(v =>
+                '<tr><td>'+show(v.date)+'</td><td>'+show(v.weight)+' كجم</td><td>'+show(v.height)+' سم</td><td>'+show(v.waist)+' سم</td><td>'+show(v.notes)+'</td></tr>'
+            ).join('') : '<tr><td colspan="5">لا توجد زيارات متابعة مسجلة حتى الآن.</td></tr>';
+            const followBody =
+                '<div class="na-wafaa-cards">' +
+                '<div class="na-wafaa-card"><h3>موعد المراجعة القادمة</h3><p>'+show(follow.nextAppointment)+'</p></div>' +
+                '<div class="na-wafaa-card"><h3>الالتزام بالخطة</h3><p>'+show(follow.adherence)+'</p></div>' +
+                '<div class="na-wafaa-card"><h3>عوائق الالتزام</h3><p>'+show(follow.barriers)+'</p></div>' +
+                '<div class="na-wafaa-card"><h3>ملخص المتابعة الغذائية</h3><p>'+show(follow.intakeSummary)+'</p></div>' +
+                '</div><h3>سجل القياسات والزيارات</h3>' +
+                '<table><thead><tr><th>التاريخ</th><th>الوزن</th><th>الطول</th><th>الخصر</th><th>ملاحظات</th></tr></thead><tbody>'+visitRows+'</tbody></table>' +
+                '<div class="na-wafaa-card"><h3>صور وقياسات المتابعة</h3><p>تُرفق صور المتابعة والقياسات الجديدة بتاريخها، مع توحيد ظروف وطريقة القياس قدر الإمكان.</p><p>الصور المطلوبة عند اعتمادها: أمامية · جانبية · خلفية. القياسات: الوزن · محيط الخصر · محيط الورك · القياسات التي يحددها الأخصائي.</p></div>' +
+                reportClinicianBlock(sup);
+
+            const pages = [
+                page(1, '', coverBody, 'na-wafaa-cover-page'),
+                page(2, 'الملاحظات والإرشادات المهمة', instructionsBody),
+                page(3, 'جدول البدائل الغذائية وتوزيع الحصص', exchangeBody),
+                page(4, '', '<img class="na-wafaa-hand-image" src="nasaq-hand-portion" alt="تقدير حجم الحصة الغذائية باستخدام اليد">', 'na-wafaa-hand-page'),
+                page(5, 'الوجبات اليومية وتوقيتها', '<div class="na-wafaa-cards">' + mealCards + '</div>'),
+                page(6, 'المكملات الغذائية والأدوية', supplementsBody),
+                page(7, 'ملاحظات الأخصائي والتمارين', notesBody),
+                page(8, 'المتابعة والقياسات القادمة', followBody)
+            ];
+            area.innerHTML = '<div class="na-print-report na-wafaa-patient-report" dir="rtl">' + pages.join('') + '</div>';
+            return printNutriAssistPDF('نسق-الخطة-الغذائية');
+        }
         function intakeStorageKey(){return 'nutriassist_intake_'+String(consult.patientId||'general');}
         function renderIntakeQuestionnaire(){
             const host=document.getElementById('na-intake-questionnaire-fields');if(!host||host.dataset.ready==='1')return;
