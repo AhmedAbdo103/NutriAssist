@@ -16,11 +16,25 @@ assert(foods.every(food => food && food.id && food.title && food.category), "Eve
 assert.equal(new Set(foods.map(food => food.id)).size, foods.length, "Food IDs must be unique");
 for (const food of foods) {
   for (const key of ["cal", "p", "c", "f"]) assert(Number.isFinite(Number(food[key])) && Number(food[key]) >= 0, food.id + " has invalid " + key);
-  assert(["reference-listed","published-study-listed","claimed-lab-analysis","estimated","unverified"].includes(food.sourceStatus), food.id + " must have a provenance status");
+  assert(["reference-listed","exchange-pdf-listed","published-study-listed","claimed-lab-analysis","estimated","unverified"].includes(food.sourceStatus), food.id + " must have a provenance status");
 }
 const counts = {};
 for (const food of foods) counts[food.sourceStatus] = (counts[food.sourceStatus] || 0) + 1;
-assert.equal(counts["reference-listed"], 112, "USDA source labels must remain separately counted");
+assert.equal(counts["reference-listed"], 111, "USDA source labels must remain separately counted");
+assert.equal(counts["exchange-pdf-listed"], 1, "Badail PDF-listed foods must be separately counted");
+const egg = foods.find(food => food.id === "f1");
+assert.equal(egg.title, "بيضة مسلوقة متوسطة");
+assert.equal(egg.portion, "بيضة واحدة متوسطة");
+assert.deepEqual([egg.cal, egg.p, egg.c, egg.f], [75, 7, 0, 5], "One egg must use the medium-fat meat exchange values in بدائل.pdf page 15");
+assert.match(egg.notes, /بدائل\.pdf، صفحة 15/);
+const scalerStart = source.indexOf("function scaleNasaqFoodPortion(");
+const scalerEnd = source.indexOf("\n        function pickPresetFood", scalerStart);
+assert(scalerStart >= 0 && scalerEnd > scalerStart, "Central food-portion scaler must exist");
+const scalerSandbox = {};
+vm.runInNewContext(source.slice(scalerStart, scalerEnd) + "\nthis.scaleNasaqFoodPortion=scaleNasaqFoodPortion;", scalerSandbox);
+assert.deepEqual(JSON.parse(JSON.stringify(scalerSandbox.scaleNasaqFoodPortion(egg, 1))), {ok:true,quantity:1,nutrients:{cal:75,p:7,c:0,f:5}}, "One egg must calculate as one complete portion");
+assert.deepEqual(JSON.parse(JSON.stringify(scalerSandbox.scaleNasaqFoodPortion(egg, 2))), {ok:true,quantity:2,nutrients:{cal:150,p:14,c:0,f:10}}, "Two eggs must scale every nutrient exactly twice");
+assert.equal(scalerSandbox.scaleNasaqFoodPortion({...egg,cal:null}, 1).ok, false, "Missing calories must not silently become zero");
 assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
 assert.equal(counts["claimed-lab-analysis"], 5, "Local lab-analysis claims must remain separately counted");
 assert.equal(counts.estimated, 54, "Estimated foods must remain explicitly identified");
