@@ -3206,7 +3206,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         ];
 
         const DEFAULT_FOODS = [
-            { id: 'f1', category: 'proteins', title: '2 بيضة مسلوقة متوسطة', portion: '100 جم (حبتان)', cal: 155, p: 12.6, c: 1.12, f: 10.6, notes: 'مطبوخ؛ USDA FoodData Central؛ FDC 173424؛ لكل 100 جم' },
+            { id: 'f1', category: 'proteins', title: 'بيضة مسلوقة متوسطة', portion: 'بيضة واحدة متوسطة', cal: 75, p: 7, c: 0, f: 5, notes: 'بدائل.pdf، صفحة 15؛ مجموعة اللحوم متوسطة الدهون: البيضة الواحدة = 7 جم بروتين و5 جم دهون و75 سعرة حرارية.' },
             { id: 'f2', category: 'proteins', title: 'صدر دجاج مشوي بدون جلد', portion: '150 جم مطهو', cal: 247.5, p: 46.5, c: 0, f: 5.36, notes: 'صدر دجاج محمص، لحم فقط؛ USDA FoodData Central؛ FDC 171477؛ القيم للحصة 150 جم' },
             { id: 'f3', category: 'starches', title: 'أرز مطهو', portion: '100 جم مطبوخ', cal: 130, p: 2.69, c: 28.17, f: 0.28, notes: 'أرز أبيض طويل الحبة مطبوخ؛ USDA FoodData Central؛ FDC 168878؛ لكل 100 جم' },
             { id: 'f4', category: 'starches', title: 'خبز بر (قمح كامل)', portion: 'نصف رغيف متوسط (50 جم)', cal: 125, p: 4.5, c: 24, f: 1.2, notes: 'مخبوز — غني بالألياف' },
@@ -3591,7 +3591,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         // Provenance classification is explicit: a citation string is not treated as independent scientific verification.
         DEFAULT_FOODS.forEach(food => {
             const note=String(food.notes||'');
-            food.sourceStatus=/USDA FoodData Central/i.test(note)?'reference-listed':
+            food.sourceStatus=/بدائل\.pdf\s*[،,]?\s*صفحة\s*\d+/i.test(note)?'exchange-pdf-listed':
+                /USDA FoodData Central/i.test(note)?'reference-listed':
                 /Bawadi|قائمة بدائل الأطباق الأردنية المنشورة 2009/i.test(note)?'published-study-listed':
                 /تحليل مخبري منشور/i.test(note)?'claimed-lab-analysis':
                 /تقدير|تقريب|يتغير|تختلف|يعتمد/i.test(note)?'estimated':'unverified';
@@ -6976,11 +6977,10 @@ function getFoodPatientPortion(food) {
         function addFoodDirectlyToLunch(foodId, quantity = 1) {
             const item = foodsDB.find(f => f.id === foodId);
             if (!item) return;
-            const qty = Number(quantity);
-            if (!Number.isFinite(qty) || qty < 0.25 || qty > 20) { showToast('أدخل عدد حصص بين 0.25 و20.','error'); return; }
-            if (![item.cal,item.p,item.c,item.f].every(v => Number.isFinite(v))) { showToast('لا يمكن إضافة هذا الصنف إلى حساب الوجبة قبل استكمال السعرات والماكروز.','warning'); return; }
-            const round = n => Math.round((Number(n) * qty) * 10) / 10;
-            consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${getFoodPatientPortion(item)})`, cal: round(item.cal), p: round(item.p), c: round(item.c), f: round(item.f) });
+            const scaled = scaleNasaqFoodPortion(item, quantity);
+            if (!scaled.ok) { showToast(scaled.reason==='quantity'?'أدخل عدد حصص بين 0.25 و20.':'لا يمكن إضافة هذا الصنف قبل اكتمال السعرات والماكروز الموثقة.','warning'); return; }
+            const qty=scaled.quantity,n=scaled.nutrients;
+            consult.meals.lunch.push({ title: `${item.title} — ${qty} × (${getFoodPatientPortion(item)})`, cal:n.cal, p:n.p, c:n.c, f:n.f });
             renderMealsList();
             showToast(`أُضيف ${qty} حصة من "${item.title}" للغداء`);
         }
@@ -7181,14 +7181,25 @@ function calculateNasaqExchangeTotals(){
             document.getElementById('food-picker-modal').classList.add('hidden');
         }
 
+        function scaleNasaqFoodPortion(food, quantity) {
+            const qty=Number(quantity);
+            if(!food||!Number.isFinite(qty)||qty<0.25||qty>20) return {ok:false,reason:'quantity'};
+            const nutrients={};
+            for(const key of ['cal','p','c','f']){
+                const value=food[key];
+                if(value===null||value===undefined||value===''||!Number.isFinite(Number(value))||Number(value)<0) return {ok:false,reason:'missing-'+key};
+                nutrients[key]=Math.round(Number(value)*qty*10)/10;
+            }
+            return {ok:true,quantity:qty,nutrients};
+        }
+
         function pickPresetFood(idx, quantity = 1) {
             const f = foodsDB[idx];
             if (!f) return;
-            const qty=Number(quantity);
-            if(!Number.isFinite(qty)||qty<0.25||qty>20){showToast('أدخل عدد حصص من 0.25 إلى 20.','warning');return;}
-            if(![f.cal,f.p,f.c,f.f].every(v=>Number.isFinite(Number(v)))){showToast('بيانات هذا الصنف غير مكتملة ولا يمكن حساب حصته.','warning');return;}
-            const scale=n=>Math.round(Number(n)*qty*10)/10;
-            consult.meals[activeMealSlot].push({title:`${f.title} — ${qty} × (${getFoodPatientPortion(f)})`,cal:scale(f.cal),p:scale(f.p),c:scale(f.c),f:scale(f.f)});
+            const scaled=scaleNasaqFoodPortion(f,quantity);
+            if(!scaled.ok){showToast(scaled.reason==='quantity'?'أدخل عدد حصص من 0.25 إلى 20.':'بيانات هذا الصنف غير مكتملة ولا يمكن حساب حصته.','warning');return;}
+            const n=scaled.nutrients,qty=scaled.quantity;
+            consult.meals[activeMealSlot].push({title:`${f.title} — ${qty} × (${getFoodPatientPortion(f)})`,cal:n.cal,p:n.p,c:n.c,f:n.f});
             renderMealsList();
             closeFoodPicker();
         }
