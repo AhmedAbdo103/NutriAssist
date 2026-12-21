@@ -6,11 +6,12 @@
   "statusCounts": {
     "usda-fdc-id-listed": 19,
     "unverified": 39,
-    "claimed-lab-analysis": 5,
+    "claimed-lab-analysis": 0,
     "estimated": 54,
     "usda-source-label-no-fdc-id": 92,
     "published-study-listed": 61,
-    "exchange-pdf-listed": 1
+    "exchange-pdf-listed": 1,
+    "yemeni-lab-study-listed": 5
   },
   "records": [
     {
@@ -192,8 +193,8 @@
         "carbohydrate_g": 6.33,
         "fat_g": 10.24
       },
-      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ تختلف القيمة حسب الوصفة وقطعة اللحم.",
-      "triageStatus": "claimed-lab-analysis"
+      "sourceNote": "Alsebaeai et al. (2025), EJUA-BA 6(3):152–159, Table 2, DOI 10.47372/ejua-ba.2025.3.453؛ عينة فحسة من صنعاء، لكل 100 جم.",
+      "triageStatus": "yemeni-lab-study-listed"
     },
     {
       "id": "ye_saltah",
@@ -220,8 +221,8 @@
         "carbohydrate_g": 31.43,
         "fat_g": 8.59
       },
-      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ قد تختلف القيم باختلاف الدقيق والتخمير.",
-      "triageStatus": "claimed-lab-analysis"
+      "sourceNote": "Alsebaeai et al. (2025), EJUA-BA 6(3):152–159, Table 2, DOI 10.47372/ejua-ba.2025.3.453؛ عينة لحوح من صنعاء، لكل 100 جم.",
+      "triageStatus": "yemeni-lab-study-listed"
     },
     {
       "id": "ye_bint",
@@ -248,8 +249,8 @@
         "carbohydrate_g": 30.93,
         "fat_g": 36.34
       },
-      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ تتغير القيمة كثيراً حسب كمية السمن أو الزبدة.",
-      "triageStatus": "claimed-lab-analysis"
+      "sourceNote": "Alsebaeai et al. (2025), EJUA-BA 6(3):152–159, Table 2, DOI 10.47372/ejua-ba.2025.3.453؛ عينة سبايا من صنعاء، لكل 100 جم.",
+      "triageStatus": "yemeni-lab-study-listed"
     },
     {
       "id": "ye_maloj",
@@ -262,8 +263,8 @@
         "carbohydrate_g": 63.09,
         "fat_g": 4.66
       },
-      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ تختلف القيم حسب نوع الدقيق وطريقة الخَبز.",
-      "triageStatus": "claimed-lab-analysis"
+      "sourceNote": "Alsebaeai et al. (2025), EJUA-BA 6(3):152–159, Table 2, DOI 10.47372/ejua-ba.2025.3.453؛ عينة ملوج من صنعاء، لكل 100 جم.",
+      "triageStatus": "yemeni-lab-study-listed"
     },
     {
       "id": "ye_zoom",
@@ -276,8 +277,8 @@
         "carbohydrate_g": 10.95,
         "fat_g": 2.91
       },
-      "sourceNote": "تحليل مخبري منشور لعينة من صنعاء، 2025؛ وصفة الزوم ومكوناته تختلف بين المناطق.",
-      "triageStatus": "claimed-lab-analysis"
+      "sourceNote": "Alsebaeai et al. (2025), EJUA-BA 6(3):152–159, Table 2, DOI 10.47372/ejua-ba.2025.3.453؛ عينة الزوم من صنعاء، لكل 100 جم.",
+      "triageStatus": "yemeni-lab-study-listed"
     },
     {
       "id": "ye_mandi_chicken",
