@@ -108,3 +108,16 @@ assert(validatePhone('+966', '501234567'), 'Valid Saudi mobile number was reject
 assert(!validatePhone('+966', '401234567'), 'Invalid Saudi mobile prefix was accepted');
 
 console.log('Profile phone/contact tests passed: country selector, persistence, WhatsApp/call actions, Arabic digits, international format, and country-specific validation.');
+
+// Screen motion and Android WebView scroll-owner regression checks.
+for (const [label, needle] of [
+  ['screen transition animation restored', '#main-app-shell .app-screen.nasaq-screen-transition-in{animation:naScreenEnterV2'],
+  ['screen transition keyframes', '@keyframes naScreenEnterV2'],
+  ['modal entrance motion', '.modal-animate{animation:naPanelEnterV2'],
+  ['button press feedback', 'button:not(:disabled):active'],
+  ['reduced-motion accessibility', '@media(prefers-reduced-motion:reduce)'],
+  ['stable vertical app scroll container', '#main-app-shell>main{min-height:0!important;overflow-y:auto!important'],
+  ['navigation resets the actual app scroller', 'const appScroller = document.querySelector(\'#main-app-shell > main\');'],
+  ['navigation scrolls app content to top', 'if (appScroller) { appScroller.scrollTop = 0; appScroller.scrollLeft = 0; }']
+]) assert(html.includes(needle), 'Missing: ' + label);
+console.log('Motion/scroll tests passed: navigation, screen and modal transitions, button feedback, reduced-motion support, and Android scroll owner.');
