@@ -1,18 +1,17 @@
 {
   "title": "NutriAssist food database review queue",
   "generatedFromBranch": "feature/nutriassist-clinical-v2",
-  "recordCount": 368,
-  "warning": "This is a provenance triage manifest, not proof of independent scientific verification. All listed values must match the exact sample, location, preparation state and portion in the cited study or بدائل.pdf.",
+  "recordCount": 387,
+  "warning": "Source triage only. Jordanian dishes are matched to Table 1 of Bawadi et al. 2009; 14 duplicate records are retained for backward compatibility but hidden from selection. Exchange entries come from بدائل.pdf; fat ranges are represented by their midpoint and disclosed.",
   "statusCounts": {
-    "usda-fdc-id-listed": 19,
-    "unverified": 39,
-    "claimed-lab-analysis": 0,
-    "estimated": 53,
-    "usda-source-label-no-fdc-id": 92,
-    "published-study-listed": 61,
+    "reference-listed": 111,
     "exchange-pdf-listed": 87,
+    "published-study-listed": 94,
+    "claimed-lab-analysis": 0,
     "yemeni-lab-study-listed": 5,
-    "yemeni-bread-study-listed": 12
+    "yemeni-bread-study-listed": 12,
+    "estimated": 52,
+    "unverified": 26
   },
   "records": [
     {
@@ -2084,8 +2083,9 @@
         "carbohydrate_g": 11.6,
         "fat_g": 7.9
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 45 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_foul",
@@ -2098,8 +2098,9 @@
         "carbohydrate_g": 13.8,
         "fat_g": 8.4
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 115 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_fattoush",
@@ -2112,8 +2113,9 @@
         "carbohydrate_g": 15.5,
         "fat_g": 8.6
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ يتغير بالخبز والزيت",
-      "triageStatus": "estimated"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_baba",
@@ -2126,8 +2128,9 @@
         "carbohydrate_g": 5.7,
         "fat_g": 4.6
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 85 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_fatayer_spinach",
@@ -2140,8 +2143,8 @@
         "carbohydrate_g": 27.3,
         "fat_g": 6.9
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 90 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_fatayer_meat",
@@ -2154,8 +2157,8 @@
         "carbohydrate_g": 22.7,
         "fat_g": 5.8
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 60 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_fatayer_cheese",
@@ -2168,8 +2171,8 @@
         "carbohydrate_g": 20.7,
         "fat_g": 6.3
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 60 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_knafeh",
@@ -2182,8 +2185,9 @@
         "carbohydrate_g": 16.5,
         "fat_g": 10.8
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 50 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_baklava",
@@ -2196,8 +2200,9 @@
         "carbohydrate_g": 19.8,
         "fat_g": 11.5
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 40 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_basbousa",
@@ -2210,8 +2215,9 @@
         "carbohydrate_g": 29.3,
         "fat_g": 4.4
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 60 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_hareeseh",
@@ -2224,8 +2230,8 @@
         "carbohydrate_g": 31.3,
         "fat_g": 2
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 55 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_rice_milk",
@@ -2238,8 +2244,8 @@
         "carbohydrate_g": 33.1,
         "fat_g": 3.9
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 130 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_muhallabia",
@@ -2252,8 +2258,8 @@
         "carbohydrate_g": 33,
         "fat_g": 3
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 145 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_sahlab",
@@ -2266,8 +2272,8 @@
         "carbohydrate_g": 22.5,
         "fat_g": 1.5
       },
-      "sourceNote": "تحليل منشور لقائمة بدائل الأطباق الأردنية؛ الحصة 125 جم",
-      "triageStatus": "unverified"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     },
     {
       "id": "ye_mandi_lamb",
@@ -2378,8 +2384,9 @@
         "carbohydrate_g": 15.3,
         "fat_g": 4.5
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
-      "triageStatus": "published-study-listed"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_awamah",
@@ -2392,8 +2399,9 @@
         "carbohydrate_g": 17.6,
         "fat_g": 2.8
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
-      "triageStatus": "published-study-listed"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_bain_narain",
@@ -2406,7 +2414,7 @@
         "carbohydrate_g": 15.3,
         "fat_g": 6.3
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2420,8 +2428,9 @@
         "carbohydrate_g": 15.3,
         "fat_g": 10.4
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
-      "triageStatus": "published-study-listed"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_gatayef_dates",
@@ -2434,8 +2443,9 @@
         "carbohydrate_g": 24.7,
         "fat_g": 1.6
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
-      "triageStatus": "published-study-listed"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_gatayef_asafiri",
@@ -2448,7 +2458,7 @@
         "carbohydrate_g": 16.8,
         "fat_g": 4.3
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 60 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2462,8 +2472,9 @@
         "carbohydrate_g": 14.6,
         "fat_g": 3.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
-      "triageStatus": "published-study-listed"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_gatayef_walnut",
@@ -2476,7 +2487,7 @@
         "carbohydrate_g": 22.7,
         "fat_g": 3.4
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2490,8 +2501,9 @@
         "carbohydrate_g": 12.6,
         "fat_g": 5.6
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 20 جم",
-      "triageStatus": "published-study-listed"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_helbeh",
@@ -2504,8 +2516,9 @@
         "carbohydrate_g": 29.6,
         "fat_g": 5.6
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 60 جم",
-      "triageStatus": "published-study-listed"
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed",
+      "hiddenFromPicker": true
     },
     {
       "id": "jo_khaliet",
@@ -2518,7 +2531,7 @@
         "carbohydrate_g": 14.6,
         "fat_g": 4.5
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2532,7 +2545,7 @@
         "carbohydrate_g": 48.6,
         "fat_g": 6.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 130 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2546,7 +2559,7 @@
         "carbohydrate_g": 15.7,
         "fat_g": 17.2
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2560,7 +2573,7 @@
         "carbohydrate_g": 14.6,
         "fat_g": 12.9
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 50 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2574,7 +2587,7 @@
         "carbohydrate_g": 17.1,
         "fat_g": 16.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2588,7 +2601,7 @@
         "carbohydrate_g": 17.3,
         "fat_g": 4.9
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2602,7 +2615,7 @@
         "carbohydrate_g": 16,
         "fat_g": 5.8
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2616,7 +2629,7 @@
         "carbohydrate_g": 14.2,
         "fat_g": 8.2
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 30 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2630,7 +2643,7 @@
         "carbohydrate_g": 14.9,
         "fat_g": 9.2
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 50 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2644,7 +2657,7 @@
         "carbohydrate_g": 24.2,
         "fat_g": 8
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2658,7 +2671,7 @@
         "carbohydrate_g": 1.3,
         "fat_g": 4.6
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 25 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2672,7 +2685,7 @@
         "carbohydrate_g": 38.6,
         "fat_g": 7.4
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 80 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2686,7 +2699,7 @@
         "carbohydrate_g": 24.9,
         "fat_g": 2.3
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 70 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2700,7 +2713,7 @@
         "carbohydrate_g": 33.9,
         "fat_g": 9.7
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 115 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2714,7 +2727,7 @@
         "carbohydrate_g": 27.2,
         "fat_g": 8.5
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 75 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2728,7 +2741,7 @@
         "carbohydrate_g": 22.5,
         "fat_g": 6.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2742,7 +2755,7 @@
         "carbohydrate_g": 13.1,
         "fat_g": 14.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 70 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2756,7 +2769,7 @@
         "carbohydrate_g": 0.8,
         "fat_g": 6.2
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 35 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2770,7 +2783,7 @@
         "carbohydrate_g": 1.3,
         "fat_g": 6.8
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 45 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2784,7 +2797,7 @@
         "carbohydrate_g": 37.9,
         "fat_g": 8.8
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 140 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2798,7 +2811,7 @@
         "carbohydrate_g": 39,
         "fat_g": 13.2
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 110 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2812,7 +2825,7 @@
         "carbohydrate_g": 13.3,
         "fat_g": 10.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 105 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2826,7 +2839,7 @@
         "carbohydrate_g": 16.6,
         "fat_g": 12.3
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 120 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2840,7 +2853,7 @@
         "carbohydrate_g": 5.5,
         "fat_g": 4.2
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 100 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2854,7 +2867,7 @@
         "carbohydrate_g": 4.3,
         "fat_g": 2.9
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 120 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2868,7 +2881,7 @@
         "carbohydrate_g": 6.7,
         "fat_g": 4.7
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 105 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2882,7 +2895,7 @@
         "carbohydrate_g": 19.4,
         "fat_g": 1.2
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 140 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2896,7 +2909,7 @@
         "carbohydrate_g": 6,
         "fat_g": 12.5
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 95 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2910,7 +2923,7 @@
         "carbohydrate_g": 5,
         "fat_g": 0.9
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 110 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2924,7 +2937,7 @@
         "carbohydrate_g": 5.5,
         "fat_g": 3.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 180 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2938,7 +2951,7 @@
         "carbohydrate_g": 14.6,
         "fat_g": 6.3
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2952,12 +2965,12 @@
         "carbohydrate_g": 15,
         "fat_g": 5.9
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 40 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_shawarma_chicken",
-      "name": "شاورما دجاج",
+      "name": "شاورما دجاج (1) بخبز عربي",
       "category": "jordanian",
       "portion": "55 جم (ثلث ساندويتش)",
       "nutrientsPerListedPortion": {
@@ -2966,12 +2979,12 @@
         "carbohydrate_g": 14.1,
         "fat_g": 9.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_shawarma_beef",
-      "name": "شاورما لحم",
+      "name": "شاورما لحم (1) بخبز عربي",
       "category": "jordanian",
       "portion": "55 جم (ثلث ساندويتش)",
       "nutrientsPerListedPortion": {
@@ -2980,7 +2993,7 @@
         "carbohydrate_g": 11.5,
         "fat_g": 8.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 55 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -2994,7 +3007,7 @@
         "carbohydrate_g": 4.5,
         "fat_g": 1.7
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 65 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3008,7 +3021,7 @@
         "carbohydrate_g": 5.6,
         "fat_g": 6.1
       },
-      "sourceNote": "قائمة بدائل الأطباق الأردنية المنشورة 2009؛ الحصة 18 جم",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3484,7 +3497,7 @@
         "carbohydrate_g": 15.3,
         "fat_g": 4.5
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3498,7 +3511,7 @@
         "carbohydrate_g": 17.6,
         "fat_g": 2.8
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3512,7 +3525,7 @@
         "carbohydrate_g": 19.8,
         "fat_g": 11.5
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3526,7 +3539,7 @@
         "carbohydrate_g": 15.3,
         "fat_g": 10.4
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3540,12 +3553,12 @@
         "carbohydrate_g": 29.3,
         "fat_g": 4.4
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_2009_qatayef_date",
-      "name": "قطايف بالجوز/العجوة",
+      "name": "قطايف بالعجوة",
       "category": "jordanian",
       "portion": "قطعة (45 جم)",
       "nutrientsPerListedPortion": {
@@ -3554,7 +3567,7 @@
         "carbohydrate_g": 24.7,
         "fat_g": 1.6
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3568,7 +3581,7 @@
         "carbohydrate_g": 14.6,
         "fat_g": 3.1
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3582,12 +3595,12 @@
         "carbohydrate_g": 12.6,
         "fat_g": 5.6
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
       "id": "jo_2009_helbeh",
-      "name": "هريسة / هلبة",
+      "name": "حلبة أردنية",
       "category": "jordanian",
       "portion": "قطعة (60 جم)",
       "nutrientsPerListedPortion": {
@@ -3596,7 +3609,7 @@
         "carbohydrate_g": 29.6,
         "fat_g": 5.6
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3610,7 +3623,7 @@
         "carbohydrate_g": 16.5,
         "fat_g": 10.8
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3624,7 +3637,7 @@
         "carbohydrate_g": 11.6,
         "fat_g": 7.9
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3638,7 +3651,7 @@
         "carbohydrate_g": 15.5,
         "fat_g": 8.6
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3652,7 +3665,7 @@
         "carbohydrate_g": 13.8,
         "fat_g": 8.4
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3666,7 +3679,7 @@
         "carbohydrate_g": 5.7,
         "fat_g": 4.6
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -3680,7 +3693,7 @@
         "carbohydrate_g": 15.4,
         "fat_g": 0.1
       },
-      "sourceNote": "Bawadi et al., 2009؛ جدول بدائل المقبلات والحلويات الأردنية؛ القيم للحصة المذكورة",
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
       "triageStatus": "published-study-listed"
     },
     {
@@ -5166,6 +5179,272 @@
       },
       "sourceNote": "بدائل.pdf، صفحة 16؛ حصة واحدة من مجموعة الدهون؛ الطاقة 45 سعرة، بروتين 0 جم، كربوهيدرات 0 جم، دهون 5 جم. ",
       "triageStatus": "exchange-pdf-listed"
+    },
+    {
+      "id": "jo_godrit_gader",
+      "name": "قدرة قادر",
+      "category": "jordanian",
+      "portion": "65 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 189,
+        "protein_g": 6.2,
+        "carbohydrate_g": 30.2,
+        "fat_g": 4.8
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_gras_el_eid",
+      "name": "غراس العيد (Gras el eid)",
+      "category": "jordanian",
+      "portion": "90 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 314,
+        "protein_g": 9.6,
+        "carbohydrate_g": 43,
+        "fat_g": 11.5
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_kraizh",
+      "name": "كرايش (Kraizh)",
+      "category": "jordanian",
+      "portion": "60 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 70,
+        "protein_g": 1.2,
+        "carbohydrate_g": 15.3,
+        "fat_g": 0.4
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_lafet_ilkateeb",
+      "name": "لفة الكتيب (Lafet ilkateeb)",
+      "category": "jordanian",
+      "portion": "70 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 250,
+        "protein_g": 6.4,
+        "carbohydrate_g": 29.9,
+        "fat_g": 11.6
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_layaly_libnan",
+      "name": "ليالي لبنان",
+      "category": "jordanian",
+      "portion": "60 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 99,
+        "protein_g": 3.2,
+        "carbohydrate_g": 13.7,
+        "fat_g": 3.5
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_lazageat",
+      "name": "لزاقيات (Lazageat)",
+      "category": "jordanian",
+      "portion": "50 جم (ربع قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 119,
+        "protein_g": 4.7,
+        "carbohydrate_g": 21,
+        "fat_g": 1.8
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_lazy_cake",
+      "name": "كيكة كسولة (Lazy cake)",
+      "category": "jordanian",
+      "portion": "35 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 116,
+        "protein_g": 3,
+        "carbohydrate_g": 17.1,
+        "fat_g": 3.9
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_mabrosheh",
+      "name": "مبروشة",
+      "category": "jordanian",
+      "portion": "50 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 192,
+        "protein_g": 3.7,
+        "carbohydrate_g": 30.9,
+        "fat_g": 5.9
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_mraddad",
+      "name": "مردد (Mraddad)",
+      "category": "jordanian",
+      "portion": "65 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 262,
+        "protein_g": 5.2,
+        "carbohydrate_g": 36,
+        "fat_g": 10.8
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_oshil_saraya",
+      "name": "عش السرايا",
+      "category": "jordanian",
+      "portion": "60 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 113,
+        "protein_g": 4.6,
+        "carbohydrate_g": 15.2,
+        "fat_g": 3.7
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_smsmieh",
+      "name": "سمسمية",
+      "category": "jordanian",
+      "portion": "30 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 151,
+        "protein_g": 3.9,
+        "carbohydrate_g": 17.1,
+        "fat_g": 7.4
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_jibneh_bayda_makli",
+      "name": "جبنة بيضاء مقلية",
+      "category": "jordanian",
+      "portion": "25 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 99,
+        "protein_g": 6.9,
+        "carbohydrate_g": 0.7,
+        "fat_g": 7.6
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_khubz_shrak",
+      "name": "خبز شراك",
+      "category": "jordanian",
+      "portion": "30 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 72,
+        "protein_g": 3,
+        "carbohydrate_g": 14.6,
+        "fat_g": 0.2
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_magdoos",
+      "name": "مكدوس",
+      "category": "jordanian",
+      "portion": "70 جم (قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 71,
+        "protein_g": 2.3,
+        "carbohydrate_g": 5.3,
+        "fat_g": 4.5
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_salatat_elit",
+      "name": "سلطة الهندباء (Salatat elit)",
+      "category": "jordanian",
+      "portion": "85 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 74,
+        "protein_g": 1.5,
+        "carbohydrate_g": 4.9,
+        "fat_g": 5.4
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_salatat_farfahina",
+      "name": "سلطة الرجلة (Salatat farfahina)",
+      "category": "jordanian",
+      "portion": "105 جم (نصف كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 42,
+        "protein_g": 3,
+        "carbohydrate_g": 3.9,
+        "fat_g": 1.6
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_salatat_khass",
+      "name": "سلطة الخس",
+      "category": "jordanian",
+      "portion": "150 جم (كوب)",
+      "nutrientsPerListedPortion": {
+        "kcal": 104,
+        "protein_g": 1.6,
+        "carbohydrate_g": 5.4,
+        "fat_g": 8.4
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_shawarma_chicken_2",
+      "name": "شاورما دجاج (2) بخبز شراك",
+      "category": "jordanian",
+      "portion": "55 جم (ثلث قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 167,
+        "protein_g": 11.4,
+        "carbohydrate_g": 14.7,
+        "fat_g": 6.9
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
+    },
+    {
+      "id": "jo_shawarma_beef_2",
+      "name": "شاورما لحم (2) بخبز شراك",
+      "category": "jordanian",
+      "portion": "55 جم (ثلث قطعة)",
+      "nutrientsPerListedPortion": {
+        "kcal": 173,
+        "protein_g": 9.8,
+        "carbohydrate_g": 16.7,
+        "fat_g": 7.4
+      },
+      "sourceNote": "Bawadi et al. (2009), Journal of Human Nutrition and Dietetics 22(1):20–26, Table 1, PMC3155260؛ القيم والحصة كما وردت في الجدول.",
+      "triageStatus": "published-study-listed"
     }
   ],
   "duplicateTitleGroupCount": 30,
