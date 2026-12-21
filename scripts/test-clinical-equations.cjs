@@ -11,6 +11,21 @@ for (const [index, match] of inlineScripts.entries()) {
 assert(source.includes("function showStartupError(error)"), "Startup failures must show a visible diagnostic instead of a blank screen");
 assert(!source.includes("{id:'teacher',title:'وضع الأستاذ والمقيم العلمي'"), "Teacher/scientific evaluator mode must be removed from the offline assistant");
 assert(!source.includes("function suggestNasaqExchangePlan"), "Exchange planner must not auto-generate serving counts");
+assert(source.includes('id="nasaq-exchange-meal-mobile"') && source.includes('sm:hidden space-y-2'), "Exchange distribution must provide a dedicated compact mobile layout");
+assert(source.includes('hidden sm:block overflow-x-auto') && source.includes('المعتمد:') && source.includes('المتبقي:'), "Exchange table must show approved and remaining servings beside each group while preserving the desktop table");
+assert(source.includes("وزّع الحصص المعتمدة على الوجبات. لا يمكن تجاوز الإجمالي المحدد لكل مجموعة."), "Distribution guidance must be concise and retain the no-over-allocation warning");
+assert(source.includes("function renderFoodPickerList()") && source.includes("مقترح لوجبة ") && source.includes("بقية الأطعمة"), "Food picker must show meal suggestions and the remaining foods together");
+assert(source.includes("oninput=\\"renderFoodPickerList()\\"") && source.includes("onclick=\\"clearFoodPickerSearch()\\""), "Food picker must support immediate search and a clear-search action");
+assert(!source.includes('data-food-picker-filter="all"') && !source.includes('data-food-picker-filter="suggested"'), "Food picker must not hide the remaining foods behind a filter toggle");
+const normalizerStart = source.indexOf("function normalizeFoodPickerText(value)");
+const normalizerEnd = source.indexOf("\\n        function getFoodPickerSuggestionScore", normalizerStart);
+assert(normalizerStart >= 0 && normalizerEnd > normalizerStart, "Food search normalizer must exist");
+const normalizerSandbox = {};
+vm.runInNewContext(source.slice(normalizerStart, normalizerEnd) + "\\nthis.normalizeFoodPickerText = normalizeFoodPickerText;", normalizerSandbox);
+assert.equal(normalizerSandbox.normalizeFoodPickerText("  إِبْرِيقُ  قَهْوَة  "), "ابريققهوه", "Search normalization must ignore Arabic diacritics, hamza and extra spaces");
+assert.equal(normalizerSandbox.normalizeFoodPickerText("مسؤول"), "مسوول", "Search normalization must normalize waw hamza");
+assert.equal(normalizerSandbox.normalizeFoodPickerText("مسئول"), "مسيول", "Search normalization must normalize ya hamza");
+
 assert(source.includes("nasaqExchangePlan[id][meal]=n===0?null:n"), "Blank/zero exchange portions must remain unassigned and manual portions must use whole numbers");
 assert(source.includes("function updateNasaqExchangeQuota(id,value)") && source.includes("function showNasaqExchangePage(page)"), "Exchange totals and meal distribution must be separate manual steps");
 assert(source.includes("other+n>quota"), "Meal distribution must reject allocations above the approved group quota");
