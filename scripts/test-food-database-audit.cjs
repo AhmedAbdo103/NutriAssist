@@ -27,6 +27,12 @@ assert.equal(egg.title, "بيضة مسلوقة متوسطة");
 assert.equal(egg.portion, "بيضة واحدة متوسطة");
 assert.deepEqual([egg.cal, egg.p, egg.c, egg.f], [75, 7, 0, 5], "One egg must use the medium-fat meat exchange values in بدائل.pdf page 15");
 assert.match(egg.notes, /بدائل\.pdf، صفحة 15/);
+const fruitExchangeStart = source.indexOf("const FOOD_EXCHANGE_DB");
+const fruitExchangeEnd = source.indexOf("];", fruitExchangeStart);
+const fruitExchangeSandbox = {};
+vm.runInNewContext(source.slice(fruitExchangeStart, fruitExchangeEnd + 2) + "\nthis.FOOD_EXCHANGE_DB=FOOD_EXCHANGE_DB;", fruitExchangeSandbox);
+assert.deepEqual(fruitExchangeSandbox.FOOD_EXCHANGE_DB.find(group => group.id === "fruits").items.find(item => item[0] === "تمر طازج متوسط الحجم"), ["تمر طازج متوسط الحجم", "3 حبات"], "Fresh date serving must match بدائل.pdf page 7");
+
 const scalerStart = source.indexOf("function scaleNasaqFoodPortion(");
 const scalerEnd = source.indexOf("\n        function pickPresetFood", scalerStart);
 assert(scalerStart >= 0 && scalerEnd > scalerStart, "Central food-portion scaler must exist");
