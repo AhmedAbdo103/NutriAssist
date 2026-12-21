@@ -31,7 +31,7 @@ const fruitExchangeStart = source.indexOf("const FOOD_EXCHANGE_DB");
 const fruitExchangeEnd = source.indexOf("];", fruitExchangeStart);
 const fruitExchangeSandbox = {};
 vm.runInNewContext(source.slice(fruitExchangeStart, fruitExchangeEnd + 2) + "\nthis.FOOD_EXCHANGE_DB=FOOD_EXCHANGE_DB;", fruitExchangeSandbox);
-assert.deepEqual(fruitExchangeSandbox.FOOD_EXCHANGE_DB.find(group => group.id === "fruits").items.find(item => item[0] === "تمر طازج متوسط الحجم"), ["تمر طازج متوسط الحجم", "3 حبات"], "Fresh date serving must match بدائل.pdf page 7");
+assert.deepEqual(JSON.parse(JSON.stringify(fruitExchangeSandbox.FOOD_EXCHANGE_DB.find(group => group.id === "fruits").items.find(item => item[0] === "تمر طازج متوسط الحجم"))), ["تمر طازج متوسط الحجم", "3 حبات"], "Fresh date serving must match بدائل.pdf page 7");
 
 const scalerStart = source.indexOf("function scaleNasaqFoodPortion(");
 const scalerEnd = source.indexOf("\n        function pickPresetFood", scalerStart);
