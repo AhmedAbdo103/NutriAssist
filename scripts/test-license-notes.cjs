@@ -122,11 +122,11 @@ assert(app.includes("Section K: Modifications in Sodium") && app.includes("رق�
 
 assert(app.includes('CHO / الإجمالي') && app.includes('PRO / الإجمالي') && app.includes('الإجمالي: ') && app.includes('function calculateNasaqExchangeQuotaTotal') && app.includes('cell(\'cal\',n.cal)'), "Approved exchange servings must show per-serving values and multiplied totals in the visible nutrient columns");
 const quotaHelperStart = app.indexOf("function calculateNasaqExchangeQuotaTotal(");
-const quotaHelperEnd = app.indexOf("\\nfunction initializeNasaqExchangePlan", quotaHelperStart);
+const quotaHelperEnd = app.indexOf("\nfunction initializeNasaqExchangePlan", quotaHelperStart);
 assert(quotaHelperStart >= 0 && quotaHelperEnd > quotaHelperStart, "Could not locate exchange quota multiplication helper");
 const quotaSandbox = {};
 vm.createContext(quotaSandbox);
-vm.runInContext(app.slice(quotaHelperStart, quotaHelperEnd) + "\\nthis.calculateNasaqExchangeQuotaTotal = calculateNasaqExchangeQuotaTotal;", quotaSandbox);
+vm.runInContext(app.slice(quotaHelperStart, quotaHelperEnd) + "\nthis.calculateNasaqExchangeQuotaTotal = calculateNasaqExchangeQuotaTotal;", quotaSandbox);
 const threeServings = quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal:120, missing:[] }, 3);
 assert.equal(JSON.stringify(threeServings), JSON.stringify({ c:36, p:24, f:15, cal:360 }), "Three approved servings must multiply all known per-serving nutrients exactly once");
 const oneServing = quotaSandbox.calculateNasaqExchangeQuotaTotal({ c:12, p:8, f:5, cal:120, missing:[] }, 1);
