@@ -11,7 +11,7 @@ const statusStart = source.indexOf("DEFAULT_FOODS.forEach(food => {", end + 2);
 const statusEnd = source.indexOf("const MEAL_SLOTS", statusStart);
 assert(statusStart >= 0 && statusEnd > statusStart, "Food provenance classification block missing");
 vm.runInNewContext(source.slice(statusStart, statusEnd), { DEFAULT_FOODS: foods });
-assert.equal(foods.length, 368, "Unexpected default food record count");
+assert.equal(foods.length, 387, "Unexpected default food record count");
 assert(foods.every(food => food && food.id && food.title && food.category), "Every default food must have an explicit category and identity");
 assert.equal(new Set(foods.map(food => food.id)).size, foods.length, "Food IDs must be unique");
 for (const food of foods) {
@@ -57,12 +57,19 @@ const pdfFat = foods.find(food => food.id === "pdf_exchange_fats_1");
 assert.deepEqual([pdfFat.cal,pdfFat.p,pdfFat.c,pdfFat.f],[45,0,0,5]);
 
 
-assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
+assert.equal(counts["published-study-listed"], 94, "Published Jordanian study labels must remain separately counted");
 assert.equal(counts["claimed-lab-analysis"] || 0, 0, "Unverified lab-analysis claims must remain separately counted");
 assert.equal(counts["yemeni-lab-study-listed"], 5, "Five Yemeni lab-study foods must be verified by DOI");
 assert.equal(counts["yemeni-bread-study-listed"], 12, "Yemeni bread study samples must be counted separately");
-assert.equal(counts.estimated, 53, "Estimated foods must remain explicitly identified");
-assert.equal(counts.unverified, 39, "Unverified foods must remain explicitly identified");
+const jordanianVisible = foods.filter(food => food.category === "jordanian" && !food.hiddenFromPicker);
+const jordanianHidden = foods.filter(food => food.category === "jordanian" && food.hiddenFromPicker);
+assert.equal(jordanianVisible.length, 80, "All 80 Jordanian Table 1 dishes must be available exactly once");
+assert.equal(jordanianHidden.length, 14, "Duplicate Jordanian records must remain hidden for backward compatibility");
+assert(jordanianVisible.every(food => food.notes.includes("Bawadi et al. (2009)") && food.notes.includes("Table 1")), "Every visible Jordanian dish must cite the exact 2009 Table 1 source");
+for (const id of ["jo_godrit_gader","jo_gras_el_eid","jo_kraizh","jo_lafet_ilkateeb","jo_layaly_libnan","jo_lazageat","jo_lazy_cake","jo_mabrosheh","jo_mraddad","jo_oshil_saraya","jo_smsmieh","jo_jibneh_bayda_makli","jo_khubz_shrak","jo_magdoos","jo_salatat_elit","jo_salatat_farfahina","jo_salatat_khass","jo_shawarma_chicken_2","jo_shawarma_beef_2"]) assert(foods.some(food => food.id === id), "Missing Jordanian Table 1 item " + id);
+
+assert.equal(counts.estimated, 52, "Estimated foods must remain explicitly identified");
+assert.equal(counts.unverified, 26, "Unverified foods must remain explicitly identified");
 
 const generatorStart = source.indexOf("function buildNasaqDraftMealPlan(");
 const generatorEnd = source.indexOf("\n        function applySmartMealPreset()", generatorStart);
@@ -74,6 +81,9 @@ assert(source.includes("isSourceVerified:food=>['exchange-pdf-listed','published
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
 assert.equal(manifest.recordCount, foods.length, "Review queue must cover every food");
 assert.equal(manifest.statusCounts["exchange-pdf-listed"], 87);
+assert.equal(manifest.statusCounts["published-study-listed"], 94);
+assert.equal(manifest.statusCounts["estimated"], 52);
+assert.equal(manifest.statusCounts["unverified"], 26);
 assert.equal(manifest.statusCounts["yemeni-bread-study-listed"], 12);
 assert.equal(manifest.statusCounts["yemeni-lab-study-listed"], 5);
 assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 19, "Review queue must count explicit FDC identifiers");
