@@ -49,6 +49,7 @@ assert(energyFn.includes('populationRestricted') && energyFn.includes('consult.p
 assert(energyFn.includes('needsClinicalReason=(diseases.length>0||customDiseases.length>0)&&value!==0'), 'Diagnosed and custom disease cases must require a documented clinical rationale');
 assert(energyFn.includes('clinicalReason.length<6'), 'A concise documented clinical rationale must be sufficient for disease cases');
 assert(energyFn.includes('customDiseases.length>0'), 'Custom diagnoses must also require a documented clinical rationale');
+assert(energyFn.includes('diseases.includes(\\'obesity_loss\\')'), 'Positive surplus must remain blocked for an active obesity weight-loss goal');
 assert(source.includes('id="nasaq-energy-adjustment-clinical-reason"') && source.includes('applyNasaqEnergyAdjustment()'), 'Clinical rationale input must re-evaluate the selected adjustment as the specialist types');
 assert(source.includes('calorieAdjustmentReason: consult.calorieAdjustmentReason ||'), 'Clinical rationale must be stored with the patient visit');
 assert(source.includes('consult.calorieAdjustmentReason'), 'Clinical rationale must be included in the patient report');
@@ -90,7 +91,7 @@ assert.equal(missingReason.elements['nasaq-energy-adjustment'].value,'500','Sele
 const pregnancy=runEnergyAdjustment({value:300,diseases:[],popGroup:'maternal'});
 assert.equal(pregnancy.consult.calories,2000,'General adjustment must remain blocked for maternal population');
 const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss'],rationale:'مبرر سريري موثق'});
-assert.equal(obesity.consult.calories,2300,'A diagnosis alone must not block a clinician-selected adjustment when rationale is documented');
+assert.equal(obesity.consult.calories,2300,'A diagnosis alone must not block a clinician-selected adjustment when rationale is documented, except an active weight-loss goal');
 const customDisease=runEnergyAdjustment({value:500,customDiseases:['مرض مزمن'],rationale:''});
 assert.equal(customDisease.consult.calories,2000,'Custom disease without rationale must not apply an adjustment');
 
