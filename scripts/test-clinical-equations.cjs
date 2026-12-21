@@ -25,6 +25,38 @@ assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw pho
 assert(source.includes("initApp().catch(showStartupError)"), "The previously working application startup path must be preserved");
 assert.equal(source.split("initApp().catch(showStartupError)").length - 1, 1, "Application initialization must run exactly once");
 assert(!source.includes("reportNasaqStartupFailure"), "The unused replacement startup handler must be removed");
+assert(source.includes('<option value="0" selected>بدون تعديل — الاحتياج الأساسي</option>') && source.includes('<option value="300">+300 سعرة') && source.includes('<option value="500">+500 سعرة'), "Optional calorie additions must include +300/+500 and default to no adjustment");
+const adjustmentStart=source.indexOf("function applyNasaqEnergyAdjustment(){");
+const adjustmentEnd=source.indexOf("function onCaloriesManualEdit()",adjustmentStart);
+assert(adjustmentStart>=0&&adjustmentEnd>adjustmentStart,"Calorie adjustment function boundaries missing");
+const adjustmentFunction=source.slice(adjustmentStart,adjustmentEnd);
+function runEnergyAdjustment({popGroup="adult",diseases=[],value=0}){
+ const elements={
+  "nasaq-energy-adjustment":{value:String(value)},
+  "nasaq-energy-adjustment-reason":{textContent:""},
+  "out-calories-input":{value:""},
+  "out-fiber":{textContent:""}
+ };
+ const calls={macros:0};
+ const sandbox={consult:{popGroup,diseases,baseTee:2000,calories:2000,fiber:28,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{calls.macros++;},Math,Number};
+ vm.createContext(sandbox);
+ vm.runInContext(adjustmentFunction+"\\nthis.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;",sandbox);
+ sandbox.applyNasaqEnergyAdjustment();
+ return {consult:sandbox.consult,elements,calls};
+}
+for(const value of [0,300,500]){
+ const adjusted=runEnergyAdjustment({value});
+ assert.equal(adjusted.consult.calories,2000+value,"Final calories must include the selected optional addition exactly once: "+value);
+ assert.equal(adjusted.consult.fiber,Math.round(((2000+value)/1000)*14),"Fiber must be recalculated from final calories: "+value);
+ assert.equal(adjusted.calls.macros,1,"Macro targets must be recalculated after the energy adjustment");
+}
+for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal",diseases:[]},{popGroup:"adult",diseases:["kidney"]}]){
+ const blocked=runEnergyAdjustment({...restricted,value:500});
+ assert.equal(blocked.consult.calories,2000,"Clinically restricted cases must retain the base estimate");
+ assert.equal(blocked.elements["nasaq-energy-adjustment"].value,"0","Restricted cases must reset the optional addition to zero");
+ assert.match(blocked.elements["nasaq-energy-adjustment-reason"].textContent,/لم يُطبق/,"Restricted cases must explain why the addition was blocked");
+}
+
 assert(!source.includes('<span>المزيد</span>'), "Redundant more navigation entry must be removed when the side drawer is available");
 assert(source.includes("selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male'"), "App entry must preserve the saved profile sex instead of forcing a default female selection");
 assert(source.includes("popGroup: 'adult', gender: 'male'"), "Initial consult sex must not default to female before the saved profile is applied");
@@ -308,8 +340,10 @@ const incompleteTotals=exchangeHelpersSandbox.calculateNasaqExchangeTotals();
 assert(incompleteTotals.missingByMetric.p.includes("نشويات"),"Missing protein value must be tracked against the affected metric");
 assert.equal(incompleteTotals.p,null,"Missing protein must remain undefined instead of being converted to zero");
 assert.equal(incompleteTotals.c,15,"Known carbohydrate values must still be calculated");
-const quotaMath=exchangeHelpersSandbox.calculateNasaqExchangeQuotaTotal({c:30,p:5,f:2,cal:120,missing:[]},3);
-assert.deepEqual(JSON.parse(JSON.stringify(quotaMath)),{c:90,p:15,f:6,cal:360},"Three approved servings must multiply each per-serving nutrient exactly once");
+for(const servings of [1,3,5]){
+ const quotaMath=exchangeHelpersSandbox.calculateNasaqExchangeQuotaTotal({c:30,p:5,f:2,cal:120,missing:[]},servings);
+ assert.deepEqual(JSON.parse(JSON.stringify(quotaMath)),{c:30*servings,p:5*servings,f:2*servings,cal:120*servings},"Approved serving totals must multiply each per-serving nutrient exactly once for "+servings+" servings");
+}
 exchangeHelpersSandbox.FOOD_EXCHANGE_DB[0]={id:"starches",name:"نشويات",carbs:"30",protein:"5",fat:"2",cal:"120"};
 exchangeHelpersSandbox.setNasaqExchangeQuota("starches",3);
 exchangeHelpersSandbox.setNasaqExchangePlan({starches:{breakfast:1,lunch:2}});
