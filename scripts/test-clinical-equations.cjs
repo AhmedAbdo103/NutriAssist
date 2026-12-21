@@ -636,7 +636,19 @@ assert.equal(rollbackBackup.sandbox.clinicDB.patients[0].id,"old","Failed restor
 
 
 // Phase 3: floating doctor remains a full, draggable character, only more compact.
-assert(source.includes("width:56px!important;height:74px!important"), "Floating assistant must use the compact footprint");
+assert(source.includes("width:39px!important;height:52px!important;min-width:39px!important;min-height:52px!important"), "Floating assistant must use the compact footprint");
+assert(source.includes("function getNasaqMoonShadowOffset(hijriDay, monthLength = 30)") && source.includes("getNasaqHijriMonthLength(getHijriReferenceDate(now))"), "Moon phase must scale across the actual 29/30-day Hijri month");
+const moonPhaseStart=source.indexOf("function getNasaqMoonShadowOffset(");
+const moonPhaseEnd=source.indexOf("\n        function getNasaqHijriMonthLength",moonPhaseStart);
+assert(moonPhaseStart>=0&&moonPhaseEnd>moonPhaseStart,"Moon phase helper boundaries missing");
+const moonPhaseSandbox={};vm.createContext(moonPhaseSandbox);
+vm.runInContext(source.slice(moonPhaseStart,moonPhaseEnd)+"\nthis.getNasaqMoonShadowOffset=getNasaqMoonShadowOffset;",moonPhaseSandbox);
+assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(1,29),0,"New moon must start dark");
+assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(15,29),-56,"Full moon must reach maximum waxing illumination");
+assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(16,29),52,"Waning phase must begin near full moon");
+assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(29,29),0,"A 29-day Hijri month must finish at new moon");
+assert.equal(moonPhaseSandbox.getNasaqMoonShadowOffset(30,30),0,"A 30-day Hijri month must finish at new moon");
+assert(source.includes("window.lucide.createIcons({ nodes: [tabs, cards].filter(Boolean) })") && source.includes("cards.dataset.foodActionsBound"), "Food screen must scope icon rendering and use one delegated action listener");
 assert(source.includes("const femaleRobotMarkup=") && source.includes("#ff75b7") && source.includes("const maleRobotMarkup="), "Female bow/hair and male hairstyle variants must remain available");
 assert(source.includes("na-assistant-full-robot") && source.includes("touch-action:none!important"), "Compact assistant must retain its full-body artwork and drag interaction");
 assert(source.includes("openAssistant") || source.includes("openNasaqAssistant") || source.includes("nasaq-offline-assistant-panel"), "Assistant chat panel must remain present");
