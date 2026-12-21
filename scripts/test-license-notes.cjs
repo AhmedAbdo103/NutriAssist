@@ -92,7 +92,7 @@ assert(app.includes("if(step.assistantHelp){const userFemale=userProfile?.gender
 assert(app.includes('class="na-assistant-full-robot"') && app.includes('<svg viewBox="0 0 120 160"') && app.includes('<linearGradient id="naBotCoat"'), "Assistant must use a distinctive full-body nutrition doctor robot rather than a generic flower");
 assert(app.includes("const femaleRobotMarkup=") && app.includes("aria-label=\"روبوت دكتورة تغذية\""), "Male users must receive a visibly female doctor robot");
 assert(app.includes('fill="#ff75b7"') && app.includes('a92f72'), "Female doctor robot must have a distinctive pink hair bow");
-assert(app.includes('width:78px!important;height:104px!important;min-width:78px!important;min-height:104px!important'), "Floating doctor robot must use a compact footprint");
+assert(app.includes('width:68px!important;height:90px!important;min-width:0!important;min-height:0!important'), "Floating doctor robot must use the newly reduced compact footprint");
 assert(app.includes('Q37 13 50 11Q69 7 81 20'), "Male doctor robot must have a distinct masculine short hairstyle");
 assert(app.includes("if(launcherRobot)launcherRobot.innerHTML=persona.assistantFemale?femaleRobotMarkup:maleRobotMarkup"), "Assistant launcher must render the robot matching the user's opposite-gender persona");
 assert(app.includes("if(headRobot){headRobot.innerHTML=persona.assistantFemale?femaleHeadSvg:maleHeadSvg"), "Assistant panel avatar must also match the selected persona");
@@ -118,5 +118,14 @@ assert(app.includes('nasaq-premium-night-sky-v1'), "Premium moon and stars styli
 assert(app.includes('id="clinical-reference-disclosure"'), "Clinical calculations must show their reference attribution");
 assert(app.includes('رقم الصفحة غير موثق في قاعدة التطبيق الحالية'), "The app must not invent page numbers when a source edition page is unavailable");
 assert(app.includes("Section K: Modifications in Sodium") && app.includes("رقم الصفحة غير موثق في قاعدة التطبيق الحالية") && !app.includes("ص 243: Sodium Restricted Diets، وص 246: DASH"), "Hypertension attribution must not invent unverified edition page numbers");
+
+
+assert(app.includes('CHO للحصة') && app.includes('الناتج بعد الضرب') && app.includes("n.c*quota") && app.includes("n.cal*quota"), "Approved exchange servings must multiply per-serving nutrients and calories into visible totals");
+assert(app.includes('المعتمد: \'') && app.includes('المتبقي: \'') && app.includes('min-w-[150px]') && app.includes('whitespace-nowrap'), "Meal distribution rows must show approved and remaining servings beside unwrapped group names");
+assert(app.includes('id="food-picker-search"') && app.includes('function normalizeFoodPickerText') && app.includes('function renderFoodPickerList') && app.includes("activeFoodPickerFilter!=='suggested'"), "Meal food picker must support live normalized search and combined suggestion filtering");
+assert(app.includes('مقترح لوجبة ') && app.includes('بقية الأطعمة') && app.includes('clearFoodPickerSearch()'), "Food picker must separate meal suggestions from other foods and offer a clear-search control");
+assert(app.includes('id="nasaq-calorie-adjustment"') && app.includes('<option value="300">+300 سعرة') && app.includes('<option value="500">+500 سعرة') && app.includes('التعديل الإضافي (اختياري)'), "Assessment must retain optional +300 and +500 kcal adjustments");
+assert(app.includes('function scheduleNasaqMidnightRefresh') && app.includes('window.__nasaqLastRenderedLocalDay') && app.includes("document.addEventListener('visibilitychange'"), "Home greeting dates must refresh at local midnight and when the app resumes after midnight");
+assert(app.includes('width:68px!important;height:90px!important'), "Floating Nasaq assistant must remain compact");
 
 console.log("License issuer custom message, signed payload, and post-onboarding rendering checks passed.");
