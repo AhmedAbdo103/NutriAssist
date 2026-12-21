@@ -5985,7 +5985,9 @@ function updateEquationHint() {
         function applyNasaqEnergyAdjustment(){
             const value=Number(document.getElementById('nasaq-energy-adjustment')?.value||0);
             if(!Number.isFinite(value)||!Number.isFinite(consult.baseTee)||consult.baseTee<=0)return;
-            const restricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(consult.diseases||[]).length>0;
+            const enteredAge=Number(consult.age);
+            const ageYears=Number.isFinite(enteredAge)&&enteredAge>0?(consult.ageUnit==='months'?enteredAge/12:enteredAge):null;
+            const restricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18)||(consult.diseases||[]).length>0;
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
             if(restricted&&value!==0){
               document.getElementById('nasaq-energy-adjustment').value='0';
