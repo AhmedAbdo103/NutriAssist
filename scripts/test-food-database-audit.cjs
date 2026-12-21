@@ -11,7 +11,7 @@ const statusStart = source.indexOf("DEFAULT_FOODS.forEach(food => {", end + 2);
 const statusEnd = source.indexOf("const MEAL_SLOTS", statusStart);
 assert(statusStart >= 0 && statusEnd > statusStart, "Food provenance classification block missing");
 vm.runInNewContext(source.slice(statusStart, statusEnd), { DEFAULT_FOODS: foods });
-assert.equal(foods.length, 282, "Unexpected default food record count");
+assert.equal(foods.length, 368, "Unexpected default food record count");
 assert(foods.every(food => food && food.id && food.title && food.category), "Every default food must have an explicit category and identity");
 assert.equal(new Set(foods.map(food => food.id)).size, foods.length, "Food IDs must be unique");
 for (const food of foods) {
@@ -21,7 +21,7 @@ for (const food of foods) {
 const counts = {};
 for (const food of foods) counts[food.sourceStatus] = (counts[food.sourceStatus] || 0) + 1;
 assert.equal(counts["reference-listed"], 111, "USDA source labels must remain separately counted");
-assert.equal(counts["exchange-pdf-listed"], 1, "Badail PDF-listed foods must be separately counted");
+assert.equal(counts["exchange-pdf-listed"], 87, "Badail PDF exchange servings must be separately counted");
 const egg = foods.find(food => food.id === "f1");
 assert.equal(egg.title, "بيضة مسلوقة متوسطة");
 assert.equal(egg.portion, "بيضة واحدة متوسطة");
@@ -47,6 +47,15 @@ assert.deepEqual([mulwah.cal,mulwah.p,mulwah.c,mulwah.f],[302.08,9.987,56.713,3.
 assert.match(mulwah.notes,/10\.1155\/2009\/975960/);
 const branMulwah = foods.find(food => food.id === "ye_mulwah_bran");
 assert.deepEqual([branMulwah.cal,branMulwah.p,branMulwah.c,branMulwah.f],[290.29,11.39,51.8,4.17]);
+const pdfApple = foods.find(food => food.id === "pdf_exchange_fruits_1");
+assert.deepEqual([pdfApple.cal,pdfApple.p,pdfApple.c,pdfApple.f],[60,0,15,0], "Fruit exchange must use the exact PDF serving values");
+const pdfVeg = foods.find(food => food.id === "pdf_exchange_vegetables_1");
+assert.deepEqual([pdfVeg.cal,pdfVeg.p,pdfVeg.c,pdfVeg.f],[25,2,5,0]);
+const pdfMilk = foods.find(food => food.id === "pdf_exchange_milk_lowfat_1");
+assert.deepEqual([pdfMilk.cal,pdfMilk.p,pdfMilk.c,pdfMilk.f],[120,8,12,5]);
+const pdfFat = foods.find(food => food.id === "pdf_exchange_fats_1");
+assert.deepEqual([pdfFat.cal,pdfFat.p,pdfFat.c,pdfFat.f],[45,0,0,5]);
+
 
 assert.equal(counts["published-study-listed"], 61, "Published Jordanian study labels must remain separately counted");
 assert.equal(counts["claimed-lab-analysis"] || 0, 0, "Unverified lab-analysis claims must remain separately counted");
@@ -64,6 +73,7 @@ assert(source.includes("isSourceVerified:food=>['exchange-pdf-listed','published
 
 const manifest = JSON.parse(fs.readFileSync("docs/food-database-review-queue.json", "utf8"));
 assert.equal(manifest.recordCount, foods.length, "Review queue must cover every food");
+assert.equal(manifest.statusCounts["exchange-pdf-listed"], 87);
 assert.equal(manifest.statusCounts["yemeni-bread-study-listed"], 12);
 assert.equal(manifest.statusCounts["yemeni-lab-study-listed"], 5);
 assert.equal(manifest.statusCounts["usda-fdc-id-listed"], 19, "Review queue must count explicit FDC identifiers");
