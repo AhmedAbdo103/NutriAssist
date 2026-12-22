@@ -1938,7 +1938,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                                 <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
                               </div>
                             </div>
-                            <p class="text-[10px] text-slate-500 mt-1">اختر الدولة من القائمة؛ اليمن محددة تلقائياً، وتظهر الأعلام بجانب رموز الاتصال.</p>
+                            
                         </div>
 
                         <div>
@@ -1968,7 +1968,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                                 <option value="recumbent">قياس طول الاستلقاء — للرضع/الأطفال الذين لا يقفون</option>
                                 <option value="estimated">تقدير الطول من قياس بديل — عند تعذر القياس المباشر</option>
                             </select>
-                            <p class="text-[10px] leading-5 text-slate-600 dark:text-slate-300 mt-1">اختر طريقة واحدة فقط. لا تدخل طول الجسم الكامل في خانة الركبة أو الذراع؛ القياس البديل جزء من الجسم يحوّله التطبيق إلى طول تقديري.</p>
+                            
                         </div>
                         <div id="height-direct-field">
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الطول الكامل المقاس (سم) *</label>
@@ -1980,7 +1980,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                                 <option value="measured" selected>وزن مقاس مباشرة</option>
                                 <option value="estimated">وزن تقديري من قياسات بديلة</option>
                             </select>
-                            <p class="text-[10px] text-slate-500 mt-1">اختر طريقة واحدة فقط؛ لن تظهر حقول الطريقة الأخرى.</p>
+                            
                         </div>
                         <div id="weight-direct-field">
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الوزن الحالي المقاس (كجم) *</label>
@@ -2061,31 +2061,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-trauma" class="accent-brand-600"> وجود إصابة/رضح</label>
                             <label class="flex items-center gap-2"><input type="checkbox" id="f-ireton-burn" class="accent-brand-600"> وجود حروق</label>
                         </div>
-                        <p class="text-[11px] text-violet-800 dark:text-violet-300">في التنفس التلقائي يُطبق معامل 609 تلقائياً عندما يكون BMI أكبر من 27. وفي التهوية الميكانيكية يُستخدم معامل 840 عند وجود حروق.</p>
-                    </div>
-
-                    <div class="bg-slate-50 dark:bg-darkbg-800/70 p-3.5 rounded-2xl border border-slate-200/80 dark:border-slate-700/70 space-y-1.5">
-                        <div class="flex items-center justify-between">
-                            <label class="text-xs font-black text-slate-800 dark:text-white">معادلة حساب الطاقة</label>
-                            <span id="eq-ref-badge" class="text-[10px] font-en font-extrabold px-2 py-0.5 rounded bg-brand-500/10 text-brand-600 dark:text-brand-400">Krause 16th Ed.</span>
-                        </div>
-                        <div class="na-equation-picker">
-                        <select id="f-equation" onchange="updateEquationHint(); toggleEquationInputs()" class="na-equation-select w-full p-3.5 text-sm font-extrabold bg-white dark:bg-darkbg-900 border-2 border-brand-200 dark:border-brand-900 rounded-2xl shadow-sm focus:ring-2 focus:ring-brand-500">
-                            <option value="mifflin">Mifflin-St Jeor (1990) — البالغين والسمنة (Krause)</option>
-                            <option value="harris_orig">Harris-Benedict Original (1919)</option>
-                            <option value="harris_rev">Harris-Benedict Revised (1984)</option>
-                            <option value="who_fao">WHO / FAO / UNU — حسب الفئة العمرية</option>
-                            <option value="schofield">Schofield Equation — الأطفال والمراهقين</option>
-                            <option value="owen">Owen Equation — البالغين</option>
-                            <option value="kcal_25">25 kcal/kg — إنقاص وزن / خمول</option>
-                            <option value="kcal_30">30 kcal/kg — تثبيت / أمراض مزمنة</option>
-                            <option value="kcal_35">35 kcal/kg — سوء تغذية / زيادة وزن</option>
-                            <option value="curreri">Curreri Equation — الحروق الشديدة</option>
-                            <option value="ireton">Ireton-Jones — العناية المركزة</option>
-                        </select>
-                        <div class="mt-2 flex items-center gap-2 text-[10px] font-bold text-brand-700 dark:text-brand-300"><i data-lucide="calculator" class="w-4 h-4"></i><span>اختر المعادلة المناسبة ويمكنك تغييرها قبل الحساب</span></div>
-                        </div>
-                        <p id="eq-usage-hint" class="text-[11px] text-slate-500 dark:text-slate-400"></p>
+                        
                         <div id="clinical-reference-disclosure" class="hidden mt-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-3 text-[10px] leading-6" aria-live="polite"></div>
                     </div>
 
@@ -8276,38 +8252,24 @@ function calculateNasaqExchangeTotals(){
         }
 
         function getADIMEStorageKey() { return 'nutriassist_adime_' + String(consult.patientId || 'general'); }
-        function saveADIMENote() {
-            const note={assessment:document.getElementById('adime-assessment').value,diagnosis:document.getElementById('adime-diagnosis').value,intervention:document.getElementById('adime-intervention').value,monitoring:document.getElementById('adime-monitoring').value,updatedAt:new Date().toISOString()};
-            if(![note.assessment,note.diagnosis,note.intervention,note.monitoring].some(v=>String(v).trim())){showToast('اكتب جزءاً واحداً على الأقل قبل الحفظ.','warning');return;}
-            localStorage.setItem(getADIMEStorageKey(),JSON.stringify(note));
-            saveAutomaticBackup();
-            document.getElementById('adime-save-status').textContent='تم الحفظ: '+new Date(note.updatedAt).toLocaleString('ar');
-            showToast('تم حفظ توثيق ADIME','success');
+        function getADIMEFields(){return {assessment:document.getElementById('adime-assessment'),diagnosis:document.getElementById('adime-diagnosis'),intervention:document.getElementById('adime-intervention'),monitoring:document.getElementById('adime-monitoring')};}
+        function saveADIMENote(options={}){
+          const f=getADIMEFields();if(Object.values(f).some(x=>!x)){if(!options.silent)showToast('تعذر العثور على جميع خانات ADIME.','error');return false;}
+          const note={assessment:f.assessment.value,diagnosis:f.diagnosis.value,intervention:f.intervention.value,monitoring:f.monitoring.value,patientId:String(consult.patientId||''),patientName:String(consult.name||''),updatedAt:new Date().toISOString()};
+          if(!Object.values(f).some(x=>String(x.value||'').trim())){if(!options.silent)showToast('اكتب جزءاً واحداً على الأقل قبل الحفظ.','warning');return false;}
+          try{localStorage.setItem(getADIMEStorageKey(),JSON.stringify(note));if(typeof saveAutomaticBackup==='function')saveAutomaticBackup();const st=document.getElementById('adime-save-status');if(st)st.textContent='تم الحفظ لهذه الحالة: '+new Date(note.updatedAt).toLocaleString('ar');if(!options.silent)showToast('تم حفظ توثيق ADIME','success');return true;}catch(e){if(!options.silent)showToast('تعذر الحفظ؛ تحقق من مساحة التخزين.','error');return false;}
         }
-        function loadADIMENote() {
-            const fields={
-                assessment:document.getElementById('adime-assessment'),
-                diagnosis:document.getElementById('adime-diagnosis'),
-                intervention:document.getElementById('adime-intervention'),
-                monitoring:document.getElementById('adime-monitoring')
-            };
-            try {
-                const note=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null')||{};
-                Object.entries(fields).forEach(([key,el])=>{if(el)el.value=String(note[key]||'');});
-                const status=document.getElementById('adime-save-status');
-                if(status)status.textContent=note.updatedAt?'آخر حفظ: '+new Date(note.updatedAt).toLocaleString('ar'):'لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد.';
-            } catch(_) {
-                Object.values(fields).forEach(el=>{if(el)el.value='';});
-                const status=document.getElementById('adime-save-status');
-                if(status)status.textContent='تعذر قراءة التوثيق المحفوظ؛ تم إفراغ الحقول لمنع خلط بيانات المرضى.';
-            }
+        function loadADIMENote(){
+          const f=getADIMEFields();try{const n=JSON.parse(localStorage.getItem(getADIMEStorageKey())||'null')||{};Object.entries(f).forEach(([k,e])=>{if(e)e.value=String(n[k]||'');});const st=document.getElementById('adime-save-status');if(st)st.textContent=n.updatedAt?'آخر حفظ لهذه الحالة: '+new Date(n.updatedAt).toLocaleString('ar'):'لا يوجد توثيق ADIME محفوظ لهذه الحالة بعد.';}catch(e){Object.values(f).forEach(x=>{if(x)x.value='';});const st=document.getElementById('adime-save-status');if(st)st.textContent='تعذر قراءة التوثيق؛ أُفرغت الحقول لمنع خلط بيانات المرضى.';}
         }
-        function exportADIMENotePDF() {
-            const values=[['التقييم التغذوي',document.getElementById('adime-assessment').value],['التشخيص التغذوي',document.getElementById('adime-diagnosis').value],['التدخل التغذوي',document.getElementById('adime-intervention').value],['المتابعة والتقييم',document.getElementById('adime-monitoring').value]];
-            if(!values.some(x=>x[1].trim())){showToast('لا يوجد توثيق ADIME لتصديره.','warning');return;}
-            const area=document.getElementById('print-area'),sup=escapeReportHtml(getUserDisplayTitle(userProfile)||'NutriAssist');
-            area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>'+escapeReportHtml(consult.name||'غير محدد')+'</strong></p><p>التاريخ: <strong>'+new Date().toLocaleDateString('ar')+'</strong></p>'+reportClinicianBlock(sup)+'</div>'+values.map(x=>'<section><h2>'+x[0]+'</h2><p style="white-space:pre-wrap">'+escapeReportHtml(x[1])+'</p></section>').join('')+'</div>';
-            printNutriAssistPDF('نسق-توثيق-ADIME');
+        function exportADIMENotePDF(){
+          const f=getADIMEFields();if(Object.values(f).some(x=>!x)){showToast('تعذر العثور على خانات ADIME.','error');return;}
+          if(!Object.values(f).some(x=>String(x.value||'').trim())){showToast('لا يوجد توثيق ADIME لتصديره.','warning');return;}
+          if(!saveADIMENote({silent:true})){showToast('تعذر حفظ آخر التعديلات؛ أُلغي التصدير.','error');return;}
+          const area=document.getElementById('print-area');if(!area){showToast('تعذر تجهيز منطقة PDF.','error');return;}
+          const values=[['التقييم التغذوي',f.assessment.value],['التشخيص التغذوي',f.diagnosis.value],['التدخل التغذوي',f.intervention.value],['المتابعة والتقييم',f.monitoring.value]],sup=escapeReportHtml(getUserDisplayTitle(userProfile)||'نَسَق');
+          area.innerHTML='<div class="na-print-report" dir="rtl"><div class="na-report-cover"><h1>التوثيق السريري ADIME</h1><p>المريض: <strong>'+escapeReportHtml(consult.name||'غير محدد')+'</strong></p><p>التاريخ: <strong>'+new Date().toLocaleDateString('ar')+'</strong></p>'+reportClinicianBlock(sup)+'</div>'+values.map(x=>'<section><h2>'+x[0]+'</h2><p style="white-space:pre-wrap">'+escapeReportHtml(x[1])+'</p></section>').join('')+'</div>';
+          printNutriAssistPDF('نسق-توثيق-ADIME');
         }
 
         function generatePESStatement() {
@@ -10462,3 +10424,42 @@ html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.active svg{color:rgb(var(--bra
 </style>
 
 <!-- Nasaq phase 3: final food rendering and lunar phase regression update. -->
+
+<style id="nasaq-layout-and-controls-repair-v1">
+#main-app-shell>header{position:sticky!important;top:0!important;z-index:1200!important;flex:0 0 auto!important;width:100%!important;background:rgba(255,255,255,.97)!important;backdrop-filter:blur(18px) saturate(150%)!important;-webkit-backdrop-filter:blur(18px) saturate(150%)!important;box-shadow:0 4px 16px rgba(15,23,42,.055)!important}
+.dark #main-app-shell>header{background:rgba(15,23,42,.97)!important}
+#main-app-shell>main{min-height:0!important;overscroll-behavior:contain}
+#main-app-shell .app-screen{width:100%;min-width:0;overflow-x:clip}
+#screen-foods form[onsubmit*="handleAddCustomFoodToDB"] button[type=submit]{background:rgb(var(--brand-600))!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid rgb(var(--brand-700)/.25)!important;box-shadow:0 5px 14px rgb(var(--brand-700)/.16)!important}
+#screen-foods form[onsubmit*="handleAddCustomFoodToDB"] button[type=submit] *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#screen-adime #adime-save-status{display:block;min-height:22px;padding:7px 10px;border-radius:10px;background:rgb(var(--brand-500)/.07);color:rgb(var(--brand-800))!important}
+.dark #screen-adime #adime-save-status{color:rgb(var(--brand-200))!important}
+#screen-adime button[onclick*="saveADIMENote"],#screen-adime button[onclick*="exportADIMENotePDF"]{min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:7px}
+#screen-adime button[onclick*="saveADIMENote"]{background:rgb(var(--brand-600))!important;color:#fff!important}
+#screen-adime button[onclick*="exportADIMENotePDF"]{background:#334155!important;color:#fff!important}
+#nasaq-calorie-adjustment{scroll-margin-top:90px}
+#nasaq-bmi-goal-guidance{border:1px solid rgb(var(--brand-500)/.2);background:linear-gradient(135deg,rgb(var(--brand-500)/.08),transparent);border-radius:14px;padding:11px 12px}
+#nasaq-bmi-goal-guidance .na-bmi-status{font-weight:900;color:rgb(var(--brand-700))}
+.dark #nasaq-bmi-goal-guidance .na-bmi-status{color:rgb(var(--brand-200))}
+</style>
+<script id="nasaq-layout-and-goal-guidance-v1">
+(function(){'use strict';
+function update(){
+ const box=document.getElementById('nasaq-bmi-goal-guidance');if(!box)return;
+ const age=Number(document.getElementById('f-age')?.value||0),unit=document.getElementById('f-age-unit')?.value||'years',years=unit==='months'?age/12:age;
+ const h=Number(document.getElementById('f-height')?.value||0),w=Number(document.getElementById('f-weight')?.value||0),hs=document.getElementById('height-source')?.value||'measured',ws=document.getElementById('weight-source')?.value||'measured';
+ if(!age||years<18||!h||!w||hs!=='measured'||ws!=='measured'){box.innerHTML='<b class="text-xs">اعرف تصنيف الحالة قبل تحديد الهدف</b><p class="text-[11px] mt-1 leading-6">أدخل العمر والطول والوزن المقاسين مباشرة. التصنيف بمؤشر كتلة الجسم هنا للبالغين فقط، ولا نستخدمه للأطفال أو القياسات التقديرية.</p>';return;}
+ const bmi=w/((h/100)**2);let state,goal;
+ if(bmi<18.5){state='نقص وزن';goal='قد تكون زيادة الوزن مناسبة بعد تقييم سبب النقص.'}
+ else if(bmi<25){state='ضمن النطاق الطبيعي';goal='حدّد الهدف وفق الحالة الغذائية والهدف العلاجي.'}
+ else if(bmi<30){state='زيادة وزن';goal='يمكن بحث خفض تدريجي للطاقة إذا كان مناسباً سريرياً.'}
+ else{state='سمنة';goal='يمكن بحث خفض تدريجي للطاقة بعد تقييم الأمراض والمخاطر.'}
+ box.innerHTML='<b class="text-xs">تصنيف أولي للبالغين</b><div class="na-bmi-status text-sm mt-1">BMI: '+bmi.toFixed(1)+' — '+state+'</div><p class="text-[11px] mt-1 leading-6">'+goal+'</p><p class="text-[10px] mt-1 leading-5">مؤشر استرشادي وليس تشخيصاً مستقلاً؛ تقل دقته مع الوذمة أو الاستسقاء أو تغير الكتلة العضلية أو الحمل.</p>';
+}
+function init(){
+ const adj=document.getElementById('nasaq-calorie-adjustment');if(adj&&!document.getElementById('nasaq-bmi-goal-guidance')){const el=document.createElement('div');el.id='nasaq-bmi-goal-guidance';adj.insertBefore(el,adj.firstChild);}
+ ['f-age','f-age-unit','f-height','f-weight','height-source','weight-source'].forEach(id=>{const e=document.getElementById(id);if(e&&!e.dataset.goalHintBound){e.dataset.goalHintBound='1';e.addEventListener('input',update);e.addEventListener('change',update);}});update();
+}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();window.addEventListener('pageshow',init);
+})();
+</script>
