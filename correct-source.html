@@ -6285,9 +6285,7 @@ function updateEquationHint() {
             const customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
             const clinicalReason=String(document.getElementById('nasaq-energy-adjustment-clinical-reason')?.value||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
-            // A diagnosis alone must not remove the specialist's choice; all diagnosed cases require a documented rationale.
-            const needsClinicalReason=(diseases.length>0||customDiseases.length>0)&&value!==0;
-            const conflictsWithWeightLoss=value>0&&diseases.includes('obesity_loss');
+            const hasDiagnosis=diseases.length>0||customDiseases.length>0;
             const resetAdjustment=message=>{
               const select=document.getElementById('nasaq-energy-adjustment');if(select)select.value='0';
               consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
@@ -6296,18 +6294,15 @@ function updateEquationHint() {
             };
             if(value!==0&&populationRestricted){
               resetAdjustment('لم يُطبق التعديل العام؛ الأطفال والحمل والرضاعة يحتاجون تقديرًا خاصًا مناسبًا للفئة.');
-            }else if(conflictsWithWeightLoss){
-              resetAdjustment('لا يُطبق فائض الطاقة مع وجود هدف علاجي نشط لخفض الوزن؛ غيّر الهدف أو راجع التقييم قبل اعتماد الزيادة.');
-            }else if(needsClinicalReason&&clinicalReason.length<6){
-              consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
-              consult.calories=Math.round(consult.baseTee);
-              if(reason)reason.textContent='اخترت تعديلًا قدره '+(value>0?'+':'')+value+' سعرة. اكتب مبررًا سريريًا واضحًا 6 أحرف على الأقل ليُطبّق التعديل.';
             }else{
               consult.calorieAdjustment=value;
-              consult.calorieAdjustmentReason=value===0?'':clinicalReason;
+              consult.calorieAdjustmentReason=clinicalReason;
               consult.calories=Math.max(1,Math.round(consult.baseTee+value));
               const label=value>0?'فائض طاقة مختار':value<0?'عجز طاقة مختار':'الاحتياج الأساسي دون تعديل';
-              if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم. '+(needsClinicalReason?'المبرر: '+clinicalReason+'. ':'')+'تابع الاستجابة وأعد التقييم.';
+              const clinicalNote=hasDiagnosis
+                ? (clinicalReason?' المبرر السريري المسجل: '+clinicalReason+'.':' تنبيه: توجد حالة مرضية؛ وثّق المبرر السريري في الحقل أعلاه وراجع ملاءمة التعديل للحالة.')
+                : '';
+              if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم.'+clinicalNote+' تابع الاستجابة وأعد التقييم.';
             }
             const input=document.getElementById('out-calories-input');if(input)input.value=consult.calories;
             consult.fiber=Math.round((consult.calories/1000)*14);
