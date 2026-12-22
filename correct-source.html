@@ -10400,4 +10400,65 @@ html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.active svg{color:rgb(var(--bra
 @media(prefers-reduced-motion:reduce){#main-app-shell .app-screen.nasaq-screen-transition-in{animation:none!important}}
 </style>
 
+
+<style id="nasaq-refined-clinical-ui-v1">
+/* Calm, premium clinical interface: theme-aware, restrained, and readable. */
+#main-app-shell{
+ --na-radius:16px;
+ --na-border:rgb(var(--brand-500)/.13);
+ --na-soft:rgb(var(--brand-500)/.045);
+}
+#main-app-shell .app-screen .card-3d,
+#main-app-shell .app-screen .rounded-2xl.border,
+#main-app-shell .app-screen .rounded-xl.border{
+ border-color:var(--na-border)!important;
+ box-shadow:0 3px 14px rgb(15 35 32/.035)!important;
+}
+#main-app-shell .app-screen .card-3d{border-radius:var(--na-radius)!important}
+#main-app-shell .app-screen label{letter-spacing:-.01em}
+#main-app-shell .app-screen input:not([type=checkbox]):not([type=radio]):not([type=range]),
+#main-app-shell .app-screen select,
+#main-app-shell .app-screen textarea{
+ border-radius:12px!important;
+ border-color:rgb(100 116 139/.22)!important;
+ transition:border-color .2s ease,background-color .2s ease,box-shadow .22s ease,transform .18s ease!important;
+}
+#main-app-shell .app-screen input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,
+#main-app-shell .app-screen select:focus,
+#main-app-shell .app-screen textarea:focus{
+ border-color:rgb(var(--brand-500)/.72)!important;
+ box-shadow:0 0 0 3px rgb(var(--brand-500)/.12),0 4px 12px rgb(var(--brand-700)/.06)!important;
+ transform:translateY(-1px);
+ outline:none!important;
+}
+#main-app-shell .app-screen input:not([type=checkbox]):not([type=radio]):not([type=range]):not(:placeholder-shown),
+#main-app-shell .app-screen textarea:not(:placeholder-shown){
+ background-color:rgb(var(--brand-500)/.035)!important;
+}
+#main-app-shell .app-screen select:focus-visible,
+#main-app-shell .app-screen input:focus-visible,
+#main-app-shell .app-screen textarea:focus-visible{outline:none!important}
+#main-app-shell .app-screen input[type=checkbox],
+#main-app-shell .app-screen input[type=radio]{accent-color:rgb(var(--brand-600));transition:transform .16s ease}
+#main-app-shell .app-screen input[type=checkbox]:checked,
+#main-app-shell .app-screen input[type=radio]:checked{animation:naChoicePop .22s ease-out}
+#main-app-shell .app-screen button{transition:transform .17s ease,box-shadow .2s ease,background-color .2s ease!important}
+#main-app-shell .app-screen button:active:not(:disabled){transform:scale(.975)}
+#main-app-shell .app-screen .na-section-title,
+#main-app-shell .app-screen h2{letter-spacing:-.025em}
+#main-app-shell .app-screen .bg-slate-50,
+#main-app-shell .app-screen .bg-white{transition:background-color .2s ease,border-color .2s ease}
+.dark #main-app-shell .app-screen input:not([type=checkbox]):not([type=radio]):not([type=range]),
+.dark #main-app-shell .app-screen select,
+.dark #main-app-shell .app-screen textarea{border-color:rgb(148 163 184/.2)!important}
+.dark #main-app-shell .app-screen input:not([type=checkbox]):not([type=radio]):not([type=range]):focus,
+.dark #main-app-shell .app-screen select:focus,
+.dark #main-app-shell .app-screen textarea:focus{background-color:rgb(var(--brand-500)/.09)!important}
+@keyframes naChoicePop{0%{transform:scale(.82)}65%{transform:scale(1.12)}100%{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ #main-app-shell .app-screen input,#main-app-shell .app-screen select,#main-app-shell .app-screen textarea,
+ #main-app-shell .app-screen button{transition:none!important;animation:none!important;transform:none!important}
+}
+</style>
+
 <!-- Nasaq phase 3: final food rendering and lunar phase regression update. -->
