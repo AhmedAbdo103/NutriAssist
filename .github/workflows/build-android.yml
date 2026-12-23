@@ -4,8 +4,6 @@ name: Build NutriAssist Android APK
 
 on:
   workflow_dispatch:
-  push:
-    branches: [feature/nutriassist-clinical-v2]
 
 concurrency:
   group: nutriassist-android-build
@@ -680,6 +678,8 @@ jobs:
 
       - name: Test celebration and notification UI behavior
         run: node scripts/test-ui-feedback.cjs
+      - name: Test eight-page patient report and reference illustration
+        run: node scripts/test-patient-report-template.cjs
 
       - name: Bundle offline UI assets
         run: |
