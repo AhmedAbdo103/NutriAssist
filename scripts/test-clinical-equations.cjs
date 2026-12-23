@@ -40,48 +40,50 @@ assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw pho
 assert(source.includes("initApp().catch(showStartupError)"), "The previously working application startup path must be preserved");
 assert.equal(source.split("initApp().catch(showStartupError)").length - 1, 1, "Application initialization must run exactly once");
 assert(!source.includes("reportNasaqStartupFailure"), "The unused replacement startup handler must be removed");
-assert(source.includes('<option value="0" selected>بدون تعديل — الاحتياج الأساسي</option>') && source.includes('<option value="300">+300 سعرة') && source.includes('<option value="500">+500 سعرة'), "Optional calorie additions must include +300/+500 and default to no adjustment");
+assert(source.includes('id="nasaq-energy-adjustment-amount"') && source.includes('<option value="1">زيادة (+)</option>') && source.includes('<option value="-1">إنقاص (−)</option>'), "Calorie adjustment must allow a user-entered amount with explicit increase/decrease direction");
 const adjustmentStart=source.indexOf("function applyNasaqEnergyAdjustment(){");
 const adjustmentEnd=source.indexOf("function onCaloriesManualEdit()",adjustmentStart);
 assert(adjustmentStart>=0&&adjustmentEnd>adjustmentStart,"Calorie adjustment function boundaries missing");
 const adjustmentFunction=source.slice(adjustmentStart,adjustmentEnd);
-function runEnergyAdjustment({popGroup="adult",diseases=[],age=undefined,ageUnit="years",value=0,clinicalReason="مبرر سريري واضح وموثق للحالة"} ){
+function runEnergyAdjustment({popGroup="adult",diseases=[],age=undefined,ageUnit="years",direction=0,amount=300,clinicalReason="مبرر سريري واضح وموثق للحالة"} ){
  const elements={
-  "nasaq-energy-adjustment":{value:String(value)},
+  "nasaq-energy-adjustment":{value:String(direction)},
+  "nasaq-energy-adjustment-amount":{value:String(amount)},
   "nasaq-energy-adjustment-reason":{textContent:""},
   "nasaq-energy-adjustment-clinical-reason":{value:clinicalReason},
   "out-calories-input":{value:""},
   "out-fiber":{textContent:""}
  };
  const calls={macros:0};
- const sandbox={consult:{popGroup,diseases,age,ageUnit,baseTee:2000,calories:2000,fiber:28,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{calls.macros++;},Math,Number};
+ const sandbox={consult:{popGroup,diseases,age,ageUnit,baseTee:2000,calories:2000,fiber:28,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{calls.macros++;},showToast:()=>{},Math,Number};
  vm.createContext(sandbox);
  vm.runInContext(adjustmentFunction+"\nthis.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;",sandbox);
  sandbox.applyNasaqEnergyAdjustment();
  return {consult:sandbox.consult,elements,calls};
 }
-for(const value of [0,300,500]){
- const adjusted=runEnergyAdjustment({value});
- assert.equal(adjusted.consult.calories,2000+value,"Final calories must include the selected optional addition exactly once: "+value);
- assert.equal(adjusted.consult.fiber,Math.round(((2000+value)/1000)*14),"Fiber must be recalculated from final calories: "+value);
+for(const [direction,amount] of [[0,300],[1,300],[1,725],[-1,425]]){
+ const expected=2000+direction*amount;
+ const adjusted=runEnergyAdjustment({direction,amount});
+ assert.equal(adjusted.consult.calories,expected,"Final calories must apply the manually entered direction and amount exactly once");
+ assert.equal(adjusted.consult.fiber,Math.round((expected/1000)*14),"Fiber must be recalculated from final calories");
  assert.equal(adjusted.calls.macros,1,"Macro targets must be recalculated after the energy adjustment");
 }
 for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal",diseases:[]},{popGroup:"adult",diseases:[],age:16,ageUnit:"years"}]){
- const blocked=runEnergyAdjustment({...restricted,value:500});
+ const blocked=runEnergyAdjustment({...restricted,direction:1,amount:500});
  assert.equal(blocked.consult.calories,2000,"Pediatric and maternal cases must retain the base estimate");
  assert.equal(blocked.elements["nasaq-energy-adjustment"].value,"0","Pediatric and maternal cases must reset the optional addition to zero");
  assert.match(blocked.elements["nasaq-energy-adjustment-reason"].textContent,/لم يُطبق/,"Restricted cases must explain why the addition was blocked");
 }
 for(const value of [300,500]){
- const allowed=runEnergyAdjustment({diseases:["kidney"],value});
+ const allowed=runEnergyAdjustment({diseases:["kidney"],direction:1,amount:value});
  assert.equal(allowed.consult.calories,2000+value,"A disease case with a documented clinical rationale may use the selected energy addition");
  assert.equal(allowed.consult.calorieAdjustment,value,"The selected disease-case energy addition must be stored");
 }
-const missingClinicalReason=runEnergyAdjustment({diseases:["kidney"],value:500,clinicalReason:""});
-assert.equal(missingClinicalReason.consult.calories,2500,"A disease-case adjustment must apply even when the rationale field is blank");
-assert.equal(missingClinicalReason.elements["nasaq-energy-adjustment"].value,"500","Keep the specialist-selected adjustment active");
-assert.match(missingClinicalReason.elements["nasaq-energy-adjustment-reason"].textContent,/وثّق المبرر السريري/,"Show a clinical documentation reminder without blocking the adjustment");
-const obesitySurplus=runEnergyAdjustment({diseases:["obesity_loss"],value:300});
+const missingClinicalReason=runEnergyAdjustment({diseases:["kidney"],direction:1,amount:500,clinicalReason:""});
+assert.equal(missingClinicalReason.consult.calories,2000,"Do not apply a disease-case adjustment until its required rationale is documented");
+assert.equal(missingClinicalReason.elements["nasaq-energy-adjustment"].value,"1","Keep the specialist-selected direction active while rationale is completed");
+assert.match(missingClinicalReason.elements["nasaq-energy-adjustment-reason"].textContent,/مبررًا سريريًا/,"Require a concise clinical rationale without verbose explanatory copy");
+const obesitySurplus=runEnergyAdjustment({diseases:["obesity_loss"],direction:1,amount:300});
 assert.equal(obesitySurplus.consult.calories,2300,"Do not silently block the specialist-selected adjustment in an adult diagnosis case");
 
 assert(!source.includes('<span>المزيد</span>'), "Redundant more navigation entry must be removed when the side drawer is available");
