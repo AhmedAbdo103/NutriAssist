@@ -2020,7 +2020,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                                 <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات الجسمية الإضافية</span></div>
                                 <button id="toggle-additional-anthropometry" type="button" aria-expanded="false" aria-controls="additional-anthropometry-fields" class="shrink-0 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50 dark:bg-brand-900/25 px-3 py-2 text-[11px] font-extrabold text-brand-700 dark:text-brand-300">＋ إضافة قياسات</button>
                             </div>
-                            <p class="text-[10px] leading-5 text-slate-500">اختيارية حسب هدف التقييم. لن تظهر الحقول إلا عند اختيارك إضافتها. المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر، ولا تُستخدم منفردة للتشخيص.</p>
+                            <p class="text-[10px] leading-5 text-slate-500">تُضاف القياسات عند الحاجة؛ المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر، ولا تُستخدم منفردة للتشخيص.</p>
                             <div id="additional-anthropometry-fields" class="hidden space-y-3">
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
                                 <div><label class="text-[10px] font-bold">محيط الورك (سم)</label><input id="f-hip" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
@@ -2159,6 +2159,29 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <p class="text-[10px] leading-5 text-indigo-800 dark:text-indigo-200">أدخل المرجع والصفحة بعد الرجوع للمصدر الفعلي. لا يملأ التطبيق رقم صفحة تلقائيًا ولا يفترض مرجعًا لم يُستخدم.</p>
                     </section>
 
+                    <section id="nasaq-equation-picker-card" class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-4 space-y-2">
+                        <div class="font-black text-sm text-slate-900 dark:text-white">معادلة حساب الطاقة</div>
+                        <label for="f-equation" class="block text-xs font-bold text-slate-700 dark:text-slate-200">اختر المعادلة المناسبة للحالة</label>
+                        <select id="f-equation" onchange="updateEquationHint();invalidateCalculationResults()" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 text-xs font-bold">
+                            <option value="mifflin" selected>Mifflin–St Jeor — للبالغين</option>
+                            <option value="harris_orig">Harris–Benedict الأصلية — للبالغين</option>
+                            <option value="harris_rev">Harris–Benedict المعدلة — للبالغين</option>
+                            <option value="who_fao">WHO / FAO / UNU</option>
+                            <option value="schofield">Schofield — للأطفال والمراهقين</option>
+                            <option value="owen">Owen — للبالغين</option>
+                            <option value="kcal_25">25 سعرة/كجم — تقدير مباشر</option>
+                            <option value="kcal_30">30 سعرة/كجم — تقدير مباشر</option>
+                            <option value="kcal_35">35 سعرة/كجم — تقدير مباشر</option>
+                            <option value="curreri">Curreri — للحروق وفق شروطها</option>
+                            <option value="ireton">Ireton–Jones — للعناية الحرجة وفق شروطها</option>
+                        </select>
+                        <div class="rounded-xl bg-white/80 dark:bg-darkbg-900/80 border border-slate-200/70 dark:border-slate-700 p-3 space-y-1">
+                            <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">المرجع</div>
+                            <div id="eq-ref-badge" class="text-xs font-black text-brand-700 dark:text-brand-300">Mifflin et al. (1990)</div>
+                            <p id="eq-usage-hint" class="text-[11px] leading-5 text-slate-600 dark:text-slate-300">تقدير REE للبالغين غير المصابين بمرض حرج.</p>
+                        </div>
+                    </section>
+
                     <button type="button" onclick="calculateAndNext()" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
                         <span>احسب النتائج</span>
                         <i data-lucide="arrow-left" class="w-4 h-4"></i>
@@ -2220,6 +2243,23 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                             </div>
                             <span id="out-bmr-label" class="text-[10px] text-brand-100 mt-1">معدل الأيض الأساسي (REE): <strong id="out-bmr">0</strong> سعرة</span>
                         </div>
+                    </div>
+
+                    <div id="nasaq-calorie-adjustment" class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/50 dark:bg-brand-950/20 p-4 space-y-2">
+                        <div class="font-black text-sm">أولاً: راجع تصنيف الحالة، ثم حدّد هدف الطاقة</div>
+                        <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">الاحتياج الأساسي المحسوب هو نقطة البداية. يمكن للأخصائي اختيار تعديل تدريجي عند وجود هدف واضح، ثم متابعة الاستجابة.</p>
+                        <label for="nasaq-energy-adjustment" class="block text-xs font-bold">التعديل الإضافي (اختياري)</label>
+                        <select id="nasaq-energy-adjustment" onchange="applyNasaqEnergyAdjustment()" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
+                          <option value="0" selected>بدون تعديل — الاحتياج الأساسي</option>
+                          <option value="300">+300 سعرة — فائض تدريجي</option>
+                          <option value="500">+500 سعرة — فائض أكبر</option>
+                          <option value="-300">−300 سعرة — عجز تدريجي</option>
+                          <option value="-500">−500 سعرة — عجز أكبر</option>
+                        </select>
+                        <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">سبب سريري مختصر للتعديل (إلزامي عند وجود مرض — 6 أحرف على الأقل)</label>
+                        <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="if(document.getElementById('nasaq-energy-adjustment')?.value!=='0')applyNasaqEnergyAdjustment()" placeholder="مثال: دعم زيادة الوزن بعد تقييم سوء التغذية..." class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
+                        <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">لم يتم اختيار تعديل إضافي.</p>
+                        <p class="text-[10px] text-amber-700 dark:text-amber-300">يختار الأخصائي التعديل أو يتركه دون تغيير. وجود تشخيص مرضي وحده لا يلغي الخيار، لكن يلزم توثيق المبرر السريري عند وجود مرض. راجع توافق الزيادة أو العجز مع الهدف العلاجي؛ لا تُستخدم الخيارات العامة للأطفال أو الحمل والرضاعة أو خطر إعادة التغذية أو الحالات الحرجة دون خطة متخصصة.</p>
                     </div>
 
                     <!-- توزيع الماكروز -->
@@ -2302,23 +2342,6 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                                 <div id="equations-comparison-list" class="grid grid-cols-2 gap-1.5 text-[11px]"></div>
                             </div>
                         </div>
-                    </div>
-
-                    <div id="nasaq-calorie-adjustment" class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/50 dark:bg-brand-950/20 p-4 space-y-2">
-                        <div class="font-black text-sm">تعديل الهدف بعد حساب الاحتياج</div>
-                        <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">الاحتياج الأساسي المحسوب هو نقطة البداية. يمكن للأخصائي اختيار تعديل تدريجي عند وجود هدف واضح، ثم متابعة الاستجابة.</p>
-                        <label for="nasaq-energy-adjustment" class="block text-xs font-bold">التعديل الإضافي (اختياري)</label>
-                        <select id="nasaq-energy-adjustment" onchange="applyNasaqEnergyAdjustment()" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
-                          <option value="0" selected>بدون تعديل — الاحتياج الأساسي</option>
-                          <option value="300">+300 سعرة — فائض تدريجي</option>
-                          <option value="500">+500 سعرة — فائض أكبر</option>
-                          <option value="-300">−300 سعرة — عجز تدريجي</option>
-                          <option value="-500">−500 سعرة — عجز أكبر</option>
-                        </select>
-                        <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">سبب سريري مختصر للتعديل (إلزامي عند وجود مرض — 6 أحرف على الأقل)</label>
-                        <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="if(document.getElementById('nasaq-energy-adjustment')?.value!=='0')applyNasaqEnergyAdjustment()" placeholder="مثال: دعم زيادة الوزن بعد تقييم سوء التغذية..." class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
-                        <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">لم يتم اختيار تعديل إضافي.</p>
-                        <p class="text-[10px] text-amber-700 dark:text-amber-300">يختار الأخصائي التعديل أو يتركه دون تغيير. وجود تشخيص مرضي وحده لا يلغي الخيار، لكن يلزم توثيق المبرر السريري عند وجود مرض. راجع توافق الزيادة أو العجز مع الهدف العلاجي؛ لا تُستخدم الخيارات العامة للأطفال أو الحمل والرضاعة أو خطر إعادة التغذية أو الحالات الحرجة دون خطة متخصصة.</p>
                     </div>
 
                     <div class="flex items-center gap-3">
@@ -10432,8 +10455,8 @@ html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.active svg{color:rgb(var(--bra
 <!-- Nasaq phase 3: final food rendering and lunar phase regression update. -->
 
 <style id="nasaq-layout-and-controls-repair-v1">
-#main-app-shell>header{position:sticky!important;top:0!important;z-index:1200!important;flex:0 0 auto!important;width:100%!important;background:rgba(255,255,255,.97)!important;backdrop-filter:blur(18px) saturate(150%)!important;-webkit-backdrop-filter:blur(18px) saturate(150%)!important;box-shadow:0 4px 16px rgba(15,23,42,.055)!important}
-.dark #main-app-shell>header{background:rgba(15,23,42,.97)!important}
+#main-app-shell>header{position:relative!important;top:auto!important;z-index:30!important;flex:0 0 auto!important;width:100%!important;background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;box-shadow:0 2px 10px rgba(15,23,42,.045)!important}
+.dark #main-app-shell>header{background:#0f172a!important}
 #main-app-shell>main{min-height:0!important;overscroll-behavior:contain}
 #main-app-shell .app-screen{width:100%;min-width:0;overflow-x:clip}
 #screen-foods form[onsubmit*="handleAddCustomFoodToDB"] button[type=submit]{background:rgb(var(--brand-600))!important;color:#fff!important;-webkit-text-fill-color:#fff!important;border:1px solid rgb(var(--brand-700)/.25)!important;box-shadow:0 5px 14px rgb(var(--brand-700)/.16)!important}
