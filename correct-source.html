@@ -10942,3 +10942,55 @@ html,body{height:auto!important;min-height:100%!important;overflow-y:auto!import
 #main-app-shell>header{position:relative!important;top:auto!important;align-self:stretch!important;flex:0 0 auto!important}
 #main-app-shell>main{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;overflow:visible!important;overscroll-behavior:initial!important;touch-action:pan-y!important;scrollbar-gutter:auto!important}
 </style>
+
+
+<style id="nasaq-global-vertical-scroll-recovery-v1">
+/* Global Android WebView scroll recovery: use the document as the single vertical scroll surface. */
+html,body{
+  width:100%!important;
+  min-height:100%!important;
+  height:auto!important;
+  max-height:none!important;
+  overflow-x:hidden!important;
+  overflow-y:auto!important;
+  -webkit-overflow-scrolling:touch!important;
+  overscroll-behavior-y:auto!important;
+  touch-action:pan-y pinch-zoom!important;
+}
+body{position:relative!important}
+#main-app-shell{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:100dvh!important;
+  max-height:none!important;
+  overflow:visible!important;
+  touch-action:pan-y pinch-zoom!important;
+}
+#main-app-shell>main{
+  position:relative!important;
+  display:block!important;
+  flex:0 0 auto!important;
+  width:100%!important;
+  height:auto!important;
+  min-height:0!important;
+  max-height:none!important;
+  overflow:visible!important;
+  overflow-y:visible!important;
+  overflow-x:clip!important;
+  -webkit-overflow-scrolling:auto!important;
+  overscroll-behavior:initial!important;
+  touch-action:pan-y pinch-zoom!important;
+  transform:none!important;
+  contain:none!important;
+}
+#main-app-shell>.app-screen,
+#main-app-shell>main>.app-screen{
+  min-height:min-content!important;
+  overflow:visible!important;
+  touch-action:pan-y pinch-zoom!important;
+}
+#nasaq-mobile-nav{touch-action:pan-y!important}
+</style>
