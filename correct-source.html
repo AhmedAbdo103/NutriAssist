@@ -4185,6 +4185,16 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 await plugin.schedule({notifications});
             }catch(error){console.warn('Subscription reminders unavailable',error);}
         }
+        async function refreshNasaqSubscriptionNotifications() {
+            try {
+                if(localStorage.getItem(LICENSE_STATE_KEY)!=='activated')return;
+                const identity=await getNativeDeviceIdentity();
+                const payload=await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY)||'',identity);
+                if(!payload||payload.licenseType!=='subscription')return;
+                const period=await getNutriAssistLicensePeriod(payload);
+                if(period?.active)await scheduleNasaqExpiryNotifications(period,payload);
+            }catch(error){console.warn('Could not refresh subscription notifications',error);}
+        }
         async function applyNutriAssistRenewal() {
             const errorEl=document.getElementById('renewal-error'),button=document.getElementById('renewal-submit');if(!errorEl||!button)return;
             errorEl.classList.add('hidden');button.disabled=true;button.textContent='جارٍ التحقق...';
@@ -4546,6 +4556,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             document.getElementById('main-app-shell').classList.remove('hidden');
             updateLicenseStatus();
             checkNasaqSubscriptionWarning();
+            refreshNasaqSubscriptionNotifications();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
             let preferredAccent='emerald';
             try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'emerald'; } catch (_) {}
