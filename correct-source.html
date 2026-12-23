@@ -6566,7 +6566,7 @@ function updateEquationHint() {
             const populationRestricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18);
             const diseases=Array.isArray(consult.diseases)?consult.diseases:[];
             const customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
-            const checkedDiseases=Array.from(document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked'));
+            const checkedDiseases=typeof document.querySelectorAll==='function'?Array.from(document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')):[];
             const customDiseaseText=String(document.getElementById('custom-disease-list')?.textContent||'').trim();
             const clinicalReason=String(document.getElementById('nasaq-energy-adjustment-clinical-reason')?.value||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
