@@ -1938,6 +1938,27 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         <i data-lucide="flask-conical" class="w-4 h-4"></i> التحاليل والقيم المرجعية
                     </button>
                 </div>
+                <div id="wizard-step-1" class="wizard-pane bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4 screen-enter">
+                    <h2 class="text-sm font-black text-slate-900 dark:text-white mb-2">البيانات والأمراض</h2>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                        <button type="button" onclick="selectPopulationGroup('adult')" data-pop="adult" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
+                            <i data-lucide="user" class="w-4 h-4 text-brand-600 shrink-0"></i>
+                            <span class="text-xs font-extrabold">بالغين</span>
+                        </button>
+                        <button type="button" onclick="selectPopulationGroup('pediatric')" data-pop="pediatric" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
+                            <i data-lucide="baby" class="w-4 h-4 text-sky-600 shrink-0"></i>
+                            <span class="text-xs font-extrabold">أطفال (0-18)</span>
+                        </button>
+                        <button type="button" onclick="selectPopulationGroup('maternal')" data-pop="maternal" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
+                            <i data-lucide="heart" class="w-4 h-4 text-rose-600 shrink-0"></i>
+                            <span class="text-xs font-extrabold">حامل / مرضع</span>
+                        </button>
+                        <button type="button" onclick="selectPopulationGroup('elderly')" data-pop="elderly" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
+                            <i data-lucide="accessibility" class="w-4 h-4 text-amber-600 shrink-0"></i>
+                            <span class="text-xs font-extrabold">كبار السن (+65)</span>
+                        </button>
+                    </div>
+
                     <div id="maternal-options-box" class="hidden bg-rose-50/70 dark:bg-rose-950/20 p-3.5 rounded-2xl border border-rose-200 dark:border-rose-800/50 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-extrabold text-rose-900 dark:text-rose-200 mb-1">مرحلة الحمل أو الرضاعة</label>
@@ -2203,6 +2224,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 
                 <!-- الخطوة 2 -->
                 <div id="wizard-step-2" class="wizard-pane hidden space-y-4 screen-enter">
+                    <h2 class="text-sm font-black text-slate-900 dark:text-white mb-2">المعادلات والنتائج</h2>
                     <section id="nasaq-equation-picker-card" class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-4 space-y-2">
                         <div class="font-black text-sm text-slate-900 dark:text-white">معادلة حساب الطاقة</div>
                         <label for="f-equation" class="block text-xs font-bold text-slate-700 dark:text-slate-200">اختر المعادلة المناسبة للحالة</label>
@@ -6104,6 +6126,7 @@ function updateEquationHint() {
 
             for (let i = 1; i <= 3; i++) {
                 const btn = document.getElementById(`step-btn-${i}`);
+                if (!btn) continue;
                 const num = btn.querySelector('.step-num');
                 if (i === stepNum) {
                     btn.className = 'step-tab py-2 px-3 rounded-xl text-xs font-extrabold flex items-center justify-center gap-2 transition bg-brand-600 text-white shadow-sm';
