@@ -2325,8 +2325,6 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                             <input id="nasaq-energy-adjustment-amount" type="number" min="1" max="10000" step="1" value="300" oninput="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold" placeholder="اكتب المقدار">
                           </label>
                         </div>
-                        <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">المبرر السريري عند وجود مرض (6 أحرف على الأقل)</label>
-                        <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="applyNasaqEnergyAdjustment()" placeholder="مثال: تعديل وفق هدف علاجي موثق" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
                         <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">الاحتياج الأساسي دون تعديل.</p>
                     </div>
 
@@ -6590,16 +6588,8 @@ function updateEquationHint() {
             const customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
             const checkedDiseases=typeof document.querySelectorAll==='function'?Array.from(document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')):[];
             const customDiseaseText=String(document.getElementById('custom-disease-list')?.textContent||'').trim();
-            const clinicalReason=String(document.getElementById('nasaq-energy-adjustment-clinical-reason')?.value||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
             const hasDiagnosis=diseases.length>0||customDiseases.length>0||checkedDiseases.length>0||customDiseaseText.length>0;
-            if(value!==0&&hasDiagnosis&&clinicalReason.length<6){
-              consult.calorieAdjustment=0;consult.calories=Math.round(consult.baseTee);
-              if(reason)reason.textContent='لم يُطبّق التعديل بعد: اكتب مبررًا سريريًا واضحًا من 6 أحرف على الأقل. بعد كتابته سيُحدّث الحساب تلقائيًا.';
-              const input=document.getElementById('out-calories-input');if(input)input.value=consult.calories;
-              consult.fiber=Math.round((consult.calories/1000)*14);const fiber=document.getElementById('out-fiber');if(fiber)fiber.textContent=consult.fiber;
-              recomputeMacrosUI();return;
-            }
             const resetAdjustment=message=>{
               const select=document.getElementById('nasaq-energy-adjustment');if(select)select.value='0';
               consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
@@ -6610,11 +6600,10 @@ function updateEquationHint() {
               resetAdjustment('لم يُطبق التعديل العام؛ الأطفال والحمل والرضاعة يحتاجون تقديرًا خاصًا مناسبًا للفئة.');
             }else{
               consult.calorieAdjustment=value;
-              consult.calorieAdjustmentReason=clinicalReason;
               consult.calories=Math.max(1,Math.round(consult.baseTee+value));
               const label=value>0?'فائض طاقة مختار':value<0?'عجز طاقة مختار':'الاحتياج الأساسي دون تعديل';
               const clinicalNote=hasDiagnosis
-                ? (clinicalReason?' المبرر السريري المسجل: '+clinicalReason+'.':' تنبيه: توجد حالة مرضية؛ وثّق المبرر السريري في الحقل أعلاه وراجع ملاءمة التعديل للحالة.')
+                ? ' تنبيه سريري: توجد حالة مرضية؛ تأكد من ملاءمة الزيادة أو النقصان للحالة وأهدافها العلاجية قبل اعتماد الخطة.'
                 : '';
               if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم.'+clinicalNote+' تابع الاستجابة وأعد التقييم.';
             }
