@@ -4291,15 +4291,21 @@ html:not(.dark) #screen-home #hijri-date-display{
                     });
                     if(offset===0)continue;
                     const occasionDate=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12,0,0);
-                    let occasion='';try{occasion=detectAutomaticOccasion(occasionDate);}catch(_){}
+                    let hijriMonth=0,hijriDay=0;
+                    try{
+                        const hijriRef=getHijriReferenceDate(occasionDate);
+                        const hijriParts=new Intl.DateTimeFormat('en-US-u-ca-islamic',{month:'numeric',day:'numeric'}).formatToParts(hijriRef);
+                        hijriMonth=Number(hijriParts.find(part=>part.type==='month')?.value||0);
+                        hijriDay=Number(hijriParts.find(part=>part.type==='day')?.value||0);
+                    }catch(_){}
                     let occasionTitle='',occasionBody='';
                     const birthday=!!(dob&&dob.length>=3&&dob[1]===day.getMonth()+1&&dob[2]===day.getDate());
                     if(birthday){occasionTitle='كل عام وأنت بخير 🎂';occasionBody='يوم ميلاد سعيد! نتمنى لك عامًا مليئًا بالصحة والإنجاز والفرح.';}
-                    else if(occasion==='eid_fitr'&&(()=>{try{return Number(new Intl.DateTimeFormat('en-US-u-ca-islamic',{day:'numeric'}).format(occasionDate))===1;}catch(_){return false;}})()){occasionTitle='عيد فطر مبارك';occasionBody='تقبل الله طاعاتكم، وأعاد العيد عليكم بالخير والفرح.';}
-                    else if(occasion==='eid_adha'&&(()=>{try{return Number(new Intl.DateTimeFormat('en-US-u-ca-islamic',{day:'numeric'}).format(occasionDate))===10;}catch(_){return false;}})()){occasionTitle='عيد أضحى مبارك';occasionBody='تقبل الله طاعاتكم وأضحيتكم، وكل عام وأنتم بخير.';}
-                    else if(occasion==='ramadan'&&(()=>{try{return Number(new Intl.DateTimeFormat('en-US-u-ca-islamic',{day:'numeric'}).format(occasionDate))===1;}catch(_){return false;}})()){occasionTitle='رمضان كريم';occasionBody='أهلًا بشهر الرحمة؛ نسأل الله أن يجعله شهر خير وبركة.';}
-                    else if(occasion==='hijri_new_year'){occasionTitle='عام هجري مبارك';occasionBody='نسأل الله أن يكون عامًا مليئًا بالخير والطمأنينة.';}
-                    else if(occasion==='friday'){occasionTitle='جمعة مباركة';occasionBody='نسأل الله أن يملأ يومكم بالسكينة والبركة.';}
+                    else if(hijriMonth===10&&hijriDay===1){occasionTitle='عيد فطر مبارك';occasionBody='تقبل الله طاعاتكم، وأعاد العيد عليكم بالخير والفرح.';}
+                    else if(hijriMonth===12&&hijriDay===10){occasionTitle='عيد أضحى مبارك';occasionBody='تقبل الله طاعاتكم وأضحيتكم، وكل عام وأنتم بخير.';}
+                    else if(hijriMonth===9&&hijriDay===1){occasionTitle='رمضان كريم';occasionBody='أهلًا بشهر الرحمة؛ نسأل الله أن يجعله شهر خير وبركة.';}
+                    else if(hijriMonth===1&&hijriDay===1){occasionTitle='عام هجري مبارك';occasionBody='نسأل الله أن يكون عامًا مليئًا بالخير والطمأنينة.';}
+                    else if(day.getDay()===5){occasionTitle='جمعة مباركة';occasionBody='نسأل الله أن يملأ يومكم بالسكينة والبركة.';}
                     if(occasionTitle){
                         const atMidnight=new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,0,5);
                         if(atMidnight.getTime()>Date.now()+5000)notifications.push({
