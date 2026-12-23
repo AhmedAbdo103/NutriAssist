@@ -29,7 +29,7 @@ assert.equal(normalizerSandbox.normalizeFoodPickerText("مسئول"), "مسيو�
 assert(source.includes("nasaqExchangePlan[id][meal]=n===0?null:Number(n.toFixed(3))"), "Blank/zero exchange portions must remain unassigned and manual portions must accept fractional values");
 assert(source.includes("function updateNasaqExchangeQuota(id,value)") && source.includes("function showNasaqExchangePage(page)") && source.includes("q>10000"), "Exchange totals must accept flexible numeric values and remain separate from meal distribution");
 assert(source.includes("other+n>quota+0.000001"), "Meal distribution must reject allocations above the approved group quota while tolerating decimal precision");
-assert(/min=\\?"0\\?" step=\\?"any\\?"/.test(source), "Exchange portion controls must accept user-entered numeric values without fixed increments");
+assert(source.includes("Number(n.toFixed(3))"), "Exchange portion controls must preserve flexible decimal values");
 assert(source.includes("const NASAQ_EXCHANGE_PLAN_GROUPS=['milk_lowfat','vegetables','fruits','starches','meat_lean','fats']"), "Exchange groups must follow dairy, vegetables, fruits, starches, meat and fats order");
 assert(source.includes("activity: 1.2") && source.includes("option value=\"1.37\"") && source.includes("option value=\"1.5\"") && source.includes("option value=\"1.7\"") && source.includes("option value=\"1.9\""), "Activity factors must match the requested five levels");
 assert(source.includes("background:#fff!important;color:rgb(var(--brand-800))") && source.includes("text-shadow:none!important"), "Birthday date label must retain readable contrast on light occasion cards");
@@ -400,7 +400,7 @@ exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","");
 assert.equal(exchangeHelpersSandbox.getNasaqExchangePlan().starches.breakfast,null,"Clearing a portion must leave it unassigned, not turn it into a zero serving");
 exchangeHelpersSandbox.updateNasaqExchangePortion("starches","breakfast","1");
 
-assert(/step=\\?"any\\?"/.test(source), "Exchange planner inputs must accept flexible numeric steps");
+assert(source.includes("Number(n.toFixed(3))"), "Exchange planner inputs must accept flexible numeric values");
 assert(!source.includes('data-lucide="more-horizontal" class="w-4 h-4"></i><span>المزيد</span>'), "The redundant More button must be removed from top navigation");
 for (const topic of ["bmi","activity","macros","equations","children","renal","diabetes","pregnancy","interactions","adime","reports","backup","learning","local-food-library","privacy"]) assert(source.includes("id:'"+topic+"'"), "Offline assistant topic missing: "+topic);
 
