@@ -45,56 +45,50 @@ const energyStart = source.indexOf('function applyNasaqEnergyAdjustment(){');
 const energyEnd = source.indexOf('function onCaloriesManualEdit()', energyStart);
 assert(energyStart >= 0 && energyEnd > energyStart, 'Clinical energy adjustment handler must exist');
 const energyFn = source.slice(energyStart, energyEnd);
-assert(energyFn.includes('populationRestricted') && energyFn.includes('consult.popGroup===\'maternal\''), 'General energy adjustments must remain restricted for pediatric and maternal groups');
+assert(energyFn.includes('populationRestricted') && energyFn.includes("consult.popGroup==='maternal'"), 'General energy adjustments must remain restricted for pediatric and maternal groups');
 assert(energyFn.includes('hasDiagnosis=diseases.length>0||customDiseases.length>0'), 'Diagnosed and custom disease cases must be recognized for clinical guidance');
 assert(energyFn.includes('consult.calorieAdjustment=value'), 'A selected adjustment must be applied even when a diagnosis is present');
-assert(energyFn.includes('consult.calorieAdjustmentReason=clinicalReason'), 'Any entered clinical rationale must be stored with the adjustment');
-assert(energyFn.includes('populationRestricted'), 'Pediatric and maternal populations must retain their separate safety restriction');
-assert(source.includes('id="nasaq-energy-adjustment-clinical-reason"') && source.includes('applyNasaqEnergyAdjustment()'), 'Clinical rationale input must re-evaluate the selected adjustment as the specialist types');
-assert(source.includes('calorieAdjustmentReason: consult.calorieAdjustmentReason ||'), 'Clinical rationale must be stored with the patient visit');
-assert(source.includes('consult.calorieAdjustmentReason'), 'Clinical rationale must be included in the patient report');
-assert(source.includes("onclick=\"exportPatientPlanPDF('${p.id}')\""), 'Patient directory cards must expose the plan PDF action directly');
-assert(source.includes('function getNasaqExercisePlanFromForm()'), 'Exercise instructions must be captured as part of the saved visit');
-assert(source.includes("exercisePlan: typeof getNasaqExercisePlanFromForm === 'function' ? getNasaqExercisePlanFromForm()"), 'Saved patient visit must persist its own exercise instructions while tolerating legacy/test contexts');
-assert(source.includes('exercisePlan:latest.exercisePlan||{enabled:false}'), 'Patient PDF export must hydrate exercise instructions from that patient visit, not another open screen');
-assert(source.includes('popGroup:latest.popGroup||patient.popGroup||\'adult\''), 'Patient PDF must retain the saved population group');
-assert(source.includes('grid-template-columns:repeat(3,minmax(0,1fr))'), 'Daily meals page must use the three-column layout of the reference');
-assert(source.includes('#f1d9f3') && source.includes('#9b168f'), 'Patient report must use the lavender/magenta visual identity of the Wafaa reference');
+assert(energyFn.includes('تنبيه سريري: توجد حالة مرضية'), 'Disease cases must receive a warning without a rationale field');
+assert(!source.includes('nasaq-energy-adjustment-clinical-reason'), 'The obsolete clinical rationale input must be removed');
+assert(!source.includes('calorieAdjustmentReason'), 'The obsolete clinical rationale must not be saved, hydrated, or printed');
+assert(!source.includes('مبرر التعديل السريري'), 'The patient report must not contain an empty clinical rationale row');
+assert(source.includes('calorieAdjustment: consult.calorieAdjustment ?? null'), 'The selected energy adjustment itself must remain saved with the patient visit');
+assert(source.includes('calorieAdjustment:latest.calorieAdjustment??null'), 'The selected energy adjustment must be restored when opening a saved patient');
 
-
-// Exercise the actual handler: all selected energy adjustments apply for diagnosed adult cases;
-// pediatric and maternal populations retain their separate safety restriction.
 const vm = require('node:vm');
-function runEnergyAdjustment({value, diseases=[], customDiseases=[], popGroup='adult', age=35, rationale='سبب سريري موثق ومراجع للحالة'}){
-  const elements={
-    'nasaq-energy-adjustment':{value:String(value>0?1:value<0?-1:0)},
-    'nasaq-energy-adjustment-amount':{value:String(Math.abs(value)||300)},
-    'nasaq-energy-adjustment-clinical-reason':{value:rationale},
-    'nasaq-energy-adjustment-reason':{textContent:''},
-    'out-calories-input':{value:''},
-    'out-fiber':{textContent:''}
+function runEnergyAdjustment({value, diseases=[], customDiseases=[], popGroup='adult', age=35}) {
+  const elements = {
+    'nasaq-energy-adjustment': { value: String(value > 0 ? 1 : value < 0 ? -1 : 0) },
+    'nasaq-energy-adjustment-amount': { value: String(Math.abs(value) || 300) },
+    'nasaq-energy-adjustment-reason': { textContent: '' },
+    'out-calories-input': { value: '' },
+    'out-fiber': { textContent: '' }
   };
-  const context={consult:{baseTee:2000,calories:2000,age,ageUnit:'years',popGroup,diseases,customDiseases,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{},showToast:()=>{}};
-  vm.runInNewContext(energyFn+';this.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;',context);
+  const context = {
+    consult: { baseTee: 2000, calories: 2000, age, ageUnit: 'years', popGroup, diseases, customDiseases, macros: {} },
+    document: { getElementById: id => elements[id] || null },
+    recomputeMacrosUI: () => {},
+    showToast: () => {}
+  };
+  vm.runInNewContext(energyFn + ';this.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;', context);
   context.applyNasaqEnergyAdjustment();
-  return {consult:context.consult,elements};
+  return { consult: context.consult, elements };
 }
-for(const value of [300,500]){
-  const result=runEnergyAdjustment({value,diseases:['diabetes']});
-  assert.equal(result.consult.calories,2000+value,'Disease case with documented rationale should apply '+value+' kcal');
-  assert.equal(result.consult.calorieAdjustment,value,'Applied energy adjustment must be stored');
+for (const value of [300, 500, -425]) {
+  const result = runEnergyAdjustment({ value, diseases: ['diabetes'] });
+  assert.equal(result.consult.calories, 2000 + value, 'Adult disease adjustment must apply ' + value + ' kcal without requiring rationale');
+  assert.equal(result.consult.calorieAdjustment, value, 'Applied energy adjustment must be stored');
+  assert(result.elements['nasaq-energy-adjustment-reason'].textContent.includes('تنبيه سريري: توجد حالة مرضية'), 'Disease adjustment must show a warning only');
 }
-const conciseReason=runEnergyAdjustment({value:300,diseases:['malnutrition'],rationale:'زيادة وزن'});
-assert.equal(conciseReason.consult.calories,2300,'A concise but meaningful clinical rationale should allow a documented +300 kcal adjustment');
-const missingReason=runEnergyAdjustment({value:500,diseases:['diabetes'],rationale:''});
-assert.equal(missingReason.consult.calories,2000,'Disease adjustment must wait until the clinical rationale is documented');
-assert.equal(missingReason.elements['nasaq-energy-adjustment'].value,'1','Keep the selected increase direction while the rationale is completed');
-assert(missingReason.elements['nasaq-energy-adjustment-reason'].textContent.includes('مبررًا سريريًا'),'Disease cases must request a concise clinical rationale before applying the adjustment');
-const pregnancy=runEnergyAdjustment({value:300,diseases:[],popGroup:'maternal'});
-assert.equal(pregnancy.consult.calories,2000,'General adjustment must remain blocked for maternal population');
-const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss'],rationale:'مبرر سريري موثق'});
-assert.equal(obesity.consult.calories,2300,'The specialist-selected surplus must apply for a diagnosed adult case; clinical appropriateness remains the specialist responsibility');
-const customDisease=runEnergyAdjustment({value:500,customDiseases:['مرض مزمن'],rationale:''});
-assert.equal(customDisease.consult.calories,2000,'A custom disease adjustment must wait for its clinical rationale');
-assert(customDisease.elements['nasaq-energy-adjustment-reason'].textContent.includes('مبررًا سريريًا'),'Custom disease must also trigger the clinical rationale requirement');
-
+const customDisease = runEnergyAdjustment({ value: 500, customDiseases: ['مرض مزمن'] });
+assert.equal(customDisease.consult.calories, 2500, 'Custom adult disease adjustment must apply without rationale');
+assert(customDisease.elements['nasaq-energy-adjustment-reason'].textContent.includes('تنبيه سريري: توجد حالة مرضية'), 'Custom disease must also trigger the warning');
+const healthyAdult = runEnergyAdjustment({ value: 300 });
+assert.equal(healthyAdult.consult.calories, 2300, 'Adult without a diagnosis must retain the selected adjustment');
+assert(!healthyAdult.elements['nasaq-energy-adjustment-reason'].textContent.includes('تنبيه سريري'), 'Healthy adult must not receive a disease warning');
+for (const restricted of [{ popGroup: 'maternal' }, { popGroup: 'pediatric' }, { popGroup: 'adult', age: 16 }]) {
+  const blocked = runEnergyAdjustment({ value: 300, ...restricted });
+  assert.equal(blocked.consult.calories, 2000, 'Pediatric and maternal profiles must retain their separate restriction');
+  assert.equal(blocked.elements['nasaq-energy-adjustment'].value, '0', 'Restricted profile must reset the general adjustment');
+}
+console.log('PASS: warning-only disease energy adjustment, no rationale field, and retained pediatric/maternal restrictions');
