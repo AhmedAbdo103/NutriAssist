@@ -1940,6 +1940,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                 </div>
                 <div id="wizard-step-1" class="wizard-pane bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4 screen-enter">
                     <h2 class="text-sm font-black text-slate-900 dark:text-white mb-2">البيانات والأمراض</h2>
+                    <p class="text-[11px] leading-5 text-slate-500 dark:text-slate-400 -mt-2">أدخل بيانات المريض أولاً، ثم اختر المعادلة وحدد الأمراض إن وجدت. لا تحتاج لملء الحقول الاختيارية إذا لم تتوفر.</p>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         <button type="button" onclick="selectPopulationGroup('adult')" data-pop="adult" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
                             <i data-lucide="user" class="w-4 h-4 text-brand-600 shrink-0"></i>
@@ -2124,7 +2125,32 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         <div id="clinical-reference-disclosure" class="hidden mt-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-3 text-[10px] leading-6" aria-live="polite"></div>
                     </div>
 
-                    <div class="space-y-2">
+                    <section class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-4 space-y-2">
+<div class="flex items-center gap-2 text-brand-800 dark:text-brand-200"><i data-lucide="calculator" class="w-4 h-4"></i><div class="font-black text-sm">معادلة حساب الطاقة</div></div>
+<p class="text-[11px] leading-5 text-slate-600 dark:text-slate-300">اختر المعادلة المناسبة بعد إدخال بيانات المريض، وستظهر النتيجة في الخطوة التالية.</p>
+<div id="nasaq-equation-picker-card" class="space-y-2">
+                        <div class="font-black text-sm text-slate-900 dark:text-white">معادلة حساب الطاقة</div>
+                        <label for="f-equation" class="block text-xs font-bold text-slate-700 dark:text-slate-200">اختر المعادلة المناسبة للحالة</label>
+                        <select id="f-equation" onchange="updateEquationHint();invalidateCalculationResults()" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 text-xs font-bold">
+                            <option value="mifflin" selected>Mifflin–St Jeor — للبالغين</option>
+                            <option value="harris_orig">Harris–Benedict الأصلية — للبالغين</option>
+                            <option value="harris_rev">Harris–Benedict المعدلة — للبالغين</option>
+                            <option value="who_fao">WHO / FAO / UNU</option>
+                            <option value="schofield">Schofield — للأطفال والمراهقين</option>
+                            <option value="owen">Owen — للبالغين</option>
+                            <option value="kcal_25">25 سعرة/كجم — تقدير مباشر</option>
+                            <option value="kcal_30">30 سعرة/كجم — تقدير مباشر</option>
+                            <option value="kcal_35">35 سعرة/كجم — تقدير مباشر</option>
+                            <option value="curreri">Curreri — للحروق وفق شروطها</option>
+                            <option value="ireton">Ireton–Jones — للعناية الحرجة وفق شروطها</option>
+                        </select>
+                        <div class="rounded-xl bg-white/80 dark:bg-darkbg-900/80 border border-slate-200/70 dark:border-slate-700 p-3 space-y-1">
+                            <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">المرجع</div>
+                            <div id="eq-ref-badge" class="text-xs font-black text-brand-700 dark:text-brand-300">Mifflin et al. (1990)</div>
+                            <p id="eq-usage-hint" class="text-[11px] leading-5 text-slate-600 dark:text-slate-300">تقدير REE للبالغين غير المصابين بمرض حرج.</p>
+                        </div>
+                    </div>
+</section><div class="space-y-2">
                         <label class="block text-xs font-black text-slate-800 dark:text-white">الأمراض المزمنة (يمكن اختيار مرضين أو أكثر معاً)</label>
                         <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="multi-disease-grid">
                             <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
@@ -2224,34 +2250,13 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 
                 <!-- الخطوة 2 -->
                 <div id="wizard-step-2" class="wizard-pane hidden space-y-4 screen-enter">
-                    <h2 class="text-sm font-black text-slate-900 dark:text-white mb-2">المعادلات والنتائج</h2>
-                    <section id="nasaq-equation-picker-card" class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-4 space-y-2">
-                        <div class="font-black text-sm text-slate-900 dark:text-white">معادلة حساب الطاقة</div>
-                        <label for="f-equation" class="block text-xs font-bold text-slate-700 dark:text-slate-200">اختر المعادلة المناسبة للحالة</label>
-                        <select id="f-equation" onchange="updateEquationHint();invalidateCalculationResults()" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 text-xs font-bold">
-                            <option value="mifflin" selected>Mifflin–St Jeor — للبالغين</option>
-                            <option value="harris_orig">Harris–Benedict الأصلية — للبالغين</option>
-                            <option value="harris_rev">Harris–Benedict المعدلة — للبالغين</option>
-                            <option value="who_fao">WHO / FAO / UNU</option>
-                            <option value="schofield">Schofield — للأطفال والمراهقين</option>
-                            <option value="owen">Owen — للبالغين</option>
-                            <option value="kcal_25">25 سعرة/كجم — تقدير مباشر</option>
-                            <option value="kcal_30">30 سعرة/كجم — تقدير مباشر</option>
-                            <option value="kcal_35">35 سعرة/كجم — تقدير مباشر</option>
-                            <option value="curreri">Curreri — للحروق وفق شروطها</option>
-                            <option value="ireton">Ireton–Jones — للعناية الحرجة وفق شروطها</option>
-                        </select>
-                        <div class="rounded-xl bg-white/80 dark:bg-darkbg-900/80 border border-slate-200/70 dark:border-slate-700 p-3 space-y-1">
-                            <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">المرجع</div>
-                            <div id="eq-ref-badge" class="text-xs font-black text-brand-700 dark:text-brand-300">Mifflin et al. (1990)</div>
-                            <p id="eq-usage-hint" class="text-[11px] leading-5 text-slate-600 dark:text-slate-300">تقدير REE للبالغين غير المصابين بمرض حرج.</p>
-                        </div>
-                    </section>
+                    <h2 class="text-sm font-black text-slate-900 dark:text-white mb-2">النتائج الغذائية</h2>
+                    
 
                     <button type="button" onclick="calculateAndNext()" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg shadow-brand-600/25 transition active:scale-98 flex items-center justify-center gap-2 text-sm">
                         <span>احسب النتائج</span>
-                        <i data-lucide="arrow-left" class="w-4 h-4"></i>
-                    </button>                    <button type="button" onclick="calculateAndNext()" class="btn-shimmer w-full bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm"><span>احسب النتائج</span><i data-lucide="calculator" class="w-4 h-4"></i></button>
+                        <i data-lucide="calculator" class="w-4 h-4"></i>
+                    </button>
                     <div id="wizard-results-content" class="hidden space-y-4">
                     <div id="combined-alerts-box" class="space-y-2"></div>
                     <section id="renal-reference-results" class="hidden rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50/70 dark:bg-cyan-950/20 p-4 space-y-2" aria-live="polite">
@@ -2320,8 +2325,8 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                             <input id="nasaq-energy-adjustment-amount" type="number" min="1" max="10000" step="1" value="300" oninput="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold" placeholder="اكتب المقدار">
                           </label>
                         </div>
-                        <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">المبرر السريري عند وجود مرض</label>
-                        <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="applyNasaqEnergyAdjustment()" placeholder="المبرر السريري (عند الحاجة)" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
+                        <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">المبرر السريري عند وجود مرض (6 أحرف على الأقل)</label>
+                        <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="applyNasaqEnergyAdjustment()" placeholder="مثال: تعديل وفق هدف علاجي موثق" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
                         <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">الاحتياج الأساسي دون تعديل.</p>
                     </div>
 
@@ -2988,8 +2993,8 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                     <p class="text-[10px] leading-5 text-slate-500">التبديل يغيّر مساحة العمل والقوائم الظاهرة، ولا يغيّر كود المطور أو مدة الترخيص.</p>
                 </div>
                 <div class="grid grid-cols-2 gap-2 pt-1">
-                    <button type="button" onclick="saveProfileSettings()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3 rounded-2xl shadow-md text-xs sm:text-sm transition">
-                        حفظ التعديلات
+                    <button type="button" id="profile-save-btn" onclick="saveProfileSettings()" class="btn-shimmer bg-brand-600 hover:bg-brand-500 !text-white font-extrabold py-3 rounded-2xl shadow-md text-xs sm:text-sm transition">
+                        <span>حفظ التعديلات</span>
                     </button>
                     <button type="button" id="modal-logout-btn" onclick="requestLogout()" class="bg-rose-600 hover:bg-rose-500 text-white font-extrabold py-3 rounded-2xl border border-rose-700 dark:border-rose-500 shadow-md text-xs sm:text-sm transition flex items-center justify-center gap-1.5">
                         <i data-lucide="log-out" class="w-4 h-4"></i>
@@ -6493,6 +6498,7 @@ function updateEquationHint() {
             if (anthroEl) anthroEl.textContent = anthroNotes.join(' ') || 'أدخل محيط الخصر والورك أو MUAC للبالغين لعرض مؤشرات إضافية. الحدود مرجعية تعليمية وليست تشخيصاً منفرداً.';
             document.getElementById('combined-alerts-box').innerHTML = alertsHtml.join('');
 
+            consult.baseTee = Math.round(tee + totalCalMod);
             consult.calories = Math.round(tee + totalCalMod);
             if (!Number.isFinite(consult.calories) || consult.calories <= 0) { showToast('الاحتياج الحراري الناتج غير صالح؛ راجع المعادلة والمدخلات.'); return; }
             consult.fiber = Math.round((consult.calories / 1000) * 14);
@@ -6560,12 +6566,14 @@ function updateEquationHint() {
             const populationRestricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18);
             const diseases=Array.isArray(consult.diseases)?consult.diseases:[];
             const customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
+            const checkedDiseases=Array.from(document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked'));
+            const customDiseaseText=String(document.getElementById('custom-disease-list')?.textContent||'').trim();
             const clinicalReason=String(document.getElementById('nasaq-energy-adjustment-clinical-reason')?.value||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
-            const hasDiagnosis=diseases.length>0||customDiseases.length>0;
+            const hasDiagnosis=diseases.length>0||customDiseases.length>0||checkedDiseases.length>0||customDiseaseText.length>0;
             if(value!==0&&hasDiagnosis&&clinicalReason.length<6){
               consult.calorieAdjustment=0;consult.calories=Math.round(consult.baseTee);
-              if(reason)reason.textContent='اكتب مبررًا سريريًا مختصرًا (6 أحرف على الأقل) قبل تطبيق التعديل لوجود تشخيص مرضي.';
+              if(reason)reason.textContent='لم يُطبّق التعديل بعد: اكتب مبررًا سريريًا واضحًا من 6 أحرف على الأقل. بعد كتابته سيُحدّث الحساب تلقائيًا.';
               const input=document.getElementById('out-calories-input');if(input)input.value=consult.calories;
               consult.fiber=Math.round((consult.calories/1000)*14);const fiber=document.getElementById('out-fiber');if(fiber)fiber.textContent=consult.fiber;
               recomputeMacrosUI();return;
@@ -10898,6 +10906,7 @@ color:#172033!important;-webkit-text-fill-color:#172033!important;background:#f8
 #profile-settings-modal input:not([type="file"]),#profile-settings-modal select,#profile-settings-modal textarea{box-sizing:border-box!important;min-width:0!important;width:100%;color:#1e293b!important;-webkit-text-fill-color:#1e293b!important;background:#f8fafc!important;border-color:#cbd5e1!important}
 #profile-settings-modal input::placeholder{color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important}
 #profile-settings-modal .mod-gender-btn{min-height:42px!important}
+#profile-settings-modal #profile-save-btn,#profile-settings-modal #profile-save-btn *{color:#fff!important;-webkit-text-fill-color:#fff!important;opacity:1!important}
 #profile-settings-modal .btn-shimmer.bg-brand-600,#profile-settings-modal button.bg-brand-600,#profile-settings-modal button.bg-rose-600{color:#fff!important;-webkit-text-fill-color:#fff!important}
 #profile-settings-modal .btn-shimmer.bg-brand-600 *,#profile-settings-modal button.bg-brand-600 *,#profile-settings-modal button.bg-rose-600 *{color:#fff!important;-webkit-text-fill-color:#fff!important}
 html.dark #profile-settings-modal .modal-animate{background:#0f172a!important;border-color:#334155!important;color:#e2e8f0!important}
