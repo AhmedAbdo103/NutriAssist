@@ -10614,7 +10614,7 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
   }
   const hidden=localStorage.getItem(hiddenKey)==='1';
   const enabled=localStorage.getItem('nasaqAssistantEnabledV1')!=='0';
-  launch.style.display=hidden||!enabled?'none':'';
+  launch.classList.toggle('nasaq-user-hidden',hidden||!enabled);
   restore.classList.toggle('is-visible',hidden&&enabled);
  };
  menu=document.createElement('div');menu.id='nasaq-assistant-float-menu';
@@ -10625,11 +10625,11 @@ html:not(.dark) #screen-home #hero-greeting-card button[onclick*="openProfileSet
  const showMenu=(x,y)=>{menu.style.left=clamp(x,8,innerWidth-190)+'px';menu.style.top=clamp(y,8,innerHeight-60)+'px';menu.classList.add('is-open')};
  menu.addEventListener('click',e=>{
   const act=e.target.closest('button')?.dataset.act;if(!act)return;
-  if(act==='hide'){localStorage.setItem(hiddenKey,'1');launch.style.display='none';restore.classList.add('is-visible')}
+  if(act==='hide'){localStorage.setItem(hiddenKey,'1');launch.classList.add('nasaq-user-hidden');restore.classList.add('is-visible')}
   if(act==='reset'){localStorage.removeItem(key);pos=null;launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom='';apply()}
   closeMenu();
  });
- restore.addEventListener('click',()=>{localStorage.removeItem(hiddenKey);const enabled=localStorage.getItem('nasaqAssistantEnabledV1')!=='0';launch.style.display=enabled?'':'none';restore.classList.remove('is-visible');if(!pos){launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom=''}});
+ restore.addEventListener('click',()=>{localStorage.removeItem(hiddenKey);const enabled=localStorage.getItem('nasaqAssistantEnabledV1')!=='0';launch.classList.toggle('nasaq-user-hidden',!enabled);restore.classList.remove('is-visible');if(!pos){launch.style.left='';launch.style.top='';launch.style.right='';launch.style.bottom=''}});
  document.addEventListener('pointerdown',e=>{if(!menu.contains(e.target)&&e.target!==launch)closeMenu()});
  launch.addEventListener('pointerdown',e=>{
   if(e.button!==0)return;
@@ -10942,4 +10942,15 @@ html.dark #profile-settings-modal .mod-gender-btn:not([aria-pressed="true"]){col
 #nasaq-offline-assistant-launch{width:46px!important;height:61px!important;min-width:46px!important;min-height:61px!important}
 #nasaq-offline-assistant-launch .na-assistant-full-robot{width:100%!important;height:100%!important}
 #nasaq-offline-assistant-launch .na-assistant-full-robot svg{width:100%!important;height:100%!important}
+</style>
+
+<style id="nasaq-assistant-hide-and-natural-page-scroll-v2">
+/* The hide action must beat the launcher's forced display rules. */
+#nasaq-offline-assistant-launch.nasaq-user-hidden,
+body.nasaq-tour-active #nasaq-offline-assistant-launch.nasaq-user-hidden{display:none!important;visibility:hidden!important;pointer-events:none!important}
+/* Return scrolling to the document so the top header moves away with the page. */
+html,body{height:auto!important;min-height:100%!important;overflow-y:auto!important}
+#main-app-shell{height:auto!important;min-height:100dvh!important;max-height:none!important;overflow:visible!important;padding-bottom:calc(92px + env(safe-area-inset-bottom))!important}
+#main-app-shell>header{position:relative!important;top:auto!important;align-self:stretch!important;flex:0 0 auto!important}
+#main-app-shell>main{height:auto!important;min-height:0!important;max-height:none!important;flex:0 0 auto!important;overflow:visible!important;overscroll-behavior:initial!important;touch-action:pan-y!important;scrollbar-gutter:auto!important}
 </style>
