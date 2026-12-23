@@ -36,7 +36,7 @@ jobs:
         run: npm install
 
       - name: Install native clipboard and local notification support
-        run: npm install @capacitor/clipboard@6.0.2 @capacitor/local-notifications@6.0.2
+        run: npm install @capacitor/clipboard@6.0.2 @capacitor/local-notifications@6.0.0
 
       - name: Add Android platform
         run: npx cap add android
