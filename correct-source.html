@@ -10463,3 +10463,20 @@ function init(){
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);else init();window.addEventListener('pageshow',init);
 })();
 </script>
+
+<style id="nasaq-header-scroll-normal-v2">
+/* Header follows document flow: solid, not sticky, not translucent. */
+#main-app-shell>header{position:relative!important;top:auto!important;background:#fff!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
+.dark #main-app-shell>header{background:#111827!important}
+#main-app-shell>main{overscroll-behavior:contain}
+</style>
+
+<style id="nasaq-followup-field-spacing-v2">
+#nasaq-next-appointment{display:block!important;width:100%!important;min-height:46px!important;margin-top:8px!important;padding:11px 12px!important;line-height:1.55!important}
+#nasaq-next-appointment{scroll-margin-top:12px}
+#nasaq-next-appointment:focus{outline:2px solid rgb(var(--brand-500)/.35)!important;outline-offset:2px}
+#nasaq-adherence-barriers{display:block!important;width:100%!important;min-height:88px!important;margin-top:8px!important;padding:12px!important;line-height:1.7!important}
+#nasaq-next-appointment,#nasaq-adherence-barriers{box-sizing:border-box!important}
+label:has(>#nasaq-next-appointment){display:flex!important;flex-direction:column!important;gap:8px!important;margin-bottom:16px!important;line-height:1.6!important}
+label:has(>#nasaq-adherence-barriers){display:flex!important;flex-direction:column!important;gap:8px!important;margin-top:8px!important;line-height:1.6!important}
+</style>
