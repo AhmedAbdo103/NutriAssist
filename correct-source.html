@@ -5661,7 +5661,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 
             if (pop === 'maternal') selectConsultGender('female');
             if (pop === 'pediatric') {
-                document.getElementById('f-equation').value = 'who_fao';
+                const equationSelect = document.getElementById('f-equation');
+                if (equationSelect) equationSelect.value = 'who_fao';
                 updateEquationHint();
             }
         }
@@ -5777,11 +5778,16 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
  box.classList.remove('hidden');box.innerHTML=rows.join('')+'<div class="mt-1 text-amber-700 dark:text-amber-300">تنبيه توثيقي: بيانات المؤلف والناشر والطبعة غير مسجلة هنا؛ لذلك لا ننسب هذا المحتوى إلى Krause أو معوضة، ولا نعرض هذه الإحالة على أنها توثيق ببليوغرافي مكتمل قبل مطابقتها مع النسخة الفعلية.</div>';
 }
 function updateEquationHint() {
-            const eqKey = document.getElementById('f-equation').value;
+            // The equation selector may be absent in older or partially rendered layouts.
+            // Keep startup resilient and use the documented WHO/FAO default until a selector exists.
+            const equationSelect = document.getElementById('f-equation');
+            const eqKey = equationSelect?.value || 'who_fao';
             const meta = EQUATIONS_META[eqKey];
             if (meta) {
-                document.getElementById('eq-ref-badge').textContent = meta.ref;
-                document.getElementById('eq-usage-hint').textContent = meta.hint;
+                const refBadge = document.getElementById('eq-ref-badge');
+                const usageHint = document.getElementById('eq-usage-hint');
+                if (refBadge) refBadge.textContent = meta.ref || 'غير محدد';
+                if (usageHint) usageHint.textContent = meta.hint || '';
                 renderClinicalReferenceDisclosure();
             }
             toggleEquationInputs();
@@ -5962,7 +5968,7 @@ function updateEquationHint() {
             const subscapularSF = parseFloat(document.getElementById('f-subscapular-sf')?.value);
             const neck = parseFloat(document.getElementById('f-neck')?.value);
             const activity = parseFloat(document.getElementById('f-activity').value);
-            const eqKey = document.getElementById('f-equation').value;
+            const eqKey = document.getElementById('f-equation')?.value || 'who_fao';
 
             if (!consult.gender) {
                 const hint=document.getElementById('f-gender-hint');
