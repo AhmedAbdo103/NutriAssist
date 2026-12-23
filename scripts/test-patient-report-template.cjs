@@ -95,5 +95,6 @@ assert.equal(pregnancy.consult.calories,2000,'General adjustment must remain blo
 const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss'],rationale:'مبرر سريري موثق'});
 assert.equal(obesity.consult.calories,2300,'The specialist-selected surplus must apply for a diagnosed adult case; clinical appropriateness remains the specialist responsibility');
 const customDisease=runEnergyAdjustment({value:500,customDiseases:['مرض مزمن'],rationale:''});
-assert.equal(customDisease.consult.calories,2500,'Custom disease must not silently block the specialist-selected adjustment');
+assert.equal(customDisease.consult.calories,2000,'A custom disease adjustment must wait for its clinical rationale');
+assert(customDisease.elements['nasaq-energy-adjustment-reason'].textContent.includes('مبررًا سريريًا'),'Custom disease must also trigger the clinical rationale requirement');
 
