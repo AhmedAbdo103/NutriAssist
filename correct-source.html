@@ -1291,6 +1291,12 @@ html:not(.dark) #screen-home #hijri-date-display{
 html:not(.dark) #consult-wizard .step-tab:not(.bg-brand-600){background:#f1f5f9!important;color:#334155!important}
 html:not(.dark) #consult-wizard .step-tab:not(.bg-brand-600) .step-num{background:#e2e8f0!important;color:#334155!important}
 </style>
+<style id="nasaq-wizard-flow-light-fix-v3">
+#step-btn-1,#step-btn-2,#step-btn-3{display:none!important}
+html:not(.dark) #consult-wizard .wizard-pane{color:#1e293b}
+html:not(.dark) #consult-wizard .wizard-pane .bg-white.dark\\:bg-darkbg-900{background-color:#fff;color:#1e293b}
+html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong,b){text-shadow:none}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -1932,44 +1938,6 @@ html:not(.dark) #consult-wizard .step-tab:not(.bg-brand-600) .step-num{backgroun
                         <i data-lucide="flask-conical" class="w-4 h-4"></i> التحاليل والقيم المرجعية
                     </button>
                 </div>
-                <div class="bg-white dark:bg-darkbg-900 rounded-2xl p-2 border border-slate-200/80 dark:border-slate-800">
-                    <div class="grid grid-cols-3 gap-2">
-                        <button type="button" onclick="goToWizardStep(1)" id="step-btn-1" class="step-tab py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
-                            <span class="w-5 h-5 rounded-full text-[11px] flex items-center justify-center font-black step-num">1</span>
-                            <span>البيانات والأمراض</span>
-                        </button>
-                        <button type="button" onclick="goToWizardStep(2)" id="step-btn-2" class="step-tab py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
-                            <span class="w-5 h-5 rounded-full text-[11px] flex items-center justify-center font-black step-num">2</span>
-                            <span>المعادلات والنتائج</span>
-                        </button>
-                        <button type="button" onclick="goToWizardStep(3)" id="step-btn-3" class="step-tab py-2 px-3 rounded-xl text-xs font-bold flex items-center justify-center gap-2 transition">
-                            <span class="w-5 h-5 rounded-full text-[11px] flex items-center justify-center font-black step-num">3</span>
-                            <span>الخطة الغذائية</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- الخطوة 1 -->
-                <div id="wizard-step-1" class="wizard-pane bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4 screen-enter">
-                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
-                        <button type="button" onclick="selectPopulationGroup('adult')" data-pop="adult" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
-                            <i data-lucide="user" class="w-4 h-4 text-brand-600 shrink-0"></i>
-                            <span class="text-xs font-extrabold">بالغين</span>
-                        </button>
-                        <button type="button" onclick="selectPopulationGroup('pediatric')" data-pop="pediatric" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
-                            <i data-lucide="baby" class="w-4 h-4 text-sky-600 shrink-0"></i>
-                            <span class="text-xs font-extrabold">أطفال (0-18)</span>
-                        </button>
-                        <button type="button" onclick="selectPopulationGroup('maternal')" data-pop="maternal" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
-                            <i data-lucide="heart" class="w-4 h-4 text-rose-600 shrink-0"></i>
-                            <span class="text-xs font-extrabold">حامل / مرضع</span>
-                        </button>
-                        <button type="button" onclick="selectPopulationGroup('elderly')" data-pop="elderly" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
-                            <i data-lucide="accessibility" class="w-4 h-4 text-amber-600 shrink-0"></i>
-                            <span class="text-xs font-extrabold">كبار السن (+65)</span>
-                        </button>
-                    </div>
-
                     <div id="maternal-options-box" class="hidden bg-rose-50/70 dark:bg-rose-950/20 p-3.5 rounded-2xl border border-rose-200 dark:border-rose-800/50 grid grid-cols-1 sm:grid-cols-2 gap-3">
                         <div>
                             <label class="block text-xs font-extrabold text-rose-900 dark:text-rose-200 mb-1">مرحلة الحمل أو الرضاعة</label>
@@ -2327,7 +2295,7 @@ html:not(.dark) #consult-wizard .step-tab:not(.bg-brand-600) .step-num{backgroun
                             </select>
                           </label>
                           <label class="block text-xs font-bold">مقدار السعرات
-                            <input id="nasaq-energy-adjustment-amount" type="number" min="1" max="5000" step="1" value="300" oninput="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold" placeholder="اكتب المقدار">
+                            <input id="nasaq-energy-adjustment-amount" type="number" min="1" max="10000" step="1" value="300" oninput="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold" placeholder="اكتب المقدار">
                           </label>
                         </div>
                         <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">المبرر السريري عند وجود مرض</label>
@@ -6537,7 +6505,7 @@ function updateEquationHint() {
             const amount=Number(document.getElementById('nasaq-energy-adjustment-amount')?.value||0);
             const value=direction===0?0:direction*amount;
             if(!Number.isFinite(value)||!Number.isFinite(consult.baseTee)||consult.baseTee<=0)return;
-            if(direction!==0&&(!Number.isFinite(amount)||amount<=0||amount>5000)){showToast('أدخل مقدار سعرات صحيحًا بين 1 و5000.','warning');return;}
+            if(direction!==0&&(!Number.isFinite(amount)||amount<=0||amount>10000)){showToast('أدخل مقدار سعرات صحيحًا بين 1 و10000.','warning');return;}
             const enteredAge=Number(consult.age);
             const ageYears=Number.isFinite(enteredAge)&&enteredAge>0?(consult.ageUnit==='months'?enteredAge/12:enteredAge):null;
             const populationRestricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18);
@@ -6546,6 +6514,13 @@ function updateEquationHint() {
             const clinicalReason=String(document.getElementById('nasaq-energy-adjustment-clinical-reason')?.value||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
             const hasDiagnosis=diseases.length>0||customDiseases.length>0;
+            if(value!==0&&hasDiagnosis&&clinicalReason.length<6){
+              consult.calorieAdjustment=0;consult.calories=Math.round(consult.baseTee);
+              if(reason)reason.textContent='اكتب مبررًا سريريًا مختصرًا (6 أحرف على الأقل) قبل تطبيق التعديل لوجود تشخيص مرضي.';
+              const input=document.getElementById('out-calories-input');if(input)input.value=consult.calories;
+              consult.fiber=Math.round((consult.calories/1000)*14);const fiber=document.getElementById('out-fiber');if(fiber)fiber.textContent=consult.fiber;
+              recomputeMacrosUI();return;
+            }
             const resetAdjustment=message=>{
               const select=document.getElementById('nasaq-energy-adjustment');if(select)select.value='0';
               consult.calorieAdjustment=0;consult.calorieAdjustmentReason='';
