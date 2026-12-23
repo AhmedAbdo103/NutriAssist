@@ -1229,6 +1229,31 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         #main-app-shell button:not(:disabled),#main-app-shell [role="button"]{transition:none!important;}
       }
     </style>
+
+<style id="nasaq-contrast-and-action-labels-v2">
+/* Keep primary action labels readable across all selected themes. */
+#main-app-shell button[class~="bg-brand-600"],
+#main-app-shell button[class~="bg-brand-700"],
+#main-app-shell button[class~="bg-emerald-600"],
+#main-app-shell button[class~="bg-sky-600"],
+#main-app-shell button[class~="bg-rose-600"],
+#main-app-shell button[class~="bg-amber-500"]{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#main-app-shell button[class~="bg-brand-600"] *,
+#main-app-shell button[class~="bg-brand-700"] *,
+#main-app-shell button[class~="bg-emerald-600"] *,
+#main-app-shell button[class~="bg-sky-600"] *,
+#main-app-shell button[class~="bg-rose-600"] *,
+#main-app-shell button[class~="bg-amber-500"] *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#main-app-shell #norm-res-badge.bg-emerald-600,
+#main-app-shell #norm-res-badge.bg-rose-600,
+#main-app-shell #norm-res-badge.bg-amber-500{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -2270,6 +2295,13 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <p class="text-[10px] text-amber-700 dark:text-amber-300">يختار الأخصائي التعديل أو يتركه دون تغيير. وجود تشخيص مرضي وحده لا يلغي الخيار، لكن يلزم توثيق المبرر السريري عند وجود مرض. راجع توافق الزيادة أو العجز مع الهدف العلاجي؛ لا تُستخدم الخيارات العامة للأطفال أو الحمل والرضاعة أو خطر إعادة التغذية أو الحالات الحرجة دون خطة متخصصة.</p>
                     </div>
 
+                    <section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3">
+<div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3></div></div>
+<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div>
+<div id="nasaq-exchange-quota-page" class="space-y-3"><div class="text-xs font-black">الصفحة الأولى: إجمالي الحصص المعتمدة</div><div class="hidden sm:block overflow-x-auto"><table class="w-full text-[10px] min-w-[560px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO / الإجمالي</th><th>PRO / الإجمالي</th><th>FAT / الإجمالي</th><th>Kcal / الإجمالي</th><th>الحصص المعتمدة</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><div id="nasaq-exchange-totals-mobile" class="sm:hidden space-y-2"></div><div id="nasaq-exchange-quota-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div><button type="button" onclick="showNasaqExchangePage('distribution')" class="w-full rounded-xl bg-brand-600 text-white py-3 text-xs font-black">الانتقال إلى توزيع الحصص على الوجبات ←</button></div>
+<div id="nasaq-exchange-distribution-page" class="hidden space-y-3"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">الصفحة الثانية: تسجيل استهلاك الحصص في الوجبات</div><button type="button" onclick="showNasaqExchangePage('quota')" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-[10px] font-bold">→ رجوع للإجمالي</button></div><div class="hidden sm:block overflow-x-auto"><table class="w-full text-[10px] min-w-[620px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div><div id="nasaq-exchange-meal-mobile" class="sm:hidden space-y-2"></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div></div>
+</section>
+
                     <!-- توزيع الماكروز -->
                     <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-4 sm:p-5 border border-slate-200/80 dark:border-slate-800 space-y-3">
                         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -2396,12 +2428,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         </div>
                     </div>
 
-<section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3">
-<div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3><p class="text-[10px] text-slate-500">تُحسب أهداف الكربوهيدرات والبروتين والدهون تلقائيًا من الطاقة والنسب المحددة. أدخل حصص المجموعات لتتحدث الإجماليات تلقائيًا، ثم وزّعها على الوجبات في الصفحة التالية.</p></div></div>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div>
-<div id="nasaq-exchange-quota-page" class="space-y-3"><div class="text-xs font-black">الصفحة الأولى: إجمالي الحصص المعتمدة</div><div class="hidden sm:block overflow-x-auto"><table class="w-full text-[10px] min-w-[560px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO / الإجمالي</th><th>PRO / الإجمالي</th><th>FAT / الإجمالي</th><th>Kcal / الإجمالي</th><th>الحصص المعتمدة</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><div id="nasaq-exchange-totals-mobile" class="sm:hidden space-y-2"></div><div id="nasaq-exchange-quota-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div><button type="button" onclick="showNasaqExchangePage('distribution')" class="w-full rounded-xl bg-brand-600 text-white py-3 text-xs font-black">الانتقال إلى توزيع الحصص على الوجبات ←</button></div>
-<div id="nasaq-exchange-distribution-page" class="hidden space-y-3"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">الصفحة الثانية: تسجيل استهلاك الحصص في الوجبات</div><button type="button" onclick="showNasaqExchangePage('quota')" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-[10px] font-bold">→ رجوع للإجمالي</button></div><p class="text-[10px] text-slate-500">وزّع الحصص المعتمدة على الوجبات. لا يمكن تجاوز الإجمالي المحدد لكل مجموعة.</p><div class="hidden sm:block overflow-x-auto"><table class="w-full text-[10px] min-w-[620px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div><div id="nasaq-exchange-meal-mobile" class="sm:hidden space-y-2"></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div></div>
-<p class="text-[10px] text-amber-700 dark:text-amber-300 leading-5">التوزيع يدوي من الأخصائي. يمنع التطبيق تجاوز الإجمالي المعتمد، ولا يقترح حصصًا تلقائيًا. راجع الملاءمة السريرية قبل اعتماد الخطة.</p></section><div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
+<div class="rounded-xl border border-emerald-500/25 bg-emerald-50/60 dark:bg-emerald-950/10 p-3 space-y-2"><div class="flex items-center justify-between gap-2"><b class="text-xs">مراجعة الخطة الغذائية</b><button type="button" onclick="reviewNasaqCurrentPlan()" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-[10px] font-black">فحص حسابي</button></div><div id="nasaq-plan-review-result" class="hidden text-[10px] leading-6" aria-live="polite"></div></div>
                     <div id="meals-accordion" class="space-y-2.5"></div>
                     <div id="type1-carb-panel" class="hidden rounded-2xl border border-sky-300 dark:border-sky-800 bg-sky-50/70 dark:bg-sky-950/20 p-4 space-y-3">
                         <div class="flex items-center gap-2"><i data-lucide="syringe" class="w-5 h-5 text-sky-600"></i><h3 class="font-black text-sm">عدّ الكربوهيدرات — سكري النوع الأول</h3></div>
@@ -7369,8 +7396,8 @@ function calculateNasaqExchangeQuotaTotal(n,quota){if(quota===null||quota===unde
  if(!nasaqExchangeQuota||typeof nasaqExchangeQuota!=='object')nasaqExchangeQuota={};
  NASAQ_EXCHANGE_PLAN_GROUPS.forEach(id=>{
   if(!nasaqExchangePlan[id]||typeof nasaqExchangePlan[id]!=='object')nasaqExchangePlan[id]={};
-  const q=nasaqExchangeQuota[id];nasaqExchangeQuota[id]=q===null||q===undefined||q===''?null:(Number.isFinite(Number(q))&&Number(q)>=0?Math.min(60,Math.round(Number(q))):null);
-  NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0?Math.min(30,Math.round(current)):null;});
+  const q=nasaqExchangeQuota[id];nasaqExchangeQuota[id]=q===null||q===undefined||q===''?null:(Number.isFinite(Number(q))&&Number(q)>=0&&Number(q)<=10000?Number(Number(q).toFixed(3)):null);
+  NASAQ_EXCHANGE_MEALS.forEach(m=>{const raw=nasaqExchangePlan[id][m.id];if(raw===null||raw===undefined||raw===''){nasaqExchangePlan[id][m.id]=null;return;}const current=Number(raw);nasaqExchangePlan[id][m.id]=Number.isFinite(current)&&current>=0&&current<=10000?Number(current.toFixed(3)):null;});
  });
 }
 function renderNasaqExchangePlanner(){
@@ -7392,9 +7419,9 @@ function renderNasaqExchangePlanner(){
  if(totalEl){const fmt=(v)=>v===null?'غير مكتمل':Math.round(v*10)/10;totalEl.innerHTML='<b>الإجمالي المحسوب من الحصص المعتمدة:</b><div>السعرات: '+fmt(x.cal)+' / '+(targetSummary.cal===null?'—':Math.round(targetSummary.cal))+' kcal</div><div>الكربوهيدرات: '+fmt(x.c)+' / '+(targetSummary.c===null?'—':targetSummary.c)+' جم</div><div>البروتين: '+fmt(x.p)+' / '+(targetSummary.p===null?'—':targetSummary.p)+' جم</div><div>الدهون: '+fmt(x.f)+' / '+(targetSummary.f===null?'—':targetSummary.f)+' جم</div>'+(x.missing.length?'<span class="text-amber-700">بيانات ناقصة: '+x.missing.join('، ')+'</span>':'')+'<p class="text-slate-500">هذه مقارنة حسابية للحصص المعتمدة، وليست اعتمادًا سريريًا تلقائيًا.</p>';}
 }
 function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);if(isDistribution)renderNasaqExchangePlanner();}
-function updateNasaqExchangeQuota(id,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id))return;const q=String(value??'').trim()===''?null:Number(value);if(q!==null&&(!Number.isInteger(q)||q<0||q>60)){showToast('أدخل إجمالي حصص صحيحًا بين 0 و60.','warning');renderNasaqExchangePlanner();return;}const used=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);if(q!==null&&used>q){showToast('الإجمالي أقل من الحصص الموزعة بالفعل؛ عدّل التوزيع أولًا.','warning');renderNasaqExchangePlanner();return;}nasaqExchangeQuota[id]=q;renderNasaqExchangePlanner();}
+function updateNasaqExchangeQuota(id,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id))return;const raw=String(value??'').trim(),q=raw===''?null:Number(raw);if(q!==null&&(!Number.isFinite(q)||q<0||q>10000)){showToast('أدخل عدد حصص صالحًا أكبر من أو يساوي صفرًا.','warning');renderNasaqExchangePlanner();return;}const used=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);if(q!==null&&used>q){showToast('الإجمالي أقل من الحصص الموزعة بالفعل؛ عدّل التوزيع أولًا.','warning');renderNasaqExchangePlanner();return;}nasaqExchangeQuota[id]=q===null?null:Number(q.toFixed(3));renderNasaqExchangePlanner();}
 function stepNasaqExchangePortion(id,meal,delta){initializeNasaqExchangePlan();const current=Number(nasaqExchangePlan[id]?.[meal])||0;updateNasaqExchangePortion(id,meal,current+delta);}
-function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const n=String(value??'').trim()===''?0:Number(value);if(!Number.isInteger(n)||n<0||n>30){showToast('أدخل عدد حصص صحيحًا بين 0 و30.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(n>0&&(quota===null||quota===undefined)){showToast('أدخل إجمالي حصص المجموعة في الصفحة الأولى قبل توزيعها.','warning');renderNasaqExchangePlanner();return;}if(quota!==null&&quota!==undefined&&other+n>quota){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:n;renderNasaqExchangePlanner();}
+function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const raw=String(value??'').trim(),n=raw===''?0:Number(raw);if(!Number.isFinite(n)||n<0||n>10000){showToast('أدخل عدد حصص صالحًا أكبر من أو يساوي صفرًا.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(n>0&&(quota===null||quota===undefined)){showToast('أدخل إجمالي حصص المجموعة في الصفحة الأولى قبل توزيعها.','warning');renderNasaqExchangePlanner();return;}if(quota!==null&&quota!==undefined&&other+n>quota+0.000001){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:Number(n.toFixed(3));renderNasaqExchangePlanner();}
 
 function calculateNasaqExchangeQuotaTotals(){
  const out={cal:0,c:0,p:0,f:0,missing:[],missingByMetric:{cal:[],c:[],p:[],f:[]},ranges:false};
