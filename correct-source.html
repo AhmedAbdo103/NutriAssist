@@ -1254,6 +1254,31 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
  color:#fff!important;-webkit-text-fill-color:#fff!important;
 }
 </style>
+<style id="nasaq-hijri-contrast-and-birthday-position-v2">
+/* التاريخ الهجري أبيض واضح على بطاقة الترحيب الداكنة في جميع الثيمات النهارية والليلية */
+html:not(.dark) #screen-home #hero-greeting-card #hijri-date-display,
+html:not(.dark) #screen-home #hijri-date-display{
+  color:#fff!important;-webkit-text-fill-color:#fff!important;
+  background:rgba(255,255,255,.18)!important;border-color:rgba(255,255,255,.28)!important;
+  text-shadow:0 1px 2px rgba(0,0,0,.42)!important;opacity:1!important;
+}
+/* التورتة تحتل نفس موضع الشمس والقمر، ولا تظهر أسفل التاريخ */
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{
+  position:absolute!important;top:7px!important;bottom:auto!important;left:8px!important;right:auto!important;
+  width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;
+  display:flex!important;align-items:center!important;justify-content:center!important;opacity:1!important;
+}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{
+  width:68px!important;height:68px!important;max-width:68px!important;max-height:68px!important;
+}
+#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:22px!important}
+@media(max-width:520px){
+ #screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake,
+ #screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{
+  width:56px!important;height:56px!important;max-width:56px!important;max-height:56px!important;
+ }
+}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -4199,6 +4224,95 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             try {const nativeClipboard=window.Capacitor?.Plugins?.Clipboard;const result=nativeClipboard?.read?await nativeClipboard.read():{value:await navigator.clipboard.readText()};if(!String(result?.value||'').trim())throw Error();field.value=String(result.value).trim();showToast('تم لصق كود التجديد','success');}
             catch(_){field.focus();showToast('اضغط مطولاً داخل الحقل واختر لصق.','warning');}
         }
+        async function scheduleNasaqDailyNotifications(force=false) {
+            const plugin=window.Capacitor?.Plugins?.LocalNotifications;
+            if(!plugin||!userProfile)return;
+            const todayKey=getNasaqLocalDayKey(new Date());
+            if(!force&&localStorage.getItem('nasaq_daily_notifications_scheduled_on')===todayKey)return;
+            try{
+                const permission=await plugin.checkPermissions();
+                if(permission.display!=='granted'){
+                    const asked=await plugin.requestPermissions();
+                    if(asked.display!=='granted')return;
+                }
+                const daysAhead=60,baseId=180000000,oldIds=[];
+                for(let d=0;d<daysAhead;d++){const id=baseId+d*4;oldIds.push({id},{id:id+1},{id:id+2});}
+                try{await plugin.cancel({notifications:oldIds});}catch(_){}
+                const motivational=[
+                    'ابدأ بما تستطيع اليوم؛ الاستمرار يصنع الفرق.',
+                    'خطوة صغيرة تنفذها أفضل من خطة كبيرة تؤجلها.',
+                    'رتّب أولوياتك، وامنح أهم أهدافك وقتك.',
+                    'لا تنتظر الحماس؛ ابدأ وسيأتيك الدافع أثناء العمل.',
+                    'تعلّم من الأمس، واعمل اليوم، واستعد للغد.',
+                    'الإنجاز الحقيقي عادة يومية وليس لحظة عابرة.',
+                    'ركّز على ما تستطيع تغييره واترك ما لا تملكه.',
+                    'لا تقارن مسارك بغيرك؛ قِس تقدمك بنفسك.',
+                    'كل مهارة تتعلمها توسّع فرصك في المستقبل.',
+                    'إذا تعثرت، عد إلى الطريق بخطوة واضحة.',
+                    'احمِ وقتك من المشتتات؛ فهو رأس مال يومك.',
+                    'أنجز المهمة الأهم قبل أن تستهلكك التفاصيل.',
+                    'التقدم الهادئ المتواصل أقوى من اندفاع ينقطع.',
+                    'لا تجعل الخوف من الخطأ يمنعك من المحاولة.',
+                    'التزم بوعد صغير تقطعه لنفسك اليوم.',
+                    'استرح عند الحاجة، ثم أكمل دون استسلام.',
+                    'حوّل أفكارك إلى أفعال، ولو كانت البداية بسيطة.',
+                    'اسأل وتعلّم؛ الاعتراف بما لا تعرفه بداية القوة.',
+                    'اجعل يومك دليلًا عمليًا على أهدافك.',
+                    'لا تؤجل خطوة تستطيع إنجازها الآن.',
+                    'التركيز على هدف واحد يختصر عليك الطريق.',
+                    'كل يوم فرصة لتصحيح اتجاهك وتحسين عاداتك.',
+                    'ابدأ بخمس دقائق؛ أصعب جزء غالبًا هو البداية.',
+                    'لا تنتظر الظروف المثالية، اصنع أفضل ما يمكن.',
+                    'الانضباط يحملك عندما يغيب الحماس.',
+                    'تقدّم ولو قليلًا؛ المهم ألا تتوقف.',
+                    'تعامل مع أخطائك كدروس لا كأحكام على نفسك.',
+                    'اجعل قراراتك اليومية تخدم مستقبلك.',
+                    'النجاح يحتاج صبرًا وعملًا ومراجعة مستمرة.',
+                    'اختر اليوم فعلًا واحدًا يقربك من هدفك.',
+                    'خفف المشتتات لتمنح طاقتك لما يستحق.',
+                    'لا تقلل من قيمة الإنجازات الصغيرة المتكررة.'
+                ];
+                const notifications=[];
+                const dob=userProfile?.dob?userProfile.dob.split('-').map(Number):null;
+                for(let offset=0;offset<daysAhead;offset++){
+                    const day=new Date();day.setHours(12,0,0,0);day.setDate(day.getDate()+offset);
+                    const id=baseId+offset*4;
+                    const atMorning=new Date(day);atMorning.setHours(7,0,0,0);
+                    const atEvening=new Date(day);atEvening.setHours(18,0,0,0);
+                    const quoteIndex=Math.abs(Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/86400000))%motivational.length;
+                    const quote=motivational[quoteIndex];
+                    if(atMorning.getTime()>Date.now()+5000)notifications.push({
+                        id,title:'صباح الخير من نَسَق',body:quote,
+                        schedule:{at:atMorning,allowWhileIdle:true},extra:{kind:'daily-morning',day:getNasaqLocalDayKey(day)}
+                    });
+                    if(atEvening.getTime()>Date.now()+5000)notifications.push({
+                        id:id+1,title:'مساء الخير من نَسَق',body:'مساء هادئ، راجع إنجازك اليوم واستعد لغدٍ أفضل.',
+                        schedule:{at:atEvening,allowWhileIdle:true},extra:{kind:'daily-evening',day:getNasaqLocalDayKey(day)}
+                    });
+                    if(offset===0)continue;
+                    const occasionDate=new Date(day.getFullYear(),day.getMonth(),day.getDate(),12,0,0);
+                    let occasion='';try{occasion=detectAutomaticOccasion(occasionDate);}catch(_){}
+                    let occasionTitle='',occasionBody='';
+                    const birthday=!!(dob&&dob.length>=3&&dob[1]===day.getMonth()+1&&dob[2]===day.getDate());
+                    if(birthday){occasionTitle='كل عام وأنت بخير 🎂';occasionBody='يوم ميلاد سعيد! نتمنى لك عامًا مليئًا بالصحة والإنجاز والفرح.';}
+                    else if(occasion==='eid_fitr'&&(()=>{try{return Number(new Intl.DateTimeFormat('en-US-u-ca-islamic',{day:'numeric'}).format(occasionDate))===1;}catch(_){return false;}})()){occasionTitle='عيد فطر مبارك';occasionBody='تقبل الله طاعاتكم، وأعاد العيد عليكم بالخير والفرح.';}
+                    else if(occasion==='eid_adha'&&(()=>{try{return Number(new Intl.DateTimeFormat('en-US-u-ca-islamic',{day:'numeric'}).format(occasionDate))===10;}catch(_){return false;}})()){occasionTitle='عيد أضحى مبارك';occasionBody='تقبل الله طاعاتكم وأضحيتكم، وكل عام وأنتم بخير.';}
+                    else if(occasion==='ramadan'&&(()=>{try{return Number(new Intl.DateTimeFormat('en-US-u-ca-islamic',{day:'numeric'}).format(occasionDate))===1;}catch(_){return false;}})()){occasionTitle='رمضان كريم';occasionBody='أهلًا بشهر الرحمة؛ نسأل الله أن يجعله شهر خير وبركة.';}
+                    else if(occasion==='hijri_new_year'){occasionTitle='عام هجري مبارك';occasionBody='نسأل الله أن يكون عامًا مليئًا بالخير والطمأنينة.';}
+                    else if(occasion==='friday'){occasionTitle='جمعة مباركة';occasionBody='نسأل الله أن يملأ يومكم بالسكينة والبركة.';}
+                    if(occasionTitle){
+                        const atMidnight=new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,0,5);
+                        if(atMidnight.getTime()>Date.now()+5000)notifications.push({
+                            id:id+2,title:occasionTitle,body:occasionBody,
+                            schedule:{at:atMidnight,allowWhileIdle:true},extra:{kind:'occasion',day:getNasaqLocalDayKey(day)}
+                        });
+                    }
+                }
+                if(notifications.length)await plugin.schedule({notifications});
+                localStorage.setItem('nasaq_daily_notifications_scheduled_on',todayKey);
+            }catch(error){console.warn('Nasaq daily notifications could not be scheduled',error);}
+        }
+
         async function scheduleNasaqExpiryNotifications(period,payload) {
             try {
                 const plugin=window.Capacitor?.Plugins?.LocalNotifications;if(!plugin||!Number.isFinite(period?.expiresAt))return;
@@ -4705,8 +4819,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             if (now.getDay() === 5) return 'friday';
 
             const hour = now.getHours();
-            if (hour < 12) return 'morning';
-            if (hour < 18) return 'afternoon';
+            // التحية الصباحية تبدأ 06:00 وتستمر حتى 17:59، والمسائية من 18:00.
+            if (hour >= 6 && hour < 18) return 'morning';
             return 'evening';
         }
 
@@ -4975,7 +5089,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         'كل سنة وأنت أقرب لأحلامك وأكثر فخراً بما تحقق.',
                         'أيامك القادمة أجمل، وخطواتك القادمة أكثر نجاحاً بإذن الله.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = nasaqBirthdayCakeSvg() + nasaqBirthdayBalloonSvg();
+                    // في يوم الميلاد تستبدل التورتة الشمس/القمر في موضع الزخرفة نفسه، دون بالونات أو عنصر فلكي إضافي.
+                    if (decorLayer) decorLayer.innerHTML = nasaqBirthdayCakeSvg();
                     spawnConfetti(26);
                     break;
                 default:
@@ -5018,6 +5133,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             const greetingCard=document.getElementById('hero-greeting-card');
             if(greetingCard){greetingCard.classList.remove('na-greeting-enter');void greetingCard.offsetWidth;greetingCard.classList.add('na-greeting-enter');}
             if (window.lucide) lucide.createIcons();
+            // تُجدول التنبيهات محليًا مسبقًا لتصل حتى عند إغلاق التطبيق.
+            scheduleNasaqDailyNotifications().catch(error=>console.warn('Daily notification scheduling failed',error));
         }
 
         function getNasaqLocalDayKey(date){
