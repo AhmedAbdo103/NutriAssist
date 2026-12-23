@@ -4,6 +4,8 @@ name: Build NutriAssist Android APK
 
 on:
   workflow_dispatch:
+  push:
+    branches: [feature/nutriassist-clinical-v2]
 
 concurrency:
   group: nutriassist-android-build
