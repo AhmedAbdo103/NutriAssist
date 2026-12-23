@@ -35,8 +35,8 @@ jobs:
       - name: Install dependencies
         run: npm install
 
-      - name: Install native clipboard support
-        run: npm install @capacitor/clipboard@6.0.2
+      - name: Install native clipboard and local notification support
+        run: npm install @capacitor/clipboard@6.0.2 @capacitor/local-notifications@6.0.2
 
       - name: Add Android platform
         run: npx cap add android
@@ -82,6 +82,9 @@ jobs:
           # Preserve the Android namespace prefix expected by Gradle's manifest merger.
           ET.register_namespace("android", "http://schemas.android.com/apk/res/android")
           app = root.find("application")
+          notification_permission = "android.permission.POST_NOTIFICATIONS"
+          if not any(item.tag == "uses-permission" and item.get(android + "name") == notification_permission for item in root.findall("uses-permission")):
+              ET.SubElement(root, "uses-permission", {android + "name": notification_permission})
           if app is None:
               raise SystemExit("Android application element is missing")
           app.set(android + "allowBackup", "false")
@@ -311,13 +314,13 @@ jobs:
                           boolean saved = prefs.edit().putLong(prefix + "startedAt", startedAt)
                               .putLong(prefix + "lastSeenAt", now).putInt(prefix + "durationDays", durationDays).commit();
                           if (!saved) { call.reject("تعذر حفظ تاريخ بداية الاشتراك على الجهاز"); return; }
-                      } else if (storedDays != durationDays) {
+                      } else if (storedDays < durationDays) {
                           call.reject("بيانات مدة الترخيص لا تطابق سجل التفعيل المحفوظ"); return;
                       }
                       long lastSeenAt = prefs.getLong(prefix + "lastSeenAt", startedAt);
                       boolean clockRollback = now + 300000L < lastSeenAt;
                       if (!clockRollback && now > lastSeenAt) prefs.edit().putLong(prefix + "lastSeenAt", now).commit();
-                      long expiresAt = startedAt + durationDays * 86400000L;
+                      long expiresAt = startedAt + storedDays * 86400000L;
                       JSObject out = new JSObject();
                       out.put("startedAt", startedAt);
                       out.put("expiresAt", expiresAt);
@@ -325,6 +328,47 @@ jobs:
                       out.put("active", !clockRollback && now < expiresAt);
                       call.resolve(out);
                   } catch (Exception e) { call.reject("تعذر قراءة مدة الاشتراك", e); }
+              }
+              @PluginMethod public void extendLicensePeriod(PluginCall call) {
+                  try {
+                      String licenseId = call.getString("licenseId");
+                      String renewalId = call.getString("renewalId");
+                      Integer baseDays = call.getInt("baseDurationDays");
+                      Integer addedDays = call.getInt("extensionDays");
+                      if (licenseId == null || !licenseId.matches("[A-Za-z0-9_-]{3,80}") ||
+                          renewalId == null || !renewalId.matches("[A-Za-z0-9_-]{8,100}") ||
+                          baseDays == null || baseDays < 1 || baseDays > 36500 ||
+                          addedDays == null || addedDays < 1 || addedDays > 36500) {
+                          call.reject("بيانات كود التجديد غير صالحة"); return;
+                      }
+                      SharedPreferences prefs = getContext().getSharedPreferences("nutriassist_license_periods", android.content.Context.MODE_PRIVATE);
+                      String prefix = "license_" + licenseId + "_";
+                      String usedKey = "renewal_used_" + renewalId;
+                      if (prefs.getBoolean(usedKey, false)) { call.reject("تم استخدام كود التجديد هذا من قبل"); return; }
+                      long now = System.currentTimeMillis();
+                      long startedAt = prefs.getLong(prefix + "startedAt", 0L);
+                      int storedDays = prefs.getInt(prefix + "durationDays", -1);
+                      if (startedAt == 0L || storedDays < baseDays) { call.reject("لم يتم العثور على سجل الاشتراك الأصلي المطابق على هذا الجهاز"); return; }
+                      long expiresAt = startedAt + storedDays * 86400000L;
+                      if (now >= expiresAt) {
+                          startedAt = now;
+                          storedDays = addedDays;
+                      } else {
+                          if ((long) storedDays + addedDays > 36500L) { call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return; }
+                          storedDays += addedDays;
+                      }
+                      boolean saved = prefs.edit().putLong(prefix + "startedAt", startedAt)
+                          .putLong(prefix + "lastSeenAt", now).putInt(prefix + "durationDays", storedDays)
+                          .putBoolean(usedKey, true).commit();
+                      if (!saved) { call.reject("تعذر حفظ أيام التجديد"); return; }
+                      JSObject out = new JSObject();
+                      out.put("startedAt", startedAt);
+                      out.put("expiresAt", startedAt + storedDays * 86400000L);
+                      out.put("durationDays", storedDays);
+                      out.put("addedDays", addedDays);
+                      out.put("active", true);
+                      call.resolve(out);
+                  } catch (Exception e) { call.reject("تعذر إضافة أيام الاشتراك", e); }
               }
               @PluginMethod public void signChallenge(PluginCall call) {
                   try {
