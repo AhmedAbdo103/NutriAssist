@@ -4239,9 +4239,30 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
             try {const nativeClipboard=window.Capacitor?.Plugins?.Clipboard;const result=nativeClipboard?.read?await nativeClipboard.read():{value:await navigator.clipboard.readText()};if(!String(result?.value||'').trim())throw Error();field.value=String(result.value).trim();showToast('تم لصق كود التجديد','success');}
             catch(_){field.focus();showToast('اضغط مطولاً داخل الحقل واختر لصق.','warning');}
         }
+        const NASAQ_NOTIFICATION_CHANNEL_ID='nasaq_special_v1';
+        async function prepareNasaqNotificationChannel(plugin){
+            if(!plugin?.createChannel)return null;
+            try{
+                await plugin.createChannel({
+                    id:NASAQ_NOTIFICATION_CHANNEL_ID,
+                    name:'إشعارات نَسَق',
+                    description:'تنبيهات وتذكيرات تطبيق نَسَق بصوت مميز',
+                    importance:5,
+                    sound:'nasaq_notification',
+                    vibration:true,
+                    lights:true,
+                    lightColor:'#0F766E'
+                });
+                return NASAQ_NOTIFICATION_CHANNEL_ID;
+            }catch(error){
+                console.warn('Nasaq notification sound channel unavailable; using system default.',error);
+                return null;
+            }
+        }
         async function scheduleNasaqDailyNotifications(force=false) {
             const plugin=window.Capacitor?.Plugins?.LocalNotifications;
             if(!plugin||!userProfile)return;
+            const nasaqChannelId=await prepareNasaqNotificationChannel(plugin);
             const todayKey=getNasaqLocalDayKey(new Date());
             if(!force&&localStorage.getItem('nasaq_daily_notifications_scheduled_on')===todayKey)return;
             try{
@@ -4297,11 +4318,11 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                     const quoteIndex=Math.abs(Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/86400000))%motivational.length;
                     const quote=motivational[quoteIndex];
                     if(atMorning.getTime()>Date.now()+5000)notifications.push({
-                        id,title:'صباح الخير من نَسَق',body:quote,
+                        id,title:'صباح الخير من نَسَق',body:quote,...(nasaqChannelId?{channelId:nasaqChannelId}:{}),
                         schedule:{at:atMorning,allowWhileIdle:true},extra:{kind:'daily-morning',day:getNasaqLocalDayKey(day)}
                     });
                     if(atEvening.getTime()>Date.now()+5000)notifications.push({
-                        id:id+1,title:'مساء الخير من نَسَق',body:'مساء هادئ، راجع إنجازك اليوم واستعد لغدٍ أفضل.',
+                        id:id+1,title:'مساء الخير من نَسَق',body:'مساء هادئ، راجع إنجازك اليوم واستعد لغدٍ أفضل.',...(nasaqChannelId?{channelId:nasaqChannelId}:{}),
                         schedule:{at:atEvening,allowWhileIdle:true},extra:{kind:'daily-evening',day:getNasaqLocalDayKey(day)}
                     });
                     if(offset===0)continue;
@@ -4324,7 +4345,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                     if(occasionTitle){
                         const atMidnight=new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,0,5);
                         if(atMidnight.getTime()>Date.now()+5000)notifications.push({
-                            id:id+2,title:occasionTitle,body:occasionBody,
+                            id:id+2,title:occasionTitle,body:occasionBody,...(nasaqChannelId?{channelId:nasaqChannelId}:{}),
                             schedule:{at:atMidnight,allowWhileIdle:true},extra:{kind:'occasion',day:getNasaqLocalDayKey(day)}
                         });
                     }
@@ -4337,11 +4358,12 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         async function scheduleNasaqExpiryNotifications(period,payload) {
             try {
                 const plugin=window.Capacitor?.Plugins?.LocalNotifications;if(!plugin||!Number.isFinite(period?.expiresAt))return;
+                const nasaqChannelId=await prepareNasaqNotificationChannel(plugin);
                 let hash=0;for(const ch of String(payload.licenseId||'nasaq'))hash=(Math.imul(hash,31)+ch.charCodeAt(0))|0;
                 const base=Math.abs(hash%1000000)+1000,ids=[base,base+1];
                 try{await plugin.cancel({notifications:ids.map(id=>({id}))});}catch(_){}
                 const now=Date.now(),items=[{id:base,days:2,title:'باقي يومان على انتهاء اشتراك نَسَق'},{id:base+1,days:1,title:'باقي يوم واحد على انتهاء اشتراك نَسَق'}],notifications=[];
-                for(const item of items){const at=period.expiresAt-item.days*86400000;if(at>now+60000)notifications.push({id:item.id,title:item.title,body:'جدّد اشتراكك لتجنب توقف الوصول إلى التطبيق.',schedule:{at:new Date(at)},extra:{licenseId:payload.licenseId}});}
+                for(const item of items){const at=period.expiresAt-item.days*86400000;if(at>now+60000)notifications.push({id:item.id,title:item.title,body:'جدّد اشتراكك لتجنب توقف الوصول إلى التطبيق.',...(nasaqChannelId?{channelId:nasaqChannelId}:{}),schedule:{at:new Date(at)},extra:{licenseId:payload.licenseId}});}
                 if(!notifications.length)return;
                 const permission=await plugin.checkPermissions();if(permission.display!=='granted'){const asked=await plugin.requestPermissions();if(asked.display!=='granted'){showToast('فعّل إذن الإشعارات لتصلك تذكيرات التجديد.','warning');return;}}
                 await plugin.schedule({notifications});
@@ -10913,4 +10935,11 @@ html.dark #profile-settings-modal .modal-animate{background:#0f172a!important;bo
 html.dark #profile-settings-modal input:not([type="file"]),html.dark #profile-settings-modal select,html.dark #profile-settings-modal textarea{color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;background:#172033!important;border-color:#475569!important}
 html.dark #profile-settings-modal .mod-gender-btn:not([aria-pressed="true"]){color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
 @media(max-width:380px){#profile-settings-modal{padding:8px!important}#profile-settings-modal .modal-animate{max-height:calc(100dvh - 16px)!important;padding:13px!important;border-radius:20px!important}}
+</style>
+
+<style id="nasaq-assistant-size-and-notification-sound-v1">
+/* Slightly larger floating nutrition assistant, without blocking controls. */
+#nasaq-offline-assistant-launch{width:46px!important;height:61px!important;min-width:46px!important;min-height:61px!important}
+#nasaq-offline-assistant-launch .na-assistant-full-robot{width:100%!important;height:100%!important}
+#nasaq-offline-assistant-launch .na-assistant-full-robot svg{width:100%!important;height:100%!important}
 </style>
