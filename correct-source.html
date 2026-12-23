@@ -10480,3 +10480,69 @@ if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',
 label:has(>#nasaq-next-appointment){display:flex!important;flex-direction:column!important;gap:8px!important;margin-bottom:16px!important;line-height:1.6!important}
 label:has(>#nasaq-adherence-barriers){display:flex!important;flex-direction:column!important;gap:8px!important;margin-top:8px!important;line-height:1.6!important}
 </style>
+
+
+<style id="nasaq-contrast-repair-v1">
+/* Accessible contrast repair for light and dark themes. */
+#main-app-shell .app-screen input:not([type=checkbox]):not([type=radio]):not([type=range]),
+#main-app-shell .app-screen select,
+#main-app-shell .app-screen textarea{
+ color:#172033!important;
+ -webkit-text-fill-color:#172033!important;
+ background-color:#f8fafc!important;
+ caret-color:#0f766e!important;
+}
+#main-app-shell .app-screen input::placeholder,
+#main-app-shell .app-screen textarea::placeholder{
+ color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important;
+}
+.dark #main-app-shell .app-screen input:not([type=checkbox]):not([type=radio]):not([type=range]),
+.dark #main-app-shell .app-screen select,
+.dark #main-app-shell .app-screen textarea{
+ color:#f1f5f9!important;
+ -webkit-text-fill-color:#f1f5f9!important;
+ background-color:#172033!important;
+ caret-color:#5eead4!important;
+}
+.dark #main-app-shell .app-screen input::placeholder,
+.dark #main-app-shell .app-screen textarea::placeholder{
+ color:#a8b4c5!important;-webkit-text-fill-color:#a8b4c5!important;opacity:1!important;
+}
+#main-app-shell #lab-value,#main-app-shell #lab-unit,#main-app-shell #lab-date,
+#main-app-shell #lab-reference{
+ color:#172033!important;-webkit-text-fill-color:#172033!important;background:#f8fafc!important;
+}
+.dark #main-app-shell #lab-value,.dark #main-app-shell #lab-unit,
+.dark #main-app-shell #lab-date,.dark #main-app-shell #lab-reference{
+ color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;background:#172033!important;
+}
+#main-app-shell #patient-labs-list>div{
+ background:#f8fafc!important;color:#172033!important;border-color:#cbd5e1!important;
+}
+#main-app-shell #patient-labs-list>div b,
+#main-app-shell #patient-labs-list>div span,
+#main-app-shell #patient-labs-list>div p{color:#334155!important}
+#main-app-shell #patient-labs-list>div p.text-brand-600{color:#0f766e!important}
+.dark #main-app-shell #patient-labs-list>div{
+ background:#172033!important;color:#f1f5f9!important;border-color:#475569!important;
+}
+.dark #main-app-shell #patient-labs-list>div b,
+.dark #main-app-shell #patient-labs-list>div span,
+.dark #main-app-shell #patient-labs-list>div p{color:#e2e8f0!important}
+.dark #main-app-shell #patient-labs-list>div p.text-brand-600{color:#5eead4!important}
+#main-app-shell button[onclick*="saveNasaqPatientContinuity"]{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;background-color:rgb(var(--brand-600))!important;
+}
+#main-app-shell button[onclick*="saveNasaqPatientContinuity"] *{
+ color:#fff!important;-webkit-text-fill-color:#fff!important;
+}
+#main-app-shell #nasaq-adherence-barriers,
+#main-app-shell #nasaq-intake-summary{
+ color:#172033!important;-webkit-text-fill-color:#172033!important;background:#f8fafc!important;
+}
+.dark #main-app-shell #nasaq-adherence-barriers,
+.dark #main-app-shell #nasaq-intake-summary{
+ color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;background:#172033!important;
+}
+</style>
+
