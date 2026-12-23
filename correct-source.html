@@ -6112,15 +6112,18 @@ function updateEquationHint() {
             if(!gender){showToast('اختر الجنس أولاً.','warning');document.getElementById('f-gender-female')?.scrollIntoView({behavior:'smooth',block:'center'});return;}
             const checks=[
               ['f-name','اسم المريض',v=>String(v||'').trim().length>0],
-              ['f-age','العمر',v=>Number(v)>0]
+              ['f-age','العمر',v=>Number(v)>0],
+              ['f-weight',document.getElementById('weight-source')?.value==='estimated'?'احسب الوزن التقديري وأضفه':'الوزن',v=>Number(v)>0],
+              ['f-height',document.getElementById('height-source')?.value==='estimated'?'احسب الطول التقديري وأضفه':'الطول',v=>Number(v)>0]
             ];
-            if(document.getElementById('weight-source')?.value==='estimated'){
-              checks.push(['weight-est-knee','قياس الركبة لتقدير الوزن',v=>Number(v)>0],['weight-est-mac','محيط منتصف العضد لتقدير الوزن',v=>Number(v)>0]);
-            }else checks.push(['f-weight','الوزن',v=>Number(v)>0]);
-            if(document.getElementById('height-source')?.value==='estimated')checks.push(['height-est-value','قياس تقدير الطول',v=>Number(v)>0]);
-            else checks.push(['f-height','الطول',v=>Number(v)>0]);
             const missing=checks.find(([id,label,valid])=>!valid(document.getElementById(id)?.value));
-            if(missing){const field=document.getElementById(missing[0]);showToast('أكمل «'+missing[1]+'» أولاً.','warning');field?.scrollIntoView({behavior:'smooth',block:'center'});field?.focus({preventScroll:true});field?.classList.add('na-field-invalid');return;}
+            if(missing){
+              const isEstimatedWeight=missing[0]==='f-weight'&&document.getElementById('weight-source')?.value==='estimated';
+              const isEstimatedHeight=missing[0]==='f-height'&&document.getElementById('height-source')?.value==='estimated';
+              const field=isEstimatedWeight?document.querySelector('[onclick="applyEstimatedWeight()"]'):isEstimatedHeight?document.querySelector('[onclick="applyEstimatedHeight()"]'):document.getElementById(missing[0]);
+              showToast(isEstimatedWeight?'اضغط «حساب الوزن التقديري وإضافته» أولاً.':isEstimatedHeight?'اضغط «حساب الطول التقديري وإضافته» أولاً.':'أكمل حقل «'+missing[1]+'» أولاً.','warning');
+              field?.scrollIntoView({behavior:'smooth',block:'center'});field?.focus({preventScroll:true});field?.classList.add('na-field-invalid');return;
+            }
             goToWizardStep(2);
         }
         function goToWizardStep(stepNum) {
