@@ -356,8 +356,8 @@ assert.equal(exchangeHelpersSandbox.exchangeNumericValue("").reported,false,"An 
 exchangeHelpersSandbox.setNasaqExchangePlan({starches:{breakfast:1.26,lunch:40,dinner:-2},fruits:{breakfast:1.5}});
 exchangeHelpersSandbox.initializeNasaqExchangePlan();
 let currentPlan=exchangeHelpersSandbox.getNasaqExchangePlan();
-assert.equal(currentPlan.starches.breakfast,1,"Existing portions must normalize to whole exchanges");
-assert.equal(currentPlan.starches.lunch,30,"Legacy over-limit portions must be clamped");
+assert.equal(currentPlan.starches.breakfast,1.26,"Existing decimal portions must be preserved");
+assert.equal(currentPlan.starches.lunch,40,"Valid user-entered portions must not be arbitrarily clamped to the old limit");
 assert.equal(currentPlan.starches.dinner,null,"Negative legacy portions must remain unassigned");
 assert.equal(currentPlan.starches.snack1,null,"New meal slots must remain blank until the specialist assigns a portion");
 exchangeHelpersSandbox.FOOD_EXCHANGE_DB[0].protein="";
