@@ -74,17 +74,15 @@ for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal"
  assert.equal(blocked.elements["nasaq-energy-adjustment"].value,"0","Pediatric and maternal cases must reset the optional addition to zero");
  assert.match(blocked.elements["nasaq-energy-adjustment-reason"].textContent,/لم يُطبق/,"Restricted cases must explain why the addition was blocked");
 }
-for(const value of [300,500]){
- const allowed=runEnergyAdjustment({diseases:["kidney"],direction:1,amount:value});
- assert.equal(allowed.consult.calories,2000+value,"A disease case with a documented clinical rationale may use the selected energy addition");
- assert.equal(allowed.consult.calorieAdjustment,value,"The selected disease-case energy addition must be stored");
+for(const [direction,amount] of [[1,300],[1,500],[-1,425]]){
+ const allowed=runEnergyAdjustment({diseases:["kidney"],direction,amount,clinicalReason:""});
+ assert.equal(allowed.consult.calories,2000+direction*amount,"Disease cases must apply the selected increase or decrease without requiring a written rationale");
+ assert.equal(allowed.consult.calorieAdjustment,direction*amount,"The selected disease-case energy adjustment must be stored");
+ assert.match(allowed.elements["nasaq-energy-adjustment-reason"].textContent,/تنبيه سريري: توجد حالة مرضية/,"Disease-case adjustments must show a clinical caution instead of blocking the calculation");
 }
-const missingClinicalReason=runEnergyAdjustment({diseases:["kidney"],direction:1,amount:500,clinicalReason:""});
-assert.equal(missingClinicalReason.consult.calories,2000,"Do not apply a disease-case adjustment until its required rationale is documented");
-assert.equal(missingClinicalReason.elements["nasaq-energy-adjustment"].value,"1","Keep the specialist-selected direction active while rationale is completed");
-assert.match(missingClinicalReason.elements["nasaq-energy-adjustment-reason"].textContent,/مبررًا سريريًا/,"Require a concise clinical rationale without verbose explanatory copy");
-const obesitySurplus=runEnergyAdjustment({diseases:["obesity_loss"],direction:1,amount:300});
+const obesitySurplus=runEnergyAdjustment({diseases:["obesity_loss"],direction:1,amount:300,clinicalReason:""});
 assert.equal(obesitySurplus.consult.calories,2300,"Do not silently block the specialist-selected adjustment in an adult diagnosis case");
+assert.match(obesitySurplus.elements["nasaq-energy-adjustment-reason"].textContent,/تنبيه سريري/,"Adult diagnosis cases must display the clinical caution");
 
 assert(!source.includes('<span>المزيد</span>'), "Redundant more navigation entry must be removed when the side drawer is available");
 assert(source.includes("selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male'"), "App entry must preserve the saved profile sex instead of forcing a default female selection");
