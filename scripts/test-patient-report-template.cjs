@@ -67,13 +67,14 @@ assert(source.includes('#f1d9f3') && source.includes('#9b168f'), 'Patient report
 const vm = require('node:vm');
 function runEnergyAdjustment({value, diseases=[], customDiseases=[], popGroup='adult', age=35, rationale='سبب سريري موثق ومراجع للحالة'}){
   const elements={
-    'nasaq-energy-adjustment':{value:String(value)},
+    'nasaq-energy-adjustment':{value:String(value>0?1:value<0?-1:0)},
+    'nasaq-energy-adjustment-amount':{value:String(Math.abs(value)||300)},
     'nasaq-energy-adjustment-clinical-reason':{value:rationale},
     'nasaq-energy-adjustment-reason':{textContent:''},
     'out-calories-input':{value:''},
     'out-fiber':{textContent:''}
   };
-  const context={consult:{baseTee:2000,calories:2000,age,ageUnit:'years',popGroup,diseases,customDiseases,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{}};
+  const context={consult:{baseTee:2000,calories:2000,age,ageUnit:'years',popGroup,diseases,customDiseases,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{},showToast:()=>{}};
   vm.runInNewContext(energyFn+';this.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;',context);
   context.applyNasaqEnergyAdjustment();
   return {consult:context.consult,elements};
@@ -86,8 +87,9 @@ for(const value of [300,500]){
 const conciseReason=runEnergyAdjustment({value:300,diseases:['malnutrition'],rationale:'زيادة وزن'});
 assert.equal(conciseReason.consult.calories,2300,'A concise but meaningful clinical rationale should allow a documented +300 kcal adjustment');
 const missingReason=runEnergyAdjustment({value:500,diseases:['diabetes'],rationale:''});
-assert.equal(missingReason.consult.calories,2500,'Disease adjustment without a rationale must still apply while showing a documentation reminder');
-assert(missingReason.elements['nasaq-energy-adjustment-reason'].textContent.includes('وثّق المبرر السريري'),'Disease cases without a rationale must show a clinical documentation reminder');
+assert.equal(missingReason.consult.calories,2000,'Disease adjustment must wait until the clinical rationale is documented');
+assert.equal(missingReason.elements['nasaq-energy-adjustment'].value,'1','Keep the selected increase direction while the rationale is completed');
+assert(missingReason.elements['nasaq-energy-adjustment-reason'].textContent.includes('مبررًا سريريًا'),'Disease cases must request a concise clinical rationale before applying the adjustment');
 const pregnancy=runEnergyAdjustment({value:300,diseases:[],popGroup:'maternal'});
 assert.equal(pregnancy.consult.calories,2000,'General adjustment must remain blocked for maternal population');
 const obesity=runEnergyAdjustment({value:300,diseases:['obesity_loss'],rationale:'مبرر سريري موثق'});
