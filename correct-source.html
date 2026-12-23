@@ -1279,6 +1279,13 @@ html:not(.dark) #screen-home #hijri-date-display{
  }
 }
 </style>
+<style id="nasaq-compact-toast-v3">
+.na-toast{width:min(calc(100% - 48px),270px)!important;top:calc(env(safe-area-inset-top,0px) + 8px)!important}
+.na-toast-panel{min-height:0!important;padding:6px 9px!important;gap:7px!important;border-radius:11px!important;font-size:10px!important;line-height:1.4!important;box-shadow:0 7px 18px #0003!important}
+.na-toast-icon{width:21px!important;height:21px!important;flex:0 0 21px!important;border-radius:7px!important}
+.na-toast-icon svg{width:13px!important;height:13px!important}
+#toast-msg{font-size:10px!important;line-height:1.4!important}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -2304,20 +2311,20 @@ html:not(.dark) #screen-home #hijri-date-display{
                     </div>
 
                     <div id="nasaq-calorie-adjustment" class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/50 dark:bg-brand-950/20 p-4 space-y-2">
-                        <div class="font-black text-sm">أولاً: راجع تصنيف الحالة، ثم حدّد هدف الطاقة</div>
-                        <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">الاحتياج الأساسي المحسوب هو نقطة البداية. يمكن للأخصائي اختيار تعديل تدريجي عند وجود هدف واضح، ثم متابعة الاستجابة.</p>
-                        <label for="nasaq-energy-adjustment" class="block text-xs font-bold">التعديل الإضافي (اختياري)</label>
-                        <select id="nasaq-energy-adjustment" onchange="applyNasaqEnergyAdjustment()" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
-                          <option value="0" selected>بدون تعديل — الاحتياج الأساسي</option>
-                          <option value="300">+300 سعرة — فائض تدريجي</option>
-                          <option value="500">+500 سعرة — فائض أكبر</option>
-                          <option value="-300">−300 سعرة — عجز تدريجي</option>
-                          <option value="-500">−500 سعرة — عجز أكبر</option>
-                        </select>
-                        <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">سبب سريري مختصر للتعديل (إلزامي عند وجود مرض — 6 أحرف على الأقل)</label>
-                        <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="if(document.getElementById('nasaq-energy-adjustment')?.value!=='0')applyNasaqEnergyAdjustment()" placeholder="مثال: دعم زيادة الوزن بعد تقييم سوء التغذية..." class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
-                        <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">لم يتم اختيار تعديل إضافي.</p>
-                        <p class="text-[10px] text-amber-700 dark:text-amber-300">يختار الأخصائي التعديل أو يتركه دون تغيير. وجود تشخيص مرضي وحده لا يلغي الخيار، لكن يلزم توثيق المبرر السريري عند وجود مرض. راجع توافق الزيادة أو العجز مع الهدف العلاجي؛ لا تُستخدم الخيارات العامة للأطفال أو الحمل والرضاعة أو خطر إعادة التغذية أو الحالات الحرجة دون خطة متخصصة.</p>
+                        <div class="font-black text-sm">تعديل السعرات</div>
+                        <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-2 items-end">
+                          <label class="block text-xs font-bold">نوع التعديل
+                            <select id="nasaq-energy-adjustment" onchange="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
+                              <option value="0" selected>بدون تعديل</option><option value="1">زيادة (+)</option><option value="-1">إنقاص (−)</option>
+                            </select>
+                          </label>
+                          <label class="block text-xs font-bold">مقدار السعرات
+                            <input id="nasaq-energy-adjustment-amount" type="number" min="1" max="5000" step="1" value="300" oninput="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold" placeholder="اكتب المقدار">
+                          </label>
+                        </div>
+                        <label for="nasaq-energy-adjustment-clinical-reason" class="block text-xs font-bold">المبرر السريري عند وجود مرض</label>
+                        <textarea id="nasaq-energy-adjustment-clinical-reason" rows="2" maxlength="300" oninput="applyNasaqEnergyAdjustment()" placeholder="المبرر السريري (عند الحاجة)" class="w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs"></textarea>
+                        <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">الاحتياج الأساسي دون تعديل.</p>
                     </div>
 
                     <section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3">
@@ -3019,6 +3026,7 @@ html:not(.dark) #screen-home #hijri-date-display{
             <span id="toast-msg">تمت العملية</span>
         </div>
     </div>
+<div id="nasaq-expiry-reminder" class="hidden fixed inset-0 z-[2147483100] bg-slate-950/60 backdrop-blur-sm items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="nasaq-expiry-title"><div class="w-full max-w-xs rounded-2xl border border-amber-300 dark:border-amber-800 bg-white dark:bg-darkbg-900 p-4 shadow-2xl text-center space-y-3"><div class="mx-auto w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/40 text-amber-700 dark:text-amber-300 grid place-items-center"><i data-lucide="calendar-clock" class="w-5 h-5"></i></div><h2 id="nasaq-expiry-title" class="text-sm font-black">تذكير بانتهاء الاشتراك</h2><p id="nasaq-expiry-message" class="text-xs leading-6 text-slate-600 dark:text-slate-300"></p><button type="button" onclick="acknowledgeNasaqExpiryReminder()" class="w-full rounded-xl py-2.5 bg-brand-600 text-white text-xs font-black">موافق</button></div></div>
     <div id="occasion-celebration" class="na-celebration hidden" role="dialog" aria-modal="true" aria-labelledby="celebration-title">
         <button type="button" class="na-celebration-backdrop" aria-label="إغلاق التهنئة" onclick="closeOccasionCelebration()"></button>
         <div class="na-celebration-card">
@@ -4332,6 +4340,8 @@ html:not(.dark) #screen-home #hijri-date-display{
                 await plugin.schedule({notifications});
             }catch(error){console.warn('Subscription reminders unavailable',error);}
         }
+        function acknowledgeNasaqExpiryReminder(){const modal=document.getElementById('nasaq-expiry-reminder');if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}try{localStorage.setItem('nasaq_expiry_reminder_ack',String(window.__nasaqExpiryReminderKey||''));}catch(_){}}
+        function showNasaqExpiryReminder(period,payload){const remaining=Math.ceil((period.expiresAt-Date.now())/86400000);if(remaining<0||remaining>2)return;const key=String(payload.licenseId||'')+'|'+String(period.expiresAt);if(localStorage.getItem('nasaq_expiry_reminder_ack')===key)return;window.__nasaqExpiryReminderKey=key;const modal=document.getElementById('nasaq-expiry-reminder'),message=document.getElementById('nasaq-expiry-message');if(!modal||!message)return;message.textContent=remaining<=0?'ينتهي اشتراكك اليوم. جدّد الاشتراك لتجنب توقف الوصول إلى التطبيق.':remaining===1?'باقي يوم واحد على انتهاء اشتراكك. جدّده قبل توقف الوصول.':'باقي يومان على انتهاء اشتراكك. جدّده قبل توقف الوصول.';modal.classList.remove('hidden');modal.classList.add('flex');if(window.lucide)lucide.createIcons();}
         async function refreshNasaqSubscriptionNotifications() {
             try {
                 if(localStorage.getItem(LICENSE_STATE_KEY)!=='activated')return;
@@ -4339,7 +4349,7 @@ html:not(.dark) #screen-home #hijri-date-display{
                 const payload=await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY)||'',identity);
                 if(!payload||payload.licenseType!=='subscription')return;
                 const period=await getNutriAssistLicensePeriod(payload);
-                if(period?.active)await scheduleNasaqExpiryNotifications(period,payload);
+                if(period?.active){await scheduleNasaqExpiryNotifications(period,payload);showNasaqExpiryReminder(period,payload);}
             }catch(error){console.warn('Could not refresh subscription notifications',error);}
         }
         async function applyNutriAssistRenewal() {
@@ -6217,10 +6227,12 @@ function updateEquationHint() {
                 return;
             }
             document.getElementById('f-gender-hint')?.classList.add('hidden');
-            if (!name || !Number.isFinite(ageRaw) || !Number.isFinite(weight) || !Number.isFinite(height) || ageRaw <= 0 || weight <= 0 || height <= 0) {
-                showToast('أدخل الاسم والعمر والوزن والطول بقيم صحيحة.');
-                return;
-            }
+            const missing=[];
+            if(!name)missing.push({id:'f-name',label:'اسم المريض'});
+            if(!Number.isFinite(ageRaw)||ageRaw<=0)missing.push({id:'f-age',label:'العمر'});
+            if(!Number.isFinite(weight)||weight<=0)missing.push({id:document.getElementById('weight-source')?.value==='estimated'?'weight-est-knee':'f-weight',label:document.getElementById('weight-source')?.value==='estimated'?'بيانات تقدير الوزن':'الوزن'});
+            if(!Number.isFinite(height)||height<=0)missing.push({id:document.getElementById('height-source')?.value==='estimated'?'height-est-value':'f-height',label:document.getElementById('height-source')?.value==='estimated'?'بيانات تقدير الطول':'الطول'});
+            if(missing.length){const first=missing[0],field=document.getElementById(first.id);showToast('أكمل حقل «'+first.label+'» أولاً.','warning');field?.scrollIntoView({behavior:'smooth',block:'center'});field?.focus({preventScroll:true});field?.classList.add('na-field-invalid');return;}
             const ageYears = ageUnit === 'months' ? ageRaw / 12 : ageRaw;
             if (ageYears > 120 || weight > 500 || height < 30 || height > 250) {
                 showToast('راجع العمر أو الوزن أو الطول؛ توجد قيمة خارج النطاق المتوقع.');
@@ -6498,8 +6510,11 @@ function updateEquationHint() {
         }
 
         function applyNasaqEnergyAdjustment(){
-            const value=Number(document.getElementById('nasaq-energy-adjustment')?.value||0);
+            const direction=Number(document.getElementById('nasaq-energy-adjustment')?.value||0);
+            const amount=Number(document.getElementById('nasaq-energy-adjustment-amount')?.value||0);
+            const value=direction===0?0:direction*amount;
             if(!Number.isFinite(value)||!Number.isFinite(consult.baseTee)||consult.baseTee<=0)return;
+            if(direction!==0&&(!Number.isFinite(amount)||amount<=0||amount>5000)){showToast('أدخل مقدار سعرات صحيحًا بين 1 و5000.','warning');return;}
             const enteredAge=Number(consult.age);
             const ageYears=Number.isFinite(enteredAge)&&enteredAge>0?(consult.ageUnit==='months'?enteredAge/12:enteredAge):null;
             const populationRestricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18);
@@ -10694,7 +10709,7 @@ function update(){
  const box=document.getElementById('nasaq-bmi-goal-guidance');if(!box)return;
  const age=Number(document.getElementById('f-age')?.value||0),unit=document.getElementById('f-age-unit')?.value||'years',years=unit==='months'?age/12:age;
  const h=Number(document.getElementById('f-height')?.value||0),w=Number(document.getElementById('f-weight')?.value||0),hs=document.getElementById('height-source')?.value||'measured',ws=document.getElementById('weight-source')?.value||'measured';
- if(!age||years<18||!h||!w||hs!=='measured'||ws!=='measured'){box.innerHTML='<b class="text-xs">اعرف تصنيف الحالة قبل تحديد الهدف</b><p class="text-[11px] mt-1 leading-6">أدخل العمر والطول والوزن المقاسين مباشرة. التصنيف بمؤشر كتلة الجسم هنا للبالغين فقط، ولا نستخدمه للأطفال أو القياسات التقديرية.</p>';return;}
+ if(!age||years<18||!h||!w||hs!=='measured'||ws!=='measured'){box.replaceChildren();return;}
  const bmi=w/((h/100)**2);let state,goal;
  if(bmi<18.5){state='نقص وزن';goal='قد تكون زيادة الوزن مناسبة بعد تقييم سبب النقص.'}
  else if(bmi<25){state='ضمن النطاق الطبيعي';goal='حدّد الهدف وفق الحالة الغذائية والهدف العلاجي.'}
