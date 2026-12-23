@@ -41,6 +41,41 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
+      - name: Create the original Nasaq notification chime
+        run: |
+          python3 - <<'PY'
+          import math, os, struct, wave
+          from pathlib import Path
+          rate = 44100
+          # A gentle two-note glass-like chime, generated locally for offline use.
+          notes = [(659.25, 0.24), (0, 0.055), (880.00, 0.38)]
+          samples = []
+          for freq, duration in notes:
+              count = int(rate * duration)
+              for i in range(count):
+                  if freq == 0:
+                      samples.append(0)
+                      continue
+                  t = i / rate
+                  edge = min(1.0, i / (rate * 0.018), (count - i) / (rate * 0.075))
+                  envelope = max(0.0, edge) * math.exp(-3.2 * t / duration)
+                  fundamental = math.sin(2 * math.pi * freq * t)
+                  overtone = 0.22 * math.sin(2 * math.pi * freq * 2.01 * t)
+                  value = max(-1.0, min(1.0, (fundamental + overtone) * envelope * 0.62))
+                  samples.append(int(value * 32767))
+          target = Path("android/app/src/main/res/raw/nasaq_notification.wav")
+          target.parent.mkdir(parents=True, exist_ok=True)
+          with wave.open(str(target), "wb") as audio:
+              audio.setnchannels(1)
+              audio.setsampwidth(2)
+              audio.setframerate(rate)
+              audio.writeframes(b"".join(struct.pack("<h", sample) for sample in samples))
+          if target.stat().st_size < 10000:
+              raise SystemExit("Notification sound file was not generated correctly")
+          print(f"Created offline Nasaq notification sound: {target} ({target.stat().st_size} bytes)")
+          PY
+
+
       - name: Configure Maven Central mirror and limit Gradle concurrency
         run: |
           python3 - <<'PY'
