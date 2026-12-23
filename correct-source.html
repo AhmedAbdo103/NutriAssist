@@ -2883,17 +2883,25 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 
         <!-- نافذة تعديل الملف الشخصي وتاريخ الميلاد وتسجيل الخروج -->
         <div id="profile-settings-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
-            <div class="modal-animate bg-white dark:bg-darkbg-900 w-full max-w-md rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-3.5">
+            <div class="modal-animate bg-white dark:bg-darkbg-900 w-full max-w-md rounded-3xl p-5 sm:p-6 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-3.5" role="dialog" aria-modal="true" aria-labelledby="profile-settings-title">
                 <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-2.5">
-                    <h3 class="text-base font-black text-slate-900 dark:text-white">إعدادات الحساب</h3>
+                    <h3 id="profile-settings-title" class="text-base font-black text-slate-900 dark:text-white">تعديل البيانات</h3>
                     <button type="button" onclick="closeProfileSettingsModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-darkbg-800 flex items-center justify-center hover:bg-rose-500 hover:text-white transition"><i data-lucide="x" class="w-4 h-4"></i></button>
                 </div>
 
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">الجنس</label>
                     <div class="grid grid-cols-2 gap-2">
-                        <button type="button" onclick="selectModalGender('female')" data-mod-gender="female" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">أنثى (دكتورة/)</button>
-                        <button type="button" onclick="selectModalGender('male')" data-mod-gender="male" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">ذكر (دكتور/)</button>
+                        <button type="button" onclick="selectModalGender('female')" data-mod-gender="female" aria-pressed="false" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">أنثى</button>
+                        <button type="button" onclick="selectModalGender('male')" data-mod-gender="male" aria-pressed="false" class="mod-gender-btn p-2 rounded-xl border-2 text-xs font-extrabold transition">ذكر</button>
+                    </div>
+                    <p id="set-gender-error" class="hidden mt-1 text-[11px] font-bold text-rose-600" role="alert">اختر الجنس قبل الحفظ.</p>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1" for="set-input-name">الاسم</label>
+                    <input type="text" id="set-input-name" autocomplete="name" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl focus:outline-none focus:border-brand-500">
+                    <p id="set-name-error" class="hidden mt-1 text-[11px] font-bold text-rose-600" role="alert">اكتب الاسم أولاً حتى نتمكن من حفظ التعديلات.</p>
                     </div>
                 </div>
 
@@ -5197,7 +5205,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         }
 
         function nasaqBirthdayCakeSvg() {
-            return '<div class="nasaq-birthday-cake absolute bottom-2 left-8 pointer-events-none" aria-hidden="true"><svg width="118" height="100" viewBox="0 0 118 100" fill="none"><g class="nasaq-cake-flame"><path d="M39 17C32 8 42 3 43 0C51 9 50 15 43 20Z" fill="#FBBF24"/><path d="M42 16C39 11 43 8 44 6C48 12 47 15 43 17Z" fill="#FFF7AE"/></g><g class="nasaq-cake-flame" style="transform-origin:72px 20px;animation-delay:-.4s"><path d="M68 17C61 8 71 3 72 0C80 9 79 15 72 20Z" fill="#FBBF24"/><path d="M71 16C68 11 72 8 73 6C77 12 76 15 72 17Z" fill="#FFF7AE"/></g><path d="M43 18V35M72 18V35" stroke="#FFF7AE" stroke-width="3" stroke-linecap="round"/><rect x="18" y="36" width="80" height="48" rx="12" fill="#F9A8D4"/><path d="M18 49C28 58 37 42 48 50C59 58 68 42 79 50C88 56 93 49 98 47V61H18Z" fill="#FDE68A"/><path d="M18 65H98V73C98 79 93 84 87 84H29C23 84 18 79 18 73Z" fill="#FB7185"/><ellipse cx="58" cy="36" rx="40" ry="9" fill="#FBCFE8"/><path d="M25 91H91" stroke="#FFF" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg></div>';
+            return '<div class="nasaq-birthday-cake pointer-events-none" aria-hidden="true"><svg width="76" height="76" viewBox="0 0 118 100" fill="none"><g class="nasaq-cake-flame"><path d="M39 17C32 8 42 3 43 0C51 9 50 15 43 20Z" fill="#FBBF24"/><path d="M42 16C39 11 43 8 44 6C48 12 47 15 43 17Z" fill="#FFF7AE"/></g><g class="nasaq-cake-flame" style="transform-origin:72px 20px;animation-delay:-.4s"><path d="M68 17C61 8 71 3 72 0C80 9 79 15 72 20Z" fill="#FBBF24"/><path d="M71 16C68 11 72 8 73 6C77 12 76 15 72 17Z" fill="#FFF7AE"/></g><path d="M43 18V35M72 18V35" stroke="#FFF7AE" stroke-width="3" stroke-linecap="round"/><rect x="18" y="36" width="80" height="48" rx="12" fill="#F9A8D4"/><path d="M18 49C28 58 37 42 48 50C59 58 68 42 79 50C88 56 93 49 98 47V61H18Z" fill="#FDE68A"/><path d="M18 65H98V73C98 79 93 84 87 84H29C23 84 18 79 18 73Z" fill="#FB7185"/><ellipse cx="58" cy="36" rx="40" ry="9" fill="#FBCFE8"/><path d="M25 91H91" stroke="#FFF" stroke-opacity=".8" stroke-width="3" stroke-linecap="round"/></svg></div>';
         }
 
         function nasaqBirthdayBalloonSvg() {
@@ -5397,6 +5405,8 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
             // Re-apply stored profile values after the modal is visible to avoid stale/blank form rendering.
             const nameField=document.getElementById('set-input-name');
             if(nameField){nameField.value=String(userProfile?.name||'');nameField.defaultValue=nameField.value;}
+            document.getElementById('set-name-error')?.classList.add('hidden');
+            document.getElementById('set-gender-error')?.classList.add('hidden');
             requestAnimationFrame(()=>{
                 if(nameField){nameField.value=String(userProfile?.name||'');nameField.dispatchEvent(new Event('input',{bubbles:true}));}
                 const dob=userProfile?.dob||'';
@@ -5410,11 +5420,15 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         }
 
         function selectModalGender(g) {
+            if (!isNasaqGender(g)) return;
             modalGender = g;
+            document.getElementById('set-gender-error')?.classList.add('hidden');
             document.querySelectorAll('.mod-gender-btn').forEach(btn => {
-                btn.className = btn.dataset.modGender === g
+                const selected = btn.dataset.modGender === g;
+                btn.setAttribute('aria-pressed', String(selected));
+                btn.className = selected
                     ? 'mod-gender-btn p-2 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-700 dark:text-brand-300 text-xs font-extrabold transition'
-                    : 'mod-gender-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 text-xs font-bold transition';
+                    : 'mod-gender-btn p-2 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold transition';
             });
         }
 
@@ -5473,10 +5487,15 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 
         function saveProfileSettings() {
             const val = document.getElementById('set-input-name').value.trim();
+            const nameError = document.getElementById('set-name-error');
             if (!val) {
-                showToast('يرجى إدخال الاسم');
+                nameError?.classList.remove('hidden');
+                const nameInput = document.getElementById('set-input-name');
+                nameInput?.focus();
+                nameInput?.scrollIntoView({behavior:'smooth',block:'center'});
                 return;
             }
+            nameError?.classList.add('hidden');
             const dob = getDobFromPrefix('set');
             const hijriOffset = Number(document.getElementById('set-hijri-day-offset')?.value || 0);
             if(![-1,0,1].includes(hijriOffset)){showToast('قيمة تعديل التاريخ الهجري غير صحيحة.','warning');return;}
@@ -5491,7 +5510,13 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
             const genderToSave = isNasaqGender(modalGender)
                 ? modalGender
                 : (isNasaqGender(userProfile?.gender) ? userProfile.gender : '');
-            if (!isNasaqGender(genderToSave)) { showToast('اختر الجنس قبل الحفظ.','warning'); return; }
+            const genderError = document.getElementById('set-gender-error');
+            if (!isNasaqGender(genderToSave)) {
+                genderError?.classList.remove('hidden');
+                document.querySelector('#profile-settings-modal [data-mod-gender="female"]')?.scrollIntoView({behavior:'smooth',block:'center'});
+                return;
+            }
+            genderError?.classList.add('hidden');
             userProfile = {
                 ...userProfile,
                 name: val, gender: genderToSave,
@@ -10860,4 +10885,28 @@ html:not(.dark) #main-app-shell .app-screen :is(
 .bg-teal-950,.bg-teal-900,.bg-teal-800,.bg-indigo-950,.bg-indigo-900,.bg-indigo-800,
 .bg-blue-950,.bg-blue-900,.bg-blue-800) :is(input,select,textarea){
 color:#172033!important;-webkit-text-fill-color:#172033!important;background:#f8fafc!important}
+</style>
+<style id="nasaq-birthday-header-and-profile-modal-final-v1">
+#screen-home #hero-greeting-card{position:relative!important;isolation:isolate!important}
+#screen-home #hero-greeting-card #occasion-decor-layer{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;overflow:hidden!important;pointer-events:none!important;z-index:2!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake{position:absolute!important;top:8px!important;bottom:auto!important;left:8px!important;right:auto!important;width:66px!important;height:66px!important;max-width:66px!important;max-height:66px!important;display:flex!important;align-items:center!important;justify-content:center!important;opacity:1!important;z-index:6!important;transform-origin:center!important}
+#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{display:block!important;width:66px!important;height:66px!important;max-width:66px!important;max-height:66px!important}
+#screen-home #hero-greeting-card.nasaq-occasion-card{padding-bottom:22px!important;min-height:0!important}
+#screen-home #hero-greeting-card.nasaq-occasion-card .nasaq-hero-moon-space{visibility:hidden!important}
+#screen-home #hero-greeting-card.nasaq-occasion-card .relative.z-10{position:relative!important;z-index:7!important}
+#screen-home #hero-greeting-card.nasaq-occasion-card #greeting-title,#screen-home #hero-greeting-card.nasaq-occasion-card #greeting-subtitle{position:relative!important;z-index:7!important}
+@media(max-width:520px){#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake,#screen-home #hero-greeting-card #occasion-decor-layer .nasaq-birthday-cake svg{width:58px!important;height:58px!important;max-width:58px!important;max-height:58px!important}}
+#profile-settings-modal{position:fixed!important;inset:0!important;width:100%!important;height:100%!important;height:100dvh!important;box-sizing:border-box!important;padding:12px!important;display:flex;align-items:center!important;justify-content:center!important;overflow:hidden!important}
+#profile-settings-modal.hidden{display:none!important}
+#profile-settings-modal .modal-animate{box-sizing:border-box!important;width:min(100%,460px)!important;max-width:460px!important;max-height:calc(100dvh - 24px)!important;min-height:0!important;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:thin!important;padding:clamp(14px,4vw,22px)!important;color:#1e293b}
+#profile-settings-modal .modal-animate>*{min-width:0!important}
+#profile-settings-modal input:not([type="file"]),#profile-settings-modal select,#profile-settings-modal textarea{box-sizing:border-box!important;min-width:0!important;width:100%;color:#1e293b!important;-webkit-text-fill-color:#1e293b!important;background:#f8fafc!important;border-color:#cbd5e1!important}
+#profile-settings-modal input::placeholder{color:#64748b!important;-webkit-text-fill-color:#64748b!important;opacity:1!important}
+#profile-settings-modal .mod-gender-btn{min-height:42px!important}
+#profile-settings-modal .btn-shimmer.bg-brand-600,#profile-settings-modal button.bg-brand-600,#profile-settings-modal button.bg-rose-600{color:#fff!important;-webkit-text-fill-color:#fff!important}
+#profile-settings-modal .btn-shimmer.bg-brand-600 *,#profile-settings-modal button.bg-brand-600 *,#profile-settings-modal button.bg-rose-600 *{color:#fff!important;-webkit-text-fill-color:#fff!important}
+html.dark #profile-settings-modal .modal-animate{background:#0f172a!important;border-color:#334155!important;color:#e2e8f0!important}
+html.dark #profile-settings-modal input:not([type="file"]),html.dark #profile-settings-modal select,html.dark #profile-settings-modal textarea{color:#f1f5f9!important;-webkit-text-fill-color:#f1f5f9!important;background:#172033!important;border-color:#475569!important}
+html.dark #profile-settings-modal .mod-gender-btn:not([aria-pressed="true"]){color:#cbd5e1!important;-webkit-text-fill-color:#cbd5e1!important}
+@media(max-width:380px){#profile-settings-modal{padding:8px!important}#profile-settings-modal .modal-animate{max-height:calc(100dvh - 16px)!important;padding:13px!important;border-radius:20px!important}}
 </style>
