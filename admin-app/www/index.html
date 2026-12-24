@@ -56,12 +56,42 @@ table{font-size:11px}th,td{padding:11px 8px}
 .select-modern-option[aria-selected="true"] .select-modern-check{opacity:1}
 @media(max-width:760px){.select-modern-menu{max-height:48vh}.select-modern-trigger{min-height:54px}}
 @media(prefers-reduced-motion:reduce){.select-modern-menu,.select-modern-chevron,.select-modern-trigger{transition:none!important}}
+
+/* Organized issuer form and branded in-app calendar */
+.issuer-group{border:1px solid var(--line);border-radius:17px;padding:15px;margin:14px 0;background:linear-gradient(145deg,color-mix(in srgb,var(--paper) 96%,var(--mint)),var(--paper));}
+.issuer-group-title{font-size:13px;font-weight:800;color:var(--green);margin-bottom:12px}
+.issuer-group-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.issuer-group-head .issuer-group-title{margin:0}
+.issuer-group-note{font-size:11px;line-height:1.8;color:var(--muted);margin:8px 0 12px}
+.na-date-wrap{position:relative;width:100%;min-width:0}
+.na-date-native{position:absolute!important;width:1px!important;height:1px!important;opacity:0!important;pointer-events:none!important;inset:auto!important;padding:0!important;margin:0!important;border:0!important}
+.na-date-trigger{width:100%;min-height:52px;border:1px solid var(--line);border-radius:13px;padding:12px 14px;background:var(--paper);color:var(--ink);display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:right;font:700 13px Cairo,Tahoma,sans-serif;cursor:pointer;transition:.18s}
+.na-date-trigger:focus-visible,.na-date-wrap.open .na-date-trigger{outline:none;border-color:var(--green);box-shadow:0 0 0 3px color-mix(in srgb,var(--green) 14%,transparent)}
+.na-date-trigger .na-date-value{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.na-date-trigger .na-date-icon{color:var(--green);width:20px;height:20px;flex:0 0 20px}
+.na-calendar{position:absolute;z-index:90;top:calc(100% + 8px);right:0;width:min(340px,calc(100vw - 48px));padding:13px;border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:0 18px 48px rgba(5,30,36,.22);opacity:0;visibility:hidden;transform:translateY(-7px) scale(.985);transform-origin:top right;transition:opacity .16s,transform .16s,visibility .16s}
+.na-date-wrap.open .na-calendar{opacity:1;visibility:visible;transform:translateY(0) scale(1)}
+.na-calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.na-calendar-month{font-size:13px;font-weight:800;color:var(--ink);text-align:center;flex:1}
+.na-calendar-nav{width:34px;height:34px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--green);font-size:18px;cursor:pointer}
+.na-calendar-week,.na-calendar-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.na-calendar-week span{text-align:center;color:var(--muted);font-size:10px;font-weight:800;padding:5px 0}
+.na-calendar-day{min-width:0;height:37px;border:0;border-radius:10px;background:transparent;color:var(--ink);font:600 12px Cairo;cursor:pointer}
+.na-calendar-day:hover,.na-calendar-day:focus-visible{outline:none;background:var(--mint);color:var(--green)}
+.na-calendar-day.selected{background:var(--green);color:#fff;font-weight:800}
+.na-calendar-day.today{box-shadow:inset 0 0 0 1px var(--green)}
+.na-calendar-day:disabled{opacity:.22;cursor:not-allowed}
+.na-calendar-day.empty{pointer-events:none}
+.na-calendar-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.na-calendar-foot button{border:0;background:transparent;color:var(--green);font:700 11px Cairo;padding:7px 9px;cursor:pointer}
+.na-calendar-foot .na-calendar-clear{color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.na-calendar,.na-date-trigger{transition:none!important}}
 </style></head><body>
 <header><button class="topbtn menu-toggle" onclick="toggleAdminMenu()" aria-label="فتح القائمة">☰</button><div class="brand"><span class="logo"><svg viewBox="0 0 24 24" width="25" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3 20 7.5v9L12 21l-8-4.5v-9L12 3Z"/><path d="m8 15 4-7 4 7M9.5 12.5h5"/></svg></span><div><b>إدارة نسق</b><small>إدارة الاشتراكات والعملاء</small></div></div><button class="topbtn" onclick="backup()">نسخ احتياطي</button></header>
 <div class="drawer-backdrop" id="drawerBackdrop" onclick="toggleAdminMenu(false)"></div><div class="wrap"><aside class="side" id="adminSide"><button class="nav active" data-page="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="5" rx="2"/><rect x="13" y="10" width="8" height="11" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/></svg><span>الرئيسية</span></button><button class="nav" data-page="issuer"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 10V7a5 5 0 0 1 10 0v3"/><rect x="4" y="10" width="16" height="11" rx="2.5"/><path d="M12 14v3"/></svg><span>إصدار الأكواد</span></button><button class="nav" data-page="subscribers"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8.5 12 4l8 4.5v7L12 20l-8-4.5z"/><path d="m9 12 2 2 4-4"/></svg><span>المشتركون والتذكير</span></button><button class="nav" data-page="finance"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 10h18M7 15h4"/></svg><span>الحسابات</span></button><button class="nav" data-page="promoters"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 5.5a3 3 0 0 1 0 5.8M17 14a5 5 0 0 1 4.5 5"/></svg><span>المروجون</span></button><button class="nav" data-page="settings"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="m19.4 15 .1.1 1.4 1.1-1.4 2.4-1.7-.6a8 8 0 0 1-1.6.9l-.3 1.8h-2.8l-.3-1.8a8 8 0 0 1-1.6-.9l-1.7.6-1.4-2.4 1.4-1.1a7 7 0 0 1 0-1.9l-1.4-1.1 1.4-2.4 1.7.6a8 8 0 0 1 1.6-.9l.3-1.8h2.8l.3 1.8a8 8 0 0 1 1.6.9l1.7-.6 1.4 2.4-1.4 1.1a7 7 0 0 1 0 1.9Z"/></svg><span>الأسعار والبيانات</span></button></aside>
 <main>
 <section id="home" class="page active"><div class="welcome-hero"><div style="position:relative;z-index:1"><div style="font-size:10px;color:#a8e8d8;font-weight:800">Nَسَق ADMIN · CONTROL CENTER</div><h2>مرحبًا بك في إدارة نسق</h2><p>كل اشتراكاتك ومبيعاتك ومتابعة فريقك في مكان واحد.</p><div id="today" style="font-size:10px;color:#d6eee8;margin-top:12px"></div></div></div>
-<div class="metrics"><div class="stat"><small>إجمالي التحصيلات</small><strong id="totalIncome">0</strong></div><div class="stat"><small>المصروفات</small><strong id="totalExpense">0</strong></div><div class="stat"><small>الصافي النقدي</small><strong id="net">0</strong></div><div class="stat"><small>طلبات الاشتراك</small><strong id="totalCodes">0</strong></div></div>
+<div class="metrics"><div class="stat"><small>إجمالي التحصيلات</small><strong id="totalIncome">0</strong></div><div class="stat"><small>المصروفات</small><strong id="totalExpense">0</strong></div><div class="stat"><small>الصافي بعد العمولات</small><strong id="net">0</strong></div><div class="stat"><small>عمليات الإصدار والتجديد</small><strong id="totalCodes">0</strong></div></div>
 <div class="card"><h3>اختصارات سريعة</h3><div class="quick"><button data-go="issuer"><span>◇</span>إصدار كود جديد</button><button data-go="finance"><span>＋</span>فتح الحسابات</button><button data-go="promoters"><span>♙</span>إضافة مروج</button><button data-go="subscribers"><span>⌕</span>متابعة المشتركين</button></div></div><div class="chart-card"><div class="chart-title"><h3>حركة الإيرادات خلال 6 أشهر</h3><span><i class="legend-dot"></i>المبيعات</span></div><div id="revenueChart" class="bars"></div></div><div class="notice">البيانات تحفظ محليًا على هذا الجهاز فقط. لا توجد مزامنة أو خادم. صدّر نسخة احتياطية دوريًا.</div></section>
 <section id="subscribers" class="page">
 <div class="welcome"><div><h2>المشتركون والتذكير</h2><p class="muted">متابعة الاشتراكات حسب الأيام المتبقية والتواصل مع العميل.</p></div></div>
@@ -87,13 +117,14 @@ table{font-size:11px}th,td{padding:11px 8px}
 <button type="button" class="mode" id="renewTab" onclick="setMode('renew')">تمديد اشتراك</button>
 <button type="button" class="mode" id="promoTab" onclick="setMode('promo')">كود جماعي</button>
 </div>
-<div class="grid">
+<div class="issuer-group"><div class="issuer-group-title">بيانات صاحب الاشتراك</div><div class="grid">
 <div class="field"><label for="accountType">نوع الحساب</label><select id="accountType"><option value="specialist">أخصائي</option><option value="student">طالب</option><option value="developer">مطور</option></select></div>
 <div class="field"><label for="accountName">اسم صاحب الحساب</label><input id="accountName" maxlength="80" placeholder="الاسم الذي سيظهر في التطبيق"></div><div class="field"><label for="subscriberPhone">رقم واتساب العميل مع مفتاح الدولة</label><input id="subscriberPhone" inputmode="tel" dir="ltr" placeholder="9677XXXXXXXX"></div>
-</div>
+</div></div>
 <div id="singleFields">
+<div class="issuer-group"><div class="issuer-group-head"><div class="issuer-group-title">بيانات الجهاز</div><button type="button" class="small-action" onclick="clearIssuerIdentity()">مسح البيانات المحفوظة</button></div><p class="issuer-group-note">يتم حفظ معرّف الجهاز والمفتاح العام تلقائيًا على هذا الجهاز، ويظلان جاهزين عند فتح التطبيق مرة أخرى.</p>
 <div class="field"><label for="deviceId">معرّف الجهاز</label><input id="deviceId" dir="ltr" placeholder="DEV-XXXXXX" autocomplete="off"></div>
-<div class="field"><label for="deviceKey">المفتاح العام للجهاز</label><textarea id="deviceKey" rows="3" placeholder="Public key (SPKI)"></textarea></div>
+<div class="field"><label for="deviceKey">المفتاح العام للجهاز</label><textarea id="deviceKey" rows="3" placeholder="Public key (SPKI)"></textarea></div></div>
 <div class="field"><label for="duration">مدة الاشتراك</label><select id="duration"><option value="30">شهر واحد — 30 يوماً</option><option value="90">3 أشهر — 90 يوماً</option><option value="180" selected>6 أشهر — 180 يوماً</option><option value="365">سنة — 365 يوماً</option><option value="0">مدى الحياة</option><option value="custom">مدة مخصصة</option></select></div>
 <div class="field hidden" id="customField"><label for="customDays">المدة بالأيام</label><input id="customDays" type="number" min="1" max="36500" value="45"></div>
 </div>
@@ -136,7 +167,9 @@ function toast(msg,type='ok'){const t=$('toast');if(!t)return;t.textContent=(typ
 function setTheme(v){document.documentElement.dataset.theme=v;localStorage.setItem('nasaq-admin-theme',v);const el=$('themeChoice');if(el)el.value=v;toast('تم تغيير مظهر التطبيق')}
 function save(){localStorage.setItem(K,JSON.stringify(db));render()}
 function persistIssuerIdentity(){db.settings=db.settings||{};db.settings.issuerDeviceId=$('deviceId')?.value||'';db.settings.issuerDevicePublicKey=$('deviceKey')?.value||'';localStorage.setItem(K,JSON.stringify(db))}
-function restoreIssuerIdentity(){if($('deviceId'))$('deviceId').value=db.settings.issuerDeviceId||'';if($('deviceKey'))$('deviceKey').value=db.settings.issuerDevicePublicKey||'';['deviceId','deviceKey'].forEach(id=>{const el=$(id);if(el){el.addEventListener('input',persistIssuerIdentity);el.addEventListener('change',persistIssuerIdentity)}})}
+function restoreIssuerIdentity(){if($('deviceId'))$('deviceId').value=db.settings.issuerDeviceId||'';if($('deviceKey'))$('deviceKey').value=db.settings.issuerDevicePublicKey||'';['deviceId','deviceKey'].forEach(id=>{const el=$(id);if(el&&!el.dataset.persistBound){el.dataset.persistBound='1';el.addEventListener('input',persistIssuerIdentity);el.addEventListener('change',persistIssuerIdentity)}})}
+function clearIssuerIdentity(){if(!confirm('هل تريد مسح معرّف الجهاز والمفتاح العام المحفوظين؟'))return;$('deviceId').value='';$('deviceKey').value='';delete db.settings.issuerDeviceId;delete db.settings.issuerDevicePublicKey;localStorage.setItem(K,JSON.stringify(db));toast('تم مسح بيانات الجهاز المحفوظة')}
+window.clearIssuerIdentity=clearIssuerIdentity;
 restoreIssuerIdentity();
 window.adminDB=db;window.adminRender=render;function esc(x){return String(x??'—').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function table(id,rows,cols){$(id).innerHTML=rows.length?'<table><thead><tr>'+cols.map(c=>'<th>'+c[1]+'</th>').join('')+'</tr></thead><tbody>'+rows.slice().reverse().map(r=>'<tr>'+cols.map(c=>'<td>'+esc(r[c[0]])+'</td>').join('')+'</tr>').join('')+'</tbody></table>':'<div class="empty">لا توجد سجلات بعد</div>'}
@@ -151,7 +184,7 @@ function renderPromoters(){const el=$('promotersTable');if(!el)return;if(!db.pro
 function renderRevenueChart(){const el=$('revenueChart');if(!el)return;const now=new Date(),data=[];for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0'),items=[...db.issuedCodes,...db.renewalTransactions].filter(x=>(x.date||'').slice(0,7)===key&&!x.isFree),value=items.reduce((a,x)=>a+n(x.amount),0);data.push({label:d.toLocaleDateString('ar',{month:'short'}),value})}const max=Math.max(1,...data.map(x=>x.value));el.innerHTML=data.map(x=>'<div class="bar-col"><b>'+x.value.toLocaleString('ar')+'</b><div class="bar-fill" style="height:'+Math.max(3,x.value/max*100)+'%"></div><small>'+x.label+'</small></div>').join('')}
 function go(p){if(p==='issuer'&&window.refreshIssuerPromoters)window.refreshIssuerPromoters();if(p==='issuer'&&window.refreshRenewalSubscribers)window.refreshRenewalSubscribers();document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('[data-page]').forEach(x=>x.classList.toggle('active',x.dataset.page===p));scrollTo(0,0)}document.querySelectorAll('[data-page]').forEach(x=>x.onclick=()=>go(x.dataset.page));document.querySelectorAll('[data-go]').forEach(x=>x.onclick=()=>go(x.dataset.go));
 function backup(){let a=document.createElement('a'),u=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.href=u;a.download='nasaq-admin-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)}
-function restore(e){let f=e.target.files[0],r=new FileReader();if(!f)return;r.onload=()=>{try{let d=JSON.parse(r.result);keys.forEach(k=>{if(Array.isArray(d[k]))db[k]=d[k]});db.settings=d.settings||{};db.monthlyFiles=d.monthlyFiles||{};save();toast('تم استيراد النسخة الاحتياطية بنجاح')}catch{toast('الملف غير صالح أو تالف','error')}};r.readAsText(f)}
+function restore(e){let f=e.target.files[0],r=new FileReader();if(!f)return;r.onload=()=>{try{let d=JSON.parse(r.result),savedId=db.settings?.issuerDeviceId||'',savedPublicKey=db.settings?.issuerDevicePublicKey||'';keys.forEach(k=>{if(Array.isArray(d[k]))db[k]=d[k]});db.settings={...(d.settings||{}),issuerDeviceId:d.settings?.issuerDeviceId??savedId,issuerDevicePublicKey:d.settings?.issuerDevicePublicKey??savedPublicKey};db.monthlyFiles=d.monthlyFiles||{};save();restoreIssuerIdentity();toast('تم استيراد النسخة الاحتياطية بنجاح')}catch{toast('الملف غير صالح أو تالف','error')}};r.readAsText(f)}
 function whatsapp(){let p=$('wPhone').value.replace(/\D/g,'');if(p.length<9)return toast('أدخل الرقم مع مفتاح الدولة','error');location.href='https://wa.me/'+p+'?text='+encodeURIComponent($('wMessage').value)}
 
 function daysLeft(date){if(!date)return null;return Math.ceil((new Date(date+'T00:00:00')-new Date(localDate()+'T00:00:00'))/86400000)}
@@ -164,7 +197,7 @@ function renderSubscribers(){const el=$('subscribersTable');if(!el)return;const 
 window.renderSubscribers=renderSubscribers;window.sendSubscriberReminder=sendSubscriberReminder;window.setActivationDate=setActivationDate;
 function addFinanceExpense(){const name=$('financeExpenseName').value.trim(),amount=n($('financeExpenseAmount').value),date=$('financeExpenseDate').value||localDate();if(!name||amount<=0)return toast('أدخل البيان والمبلغ بشكل صحيح','error');db.expenses.push({id:crypto.randomUUID(),name,amount,date});localStorage.setItem(K,JSON.stringify(db));$('financeExpenseName').value='';$('financeExpenseAmount').value='';$('financeExpenseDate').value=localDate();renderFinance();toast('تم حفظ المصروف')}
 window.addFinanceExpense=addFinanceExpense;
-function saveMonthFile(){const m=Number($('financeMonth').value),y=Number($('financeYear').value),key=y+'-'+String(m).padStart(2,'0');const issued=[...db.issuedCodes,...db.renewalTransactions].filter(x=>(x.date||'').slice(0,7)===key),legacy=db.income.filter(x=>(x.date||'').slice(0,7)===key),expenses=db.expenses.filter(x=>(x.date||'').slice(0,7)===key);const revenue=issued.reduce((a,x)=>a+n(x.amount),0)+legacy.reduce((a,x)=>a+n(x.amount),0),commission=issued.reduce((a,x)=>{const p=db.promoters.find(v=>v.id===x.promoterId);return a+n(x.amount)*n(x.promoterRate??p?.rate)/100},0),cost=expenses.reduce((a,x)=>a+n(x.amount),0);db.monthlyFiles=db.monthlyFiles||{};db.monthlyFiles[key]={savedAt:new Date().toISOString(),revenue,commission,expenses:cost,net:revenue-commission-cost,issuedIds:issued.map(x=>x.id),expenseIds:expenses.map(x=>x.id)};localStorage.setItem(K,JSON.stringify(db));$('monthArchiveStatus').textContent='تم حفظ ملف '+key+' · الإيرادات '+revenue.toLocaleString('ar')+' · العمولات '+commission.toLocaleString('ar')+' · الصافي '+(revenue-commission-cost).toLocaleString('ar');toast('تم حفظ الملف المالي للشهر المحدد')}
+function saveMonthFile(){const m=Number($('financeMonth').value),y=Number($('financeYear').value),key=y+'-'+String(m).padStart(2,'0');const issued=[...db.issuedCodes,...db.renewalTransactions].filter(x=>(x.date||'').slice(0,7)===key),legacy=db.income.filter(x=>(x.date||'').slice(0,7)===key),expenses=db.expenses.filter(x=>(x.date||'').slice(0,7)===key);const revenue=issued.reduce((a,x)=>a+n(x.amount),0)+legacy.reduce((a,x)=>a+n(x.amount),0),commission=issued.reduce((a,x)=>{if(x.isFree)return a;const p=db.promoters.find(v=>v.id===x.promoterId);return a+n(x.amount)*n(x.promoterRate??p?.rate)/100},0),cost=expenses.reduce((a,x)=>a+n(x.amount),0);db.monthlyFiles=db.monthlyFiles||{};db.monthlyFiles[key]={savedAt:new Date().toISOString(),revenue,commission,expenses:cost,net:revenue-commission-cost,issuedIds:issued.map(x=>x.id),expenseIds:expenses.map(x=>x.id)};localStorage.setItem(K,JSON.stringify(db));$('monthArchiveStatus').textContent='تم حفظ ملف '+key+' · الإيرادات '+revenue.toLocaleString('ar')+' · العمولات '+commission.toLocaleString('ar')+' · الصافي '+(revenue-commission-cost).toLocaleString('ar');toast('تم حفظ الملف المالي للشهر المحدد')}
 window.saveMonthFile=saveMonthFile;
 function renderFinance(){const m=Number($('financeMonth')?.value)||new Date().getMonth()+1,y=Number($('financeYear')?.value)||new Date().getFullYear(),key=y+'-'+String(m).padStart(2,'0'),issued=[...db.issuedCodes,...db.renewalTransactions].filter(x=>(x.date||'').slice(0,7)===key),legacy=db.income.filter(x=>(x.date||'').slice(0,7)===key),expenses=db.expenses.filter(x=>(x.date||'').slice(0,7)===key),revenue=issued.reduce((a,x)=>a+n(x.amount),0)+legacy.reduce((a,x)=>a+n(x.amount),0),commission=issued.reduce((a,x)=>{const p=db.promoters.find(v=>v.id===x.promoterId);return a+(x.isFree?0:n(x.amount)*n(x.promoterRate??p?.rate)/100)},0),cost=expenses.reduce((a,x)=>a+n(x.amount),0),archive=db.monthlyFiles?.[key];$('monthArchiveStatus').textContent=archive?'الملف محفوظ بتاريخ '+new Date(archive.savedAt).toLocaleDateString('ar')+' · يمكنك حفظه مجددًا بعد أي تعديل.':'لم يُحفظ ملف هذا الشهر بعد؛ اضغط حفظ ملف الشهر بعد مراجعة الحركات.';$('monthRevenue').textContent=revenue.toLocaleString('ar');$('monthCommission').textContent=commission.toLocaleString('ar');$('monthExpenses').textContent=cost.toLocaleString('ar');$('monthNet').textContent=(revenue-commission-cost).toLocaleString('ar');const chart=$('financeChart');if(chart){const vals=[{label:'الإيرادات',value:revenue},{label:'العمولات',value:commission},{label:'المصروفات',value:cost},{label:'الصافي',value:revenue-commission-cost}],max=Math.max(1,...vals.map(x=>Math.max(0,x.value)));chart.innerHTML=vals.map(x=>'<div class="bar-col"><b>'+x.value.toLocaleString('ar')+'</b><div class="bar-fill" style="height:'+Math.max(3,Math.max(0,x.value)/max*100)+'%"></div><small>'+x.label+'</small></div>').join('')}const ledger=[...issued.map(x=>({date:x.date,label:(x.isRenewal?'تمديد: ':'اشتراك: ')+x.name,amount:n(x.amount),kind:x.isFree?'هدية مجانية':'إيراد'})),...legacy.map(x=>({date:x.date||localDate(),label:'تحصيل: '+x.name,amount:n(x.amount),kind:'إيراد'})),...expenses.map(x=>({date:x.date,label:x.name,amount:-n(x.amount),kind:'مصروف'}))].sort((a,b)=>(a.date||'').localeCompare(b.date||''));$('financeLedger').innerHTML=ledger.length?'<div style="overflow-x:auto"><table><thead><tr><th>التاريخ</th><th>البيان</th><th>النوع</th><th>المبلغ</th></tr></thead><tbody>'+ledger.map(x=>'<tr><td>'+esc(x.date)+'</td><td>'+esc(x.label)+'</td><td>'+esc(x.kind)+'</td><td>'+x.amount.toLocaleString('ar')+'</td></tr>').join('')+'</tbody></table></div>':'<div class="empty">لا توجد حركات مالية في هذا الشهر.</div>'}
 window.renderFinance=renderFinance;
@@ -213,6 +246,66 @@ refreshPromoters();changePromoType();window.__adminIssuerMode='single';
  document.addEventListener('click',e=>{if(opened&&!opened.contains(e.target))close()});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
  new MutationObserver(records=>records.forEach(rec=>rec.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.('select'))enhance(node);node.querySelectorAll?.('select').forEach(enhance)}))).observe(document.body,{childList:true,subtree:true});
+})();
+</script>
+
+<script>
+/* Branded Arabic calendar. The hidden native date inputs remain the canonical ISO values for existing calculations. */
+(function(){
+ const weekdays=['س','ح','ن','ث','ر','خ','ج'];
+ const months=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+ const icon='<svg class="na-date-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M16 3v4M8 3v4M3 10h18"/></svg>';
+ let opened=null;
+ const pad=v=>String(v).padStart(2,'0');
+ const iso=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+ const parse=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v||'');if(!m)return null;const d=new Date(Number(m[1]),Number(m[2])-1,Number(m[3]));return d.getFullYear()===Number(m[1])&&d.getMonth()===Number(m[2])-1&&d.getDate()===Number(m[3])?d:null};
+ const pretty=v=>{const d=parse(v);return d?new Intl.DateTimeFormat('ar-YE',{day:'numeric',month:'long',year:'numeric'}).format(d):'اختر التاريخ'};
+ function close(){if(!opened)return;opened.classList.remove('open');opened.querySelector('.na-date-trigger')?.setAttribute('aria-expanded','false');opened=null}
+ function enhance(input){
+  if(input.dataset.naCalendar==='1'||!input.parentNode)return;
+  input.dataset.naCalendar='1';const wrap=document.createElement('div');wrap.className='na-date-wrap';
+  input.parentNode.insertBefore(wrap,input);wrap.appendChild(input);input.classList.add('na-date-native');input.tabIndex=-1;input.setAttribute('aria-hidden','true');
+  const label=document.querySelector('label[for="'+input.id+'"]'),button=document.createElement('button');button.type='button';button.className='na-date-trigger';button.id='na-date-button-'+input.id;button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');
+  const value=document.createElement('span');value.className='na-date-value';const valueText=document.createElement('span');valueText.textContent=pretty(input.value);value.append(valueText);button.append(value);button.insertAdjacentHTML('beforeend',icon);
+  if(label)label.htmlFor=button.id;
+  const panel=document.createElement('div');panel.className='na-calendar';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','اختيار التاريخ');
+  wrap.append(button,panel);
+  let cursor=parse(input.value)||new Date();cursor=new Date(cursor.getFullYear(),cursor.getMonth(),1);
+  function draw(){
+   panel.replaceChildren();
+   const head=document.createElement('div');head.className='na-calendar-head';
+   const prev=document.createElement('button');prev.type='button';prev.className='na-calendar-nav';prev.textContent='‹';prev.setAttribute('aria-label','الشهر السابق');
+   const title=document.createElement('div');title.className='na-calendar-month';title.textContent=months[cursor.getMonth()]+' '+new Intl.NumberFormat('ar-YE').format(cursor.getFullYear());
+   const next=document.createElement('button');next.type='button';next.className='na-calendar-nav';next.textContent='›';next.setAttribute('aria-label','الشهر التالي');
+   prev.addEventListener('click',()=>{cursor=new Date(cursor.getFullYear(),cursor.getMonth()-1,1);draw()});
+   next.addEventListener('click',()=>{cursor=new Date(cursor.getFullYear(),cursor.getMonth()+1,1);draw()});
+   head.append(prev,title,next);panel.append(head);
+   const week=document.createElement('div');week.className='na-calendar-week';weekdays.forEach(w=>{const x=document.createElement('span');x.textContent=w;week.append(x)});panel.append(week);
+   const days=document.createElement('div');days.className='na-calendar-days';
+   const first=new Date(cursor.getFullYear(),cursor.getMonth(),1),offset=(first.getDay()+1)%7,count=new Date(cursor.getFullYear(),cursor.getMonth()+1,0).getDate(),today=iso(new Date());
+   for(let i=0;i<offset;i++){const blank=document.createElement('span');blank.className='na-calendar-day empty';days.append(blank)}
+   for(let day=1;day<=count;day++){
+    const d=new Date(cursor.getFullYear(),cursor.getMonth(),day),v=iso(d),b=document.createElement('button');b.type='button';b.className='na-calendar-day'+(v===input.value?' selected':'')+(v===today?' today':'');b.textContent=new Intl.NumberFormat('ar-YE').format(day);b.setAttribute('aria-label',pretty(v));b.setAttribute('aria-pressed',String(v===input.value));
+    if((input.min&&v<input.min)||(input.max&&v>input.max))b.disabled=true;
+    b.addEventListener('click',()=>{input.value=v;valueText.textContent=pretty(v);input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));close();button.focus()});days.append(b);
+   }
+   panel.append(days);
+   const foot=document.createElement('div');foot.className='na-calendar-foot';
+   const clear=document.createElement('button');clear.type='button';clear.className='na-calendar-clear';clear.textContent='مسح التاريخ';clear.addEventListener('click',()=>{input.value='';valueText.textContent=pretty('');input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));close();button.focus()});
+   const todayBtn=document.createElement('button');todayBtn.type='button';todayBtn.textContent='اليوم';todayBtn.addEventListener('click',()=>{const v=iso(new Date());if((input.min&&v<input.min)||(input.max&&v>input.max))return;input.value=v;valueText.textContent=pretty(v);input.dispatchEvent(new Event('input',{bubbles:true}));input.dispatchEvent(new Event('change',{bubbles:true}));close();button.focus()});
+   foot.append(clear,todayBtn);panel.append(foot);
+  }
+  function refresh(){valueText.textContent=pretty(input.value);if(wrap.classList.contains('open'))draw()}
+  button.addEventListener('click',()=>{if(opened===wrap){close();return}close();const d=parse(input.value)||new Date();cursor=new Date(d.getFullYear(),d.getMonth(),1);draw();wrap.classList.add('open');button.setAttribute('aria-expanded','true');opened=wrap});
+  button.addEventListener('keydown',e=>{if(e.key==='ArrowDown'||e.key==='Enter'||e.key===' '){e.preventDefault();button.click();panel.querySelector('.na-calendar-day:not(:disabled)')?.focus()}});
+  panel.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();close();button.focus()}});
+  input.addEventListener('change',refresh);input.addEventListener('input',refresh);
+  new MutationObserver(refresh).observe(input,{attributes:true,attributeFilter:['min','max','disabled']});
+ }
+ document.querySelectorAll('input[type="date"]').forEach(enhance);
+ document.addEventListener('click',e=>{if(opened&&!opened.contains(e.target))close()});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+ new MutationObserver(records=>records.forEach(r=>r.addedNodes.forEach(node=>{if(node.nodeType!==1)return;if(node.matches?.('input[type="date"]'))enhance(node);node.querySelectorAll?.('input[type="date"]').forEach(enhance)}))).observe(document.body,{childList:true,subtree:true});
 })();
 </script>
 </body></html>
