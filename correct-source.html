@@ -4188,7 +4188,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         async function shareActivationRequest() {
             try {
                 const identity=await getNativeDeviceIdentity();
-                const message='مرحباً، أريد تفعيل تطبيق نَسَق.\\nمعرّف الجهاز: '+identity.deviceId+'\\nالمفتاح العام للجهاز: '+identity.publicKey+'\\nيرجى إصدار كود تفعيل لهذا الجهاز.';
+                const message='مرحباً، أريد تفعيل تطبيق نَسَق.\nمعرّف الجهاز: '+identity.deviceId+'\nالمفتاح العام للجهاز: '+identity.publicKey+'\nيرجى إصدار كود تفعيل لهذا الجهاز.';
                 window.location.href='https://wa.me/967777076608?text='+encodeURIComponent(message);
             } catch(error) { showToast(error?.message||'تعذر تجهيز بيانات التفعيل.','error'); }
         }
@@ -5744,13 +5744,13 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
             overlay.querySelector('#renewal-paste').addEventListener('click',pasteRenewalCode);
             overlay.querySelector('#renewal-send-whatsapp').addEventListener('click',()=>{
               const accountName=String(userProfile?.name||payload.accountName||payload.customer||'غير مسجل').slice(0,80);
-              const message='مرحباً، أريد تجديد اشتراك تطبيق نَسَق.\\nاسم الجهاز: '+deviceName+'\\nمعرّف الجهاز: '+identity.deviceId+'\\nاسم المستخدم: '+accountName+'\\nرقم الاشتراك: '+String(payload.licenseId||'غير متاح');
+              const message='مرحباً، أريد تجديد اشتراك تطبيق نَسَق.\nاسم الجهاز: '+deviceName+'\nمعرّف الجهاز: '+identity.deviceId+'\nاسم المستخدم: '+accountName+'\nرقم الاشتراك: '+String(payload.licenseId||'غير متاح');
               window.location.href='https://wa.me/967777076608?text='+encodeURIComponent(message);
             });
             const codeField=overlay.querySelector('#renewal-code');
             codeField.addEventListener('input',()=>{
               const value=codeField.value.trim();
-              if(/^NA1\\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(value)&&codeField.dataset.lastAttempt!==value){
+              if(/^NA1\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(value)&&codeField.dataset.lastAttempt!==value){
                 codeField.dataset.lastAttempt=value;
                 const status=overlay.querySelector('#renewal-status');if(status)status.textContent='تم إدخال الرمز كاملًا؛ جارٍ التحقق وإضافة الأيام...';
                 applyNutriAssistRenewal();
