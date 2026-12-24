@@ -4396,9 +4396,9 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         async function showActivationScreen() {
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
             const activationScreen=document.getElementById('activation-screen'), onboardingScreen=document.getElementById('onboarding-screen'), mainShell=document.getElementById('main-app-shell');
-            activationScreen.classList.remove('hidden');activationScreen.style.removeProperty('display');
-            onboardingScreen.classList.add('hidden');onboardingScreen.style.display='none';
-            mainShell.classList.add('hidden');mainShell.style.display='none';
+            activationScreen.classList.remove('hidden');activationScreen.style.removeProperty('display');activationScreen.style.setProperty('display','flex','important');activationScreen.style.setProperty('visibility','visible','important');activationScreen.removeAttribute('aria-hidden');activationScreen.inert=false;
+            onboardingScreen.classList.add('hidden');onboardingScreen.style.setProperty('display','none','important');onboardingScreen.style.setProperty('visibility','hidden','important');onboardingScreen.setAttribute('aria-hidden','true');onboardingScreen.inert=true;
+            mainShell.classList.add('hidden');mainShell.style.setProperty('display','none','important');mainShell.style.setProperty('visibility','hidden','important');mainShell.setAttribute('aria-hidden','true');mainShell.inert=true;
             const idEl = document.getElementById('activation-device-id');
             const keyEl = document.getElementById('activation-device-key');
             try {
@@ -4618,9 +4618,9 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         function showOnboardingScreen() {
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
             const onboardingScreen=document.getElementById('onboarding-screen'), mainShell=document.getElementById('main-app-shell'), activationScreen=document.getElementById('activation-screen');
-            onboardingScreen.classList.remove('hidden');onboardingScreen.style.removeProperty('display');
-            mainShell.classList.add('hidden');mainShell.style.display='none';
-            activationScreen?.classList.add('hidden');if(activationScreen)activationScreen.style.display='none';
+            onboardingScreen.classList.remove('hidden');onboardingScreen.style.removeProperty('display');onboardingScreen.style.setProperty('display','flex','important');onboardingScreen.style.setProperty('visibility','visible','important');onboardingScreen.removeAttribute('aria-hidden');onboardingScreen.inert=false;
+            mainShell.classList.add('hidden');mainShell.style.setProperty('display','none','important');mainShell.style.setProperty('visibility','hidden','important');mainShell.setAttribute('aria-hidden','true');mainShell.inert=true;
+            activationScreen?.classList.add('hidden');if(activationScreen){activationScreen.style.setProperty('display','none','important');activationScreen.style.setProperty('visibility','hidden','important');activationScreen.setAttribute('aria-hidden','true');activationScreen.inert=true;}
             renderVerifiedLicenseNote();
             syncOnboardingDeveloperMode();
             obGender = isNasaqGender(userProfile?.gender) ? userProfile.gender : '';
@@ -4649,11 +4649,11 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
             // Preserve profile and patient records; end only the active session.
             pendingUserProfile = null;
             obGender = userProfile?.gender || '';
-
-
+            try { closeNaDrawer(); } catch (_) {}
             closeProfileSettingsModal();
             closeFoodPicker();
             showOnboardingScreen();
+            try { window.scrollTo(0,0); } catch (_) {}
             showToast('تم تسجيل الخروج بنجاح');
         }
 
@@ -4730,10 +4730,10 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         function enterMainApp() {
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
             const activationScreen=document.getElementById('activation-screen'), onboardingScreen=document.getElementById('onboarding-screen'), mainShell=document.getElementById('main-app-shell');
-            activationScreen.classList.add('hidden');activationScreen.style.display='none';
-            onboardingScreen.classList.add('hidden');onboardingScreen.style.display='none';
+            activationScreen.classList.add('hidden');activationScreen.style.setProperty('display','none','important');activationScreen.style.setProperty('visibility','hidden','important');activationScreen.setAttribute('aria-hidden','true');activationScreen.inert=true;
+            onboardingScreen.classList.add('hidden');onboardingScreen.style.setProperty('display','none','important');onboardingScreen.style.setProperty('visibility','hidden','important');onboardingScreen.setAttribute('aria-hidden','true');onboardingScreen.inert=true;
             try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
-            mainShell.classList.remove('hidden');mainShell.style.removeProperty('display');
+            mainShell.classList.remove('hidden');mainShell.style.removeProperty('display');mainShell.style.removeProperty('visibility');mainShell.style.setProperty('display','flex','important');mainShell.style.setProperty('visibility','visible','important');mainShell.removeAttribute('aria-hidden');mainShell.inert=false;
             updateLicenseStatus();
             checkNasaqSubscriptionWarning();
             refreshNasaqSubscriptionNotifications();
