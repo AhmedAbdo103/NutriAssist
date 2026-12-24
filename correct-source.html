@@ -5750,7 +5750,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
             const codeField=overlay.querySelector('#renewal-code');
             codeField.addEventListener('input',()=>{
               const value=codeField.value.trim();
-              if(/^NA1\.[A-Za-z0-9_-]+\\.[A-Za-z0-9_-]+$/.test(value)&&codeField.dataset.lastAttempt!==value){
+              if(/^NA1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value)&&codeField.dataset.lastAttempt!==value){
                 codeField.dataset.lastAttempt=value;
                 const status=overlay.querySelector('#renewal-status');if(status)status.textContent='تم إدخال الرمز كاملًا؛ جارٍ التحقق وإضافة الأيام...';
                 applyNutriAssistRenewal();
