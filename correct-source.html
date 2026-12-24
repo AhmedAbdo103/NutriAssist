@@ -4395,9 +4395,10 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         }
         async function showActivationScreen() {
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
-            document.getElementById('activation-screen').classList.remove('hidden');
-            document.getElementById('onboarding-screen').classList.add('hidden');
-            document.getElementById('main-app-shell').classList.add('hidden');
+            const activationScreen=document.getElementById('activation-screen'), onboardingScreen=document.getElementById('onboarding-screen'), mainShell=document.getElementById('main-app-shell');
+            activationScreen.classList.remove('hidden');activationScreen.style.removeProperty('display');
+            onboardingScreen.classList.add('hidden');onboardingScreen.style.display='none';
+            mainShell.classList.add('hidden');mainShell.style.display='none';
             const idEl = document.getElementById('activation-device-id');
             const keyEl = document.getElementById('activation-device-key');
             try {
@@ -4616,8 +4617,10 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 
         function showOnboardingScreen() {
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
-            document.getElementById('onboarding-screen').classList.remove('hidden');
-            document.getElementById('main-app-shell').classList.add('hidden');
+            const onboardingScreen=document.getElementById('onboarding-screen'), mainShell=document.getElementById('main-app-shell'), activationScreen=document.getElementById('activation-screen');
+            onboardingScreen.classList.remove('hidden');onboardingScreen.style.removeProperty('display');
+            mainShell.classList.add('hidden');mainShell.style.display='none';
+            activationScreen?.classList.add('hidden');if(activationScreen)activationScreen.style.display='none';
             renderVerifiedLicenseNote();
             syncOnboardingDeveloperMode();
             obGender = isNasaqGender(userProfile?.gender) ? userProfile.gender : '';
@@ -4726,12 +4729,11 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 
         function enterMainApp() {
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
-            document.getElementById('activation-screen').classList.add('hidden');
+            const activationScreen=document.getElementById('activation-screen'), onboardingScreen=document.getElementById('onboarding-screen'), mainShell=document.getElementById('main-app-shell');
+            activationScreen.classList.add('hidden');activationScreen.style.display='none';
+            onboardingScreen.classList.add('hidden');onboardingScreen.style.display='none';
             try { localStorage.setItem(SESSION_KEY, '1'); } catch (_) {}
-            document.getElementById('onboarding-screen').classList.add('hidden');
-
-
-            document.getElementById('main-app-shell').classList.remove('hidden');
+            mainShell.classList.remove('hidden');mainShell.style.removeProperty('display');
             updateLicenseStatus();
             checkNasaqSubscriptionWarning();
             refreshNasaqSubscriptionNotifications();
