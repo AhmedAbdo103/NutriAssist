@@ -76,9 +76,36 @@ jobs:
       - name: Build APK
         working-directory: admin-app/android
         run: ./gradlew assembleDebug
-      - name: Upload APK
+      - name: Sign APK with stable Nasaq Admin release key
+        id: admin-sign
+        env:
+          KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          STORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        run: |
+          if [ -z "$KEYSTORE_BASE64" ] || [ -z "$STORE_PASSWORD" ] || [ -z "$KEY_ALIAS" ] || [ -z "$KEY_PASSWORD" ]; then
+            echo "signed=false" >> "$GITHUB_OUTPUT"
+            echo "::warning::Stable release signing secrets are not configured. The debug APK will be uploaded separately and must not be used as an in-place update."
+            exit 0
+          fi
+          echo "$KEYSTORE_BASE64" | base64 --decode > "$RUNNER_TEMP/nasaq-admin-release.jks"
+          APKSIGNER="$(find "$ANDROID_HOME/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+          "$APKSIGNER" sign --ks "$RUNNER_TEMP/nasaq-admin-release.jks" --ks-key-alias "$KEY_ALIAS" --ks-pass env:STORE_PASSWORD --key-pass env:KEY_PASSWORD --out android/app/build/outputs/apk/debug/app-release.apk android/app/build/outputs/apk/debug/app-debug.apk
+          "$APKSIGNER" verify --verbose --print-certs android/app/build/outputs/apk/debug/app-release.apk
+          echo "signed=true" >> "$GITHUB_OUTPUT"
+      - name: Upload signed release APK
+        if: steps.admin-sign.outputs.signed == 'true'
         uses: actions/upload-artifact@v4
         with:
-          name: Nasaq-Admin-debug-apk
+          name: Nasaq-Admin-release-apk
+          path: admin-app/android/app/build/outputs/apk/debug/app-release.apk
+          if-no-files-found: error
+      - name: Upload debug APK (not for in-place updates)
+        if: steps.admin-sign.outputs.signed != 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: Nasaq-Admin-debug-apk-not-update-safe
           path: admin-app/android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
