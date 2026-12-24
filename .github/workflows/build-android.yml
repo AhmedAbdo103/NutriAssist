@@ -100,10 +100,7 @@ jobs:
           current = props.read_text() if props.exists() else ""
           for line in ("org.gradle.parallel=false", "org.gradle.workers.max=2"):
               if line not in current:
-                  current += ("
-" if current and not current.endswith("
-") else "") + line + "
-"
+                  current += ("\n" if current and not current.endswith("\n") else "") + line + "\n"
           props.write_text(current)
           print(f"Configured Google-hosted Maven Central mirror in {changed} Gradle files; limited workers to 2.")
           PY
@@ -182,9 +179,7 @@ jobs:
               }
           }
           GRADLE
-          printf "\
-apply from: 'nasaq-signing.gradle'\
-" >> android/app/build.gradle
+          printf "\\napply from: 'nasaq-signing.gradle'\\n" >> android/app/build.gradle
           grep -Fq "nasaq-signing.gradle" android/app/build.gradle
 
       - name: Set Android app version
@@ -254,8 +249,7 @@ apply from: 'nasaq-signing.gradle'\
           src = canvas
           os.makedirs("android/app/src/main/res/values", exist_ok=True)
           with open("android/app/src/main/res/values/nasaq_colors.xml", "w") as f:
-              f.write('<?xml version="1.0" encoding="utf-8"?>
-<resources><color name="nasaq_icon_background">#087F5B</color></resources>')
+              f.write('<?xml version="1.0" encoding="utf-8"?>\n<resources><color name="nasaq_icon_background">#087F5B</color></resources>')
           sizes = {
               "mdpi": 48,
               "hdpi": 72,
