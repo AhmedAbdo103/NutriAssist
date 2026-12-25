@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="light" data-accent="emerald">
+<html lang="ar" dir="rtl" class="light" data-accent="teal">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -234,8 +234,8 @@
         .screen-enter{animation:naScreenIn .42s cubic-bezier(.2,.8,.2,1) both}
         @keyframes naScreenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-        /* الزمردي هو اللون الافتراضي المحدد تلقائياً؛ ويمكن تغييره من لوحة الألوان. */
-        :root, [data-accent="emerald"] {
+        /* التركوازي هو اللون الافتراضي؛ الخيارات المتاحة ثلاثة فقط. */
+        :root, [data-accent="teal"] {
             --brand-50: 236 253 245; --brand-100: 209 250 229; --brand-200: 167 243 208;
             --brand-300: 110 231 183; --brand-400: 52 168 128; --brand-500: 8 127 91;
             --brand-600: 6 105 76; --brand-700: 5 84 61; --brand-800: 4 68 50;
@@ -255,16 +255,11 @@
         }
         [data-accent="indigo"] {
             --brand-50: 245 243 255; --brand-100: 237 233 254; --brand-200: 221 214 254;
-            --brand-300: 196 181 253; --brand-400: 139 112 224; --brand-500: 92 51 196;
-            --brand-600: 78 43 167; --brand-700: 65 36 140; --brand-800: 53 29 114;
-            --brand-900: 42 23 91; --brand-950: 29 16 63;
+            --brand-300: 196 181 253; --brand-400: 167 139 250; --brand-500: 124 58 237;
+            --brand-600: 109 40 217; --brand-700: 91 33 182; --brand-800: 76 29 149;
+            --brand-900: 59 24 118; --brand-950: 38 16 78;
         }
-        [data-accent="ghazal"] {
-            --brand-50: 255 241 245; --brand-100: 250 218 228; --brand-200: 242 184 202;
-            --brand-300: 220 139 166; --brand-400: 174 77 111; --brand-500: 122 29 60;
-            --brand-600: 105 25 52; --brand-700: 87 21 43; --brand-800: 70 17 35;
-            --brand-900: 52 13 26; --brand-950: 35 9 18;
-        }
+
 
 
         /* Dark-mode contrast repair: keep readable text where legacy screens lack dark: utilities. */
@@ -1297,6 +1292,18 @@ html:not(.dark) #consult-wizard .wizard-pane{color:#1e293b}
 html:not(.dark) #consult-wizard .wizard-pane .bg-white.dark\\:bg-darkbg-900{background-color:#fff;color:#1e293b}
 html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong,b){text-shadow:none}
 </style>
+
+<style id="nasaq-islamic-daily-decor-v2">
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-day-decor,
+#screen-home #hero-greeting-card #occasion-decor-layer .na-friday-tasbeeh{position:absolute!important;left:8px!important;right:auto!important;top:5px!important;width:78px!important;height:82px!important;display:flex;align-items:center;justify-content:center;color:#F7D994;pointer-events:none;filter:drop-shadow(0 5px 10px rgba(0,0,0,.22))}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-lantern{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.94}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-geometry{position:absolute;top:0;right:0;font-size:22px;color:#F7D994;opacity:.8}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-geometry-small{top:auto;right:auto;bottom:1px;left:1px;font-size:15px;opacity:.6}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-friday-tasbeeh{width:78px!important;height:78px!important;color:#F6D78B;animation:naTasbeehFloat 4.5s ease-in-out infinite}
+@keyframes naTasbeehFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue"]):not([data-accent-btn="indigo"]){display:none!important}
+@media(prefers-reduced-motion:reduce){#screen-home .na-friday-tasbeeh{animation:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -1412,11 +1419,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                 <!-- 5. اللون المفضل -->
                 <div class="stagger-6">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">لون الواجهة</label>
-                    <div class="grid grid-cols-5 gap-2">
-                        <button type="button" onclick="selectAccentColor('emerald')" data-accent-btn="emerald" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
-                            <span class="text-[10px] font-extrabold">الزمردي</span>
-                        </button>
+                    <div class="grid grid-cols-3 gap-2">
                         <button type="button" onclick="selectAccentColor('blue')" data-accent-btn="blue" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#3b82f6]"></span>
                             <span class="text-[10px] font-extrabold">الأزرق</span>
@@ -1428,10 +1431,6 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         <button type="button" onclick="selectAccentColor('indigo')" data-accent-btn="indigo" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#6366f1]"></span>
                             <span class="text-[10px] font-extrabold">البنفسجي</span>
-                        </button>
-                        <button type="button" onclick="selectAccentColor('ghazal')" data-accent-btn="ghazal" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#be183d]"></span>
-                            <span class="text-[10px] font-extrabold">دم الغزال</span>
                         </button>
                     </div>
                 </div>
@@ -2948,11 +2947,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                 
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">لون الواجهة</label>
-                    <div class="grid grid-cols-5 gap-2">
-                        <button type="button" onclick="selectAccentColor('emerald')" data-accent-btn="emerald" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
-                            <span class="text-[10px] font-extrabold">الزمردي</span>
-                        </button>
+                    <div class="grid grid-cols-3 gap-2">
                         <button type="button" onclick="selectAccentColor('blue')" data-accent-btn="blue" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#3b82f6]"></span>
                             <span class="text-[10px] font-extrabold">الأزرق</span>
@@ -2964,10 +2959,6 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         <button type="button" onclick="selectAccentColor('indigo')" data-accent-btn="indigo" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#6366f1]"></span>
                             <span class="text-[10px] font-extrabold">البنفسجي</span>
-                        </button>
-                        <button type="button" onclick="selectAccentColor('ghazal')" data-accent-btn="ghazal" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#be183d]"></span>
-                            <span class="text-[10px] font-extrabold">دم الغزال</span>
                         </button>
                     </div>
                 </div>
@@ -4658,8 +4649,8 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
         }
 
         function selectAccentColor(accentKey) {
-            const allowedAccents=['emerald','blue','teal','indigo','ghazal'];
-            if(!allowedAccents.includes(accentKey))accentKey='emerald';
+            const allowedAccents=['teal','blue','indigo'];
+            if(!allowedAccents.includes(accentKey))accentKey='teal';
             currentAccent = accentKey;
             document.documentElement.setAttribute('data-accent', accentKey);
             try {
@@ -4943,6 +4934,15 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
             return 30;
         }
 
+
+        function nasaqDailyIslamicDecorSvg(period) {
+            const size = period === 'morning' ? 68 : period === 'afternoon' ? 60 : 64;
+            return '<div class="na-islamic-day-decor" aria-hidden="true"><div class="na-islamic-geometry">✧</div><div class="na-islamic-lantern">' + nasaqLanternSvg(Math.round(size*.55),size) + '</div><div class="na-islamic-geometry na-islamic-geometry-small">۞</div></div>';
+        }
+        function nasaqTasbeehSvg() {
+            const beads = Array.from({length:33},(_,i)=>{const a=(Math.PI*2*i/33)-Math.PI/2;return '<circle cx="'+(50+36*Math.cos(a)).toFixed(2)+'" cy="'+(50+36*Math.sin(a)).toFixed(2)+'" r="2.7" fill="#F6D78B" stroke="#FFF2CC" stroke-width=".8"/>';}).join('');
+            return '<svg viewBox="0 0 100 100" width="76" height="76" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 14C70 14 86 30 86 50S70 86 50 86 14 70 14 50 30 14 50 14Z" stroke="currentColor" stroke-opacity=".6" stroke-width="2" stroke-dasharray="2 5"/><path d="M50 7V16M46 7H54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="13" r="4" fill="#F6D78B"/>'+beads+'<path d="M50 86L45 95M50 86L55 95" stroke="#F6D78B" stroke-width="2" stroke-linecap="round"/></svg>';
+        }
         function renderSmartGreeting() {
             const now = new Date();
             window.__nasaqLastRenderedLocalDay=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
@@ -5017,7 +5017,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         'كل صباح فرصة جديدة لتقترب مما تطمح إليه.',
                         'لا تنتظر الظروف المثالية؛ ابدأ بما تستطيع اليوم.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="na-day-sun" aria-hidden="true"><svg viewBox="0 0 96 96" width="68" height="68" fill="none"><circle cx="48" cy="48" r="17" fill="#FFD76A"/><circle cx="48" cy="48" r="25" stroke="#FFE9A8" stroke-width="3" opacity=".9"/><g stroke="#FFE9A8" stroke-width="5" stroke-linecap="round"><path d="M48 5v10M48 81v10M5 48h10M81 48h10M17.6 17.6l7 7M71.4 71.4l7 7M78.4 17.6l-7 7M24.6 71.4l-7 7"/></g><path d="M39 46c3-5 15-5 18 0" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="na-sun-glow" aria-hidden="true"></div>';
+                    if (decorLayer) decorLayer.innerHTML = nasaqDailyIslamicDecorSvg("morning");
                     break;
                 case 'afternoon':
                     heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
@@ -5029,7 +5029,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         'امنح ما تبقى من يومك أفضل ما لديك.',
                         'الإنجاز لا يحتاج قفزات كبيرة، بل استمراراً صادقاً.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="na-day-sun na-day-sun-small" aria-hidden="true"><svg viewBox="0 0 96 96" width="60" height="60" fill="none"><circle cx="48" cy="48" r="20" fill="#FFE28A"/><circle cx="48" cy="48" r="29" stroke="#FFF0BF" stroke-width="3" opacity=".9"/><g stroke="#FFF0BF" stroke-width="5" stroke-linecap="round"><path d="M48 4v9M48 83v9M4 48h9M83 48h9M17 17l7 7M72 72l7 7M79 17l-7 7M24 72l-7 7"/></g></svg></div><div class="na-sun-glow" aria-hidden="true"></div>';
+                    if (decorLayer) decorLayer.innerHTML = nasaqDailyIslamicDecorSvg("afternoon");
                     break;
                 case 'evening':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-indigo-950 to-brand-950 border-indigo-400/30';
@@ -5041,7 +5041,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         'لا تجعل تعب اليوم ينسيك المسافة التي قطعتها.',
                         'اختم يومك بفخر، فالتقدم يستحق التقدير.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="na-night-moon" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="naMoonGradientV2" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF9D8"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient></defs><path d="M43.8 5.8C28.7 8.1 17.2 21.1 17.2 36.8c0 12.4 7.5 23 18.2 27.3C16.5 65.8 1.5 51.1 1.5 32.9 1.5 14.8 16.2.1 34.4.1c3.3 0 6.5.5 9.4 1.4Z" fill="url(#naMoonGradientV2)" stroke="#FFFFFF" stroke-opacity=".78" stroke-width="1.4" transform="translate(6 0)"/></svg></div><div class="na-night-stars" aria-hidden="true">✦　·　✧　·　⋆　✦</div><div class="na-night-stars na-night-stars-two" aria-hidden="true">·　✦　·　✧</div>';
+                    if (decorLayer) decorLayer.innerHTML = nasaqDailyIslamicDecorSvg("evening");
                     break;
                 case 'friday':
                     heroCard.className += 'bg-gradient-to-bl from-emerald-950 via-brand-900 to-amber-950 border-amber-400/40';
@@ -5053,7 +5053,7 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
                         'اللهم اجعلها جمعة فرج وخير واستجابة دعاء.',
                         'بارك الله يومك، وكتب لك فيه الخير حيث كان.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300/80">' + nasaqLanternSvg(34,58) + '</div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="na-friday-tasbeeh" aria-hidden="true">' + nasaqTasbeehSvg() + '</div>';
                     break;
                 case 'ramadan_friday':
                     heroCard.className += 'bg-gradient-to-bl from-slate-950 via-emerald-950 to-amber-950 border-amber-400/45';
