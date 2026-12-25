@@ -5605,6 +5605,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
             const target = document.getElementById(`screen-${screenId}`);
             if (target) { target.classList.remove('hidden'); target.classList.remove('nasaq-screen-transition-in'); requestAnimationFrame(()=>{if(!target.classList.contains('hidden'))target.classList.add('nasaq-screen-transition-in');}); }
+            if (window.nasaqMotion) { window.nasaqMotion.screen(screenId); window.nasaqMotion.nav(screenId); }
 
             const activeNavScreen = screenId;
             document.querySelectorAll('.nav-pill').forEach(btn => {
