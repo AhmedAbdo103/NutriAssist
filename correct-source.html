@@ -5062,7 +5062,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         'لا تجعل تعب اليوم ينسيك المسافة التي قطعتها.',
                         'اختم يومك بفخر، فالتقدم يستحق التقدير.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = nasaqDailyIslamicDecorSvg("evening");
+                    if (decorLayer) decorLayer.innerHTML = ''; // القمر الهجري هو زينة المساء الوحيدة؛ لا نضيف فانوساً يومياً معه.
                     break;
                 case 'friday':
                     heroCard.className += 'bg-gradient-to-bl from-emerald-950 via-brand-900 to-amber-950 border-amber-400/40';
