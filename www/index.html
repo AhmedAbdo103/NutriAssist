@@ -2495,9 +2495,8 @@
             document.getElementById('developer-welcome')?.classList.add('hidden');
             const activation=document.getElementById('activation-screen');
             if(activation) activation.classList.add('hidden');
-            const app=document.getElementById('app-container');
-            if(app) app.classList.remove('hidden');
-            switchScreen('home');
+            if (userProfile && userProfile.name) enterMainApp();
+            else showOnboardingScreen();
         }
         async function activateNutriAssist(event) {
             event.preventDefault();
