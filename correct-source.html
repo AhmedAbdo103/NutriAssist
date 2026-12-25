@@ -1281,12 +1281,14 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 #screen-home #hero-greeting-card #occasion-decor-layer .na-friday-tasbeeh{width:88px!important;height:90px!important;overflow:visible;transform-origin:50% 8%;animation:naTasbeehFloat 5.2s ease-in-out infinite}
 #screen-home .na-misbaha-svg{overflow:visible;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
 #screen-home .na-misbaha-swing{transform-box:fill-box;transform-origin:50% 10%;animation:naMisbahaSwing 5.2s ease-in-out infinite}
-#screen-home .na-misbaha-bead{transform-box:fill-box;transform-origin:center;animation:naMisbahaCount 7.26s linear infinite;animation-delay:var(--bead-delay,0s)}
-#screen-home .na-misbaha-first{filter:drop-shadow(0 0 2px rgba(255,224,151,.7))}
+#screen-home .na-misbaha-thread{opacity:.95}
+#screen-home .na-misbaha-bead{transform-box:fill-box;transform-origin:center;animation:naMisbahaCount 7.26s linear infinite}
+#screen-home .na-misbaha-first{filter:drop-shadow(0 0 3px rgba(255,224,151,.95))}
+#screen-home .na-misbaha-last{filter:drop-shadow(0 0 1.5px rgba(112,64,31,.65))}
 #screen-home .na-misbaha-tassel{transform-box:fill-box;transform-origin:50% 0;animation:naMisbahaTassel 2.6s ease-in-out infinite}
 @keyframes naMisbahaSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
 @keyframes naMisbahaTassel{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
-@keyframes naMisbahaCount{0%,1.8%{transform:scale(1);filter:brightness(1)}2.8%{transform:scale(1.38);filter:brightness(1.75) drop-shadow(0 0 3px rgba(255,225,150,.95))}4.2%{transform:scale(1.08);filter:brightness(1.25)}5.5%,100%{transform:scale(1);filter:brightness(1)}}
+@keyframes naMisbahaCount{0%,.5%{transform:scale(1);filter:brightness(1)}1.2%{transform:scale(1.42);filter:brightness(1.8) drop-shadow(0 0 3px rgba(255,225,150,.98))}2.1%,100%{transform:scale(1);filter:brightness(1)}}
 @keyframes naTasbeehFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
 button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue"]):not([data-accent-btn="indigo"]){display:none!important}
 @media(prefers-reduced-motion:reduce){#screen-home .na-friday-tasbeeh,#screen-home .na-misbaha-bead{animation:none!important}#screen-home .na-misbaha-bead{transform:none!important;filter:none!important}}
@@ -4943,17 +4945,21 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
         }
         function nasaqTasbeehSvg() {
             const beads = Array.from({length:33},(_,i)=>{
-                // تبدأ الحركة بعد خرزة الإمام وتتابع باتجاه واحد، خرزة واحدة في كل مرة.
+                // تبدأ من خرزة البداية أسفل خرزة الإمام، ثم تتحرك حبة واحدة باتجاه واحد.
                 const a=(Math.PI*2*(i+.65)/33)-Math.PI/2;
                 const x=60+36*Math.cos(a), y=65+48*Math.sin(a);
                 const delay=(i*.22).toFixed(2);
-                const radius=i===0?4.8:4.15;
-                return '<g class="na-misbaha-bead'+(i===0?' na-misbaha-first':'')+'" style="--bead-delay:'+delay+'s"><circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+radius+'" fill="url(#naMisbahaPearl)" stroke="#8B5A28" stroke-width="'+(i===0?'1.15':'.75')+'"/><ellipse cx="'+(x-1.15).toFixed(2)+'" cy="'+(y-1.55).toFixed(2)+'" rx="1.35" ry=".8" fill="#FFF8D9" opacity=".9"/><circle cx="'+(x+1.5).toFixed(2)+'" cy="'+(y+1.7).toFixed(2)+'" r=".65" fill="#8C5425" opacity=".55"/></g>';
+                const radius=i===0?4.9:4.15;
+                const beadFill=i===0?'#F4D58B':i===32?'#9B5D2D':'url(#naMisbahaPearl)';
+                const beadClass=i===0?' na-misbaha-first':i===32?' na-misbaha-last':'';
+                return '<g class="na-misbaha-bead'+beadClass+'" style="--bead-delay:'+delay+'s;animation-delay:-'+delay+'s"><circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+radius+'" fill="'+beadFill+'" stroke="'+(i===0?'#FFF0B8':'#70401F')+'" stroke-width="'+(i===0?'1.35':'.8')+'"/><ellipse cx="'+(x-1.15).toFixed(2)+'" cy="'+(y-1.55).toFixed(2)+'" rx="1.35" ry=".8" fill="#FFF8D9" opacity=".9"/><circle cx="'+(x+1.5).toFixed(2)+'" cy="'+(y+1.7).toFixed(2)+'" r=".65" fill="#70401F" opacity=".48"/></g>';
             }).join('');
-            return '<svg class="na-misbaha-svg" viewBox="0 0 120 145" width="82" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مسبحة من 33 خرزة تتحرك بالتتابع">'
+            return '<svg class="na-misbaha-svg" viewBox="0 0 120 145" width="82" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مسبحة من 33 خرزة؛ تبدأ من خرزة الإمام وتتحرك حبة حبة">'
                 +'<defs><radialGradient id="naMisbahaPearl" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#FFF8D8"/><stop offset=".28" stop-color="#E8C477"/><stop offset=".72" stop-color="#B77936"/><stop offset="1" stop-color="#70401F"/></radialGradient></defs>'
-                +'<g class="na-misbaha-swing">'+beads
-                +'<g class="na-misbaha-imam"><ellipse cx="60" cy="11" rx="5.8" ry="8.5" fill="url(#naMisbahaPearl)" stroke="#8B5A28" stroke-width="1.1"/><ellipse cx="60" cy="1.5" rx="3.6" ry="5" fill="#D8AE61" stroke="#FFF0C0" stroke-width=".8"/><path d="M60 7V-1" stroke="#F6DFA7" stroke-width="1.5"/></g>'
+                +'<g class="na-misbaha-swing">'
+                +'<path class="na-misbaha-thread" d="M65 17 C103 23 108 93 79 108 C68 115 52 115 41 108 C12 93 17 23 55 17" stroke="#D5AA62" stroke-width="2.2" stroke-linecap="round" fill="none"/>'
+                +beads
+                +'<g class="na-misbaha-imam"><ellipse cx="60" cy="10" rx="5.8" ry="8.5" fill="url(#naMisbahaPearl)" stroke="#8B5A28" stroke-width="1.1"/><ellipse cx="60" cy="1.5" rx="3.6" ry="5" fill="#D8AE61" stroke="#FFF0C0" stroke-width=".8"/><path d="M60 7V-1" stroke="#F6DFA7" stroke-width="1.5"/></g>'
                 +'<path d="M60 113V124" stroke="#D5AA62" stroke-width="2" stroke-linecap="round"/><g class="na-misbaha-tassel"><path d="M60 124V132" stroke="#D5AA62" stroke-width="2.5" stroke-linecap="round"/><path d="M60 131 C54 136 53 140 51 144 M60 131V145 M60 131 C66 136 67 140 69 144 M57 132L55 143 M63 132L65 143" stroke="#E7C47C" stroke-width="1.8" stroke-linecap="round"/><path d="M55 130H65" stroke="#B98242" stroke-width="2.5" stroke-linecap="round"/></g></g></svg>';
         }
 
@@ -6218,7 +6224,7 @@ function updateEquationHint() {
                     num.className = 'w-5 h-5 rounded-full text-[11px] flex items-center justify-center font-black step-num bg-slate-200 dark:bg-darkbg-800 text-slate-600';
                 }
             }
-            if (stepNum === 3) { if(typeof showNasaqExchangePage==='function') showNasaqExchangePage('quota'); renderMealsList(); }
+            if (stepNum === 3) { if(typeof showNasaqExchangePage==='function') showNasaqExchangePage('quota'); renderMealsList(); document.getElementById('nasaq-exchange-quota-page')?.scrollIntoView({block:'nearest',behavior:'auto'}); }
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -7653,7 +7659,7 @@ function renderNasaqExchangePlanner(){
  const totalEl=document.getElementById('nasaq-exchange-quota-summary'),x=calculateNasaqExchangeQuotaTotals(),targetSummary=getNasaqExchangeTargets();
  if(totalEl){const fmt=(v)=>v===null?'غير مكتمل':Math.round(v*10)/10;totalEl.innerHTML='<b>الإجمالي المحسوب من الحصص المعتمدة:</b><div>السعرات: '+fmt(x.cal)+' / '+(targetSummary.cal===null?'—':Math.round(targetSummary.cal))+' kcal</div><div>الكربوهيدرات: '+fmt(x.c)+' / '+(targetSummary.c===null?'—':targetSummary.c)+' جم</div><div>البروتين: '+fmt(x.p)+' / '+(targetSummary.p===null?'—':targetSummary.p)+' جم</div><div>الدهون: '+fmt(x.f)+' / '+(targetSummary.f===null?'—':targetSummary.f)+' جم</div>'+(x.missing.length?'<span class="text-amber-700">بيانات ناقصة: '+x.missing.join('، ')+'</span>':'')+'<p class="text-slate-500">هذه مقارنة حسابية للحصص المعتمدة، وليست اعتمادًا سريريًا تلقائيًا.</p>';}
 }
-function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);if(isDistribution)renderNasaqExchangePlanner();}
+function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);quota.style.display=isDistribution?'none':'block';distribution.style.display=isDistribution?'block':'none';quota.setAttribute('aria-hidden',String(isDistribution));distribution.setAttribute('aria-hidden',String(!isDistribution));if(isDistribution)renderNasaqExchangePlanner();}
 function updateNasaqExchangeQuota(id,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id))return;const raw=String(value??'').trim(),q=raw===''?null:Number(raw);if(q!==null&&(!Number.isFinite(q)||q<0||q>10000)){showToast('أدخل عدد حصص صالحًا أكبر من أو يساوي صفرًا.','warning');renderNasaqExchangePlanner();return;}const used=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);if(q!==null&&used>q){showToast('الإجمالي أقل من الحصص الموزعة بالفعل؛ عدّل التوزيع أولًا.','warning');renderNasaqExchangePlanner();return;}nasaqExchangeQuota[id]=q===null?null:Number(q.toFixed(3));renderNasaqExchangePlanner();}
 function stepNasaqExchangePortion(id,meal,delta){initializeNasaqExchangePlan();const current=Number(nasaqExchangePlan[id]?.[meal])||0;updateNasaqExchangePortion(id,meal,current+delta);}
 function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const raw=String(value??'').trim(),n=raw===''?0:Number(raw);if(!Number.isFinite(n)||n<0||n>10000){showToast('أدخل عدد حصص صالحًا أكبر من أو يساوي صفرًا.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(n>0&&(quota===null||quota===undefined)){showToast('أدخل إجمالي حصص المجموعة في الصفحة الأولى قبل توزيعها.','warning');renderNasaqExchangePlanner();return;}if(quota!==null&&quota!==undefined&&other+n>quota+0.000001){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:Number(n.toFixed(3));renderNasaqExchangePlanner();}
