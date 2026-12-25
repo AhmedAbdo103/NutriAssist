@@ -2759,15 +2759,29 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         </main>
 
         <!-- شريط التنقل السفلي للجوال -->
-        <nav id="nasaq-mobile-nav" class="md:hidden fixed bottom-2 inset-x-2 z-40 bg-white/95 dark:bg-darkbg-900/95 glass-header border border-slate-200/80 dark:border-slate-800 grid grid-cols-7 gap-0.5 py-2 px-1.5 rounded-[22px] shadow-[0_10px_35px_rgba(15,23,42,.16)]">
-<button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="layout-dashboard" class="w-4 h-4"></i><span>الرئيسية</span></button>
-<button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="calculator" class="w-4 h-4"></i><span>التقييم</span></button>
-<button type="button" onclick="switchScreen('normals')" data-nav="normals" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="flask-conical" class="w-4 h-4"></i><span>التحاليل</span></button>
-<button type="button" onclick="switchScreen('foods')" data-nav="foods" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="utensils" class="w-4 h-4"></i><span>الأغذية</span></button>
-<button type="button" onclick="switchScreen('adime')" data-nav="adime" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="clipboard-check" class="w-4 h-4"></i><span>ADIME</span></button>
-<button type="button" onclick="switchScreen('learning')" data-nav="learning" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="graduation-cap" class="w-4 h-4"></i><span>التدريب</span></button>
-<button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[8px] font-bold"><i data-lucide="folder-heart" class="w-4 h-4"></i><span>المرضى</span></button>
-</nav>
+        <nav id="nasaq-mobile-nav" aria-label="التنقل الرئيسي" class="md:hidden fixed bottom-2 inset-x-3 z-40">
+          <div class="nasaq-bottom-bar">
+            <span class="nasaq-nav-indicator" aria-hidden="true"></span>
+            <button type="button" onclick="switchScreen('home')" data-nav="home" class="mobile-nav-btn"><i data-lucide="house"></i><span>الرئيسية</span></button>
+            <button type="button" onclick="switchScreen('wizard')" data-nav="wizard" class="mobile-nav-btn"><i data-lucide="calculator"></i><span>التقييم</span></button>
+            <button type="button" onclick="switchScreen('foods')" data-nav="foods" class="mobile-nav-btn"><i data-lucide="utensils"></i><span>الأغذية</span></button>
+            <button type="button" onclick="switchScreen('profile')" data-nav="profile" class="mobile-nav-btn"><i data-lucide="folder-heart"></i><span>المرضى</span></button>
+            <button type="button" onclick="openNasaqMoreSheet()" data-nav="more" class="mobile-nav-btn" aria-haspopup="dialog"><i data-lucide="grid-2x2"></i><span>المزيد</span></button>
+          </div>
+        </nav>
+        <div id="nasaq-more-sheet" class="nasaq-sheet" aria-hidden="true">
+          <button class="nasaq-sheet-backdrop" onclick="closeNasaqMoreSheet()" aria-label="إغلاق القائمة"></button>
+          <section class="nasaq-sheet-panel" role="dialog" aria-modal="true" aria-labelledby="nasaq-more-title">
+            <div class="nasaq-sheet-handle"></div>
+            <div class="flex items-center justify-between mb-3"><h3 id="nasaq-more-title" class="text-base font-black">مساحات نَسَق</h3><button type="button" onclick="closeNasaqMoreSheet()" class="nasaq-sheet-close" aria-label="إغلاق">×</button></div>
+            <div class="nasaq-more-grid">
+              <button onclick="closeNasaqMoreSheet();switchScreen('normals')"><i data-lucide="flask-conical"></i><span>التحاليل</span></button>
+              <button onclick="closeNasaqMoreSheet();switchScreen('adime')"><i data-lucide="clipboard-check"></i><span>التوثيق ADIME</span></button>
+              <button onclick="closeNasaqMoreSheet();switchScreen('learning')"><i data-lucide="graduation-cap"></i><span>التدريب والاختبارات</span></button>
+              <button onclick="closeNasaqMoreSheet();switchScreen('about')"><i data-lucide="circle-help"></i><span>المساعدة والتعريف</span></button>
+            </div>
+          </section>
+        </div>
 
         <!-- نافذة إضافة صنف للوجبة -->
         <div id="food-picker-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-xs flex items-end sm:items-center justify-center p-0 sm:p-4">
@@ -5059,6 +5073,31 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             else {document.body.classList.remove('na-workspace-student','na-workspace-specialist');const b=document.getElementById('na-workspace-status-banner');if(b)b.style.display='none';}
         }
 
+        function openNasaqMoreSheet(){
+            const sheet=document.getElementById('nasaq-more-sheet');if(!sheet)return;
+            sheet.classList.add('is-open');sheet.setAttribute('aria-hidden','false');document.body.classList.add('nasaq-sheet-open');
+            if(navigator.vibrate)try{navigator.vibrate(8)}catch(_){}
+        }
+        function closeNasaqMoreSheet(){
+            const sheet=document.getElementById('nasaq-more-sheet');if(!sheet)return;
+            sheet.classList.remove('is-open');sheet.setAttribute('aria-hidden','true');document.body.classList.remove('nasaq-sheet-open');
+        }
+        function nasaqHaptic(ms=8){if(navigator.vibrate)try{navigator.vibrate(ms)}catch(_){}}
+        function changeNasaqExchangeQuota(id,delta){
+            initializeNasaqExchangePlan();const current=nasaqExchangeQuota[id]===null||nasaqExchangeQuota[id]===undefined?0:Number(nasaqExchangeQuota[id]);
+            updateNasaqExchangeQuota(id,Math.max(0,Math.min(60,current+delta)));
+            nasaqHaptic(7);
+        }
+        function animateNasaqValue(element,nextValue){
+            if(!element)return;const target=Number(nextValue);
+            if(!Number.isFinite(target)){element.textContent=nextValue??'';return;}
+            const start=Number(element.dataset.lastValue??element.textContent)||0;
+            const duration=420,begin=performance.now();
+            if(element._nasaqFrame)cancelAnimationFrame(element._nasaqFrame);
+            const tick=now=>{const p=Math.min(1,(now-begin)/duration),eased=1-Math.pow(1-p,3),value=start+(target-start)*eased;element.textContent=(Math.round(value*10)/10).toLocaleString('en-US');if(p<1)element._nasaqFrame=requestAnimationFrame(tick);else{element.dataset.lastValue=String(target);element.textContent=target.toLocaleString('en-US');}};
+            element._nasaqFrame=requestAnimationFrame(tick);
+        }
+
         let naScreenHistoryReady = false;
         let naScreenStack = [];
         function switchScreen(screenId, navigationOptions = {}) {
@@ -5069,9 +5108,14 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             if (!navigationOptions.fromPopstate && naScreenHistoryReady) {
                 if (current && current !== screenId) history.pushState({nasaqScreen:screenId}, '', '#'+screenId);
             }
-            document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
-            const target = document.getElementById(`screen-${screenId}`);
-            if (target) { target.classList.remove('hidden'); target.classList.remove('nasaq-screen-transition-in'); requestAnimationFrame(()=>{if(!target.classList.contains('hidden'))target.classList.add('nasaq-screen-transition-in');}); }
+            const swapScreens = () => {
+                document.querySelectorAll('.app-screen').forEach(s => s.classList.add('hidden'));
+                const target = document.getElementById(`screen-${screenId}`);
+                if (target) { target.classList.remove('hidden'); target.classList.remove('nasaq-screen-transition-in'); requestAnimationFrame(()=>{if(!target.classList.contains('hidden'))target.classList.add('nasaq-screen-transition-in');}); }
+            };
+            if (document.startViewTransition && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                try { document.startViewTransition(swapScreens); } catch (_) { swapScreens(); }
+            } else swapScreens();
 
             const activeNavScreen = screenId;
             document.querySelectorAll('.nav-pill').forEach(btn => {
@@ -5080,11 +5124,15 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                     : 'nav-pill px-3 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition shrink-0 text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-darkbg-800';
             });
 
+            const mobilePrimary = ['home','wizard','foods','profile'];
+            const mobileActive = mobilePrimary.includes(activeNavScreen) ? activeNavScreen : 'more';
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
-                btn.className = btn.dataset.nav === activeNavScreen
-                    ? 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-extrabold transition text-brand-600 dark:text-brand-400 bg-brand-500/10'
-                    : 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition text-slate-500 dark:text-slate-400';
+                const active = btn.dataset.nav === mobileActive;
+                btn.classList.toggle('is-active', active);
+                btn.setAttribute('aria-current', active ? 'page' : 'false');
             });
+            const navBar=document.querySelector('.nasaq-bottom-bar');
+            if(navBar)navBar.style.setProperty('--active-index',String(Math.max(0,['home','wizard','foods','profile','more'].indexOf(mobileActive))));
 
             /* Render heavier screen content after the navigation frame so the tap and transition stay responsive. */
             window.scrollTo({ top: 0, behavior: 'auto' });
@@ -6973,8 +7021,8 @@ function calculateNasaqExchangeQuotaTotal(n,quota){if(quota===null||quota===unde
 function renderNasaqExchangePlanner(){
  const body=document.getElementById('nasaq-exchange-totals-body'),head=document.getElementById('nasaq-exchange-meal-head'),mb=document.getElementById('nasaq-exchange-meal-body');if(!body||!head||!mb)return;
  initializeNasaqExchangePlan();const t=getNasaqExchangeTargets(),active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
- [['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e)e.textContent=v===null?'':(v?String(Math.round(v*10)/10):'');});
- body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id],remaining=quota===null?null:quota-sum,n=getNasaqExchangeNutrients(g),total=calculateNasaqExchangeQuotaTotal(n,quota),fmt=v=>v===null?'غير محدد':Number.isFinite(v)?(Math.round(v*10)/10):'غير محدد',metric=(label,key,value,unit)=>'<div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 px-3 py-2.5"><span class="block text-xs text-slate-500 dark:text-slate-400">'+label+'</span><b class="block mt-1 text-sm font-black text-slate-800 dark:text-slate-100">'+fmt(value)+' '+unit+' / حصة</b>'+(total===null?'':'<span class="block mt-1 text-xs font-bold text-brand-700 dark:text-brand-300">الإجمالي: '+fmt(total[key])+' '+unit+'</span>')+'</div>';return '<article class="rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3.5 space-y-3 shadow-sm"><div class="flex items-center justify-between gap-3"><h4 class="text-base font-black text-slate-900 dark:text-white">'+g.name+'</h4><label class="flex items-center gap-2 text-xs font-bold text-slate-600 dark:text-slate-300 whitespace-nowrap">الحصص<input aria-label="إجمالي حصص '+g.name+'" type="number" min="0" max="60" step="1" value="'+(quota===null?'':quota)+'" placeholder="0" onchange="updateNasaqExchangeQuota(\\''+id+'\\',this.value)" class="w-20 min-h-11 p-2 text-center text-base font-black rounded-xl border border-slate-300 dark:border-slate-600 bg-slate-50 dark:bg-darkbg-800"></label></div><div class="grid grid-cols-2 gap-2">'+metric('الكربوهيدرات','c',n.c,'جم')+metric('البروتين','p',n.p,'جم')+metric('الدهون','f',n.f,'جم')+metric('السعرات','cal',n.cal,'سعرة')+'</div><p class="text-xs font-bold text-slate-500 dark:text-slate-400">الموزع: '+sum+' حصة <span class="mx-1">•</span> المتبقي: '+(remaining===null?'لم يُحدد':remaining+' حصة')+'</p></article>';}).join('');
+ [['kcal',t.cal],['c',t.c],['p',t.p],['f',t.f]].forEach(([k,v])=>{const e=document.getElementById('nasaq-ex-target-'+k);if(e){if(v===null)e.textContent='—';else animateNasaqValue(e,Math.round(v*10)/10);}});
+ body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map((id,index)=>{const g=getNasaqExchangeGroup(id),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id],remaining=quota===null?null:quota-sum,n=getNasaqExchangeNutrients(g),total=calculateNasaqExchangeQuotaTotal(n,quota),fmt=v=>v===null?'—':Number.isFinite(v)?(Math.round(v*10)/10):'—',pct=quota>0?Math.max(0,Math.min(100,Math.round(sum/quota*100))):0,metric=(label,key,value,unit)=>'<div class="nasaq-metric"><span>'+label+'</span><b>'+fmt(total?.[key]??null)+' <small>'+unit+'</small></b></div>';return '<article class="nasaq-quota-card" style="--card-order:'+index+'"><div class="nasaq-quota-top"><div class="min-w-0"><h4>'+g.name+'</h4><p>'+ (quota===null?'حدد إجمالي الحصص':(remaining===0?'اكتمل التوزيع': 'متبقي '+remaining+' من '+quota+' حصة'))+'</p></div><div class="nasaq-quota-stepper" aria-label="تحديد حصص '+g.name+'"><button type="button" aria-label="إنقاص الحصص" onclick="changeNasaqExchangeQuota(\\''+id+'\\',-1)">−</button><output>'+ (quota===null?'—':quota)+'</output><button type="button" aria-label="زيادة الحصص" onclick="changeNasaqExchangeQuota(\\''+id+'\\',1)">+</button></div></div><div class="nasaq-quota-progress"><span style="width:'+pct+'%"></span></div><div class="nasaq-quota-metrics">'+metric('السعرات','cal',total?.cal??null,'سعرة')+metric('الكربوهيدرات','c',total?.c??null,'جم')+metric('البروتين','p',total?.p??null,'جم')+metric('الدهون','f',total?.f??null,'جم')+'</div><div class="nasaq-quota-foot"><span>الموزع <b>'+sum+'</b></span><span>المتبقي <b>'+(remaining===null?'—':remaining)+'</b></span></div></article>';}).join('');
  head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';
  mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{const g=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id],used=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),remaining=quota===null?null:quota-used;return '<tr class="border-b border-slate-100 dark:border-slate-800"><td class="p-2 font-bold whitespace-nowrap min-w-[150px]" title="'+g.name+'"><span>'+g.name+'</span><span class="block text-[9px] font-normal text-slate-500">المعتمد: '+(quota===null?'—':quota)+' • المتبقي: '+(remaining===null?'—':remaining)+'</span></td>'+active.map(m=>'<td class="p-1"><div class="flex items-center justify-center gap-1"><button type="button" aria-label="تسجيل استهلاك حصة من '+g.name+' في '+m.label+'" title="تسجيل حصة مستخدمة من الإجمالي" onclick="stepNasaqExchangePortion(\\''+id+'\\',\\''+m.id+'\\',1)" class="w-7 h-7 rounded-lg bg-brand-500/10 text-brand-700 font-black shrink-0">+</button><input aria-label="'+g.name+' '+m.label+'" type="number" min="0" max="30" step="1" value="'+(nasaqExchangePlan[id]?.[m.id]!==null&&Number(nasaqExchangePlan[id]?.[m.id])>0?Number(nasaqExchangePlan[id][m.id]):'')+'" placeholder="0" onchange="updateNasaqExchangePortion(\\''+id+'\\',\\''+m.id+'\\',this.value)" class="w-12 p-2 text-center rounded-lg border bg-transparent"><button type="button" aria-label="إنقاص حصة '+g.name+' من '+m.label+'" onclick="stepNasaqExchangePortion(\\''+id+'\\',\\''+m.id+'\\',-1)" class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-700 font-black shrink-0">−</button></div></td>').join('')+'</tr>';}).join('');
  updateNasaqExchangeSummary();
