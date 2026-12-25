@@ -5595,6 +5595,11 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
         let naScreenHistoryReady = false;
         let naScreenStack = [];
         function switchScreen(screenId, navigationOptions = {}) {
+            if (!navigationOptions._insideViewTransition && !window.matchMedia('(prefers-reduced-motion: reduce)').matches && document.startViewTransition) {
+                const transitionOptions = Object.assign({}, navigationOptions, {_insideViewTransition:true});
+                document.startViewTransition(() => switchScreen(screenId, transitionOptions));
+                return;
+            }
             const current = document.querySelector('.app-screen:not(.hidden)')?.id?.replace('screen-','');
             if(current && current!==screenId && !navigationOptions.skipStack && !navigationOptions.fromPopstate){
                 naScreenStack.push(current);if(naScreenStack.length>30)naScreenStack.shift();
@@ -11019,5 +11024,38 @@ body{position:relative!important}
  document.addEventListener('DOMContentLoaded',function(){observeNumbers();var current=document.querySelector('.app-screen:not(.hidden)');if(current)animateScreen(current.id.replace('screen-',''));var active=nav&&nav.querySelector('.mobile-nav-btn[aria-current="page"]');if(active)moveIndicator(active.dataset.nav);});
  window.addEventListener('resize',function(){var active=nav&&nav.querySelector('.mobile-nav-btn[aria-current="page"]');if(active)moveIndicator(active.dataset.nav);});
  window.nasaqMotion={screen:animateScreen,nav:moveIndicator};
+})();
+</script>
+
+<style id="nasaq-shared-layout-motion-v1">
+#main-app-shell .app-screen:not(.hidden){view-transition-name:nasaq-screen}
+#nasaq-mobile-nav .mobile-nav-btn[aria-current="page"]{view-transition-name:nasaq-active-nav}
+::view-transition-old(nasaq-screen){animation:naViewOut 150ms ease both}
+::view-transition-new(nasaq-screen){animation:naViewIn 240ms cubic-bezier(.2,.75,.25,1) both}
+::view-transition-old(nasaq-active-nav),::view-transition-new(nasaq-active-nav){animation-duration:280ms}
+@keyframes naViewOut{to{opacity:0;transform:translateY(-5px)}}
+@keyframes naViewIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+#main-app-shell .app-screen [role="progressbar"],#main-app-shell .app-screen progress{transition:width 320ms cubic-bezier(.2,.75,.25,1),transform 240ms ease}
+#main-app-shell .app-screen button[aria-label*="زيادة"],#main-app-shell .app-screen button[aria-label*="نقص"],#main-app-shell .app-screen button[aria-label*="تقليل"]{transition:transform 160ms cubic-bezier(.2,1.35,.35,1),background-color 180ms ease}
+#main-app-shell .app-screen button[aria-label*="زيادة"]:active,#main-app-shell .app-screen button[aria-label*="نقص"]:active,#main-app-shell .app-screen button[aria-label*="تقليل"]:active{transform:scale(.9)}
+#main-app-shell .app-screen :is(.modal-animate,.bottom-sheet,.na-bottom-sheet){will-change:transform,opacity}
+@media(prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script id="nasaq-flip-layout-v1">
+(function(){
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ if(reduced)return;
+ var before=new Map();
+ document.addEventListener('pointerdown',function(){
+  before.clear();
+  document.querySelectorAll('.app-screen:not(.hidden) .card-3d,.app-screen:not(.hidden) [data-flip]').forEach(function(el){var r=el.getBoundingClientRect();before.set(el,{x:r.left,y:r.top});});
+ },true);
+ document.addEventListener('click',function(){
+  if(!before.size)return;
+  requestAnimationFrame(function(){
+   before.forEach(function(old,el){if(!el.isConnected||el.closest('.app-screen.hidden'))return;var r=el.getBoundingClientRect(),dx=old.x-r.left,dy=old.y-r.top;if(Math.abs(dx)+Math.abs(dy)>2&&el.animate){el.animate([{transform:'translate('+dx+'px,'+dy+'px)'},{transform:'translate(0,0)'}],{duration:280,easing:'cubic-bezier(.2,.75,.25,1)'});}});
+   before.clear();
+  });
+ },true);
 })();
 </script>
