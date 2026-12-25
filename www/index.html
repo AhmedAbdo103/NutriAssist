@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" class="light" data-accent="emerald">
+<html lang="ar" dir="rtl" class="light" data-accent="teal">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -1318,11 +1318,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 <!-- 5. اللون المفضل -->
                 <div class="stagger-6">
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1.5">لون الواجهة</label>
-                    <div class="grid grid-cols-5 gap-2">
-                        <button type="button" onclick="selectAccentColor('emerald')" data-accent-btn="emerald" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
-                            <span class="text-[10px] font-extrabold">الزمردي</span>
-                        </button>
+                    <div class="grid grid-cols-3 gap-2">
                         <button type="button" onclick="selectAccentColor('blue')" data-accent-btn="blue" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#3b82f6]"></span>
                             <span class="text-[10px] font-extrabold">الأزرق</span>
@@ -1334,10 +1330,6 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <button type="button" onclick="selectAccentColor('indigo')" data-accent-btn="indigo" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#6366f1]"></span>
                             <span class="text-[10px] font-extrabold">البنفسجي</span>
-                        </button>
-                        <button type="button" onclick="selectAccentColor('ghazal')" data-accent-btn="ghazal" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#be183d]"></span>
-                            <span class="text-[10px] font-extrabold">دم الغزال</span>
                         </button>
                     </div>
                 </div>
@@ -2857,10 +2849,6 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 <div>
                     <label class="block text-xs font-extrabold text-slate-700 dark:text-slate-300 mb-1">لون الواجهة</label>
                     <div class="grid grid-cols-5 gap-2">
-                        <button type="button" onclick="selectAccentColor('emerald')" data-accent-btn="emerald" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#10b981]"></span>
-                            <span class="text-[10px] font-extrabold">الزمردي</span>
-                        </button>
                         <button type="button" onclick="selectAccentColor('blue')" data-accent-btn="blue" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#3b82f6]"></span>
                             <span class="text-[10px] font-extrabold">الأزرق</span>
@@ -2872,10 +2860,6 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         <button type="button" onclick="selectAccentColor('indigo')" data-accent-btn="indigo" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
                             <span class="w-5 h-5 rounded-full bg-[#6366f1]"></span>
                             <span class="text-[10px] font-extrabold">البنفسجي</span>
-                        </button>
-                        <button type="button" onclick="selectAccentColor('ghazal')" data-accent-btn="ghazal" class="accent-choice-btn p-2 rounded-xl border-2 flex flex-col items-center gap-1 transition">
-                            <span class="w-5 h-5 rounded-full bg-[#be183d]"></span>
-                            <span class="text-[10px] font-extrabold">دم الغزال</span>
                         </button>
                     </div>
                 </div>
@@ -3667,7 +3651,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 
         let obGender = '';
         let modalGender = 'male';
-        let currentAccent = 'emerald';
+        let currentAccent = 'teal';
         let clinicDB = { patients: [] };
         let foodsDB = [];
         let activeMealSlot = 'breakfast';
@@ -4004,8 +3988,15 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 const token = document.getElementById('activation-code').value.trim();
                 const payload = await getVerifiedNutriAssistLicensePayload(token, identity);
                 if (!payload) throw new Error('كود التفعيل غير صحيح أو غير مخصص لهذا الجهاز.');
-                const period = await getNutriAssistLicensePeriod(payload);
-                if (!period.active) throw new Error(period.clockRollback ? 'تم رصد تغيير في ساعة الجهاز. أعد ضبط التاريخ والوقت تلقائياً.' : 'انتهت مدة هذا الاشتراك. اطلب تجديد الترخيص.');
+                let period = await getNutriAssistLicensePeriod(payload);
+                // بعض إصدارات Android قد تعيد حالة ترخيص غير مهيأة في أول قراءة؛ أعد القراءة مرة واحدة قبل رفض كود صالح.
+                if (!period?.active && !period?.clockRollback && payload.licenseType !== 'lifetime') {
+                    await new Promise(resolve => setTimeout(resolve, 350));
+                    const confirmedPeriod = await getNutriAssistLicensePeriod(payload);
+                    if (confirmedPeriod?.active) period = confirmedPeriod;
+                    else period = confirmedPeriod || period;
+                }
+                if (!period?.active) throw new Error(period?.clockRollback ? 'تم رصد تغيير في ساعة الجهاز. أعد ضبط التاريخ والوقت تلقائياً.' : 'انتهت مدة هذا الاشتراك. اطلب تجديد الترخيص.');
                 localStorage.setItem(LICENSE_CODE_KEY, token);
                 localStorage.setItem(LICENSE_STATE_KEY, 'activated');
                 restoreVerifiedDeveloperWorkspace(payload);
@@ -4053,8 +4044,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 
             let savedAccent = null;
             try { savedAccent = localStorage.getItem(ACCENT_KEY); } catch (_) {}
-            const allowedAccents = ['emerald','blue','teal','indigo','ghazal'];
-            selectAccentColor(allowedAccents.includes(savedAccent) ? savedAccent : 'emerald');
+            const allowedAccents = ['teal','blue','indigo'];
+            selectAccentColor(allowedAccents.includes(savedAccent) ? savedAccent : 'teal');
 
             initDobDropdowns('ob');
             initDobDropdowns('set');
@@ -4137,7 +4128,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             setDobValues('ob', userProfile?.dob || '');
             let savedAccent = userProfile?.accent || null;
             try { savedAccent = savedAccent || localStorage.getItem(ACCENT_KEY); } catch (_) {}
-            selectAccentColor(['emerald','blue','teal','indigo','ghazal'].includes(savedAccent) ? savedAccent : 'emerald');
+            selectAccentColor(['teal','blue','indigo'].includes(savedAccent) ? savedAccent : 'teal');
             if (!userProfile) {
                 obGender = '';
                 document.getElementById('ob-name').value = '';
@@ -4164,8 +4155,8 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         }
 
         function selectAccentColor(accentKey) {
-            const allowedAccents=['emerald','blue','teal','indigo','ghazal'];
-            if(!allowedAccents.includes(accentKey))accentKey='emerald';
+            const allowedAccents=['teal','blue','indigo'];
+            if(!allowedAccents.includes(accentKey))accentKey='teal';
             currentAccent = accentKey;
             document.documentElement.setAttribute('data-accent', accentKey);
             try {
@@ -4244,9 +4235,9 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             updateLicenseStatus();
             checkNasaqSubscriptionWarning();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
-            let preferredAccent='emerald';
-            try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'emerald'; } catch (_) {}
-            if(!['emerald','blue','teal','indigo','ghazal'].includes(preferredAccent))preferredAccent='emerald';
+            let preferredAccent='teal';
+            try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'teal'; } catch (_) {}
+            if(!['teal','blue','indigo'].includes(preferredAccent))preferredAccent='teal';
             selectAccentColor(preferredAccent);
             try { renderSmartGreeting(); scheduleNasaqMidnightRefresh(); } catch (greetingError) { console.warn('Optional greeting rendering failed:', greetingError); }
             selectPopulationGroup('adult');
