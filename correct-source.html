@@ -5615,6 +5615,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             });
 
             document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+                btn.setAttribute('aria-current', btn.dataset.nav === activeNavScreen ? 'page' : 'false');
                 btn.className = btn.dataset.nav === activeNavScreen
                     ? 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-extrabold transition text-brand-600 dark:text-brand-400 bg-brand-500/10'
                     : 'mobile-nav-btn py-1.5 rounded-xl flex flex-col items-center justify-center gap-1 text-[9px] font-bold transition text-slate-500 dark:text-slate-400';
@@ -11003,3 +11004,20 @@ body{position:relative!important}
 }
 #nasaq-mobile-nav{touch-action:pan-y!important}
 </style>
+
+
+<script id="nasaq-interaction-engine-v1">
+(function(){
+ 'use strict';
+ var reduced=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ var nav=document.getElementById('nasaq-mobile-nav'),indicator=null;
+ function ensureIndicator(){if(!nav)return null;if(!indicator){indicator=nav.querySelector('.na-nav-indicator');if(!indicator){indicator=document.createElement('span');indicator.className='na-nav-indicator';indicator.setAttribute('aria-hidden','true');nav.prepend(indicator);}}return indicator;}
+ function moveIndicator(screenId){if(!nav)return;var btn=nav.querySelector('[data-nav="'+screenId+'"]'),mark=ensureIndicator();if(!btn||!mark){if(mark)mark.style.opacity='0';return;}mark.style.width=btn.offsetWidth+'px';mark.style.height=btn.offsetHeight+'px';mark.style.transform='translate3d('+btn.offsetLeft+'px,'+btn.offsetTop+'px,0)';mark.style.opacity='1';}
+ function animateScreen(screenId){var screen=document.getElementById('screen-'+screenId);if(!screen)return;screen.classList.remove('na-motion-enter');void screen.offsetWidth;screen.classList.add('na-motion-enter');var items=screen.querySelectorAll('.card-3d,.na-food-tab,[data-stagger],.app-screen-card');items.forEach(function(el,i){el.classList.remove('na-stagger-in');el.style.setProperty('--na-stagger-delay',Math.min(i,8)*38+'ms');if(!reduced)requestAnimationFrame(function(){el.classList.add('na-stagger-in');});});setTimeout(function(){items.forEach(function(el){el.classList.remove('na-stagger-in');el.style.removeProperty('--na-stagger-delay');});},850);}
+ function observeNumbers(){var root=document.getElementById('main-app-shell')||document.body;var observer=new MutationObserver(function(records){records.forEach(function(r){var el=r.target.nodeType===1?r.target:r.target.parentElement;if(!el)return;var target=el.closest('#nasaq-exchange-totals-body [id],#nasaq-ex-target-kcal,#nasaq-ex-target-cal,#nasaq-ex-target-c,#nasaq-ex-target-p,#nasaq-ex-target-f,[id^="kpi-"],[data-animate-number]');if(!target||target.dataset.naCounting==='1')return;var raw=(target.textContent||'').trim();if(!/^-?[0-9]+([.,][0-9]+)?$/.test(raw))return;var end=Number(raw.replace(',','.')),prior=Number(target.dataset.naLastValue);target.dataset.naLastValue=String(end);if(reduced||!Number.isFinite(prior)||prior===end)return;target.dataset.naCounting='1';var start=prior,begin=performance.now();function frame(now){var t=Math.min(1,(now-begin)/260),ease=1-Math.pow(1-t,3);target.textContent=String(Math.round((start+(end-start)*ease)*10)/10);if(t<1)requestAnimationFrame(frame);else{target.textContent=raw;target.classList.add('na-number-updating');setTimeout(function(){target.classList.remove('na-number-updating');},240);target.dataset.naCounting='0';}}requestAnimationFrame(frame);});});observer.observe(root,{subtree:true,childList:true,characterData:true});}
+ document.addEventListener('click',function(e){var button=e.target.closest('#main-app-shell button,#main-app-shell [role="button"]');if(!button)return;if(!reduced){var rect=button.getBoundingClientRect(),size=Math.max(rect.width,rect.height)*1.5,ripple=document.createElement('span');ripple.className='na-ripple';ripple.style.width=size+'px';ripple.style.height=size+'px';ripple.style.left=(e.clientX-rect.left-size/2)+'px';ripple.style.top=(e.clientY-rect.top-size/2)+'px';if(getComputedStyle(button).position==='static')button.style.position='relative';button.style.overflow='hidden';button.appendChild(ripple);setTimeout(function(){ripple.remove();},520);}if(!reduced&&button.closest('#nasaq-mobile-nav')&&navigator.vibrate){try{navigator.vibrate(8);}catch(ignore){}}},{passive:true});
+ document.addEventListener('DOMContentLoaded',function(){observeNumbers();var current=document.querySelector('.app-screen:not(.hidden)');if(current)animateScreen(current.id.replace('screen-',''));var active=nav&&nav.querySelector('.mobile-nav-btn[aria-current="page"]');if(active)moveIndicator(active.dataset.nav);});
+ window.addEventListener('resize',function(){var active=nav&&nav.querySelector('.mobile-nav-btn[aria-current="page"]');if(active)moveIndicator(active.dataset.nav);});
+ window.nasaqMotion={screen:animateScreen,nav:moveIndicator};
+})();
+</script>
