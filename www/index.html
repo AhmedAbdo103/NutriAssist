@@ -3790,8 +3790,9 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 const isSingleSubscription = payload.licenseType === 'subscription' && payload.activationMode !== 'multi-device' && Number.isInteger(payload.durationDays) && payload.durationDays >= 1 && payload.durationDays <= 36500;
                 const isMultiDuration = payload.activationMode === 'multi-device' && payload.licenseType === 'subscription' && Number.isInteger(payload.durationDays) && payload.durationDays >= 1 && payload.durationDays <= 36500;
                 const isCampaign = payload.activationMode === 'multi-device' && payload.licenseType === 'campaign' && Number.isFinite(Date.parse(payload.validFrom)) && Number.isFinite(Date.parse(payload.validUntil)) && Date.parse(payload.validUntil) > Date.parse(payload.validFrom);
+                const isRenewal = payload.licenseType === 'renewal' && typeof payload.renewalForLicenseId === 'string' && /^[A-Za-z0-9_-]{3,80}$/.test(payload.renewalForLicenseId) && typeof payload.renewalId === 'string' && /^[A-Za-z0-9_-]{8,100}$/.test(payload.renewalId) && Number.isInteger(payload.extensionDays) && payload.extensionDays >= 1 && payload.extensionDays <= 36500;
                 const isMulti = isMultiDuration || isCampaign;
-                if (payload.product !== 'NutriAssist' || payload.version !== 1 || (!isLifetime && !isSingleSubscription && !isMulti)) return null;
+                if (payload.product !== 'NutriAssist' || payload.version !== 1 || (!isLifetime && !isSingleSubscription && !isMulti && !isRenewal)) return null;
                 if (!isMulti && (payload.deviceId !== identity.deviceId || payload.devicePublicKey !== identity.publicKey)) return null;
                 const vendorKey = await crypto.subtle.importKey('spki', bytesFromB64(LICENSE_VENDOR_PUBLIC_KEY), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
                 const signed = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, vendorKey, base64UrlToBytes(parts[2]), new TextEncoder().encode(payloadText));
@@ -3988,6 +3989,37 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                 const token = document.getElementById('activation-code').value.trim();
                 const payload = await getVerifiedNutriAssistLicensePayload(token, identity);
                 if (!payload) throw new Error('كود التفعيل غير صحيح أو غير مخصص لهذا الجهاز.');
+                if (payload.licenseType === 'renewal') {
+                    const savedToken = localStorage.getItem(LICENSE_CODE_KEY) || '';
+                    const basePayload = await getVerifiedNutriAssistLicensePayload(savedToken, identity);
+                    if (!basePayload || basePayload.licenseType !== 'subscription' || basePayload.activationMode === 'multi-device' || basePayload.licenseId !== payload.renewalForLicenseId) {
+                        throw new Error('كود التمديد لا يطابق الاشتراك الأصلي المحفوظ على هذا الجهاز.');
+                    }
+                    if (payload.deviceId !== identity.deviceId || payload.devicePublicKey !== identity.publicKey) {
+                        throw new Error('كود التمديد غير مخصص لهذا الجهاز.');
+                    }
+                    const plugin = DEVICE_IDENTITY_PLUGIN();
+                    if (!plugin || typeof plugin.extendLicensePeriod !== 'function') {
+                        throw new Error('نسخة Android الحالية لا تدعم تمديد الاشتراك. يلزم تثبيت تحديث التطبيق.');
+                    }
+                    await getNutriAssistLicensePeriod(basePayload);
+                    const extension = await plugin.extendLicensePeriod({
+                        licenseId: String(basePayload.licenseId),
+                        renewalId: String(payload.renewalId),
+                        baseDurationDays: basePayload.durationDays,
+                        extensionDays: payload.extensionDays
+                    });
+                    if (!extension?.active || !Number.isFinite(Number(extension.expiresAt))) {
+                        throw new Error('لم يؤكد الجهاز حفظ أيام التمديد. لم يتم تغيير كود الاشتراك الأصلي.');
+                    }
+                    localStorage.setItem(LICENSE_STATE_KEY, 'activated');
+                    restoreVerifiedDeveloperWorkspace(basePayload);
+                    document.getElementById('activation-screen').classList.add('hidden');
+                    if (userProfile?.name) enterMainApp(); else showOnboardingScreen();
+                    const renewedUntil = new Date(Number(extension.expiresAt)).toLocaleDateString('ar');
+                    showToast('تم تمديد اشتراكك بنجاح حتى ' + renewedUntil, 'success');
+                    return;
+                }
                 let period = await getNutriAssistLicensePeriod(payload);
                 // بعض إصدارات Android قد تعيد حالة ترخيص غير مهيأة في أول قراءة؛ أعد القراءة مرة واحدة قبل رفض كود صالح.
                 if (!period?.active && !period?.clockRollback && payload.licenseType !== 'lifetime') {
