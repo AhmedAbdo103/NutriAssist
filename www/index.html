@@ -9898,3 +9898,76 @@ html:not(.dark) #nasaq-mobile-nav .mobile-nav-btn.active svg{color:rgb(var(--bra
 }
 @media(prefers-reduced-motion:reduce){#main-app-shell .app-screen.nasaq-screen-transition-in{animation:none!important}}
 </style>
+
+<style id="nasaq-interaction-refresh">
+:root{--na-motion:cubic-bezier(.2,.85,.25,1);--na-spring:cubic-bezier(.2,1.15,.35,1)}
+html{scroll-behavior:smooth}
+#main-app-shell main{padding-bottom:120px!important}
+.app-screen.nasaq-screen-transition-in{animation:naScreenIn .34s var(--na-motion) both}
+@keyframes naScreenIn{from{opacity:0;transform:translateY(12px) scale(.992);filter:blur(2px)}to{opacity:1;transform:none;filter:blur(0)}}
+.app-screen button{transition:transform .18s var(--na-spring),filter .18s ease,box-shadow .2s ease}
+.app-screen button:active,.nasaq-bottom-bar button:active{transform:scale(.94)}
+.nasaq-bottom-bar{--active-index:0;position:relative;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));align-items:center;gap:3px;padding:7px 6px calc(7px + env(safe-area-inset-bottom));border:1px solid rgba(148,163,184,.22);border-radius:24px;background:rgba(14,20,32,.94);color:#e7edf6;box-shadow:0 12px 34px rgba(0,0,0,.3);backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.nasaq-bottom-bar .nasaq-nav-indicator{position:absolute;top:6px;bottom:6px;right:calc(6px + var(--active-index)*((100% - 12px)/5));width:calc((100% - 12px)/5);border-radius:17px;background:linear-gradient(145deg,rgba(20,184,166,.25),rgba(59,130,246,.15));border:1px solid rgba(45,212,191,.24);transition:right .42s var(--na-spring)}
+.nasaq-bottom-bar .mobile-nav-btn{position:relative;z-index:1;display:flex;min-width:0;min-height:54px;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:16px;background:transparent;color:#94a3b8;font-size:10px;font-weight:700}
+.nasaq-bottom-bar .mobile-nav-btn svg{width:19px;height:19px;stroke-width:1.9;transition:transform .28s var(--na-spring),color .2s}
+.nasaq-bottom-bar .mobile-nav-btn.is-active{color:#6ee7d2;font-weight:900}
+.nasaq-bottom-bar .mobile-nav-btn.is-active svg{transform:translateY(-2px) scale(1.08)}
+.nasaq-sheet{position:fixed;inset:0;z-index:10060;visibility:hidden;pointer-events:none}
+.nasaq-sheet.is-open{visibility:visible;pointer-events:auto}
+.nasaq-sheet-backdrop{position:absolute;inset:0;width:100%;height:100%;background:rgba(2,6,18,.62);opacity:0;transition:opacity .25s}
+.nasaq-sheet.is-open .nasaq-sheet-backdrop{opacity:1}
+.nasaq-sheet-panel{position:absolute;inset-inline:0;bottom:0;padding:12px 18px calc(22px + env(safe-area-inset-bottom));border-radius:28px 28px 0 0;background:#111a29;color:#f8fafc;border:1px solid rgba(148,163,184,.2);transform:translateY(105%);transition:transform .42s var(--na-spring);box-shadow:0 -18px 55px rgba(0,0,0,.35)}
+.nasaq-sheet.is-open .nasaq-sheet-panel{transform:translateY(0)}
+.nasaq-sheet-handle{width:38px;height:4px;border-radius:9px;background:#64748b;margin:0 auto 16px}
+.nasaq-sheet-close{width:34px;height:34px;border-radius:12px;background:#263449;font-size:22px}
+.nasaq-more-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.nasaq-more-grid button{display:flex;align-items:center;gap:10px;min-height:58px;padding:12px;border-radius:16px;background:#1b293b;border:1px solid rgba(148,163,184,.17);font-size:12px;font-weight:800;text-align:right}
+.nasaq-more-grid svg{width:19px;height:19px;color:#5eead4;flex:none}
+body.nasaq-sheet-open{overflow:hidden}
+#nasaq-exchange-planner{padding:18px!important;border-radius:24px!important;border-color:rgba(148,163,184,.2)!important}
+.dark #nasaq-exchange-planner{background:#111a29!important;color:#f8fafc}
+#nasaq-exchange-planner h3{font-size:18px!important;letter-spacing:-.3px}
+#nasaq-exchange-planner>div:nth-of-type(2){gap:8px!important}
+#nasaq-exchange-planner>div:nth-of-type(2)>div{border-radius:15px!important;padding:11px!important;font-size:11px!important}
+#nasaq-exchange-planner>div:nth-of-type(2) b{display:inline-block;margin-top:4px;font-size:15px}
+.nasaq-quota-card{padding:15px;border:1px solid rgba(148,163,184,.2);border-radius:20px;background:#fff;box-shadow:0 8px 22px rgba(0,0,0,.07);animation:naCardRise .42s var(--na-motion) both;animation-delay:calc(var(--card-order)*45ms);transition:transform .24s var(--na-spring),border-color .2s,box-shadow .2s}
+.dark .nasaq-quota-card{background:linear-gradient(145deg,#1a2738,#151f2e);box-shadow:0 8px 22px rgba(0,0,0,.12)}
+.nasaq-quota-card:active{transform:scale(.99);border-color:rgba(45,212,191,.45)}
+@keyframes naCardRise{from{opacity:0;transform:translateY(14px) scale(.985)}to{opacity:1;transform:none}}
+.nasaq-quota-top{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nasaq-quota-top h4{font-size:16px;font-weight:900;line-height:1.4;color:#172033}
+.dark .nasaq-quota-top h4{color:#f8fafc}
+.nasaq-quota-top p{font-size:11px;color:#64748b;margin-top:3px}
+.dark .nasaq-quota-top p,.dark .nasaq-quota-foot{color:#aebed0}
+.nasaq-quota-stepper{display:flex;align-items:center;gap:7px;flex:none;padding:5px;border-radius:15px;background:#f1f5f9;border:1px solid #e2e8f0}
+.dark .nasaq-quota-stepper{background:#0d1725;border-color:rgba(148,163,184,.16)}
+.nasaq-quota-stepper button{width:34px;height:34px;border-radius:11px;background:#e2e8f0;color:#334155;font-size:21px;font-weight:700;display:grid;place-items:center}
+.nasaq-quota-stepper button:last-child{background:#0f766e;color:#ecfdf5}
+.nasaq-quota-stepper button:active{transform:scale(.86)}
+.nasaq-quota-stepper output{min-width:25px;text-align:center;font-size:17px;font-weight:900;color:#172033;font-variant-numeric:tabular-nums}
+.dark .nasaq-quota-stepper output{color:#fff}
+.nasaq-quota-progress{height:5px;margin:13px 0 12px;border-radius:20px;background:#e2e8f0;overflow:hidden}
+.dark .nasaq-quota-progress{background:#2a394b}
+.nasaq-quota-progress span{display:block;height:100%;border-radius:20px;background:linear-gradient(90deg,#14b8a6,#38bdf8);transition:width .42s var(--na-spring)}
+.nasaq-quota-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.nasaq-metric{padding:10px 11px;border-radius:13px;background:#f1f5f9;display:flex;align-items:center;justify-content:space-between;gap:6px;min-width:0}
+.dark .nasaq-metric{background:#202e40}
+.nasaq-metric span{font-size:11px;color:#64748b}
+.dark .nasaq-metric span{color:#aebed0}
+.nasaq-metric b{font-size:14px;color:#172033;font-weight:900;white-space:nowrap;font-variant-numeric:tabular-nums}
+.dark .nasaq-metric b{color:#f8fafc}
+.nasaq-metric small{font-size:10px;color:#64748b;font-weight:600}
+.dark .nasaq-metric small{color:#9fb0c4}
+.nasaq-quota-foot{display:flex;justify-content:space-between;gap:10px;margin-top:11px;padding-top:9px;border-top:1px solid rgba(148,163,184,.13);font-size:11px;color:#64748b}
+.nasaq-quota-foot b{color:#0f766e;font-size:13px}
+.dark .nasaq-quota-foot b{color:#5eead4}
+#nasaq-exchange-quota-page>p{font-size:12px!important;line-height:1.8!important}
+#nasaq-exchange-quota-page>button{min-height:50px;border-radius:16px!important;font-size:14px!important;transition:transform .2s var(--na-spring)}
+#nasaq-exchange-summary{padding:15px!important;border-radius:17px!important;font-size:12px!important;line-height:1.9!important}
+#nasaq-exchange-meal-body input{min-width:46px;min-height:40px;font-size:14px!important}
+::view-transition-group(*){animation-duration:.38s;animation-timing-function:cubic-bezier(.2,1.15,.35,1)}
+::view-transition-image-pair(*){overflow:clip}
+@media(max-width:520px){#main-app-shell main{padding-bottom:126px!important}.nasaq-quota-card{padding:13px}.nasaq-quota-top h4{font-size:15px}.nasaq-metric{padding:9px}.nasaq-metric b{font-size:13px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
