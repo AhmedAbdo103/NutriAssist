@@ -7027,13 +7027,13 @@ function renderNasaqExchangePlanner(){
   const e=document.getElementById('nasaq-ex-target-'+k);
   if(e){if(v===null)e.textContent='—';else animateNasaqValue(e,Math.round(v*10)/10);}
  });
- body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map((id,index)=>{
+ const renderQuotaCards=()=>{body.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map((id,index)=>{
   const g=getNasaqExchangeGroup(id),sum=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);
   const quota=nasaqExchangeQuota[id],remaining=quota===null?null:quota-sum,n=getNasaqExchangeNutrients(g);
   const total=calculateNasaqExchangeQuotaTotal(n,quota),fmt=v=>v===null||v===undefined?'—':Number.isFinite(v)?(Math.round(v*10)/10):'—';
   const pct=quota>0?Math.max(0,Math.min(100,Math.round(sum/quota*100))):0;
   const metric=(label,key,unit)=>`<div class="nasaq-metric"><span>${label}</span><b>${fmt(total?.[key])} <small>${unit}</small></b></div>`;
-  return `<article class="nasaq-quota-card" style="--card-order:${index}">
+  return `<article class="nasaq-quota-card" style="--card-order:${index};view-transition-name:na-quota-${id}">
    <div class="nasaq-quota-top"><div class="min-w-0"><h4>${g.name}</h4><p>${quota===null?'حدد إجمالي الحصص':(remaining===0?'اكتمل التوزيع':'متبقي '+remaining+' من '+quota+' حصة')}</p></div>
     <div class="nasaq-quota-stepper" aria-label="تحديد حصص ${g.name}">
      <button type="button" aria-label="إنقاص الحصص" onclick="changeNasaqExchangeQuota('${id}',-1)">−</button><output>${quota===null?'—':quota}</output><button type="button" aria-label="زيادة الحصص" onclick="changeNasaqExchangeQuota('${id}',1)">+</button>
@@ -7043,7 +7043,8 @@ function renderNasaqExchangePlanner(){
    <div class="nasaq-quota-metrics">${metric('السعرات','cal','سعرة')}${metric('الكربوهيدرات','c','جم')}${metric('البروتين','p','جم')}${metric('الدهون','f','جم')}</div>
    <div class="nasaq-quota-foot"><span>الموزع <b>${sum}</b></span><span>المتبقي <b>${remaining===null?'—':remaining}</b></span></div>
   </article>`;
- }).join('');
+ }).join('');};
+ if(document.startViewTransition&&!matchMedia('(prefers-reduced-motion: reduce)').matches){try{document.startViewTransition(renderQuotaCards);}catch(_){renderQuotaCards();}}else renderQuotaCards();
  head.innerHTML='<tr><th class="text-right p-2">المجموعة</th>'+active.map(m=>'<th class="p-2">'+m.label+'</th>').join('')+'</tr>';
  mb.innerHTML=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{
   const g=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id],used=active.reduce((a,m)=>a+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),remaining=quota===null?null:quota-used;
