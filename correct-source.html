@@ -4954,7 +4954,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 +'<defs><radialGradient id="naMisbahaPearl" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#FFF8D8"/><stop offset=".28" stop-color="#E8C477"/><stop offset=".72" stop-color="#B77936"/><stop offset="1" stop-color="#70401F"/></radialGradient></defs>'
                 +'<g class="na-misbaha-swing">'+beads
                 +'<g class="na-misbaha-imam"><ellipse cx="60" cy="11" rx="5.8" ry="8.5" fill="url(#naMisbahaPearl)" stroke="#8B5A28" stroke-width="1.1"/><ellipse cx="60" cy="1.5" rx="3.6" ry="5" fill="#D8AE61" stroke="#FFF0C0" stroke-width=".8"/><path d="M60 7V-1" stroke="#F6DFA7" stroke-width="1.5"/></g>'
-                +'<g class="na-misbaha-tassel"><path d="M60 19V29" stroke="#D5AA62" stroke-width="2" stroke-linecap="round"/><path d="M60 29V36 M60 36 C54 40 53 44 51 48 M60 36V49 M60 36 C66 40 67 44 69 48 M57 37L55 47 M63 37L65 47" stroke="#E7C47C" stroke-width="1.8" stroke-linecap="round"/><path d="M55 35H65" stroke="#B98242" stroke-width="2.5" stroke-linecap="round"/></g></g></svg>';
+                +'<path d="M60 113V124" stroke="#D5AA62" stroke-width="2" stroke-linecap="round"/><g class="na-misbaha-tassel"><path d="M60 124V132" stroke="#D5AA62" stroke-width="2.5" stroke-linecap="round"/><path d="M60 131 C54 136 53 140 51 144 M60 131V145 M60 131 C66 136 67 140 69 144 M57 132L55 143 M63 132L65 143" stroke="#E7C47C" stroke-width="1.8" stroke-linecap="round"/><path d="M55 130H65" stroke="#B98242" stroke-width="2.5" stroke-linecap="round"/></g></g></svg>';
         }
 
         function renderSmartGreeting() {
@@ -11086,7 +11086,7 @@ body{position:relative!important}
   var age=Number(document.getElementById('f-age')?.value);
   var weight=Number(document.getElementById('f-weight')?.value);
   var height=Number(document.getElementById('f-height')?.value);
-  var gender=!!(window.consult&&consult.gender);
+  var gender=!!(typeof consult!=='undefined'&&consult.gender);
   if(!name||!(age>0)||!(weight>0)||!(height>0)||!gender)return;
   var phone=(document.getElementById('f-phone')?.value||'').replace(/\D/g,'');
   if(phone&&(phone.length<5||phone.length>14))return;
@@ -11101,6 +11101,7 @@ body{position:relative!important}
   root.dataset.naLiveCalcBound='1';
   root.addEventListener('input',schedule,true);
   root.addEventListener('change',schedule,true);
+  root.addEventListener('click',function(e){if(e.target.closest('button,[role="button"]'))schedule();},true);
   document.addEventListener('nasaq:gender-changed',schedule);
  }
  if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',bind,{once:true});else bind();
