@@ -195,7 +195,8 @@ jobs:
                       long lastSeenAt = prefs.getLong(prefix + "lastSeenAt", startedAt);
                       boolean clockRollback = now + 300000L < lastSeenAt;
                       if (!clockRollback && now > lastSeenAt) prefs.edit().putLong(prefix + "lastSeenAt", now).commit();
-                      long expiresAt = startedAt + durationDays * 86400000L;
+                      int extensionDays = prefs.getInt(prefix + "extensionDays", 0);
+                      long expiresAt = startedAt + (durationDays + extensionDays) * 86400000L;
                       JSObject out = new JSObject();
                       out.put("startedAt", startedAt);
                       out.put("expiresAt", expiresAt);
@@ -203,6 +204,39 @@ jobs:
                       out.put("active", !clockRollback && now < expiresAt);
                       call.resolve(out);
                   } catch (Exception e) { call.reject("تعذر قراءة مدة الاشتراك", e); }
+              }
+              @PluginMethod public void applyLicenseExtension(PluginCall call) {
+                  try {
+                      String licenseId = call.getString("licenseId");
+                      String renewalId = call.getString("renewalId");
+                      Integer durationDaysValue = call.getInt("durationDays");
+                      Integer extensionDaysValue = call.getInt("extensionDays");
+                      if (licenseId == null || !licenseId.matches("[A-Za-z0-9_-]{3,80}") ||
+                          renewalId == null || !renewalId.matches("[A-Za-z0-9_-]{8,80}") ||
+                          durationDaysValue == null || durationDaysValue < 1 || durationDaysValue > 36500 ||
+                          extensionDaysValue == null || extensionDaysValue < 1 || extensionDaysValue > 36500) {
+                          call.reject("بيانات التمديد غير صالحة"); return;
+                      }
+                      String prefix = "license_" + licenseId + "_";
+                      SharedPreferences prefs = getContext().getSharedPreferences("nutriassist_license_periods", android.content.Context.MODE_PRIVATE);
+                      long startedAt = prefs.getLong(prefix + "startedAt", 0L);
+                      int storedDays = prefs.getInt(prefix + "durationDays", -1);
+                      if (startedAt == 0L || storedDays != durationDaysValue) {
+                          call.reject("لا يوجد سجل تفعيل مطابق لهذا الاشتراك على الجهاز"); return;
+                      }
+                      String renewalKey = prefix + "renewal_" + renewalId;
+                      if (prefs.getBoolean(renewalKey, false)) {
+                          JSObject out = new JSObject(); out.put("applied", true); out.put("duplicate", true); call.resolve(out); return;
+                      }
+                      int totalExtension = prefs.getInt(prefix + "extensionDays", 0);
+                      if (totalExtension + extensionDaysValue > 36500) {
+                          call.reject("تجاوز مجموع أيام التمديد الحد المسموح"); return;
+                      }
+                      boolean saved = prefs.edit().putInt(prefix + "extensionDays", totalExtension + extensionDaysValue)
+                          .putBoolean(renewalKey, true).commit();
+                      if (!saved) { call.reject("تعذر حفظ التمديد على الجهاز"); return; }
+                      JSObject out = new JSObject(); out.put("applied", true); out.put("duplicate", false); call.resolve(out);
+                  } catch (Exception e) { call.reject("تعذر تطبيق تمديد الاشتراك", e); }
               }
               @PluginMethod public void signChallenge(PluginCall call) {
                   try {
