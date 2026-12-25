@@ -733,16 +733,6 @@ body{letter-spacing:0}
 </style>
 
 <style id="nasaq-theme-contrast-fix">
-:root[data-accent="ghazal"]{
- --brand-50:255 241 245;--brand-100:250 218 228;--brand-200:242 184 202;
- --brand-300:220 139 166;--brand-400:174 77 111;--brand-500:122 29 60;
- --brand-600:105 25 52;--brand-700:87 21 43;--brand-800:70 17 35;
- --brand-900:52 13 26;--brand-950:35 9 18;
-}
-html[data-accent="ghazal"] .app-screen .mobile-nav-btn.bg-brand-500\/10,
-html[data-accent="ghazal"] .app-screen .nav-pill.bg-brand-500\/10{background:rgb(190 24 61 / .12)!important;color:#9f1239!important}
-html.dark[data-accent="ghazal"] .app-screen .mobile-nav-btn.bg-brand-500\/10,
-html.dark[data-accent="ghazal"] .app-screen .nav-pill.bg-brand-500\/10{background:rgb(251 113 133 / .16)!important;color:#fda4af!important}
 /* Only darken muted utility text when it sits on light cards. Keep pale text on dark hero/gradient panels. */
 html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-slate-100,
 html:not(.dark) .app-screen :is(.bg-white,.bg-slate-50,.bg-gray-50,.bg-emerald-50,.bg-teal-50,.card-3d,.bg-brand-50,.bg-brand-100) :is(p,span,label,small,h1,h2,h3,h4,strong,div,a,button,li,td,th).text-slate-200,
@@ -777,15 +767,6 @@ html:not(.dark) .app-screen :is(p,span,label,small,h1,h2,h3,h4,strong,div).text-
 html.dark .app-screen :is(input,select,textarea){background-color:#111c30;color:#f1f5f9;border-color:#334155}
 html.dark .app-screen :is(input,select,textarea)::placeholder{color:#94a3b8!important}
 html.dark .app-screen select option{background:#111c30!important;color:#f1f5f9!important}
-html[data-accent="ghazal"] .app-screen .bg-emerald-500,
-html[data-accent="ghazal"] .app-screen .bg-emerald-600{background-color:rgb(var(--brand-600))!important}
-html[data-accent="ghazal"] .app-screen .text-emerald-500,
-html[data-accent="ghazal"] .app-screen .text-emerald-600,
-html[data-accent="ghazal"] .app-screen .text-emerald-700{color:rgb(var(--brand-600))!important}
-html.dark[data-accent="ghazal"] .app-screen .text-emerald-300,
-html.dark[data-accent="ghazal"] .app-screen .text-emerald-400{color:#fda4af!important}
-html[data-accent="ghazal"] .app-screen .border-emerald-500{border-color:rgb(var(--brand-500))!important}
-
 /* Nasaq accent system: legacy emerald utility classes must follow the selected accent. */
 html[data-accent] .app-screen .bg-emerald-50{background-color:rgb(var(--brand-50))!important}
 html[data-accent] .app-screen .bg-emerald-100{background-color:rgb(var(--brand-100))!important}
@@ -1069,11 +1050,9 @@ body{letter-spacing:0!important}
 <style id="nasaq-dynamic-brand-mark">
 /* خلفية الشعار تتبدل مع اللون المختار، بينما يبقى ملف الشعار الأبيض نفسه ثابتاً. */
 .na-brand-mark-bg{background-color:rgb(var(--brand-700))!important;background-image:radial-gradient(ellipse at 18% 12%,rgb(var(--brand-300)/.96) 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,rgb(var(--brand-500)/.88) 0%,transparent 56%),linear-gradient(135deg,rgb(var(--brand-500)),rgb(var(--brand-800)))!important;padding:5px!important;object-fit:contain!important;border:1px solid rgb(var(--brand-200)/.6);box-shadow:0 5px 16px rgb(var(--brand-900)/.2)}
-html[data-accent="emerald"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#34d399 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#059669 0%,transparent 56%),linear-gradient(135deg,#10b981,#064e3b)!important}
 html[data-accent="blue"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#93c5fd 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#2563eb 0%,transparent 56%),linear-gradient(135deg,#3b82f6,#172554)!important}
 html[data-accent="teal"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#5eead4 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#0d9488 0%,transparent 56%),linear-gradient(135deg,#14b8a6,#134e4a)!important}
 html[data-accent="indigo"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#a5b4fc 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#6366f1 0%,transparent 56%),linear-gradient(135deg,#818cf8,#312e81)!important}
-html[data-accent="ghazal"] .na-brand-mark-bg{background-image:radial-gradient(ellipse at 18% 12%,#fda4af 0%,transparent 49%),radial-gradient(ellipse at 88% 82%,#be123c 0%,transparent 56%),linear-gradient(135deg,#e11d48,#4c0519)!important}
 html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 </style>
 
@@ -1708,7 +1687,6 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         <button id="nasaq-for-you-header" type="button" onclick="openNasaqForYou()" aria-label="من أجلك" title="من أجلك" class="w-10 h-10 shrink-0 rounded-xl border border-brand-300/70 dark:border-brand-700 bg-brand-50 dark:bg-brand-500/10 text-brand-700 dark:text-brand-300 flex items-center justify-center shadow-sm active:scale-95 transition"><i data-lucide="sparkles" class="w-5 h-5"></i></button>
                     </div>
                     <div class="hidden lg:flex items-center gap-1.5 bg-slate-100 dark:bg-darkbg-800 p-1.5 rounded-xl border border-slate-200/70 dark:border-slate-700">
-                        <button type="button" onclick="selectAccentColor('emerald')" title="الزمردي" class="w-4 h-4 rounded-full bg-[#10b981] hover:scale-125 transition"></button>
                         <button type="button" onclick="selectAccentColor('blue')" title="الأزرق" class="w-4 h-4 rounded-full bg-[#3b82f6] hover:scale-125 transition"></button>
                         <button type="button" onclick="selectAccentColor('teal')" title="التركوازي" class="w-4 h-4 rounded-full bg-[#14b8a6] hover:scale-125 transition"></button>
                         <button type="button" onclick="selectAccentColor('indigo')" title="البنفسجي" class="w-4 h-4 rounded-full bg-[#6366f1] hover:scale-125 transition"></button>
@@ -4536,8 +4514,8 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 
             let savedAccent = null;
             try { savedAccent = localStorage.getItem(ACCENT_KEY); } catch (_) {}
-            const allowedAccents = ['emerald','blue','teal','indigo','ghazal'];
-            selectAccentColor(allowedAccents.includes(savedAccent) ? savedAccent : 'emerald');
+            const allowedAccents = ['teal','blue','indigo'];
+            selectAccentColor(allowedAccents.includes(savedAccent) ? savedAccent : 'teal');
 
             initDobDropdowns('ob');
             initDobDropdowns('set');
@@ -4622,7 +4600,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             setDobValues('ob', userProfile?.dob || '');
             let savedAccent = userProfile?.accent || null;
             try { savedAccent = savedAccent || localStorage.getItem(ACCENT_KEY); } catch (_) {}
-            selectAccentColor(['emerald','blue','teal','indigo','ghazal'].includes(savedAccent) ? savedAccent : 'emerald');
+            selectAccentColor(['teal','blue','indigo'].includes(savedAccent) ? savedAccent : 'teal');
             if (!userProfile) {
                 obGender = '';
                 document.getElementById('ob-name').value = '';
@@ -4729,9 +4707,9 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             checkNasaqSubscriptionWarning();
             refreshNasaqSubscriptionNotifications();
             if(isVerifiedDeveloperAccount())applyWorkspaceMode(localStorage.getItem(WORKSPACE_MODE_KEY)==='student'?'student':'specialist');
-            let preferredAccent='emerald';
-            try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'emerald'; } catch (_) {}
-            if(!['emerald','blue','teal','indigo','ghazal'].includes(preferredAccent))preferredAccent='emerald';
+            let preferredAccent='teal';
+            try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'teal'; } catch (_) {}
+            if(!['teal','blue','indigo'].includes(preferredAccent))preferredAccent='teal';
             selectAccentColor(preferredAccent);
             try { renderSmartGreeting(); scheduleNasaqMidnightRefresh(); } catch (greetingError) { console.warn('Optional greeting rendering failed:', greetingError); }
             selectPopulationGroup('adult');
