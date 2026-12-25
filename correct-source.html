@@ -1278,8 +1278,15 @@ html:not(.dark) #consult-wizard .wizard-pane :is(label,h1,h2,h3,h4,p,span,strong
 #screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-lantern{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.94}
 #screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-geometry{position:absolute;top:0;right:0;font-size:22px;color:#F7D994;opacity:.8}
 #screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-geometry-small{top:auto;right:auto;bottom:1px;left:1px;font-size:15px;opacity:.6}
-#screen-home #hero-greeting-card #occasion-decor-layer .na-friday-tasbeeh{width:78px!important;height:78px!important;color:#F6D78B;animation:naTasbeehFloat 4.5s ease-in-out infinite}
-@keyframes naTasbeehFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-friday-tasbeeh{width:88px!important;height:90px!important;overflow:visible;transform-origin:50% 8%;animation:naTasbeehFloat 5.2s ease-in-out infinite}
+#screen-home .na-misbaha-svg{overflow:visible;filter:drop-shadow(0 4px 5px rgba(0,0,0,.28))}
+#screen-home .na-misbaha-swing{transform-box:fill-box;transform-origin:50% 10%;animation:naMisbahaSwing 5.2s ease-in-out infinite}
+#screen-home .na-misbaha-bead{animation:naMisbahaGlimmer 3.6s ease-in-out infinite;animation-delay:var(--bead-delay,0s)}
+#screen-home .na-misbaha-tassel{transform-box:fill-box;transform-origin:50% 0;animation:naMisbahaTassel 2.6s ease-in-out infinite}
+@keyframes naMisbahaSwing{0%,100%{transform:rotate(-3deg)}50%{transform:rotate(3deg)}}
+@keyframes naMisbahaTassel{0%,100%{transform:rotate(-5deg)}50%{transform:rotate(6deg)}}
+@keyframes naMisbahaGlimmer{0%,100%{filter:brightness(1)}50%{filter:brightness(1.18)}}
+@keyframes naTasbeehFloat{0%,100%{translate:0 0}50%{translate:0 -2px}}
 button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue"]):not([data-accent-btn="indigo"]){display:none!important}
 @media(prefers-reduced-motion:reduce){#screen-home .na-friday-tasbeeh{animation:none!important}}
 </style>
@@ -4938,9 +4945,21 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             return '<div class="na-islamic-day-decor" aria-hidden="true"><div class="na-islamic-geometry">✧</div><div class="na-islamic-lantern">' + nasaqLanternSvg(Math.round(size*.55),size) + '</div><div class="na-islamic-geometry na-islamic-geometry-small">۞</div></div>';
         }
         function nasaqTasbeehSvg() {
-            const beads = Array.from({length:33},(_,i)=>{const a=(Math.PI*2*i/33)-Math.PI/2;return '<circle cx="'+(50+36*Math.cos(a)).toFixed(2)+'" cy="'+(50+36*Math.sin(a)).toFixed(2)+'" r="2.7" fill="#F6D78B" stroke="#FFF2CC" stroke-width=".8"/>';}).join('');
-            return '<svg viewBox="0 0 100 100" width="76" height="76" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 14C70 14 86 30 86 50S70 86 50 86 14 70 14 50 30 14 50 14Z" stroke="currentColor" stroke-opacity=".6" stroke-width="2" stroke-dasharray="2 5"/><path d="M50 7V16M46 7H54" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="13" r="4" fill="#F6D78B"/>'+beads+'<path d="M50 86L45 95M50 86L55 95" stroke="#F6D78B" stroke-width="2" stroke-linecap="round"/></svg>';
+            const beads = Array.from({length:33},(_,i)=>{
+                const a=(Math.PI*2*i/33)-Math.PI/2;
+                const x=60+36*Math.cos(a), y=65+48*Math.sin(a);
+                const delay=(i%11)*0.17;
+                return '<g class="na-misbaha-bead" style="--bead-delay:'+delay+'s"><circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="4.15" fill="url(#naMisbahaPearl)" stroke="#8B5A28" stroke-width=".75"/><ellipse cx="'+(x-1.15).toFixed(2)+'" cy="'+(y-1.55).toFixed(2)+'" rx="1.35" ry=".8" fill="#FFF8D9" opacity=".9"/><circle cx="'+(x+1.5).toFixed(2)+'" cy="'+(y+1.7).toFixed(2)+'" r=".65" fill="#8C5425" opacity=".55"/></g>';
+            }).join('');
+            return '<svg class="na-misbaha-svg" viewBox="0 0 120 145" width="82" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مسبحة خرز متدلية">'
+                +'<defs><radialGradient id="naMisbahaPearl" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#FFF8D8"/><stop offset=".28" stop-color="#E8C477"/><stop offset=".72" stop-color="#B77936"/><stop offset="1" stop-color="#70401F"/></radialGradient><linearGradient id="naMisbahaThread" x1="20" y1="10" x2="100" y2="120"><stop stop-color="#FBE6A6"/><stop offset="1" stop-color="#9A632D"/></linearGradient></defs>'
+                +'<g class="na-misbaha-swing"><path d="M60 17 C103 17 108 45 96 83 C87 112 72 124 60 124 C48 124 33 112 24 83 C12 45 17 17 60 17Z" stroke="url(#naMisbahaThread)" stroke-width="1.5" opacity=".9"/>'
+                +beads
+                +'<g class="na-misbaha-imam"><ellipse cx="60" cy="11" rx="5.2" ry="8" fill="url(#naMisbahaPearl)" stroke="#8B5A28"/><ellipse cx="60" cy="1.5" rx="3.6" ry="5" fill="#D8AE61" stroke="#FFF0C0" stroke-width=".8"/><path d="M60 7V-1" stroke="#F6DFA7" stroke-width="1.5"/></g>'
+                +'<path d="M60 19 C59 27 60 28 60 31" stroke="#D5AA62" stroke-width="2"/>'
+                +'<g class="na-misbaha-tassel"><path d="M60 124V132" stroke="#D5AA62" stroke-width="2.5" stroke-linecap="round"/><path d="M60 131 C54 136 53 140 51 144 M60 131V145 M60 131 C66 136 67 140 69 144 M57 132L55 143 M63 132L65 143" stroke="#E7C47C" stroke-width="1.8" stroke-linecap="round"/><path d="M55 130H65" stroke="#B98242" stroke-width="2.5" stroke-linecap="round"/></g></g></svg>';
         }
+
         function renderSmartGreeting() {
             const now = new Date();
             window.__nasaqLastRenderedLocalDay=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
