@@ -1170,6 +1170,32 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
 #screen-home #hero-greeting-card #hijri-date-display,
 #screen-home #hero-greeting-card #gregorian-date-display{color:#fff!important}
 </style>
+
+<style id="nasaq-islamic-daily-decor-v1">
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-day-decor,
+#screen-home #hero-greeting-card #occasion-decor-layer .na-friday-tasbeeh{
+ position:absolute!important;left:8px!important;right:auto!important;top:5px!important;
+ width:76px!important;height:82px!important;max-width:76px!important;max-height:82px!important;
+ display:flex;align-items:center;justify-content:center;color:#F7D994;pointer-events:none;
+ filter:drop-shadow(0 5px 10px rgba(0,0,0,.22));
+}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-day-decor .na-islamic-lantern{
+ position:absolute;inset:0;display:flex;align-items:center;justify-content:center;opacity:.92;
+}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-geometry{
+ position:absolute;top:0;right:0;font-size:22px;color:#F7D994;opacity:.8;
+}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-islamic-geometry-small{
+ top:auto;right:auto;bottom:1px;left:1px;font-size:15px;opacity:.6;
+}
+#screen-home #hero-greeting-card #occasion-decor-layer .na-friday-tasbeeh{
+ width:78px!important;height:78px!important;color:#F6D78B;
+ animation:naTasbeehFloat 4.5s ease-in-out infinite;
+}
+@keyframes naTasbeehFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue"]):not([data-accent-btn="indigo"]){display:none!important}
+@media(prefers-reduced-motion:reduce){#screen-home .na-friday-tasbeeh{animation:none!important}}
+</style>
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -4165,6 +4191,10 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
         }
 
         function selectAccentColor(accentKey) {
+            // Enforce the only supported accent choices across login and profile settings.
+            document.querySelectorAll('[data-accent-btn]').forEach((button) => {
+                if (!['teal','blue','indigo'].includes(button.getAttribute('data-accent-btn'))) button.remove();
+            });
             const allowedAccents=['teal','blue','indigo'];
             if(!allowedAccents.includes(accentKey))accentKey='teal';
             currentAccent = accentKey;
@@ -4426,6 +4456,17 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
             return age >= 0 ? age : null;
         }
 
+
+        function nasaqDailyIslamicDecorSvg(period) {
+            const size = period === 'morning' ? 72 : period === 'afternoon' ? 64 : 68;
+            const lantern = nasaqLanternSvg(size * 0.58, size);
+            return '<div class="na-islamic-day-decor" aria-hidden="true"><div class="na-islamic-geometry">✧</div><div class="na-islamic-lantern">' + lantern + '</div><div class="na-islamic-geometry na-islamic-geometry-small">۞</div></div>';
+        }
+
+        function nasaqTasbeehSvg() {
+            return '<svg viewBox="0 0 100 100" width="76" height="76" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M50 15C72 15 87 31 87 51C87 72 70 86 50 86C29 86 13 71 13 51C13 31 29 15 50 15Z" stroke="currentColor" stroke-opacity=".55" stroke-width="2.5" stroke-dasharray="2 5"/><path d="M50 10V18M46 8H54" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="50" cy="14" r="4" fill="#F6D78B" stroke="currentColor" stroke-width="1"/><circle cx="50" cy="15" r="3" fill="#F6D78B"/>' + Array.from({length:33},(_,i)=>{const a=(Math.PI*2*i/33)-Math.PI/2;const x=(50+36*Math.cos(a)).toFixed(2),y=(51+36*Math.sin(a)).toFixed(2);return '<circle cx="'+x+'" cy="'+y+'" r="2.65" fill="#F6D78B" stroke="#FFF2CC" stroke-width=".8"/>';}).join('') + '<path d="M50 87L45 95M50 87L55 95" stroke="#F6D78B" stroke-width="2" stroke-linecap="round"/></svg>';
+        }
+
         function renderSmartGreeting() {
             const now = new Date();
             window.__nasaqLastRenderedLocalDay=[now.getFullYear(),String(now.getMonth()+1).padStart(2,'0'),String(now.getDate()).padStart(2,'0')].join('-');
@@ -4500,7 +4541,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         'كل صباح فرصة جديدة لتقترب مما تطمح إليه.',
                         'لا تنتظر الظروف المثالية؛ ابدأ بما تستطيع اليوم.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="na-day-sun" aria-hidden="true"><svg viewBox="0 0 96 96" width="68" height="68" fill="none"><circle cx="48" cy="48" r="17" fill="#FFD76A"/><circle cx="48" cy="48" r="25" stroke="#FFE9A8" stroke-width="3" opacity=".9"/><g stroke="#FFE9A8" stroke-width="5" stroke-linecap="round"><path d="M48 5v10M48 81v10M5 48h10M81 48h10M17.6 17.6l7 7M71.4 71.4l7 7M78.4 17.6l-7 7M24.6 71.4l-7 7"/></g><path d="M39 46c3-5 15-5 18 0" stroke="#F5A623" stroke-width="2.5" stroke-linecap="round"/></svg></div><div class="na-sun-glow" aria-hidden="true"></div>';
+                    if (decorLayer) decorLayer.innerHTML = nasaqDailyIslamicDecorSvg("morning");
                     break;
                 case 'afternoon':
                     heroCard.className += 'bg-gradient-to-bl from-sky-700 via-brand-700 to-slate-900 border-sky-300/40';
@@ -4512,7 +4553,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         'امنح ما تبقى من يومك أفضل ما لديك.',
                         'الإنجاز لا يحتاج قفزات كبيرة، بل استمراراً صادقاً.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="na-day-sun na-day-sun-small" aria-hidden="true"><svg viewBox="0 0 96 96" width="60" height="60" fill="none"><circle cx="48" cy="48" r="20" fill="#FFE28A"/><circle cx="48" cy="48" r="29" stroke="#FFF0BF" stroke-width="3" opacity=".9"/><g stroke="#FFF0BF" stroke-width="5" stroke-linecap="round"><path d="M48 4v9M48 83v9M4 48h9M83 48h9M17 17l7 7M72 72l7 7M79 17l-7 7M24 72l-7 7"/></g></svg></div><div class="na-sun-glow" aria-hidden="true"></div>';
+                    if (decorLayer) decorLayer.innerHTML = nasaqDailyIslamicDecorSvg("afternoon");
                     break;
                 case 'evening':
                     heroCard.className += 'bg-gradient-to-bl from-slate-900 via-indigo-950 to-brand-950 border-indigo-400/30';
@@ -4524,7 +4565,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         'لا تجعل تعب اليوم ينسيك المسافة التي قطعتها.',
                         'اختم يومك بفخر، فالتقدم يستحق التقدير.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="na-night-moon" aria-hidden="true"><svg viewBox="0 0 64 64" width="64" height="64"><defs><linearGradient id="naMoonGradientV2" x1="12" y1="8" x2="52" y2="58" gradientUnits="userSpaceOnUse"><stop stop-color="#FFF9D8"/><stop offset="1" stop-color="#DCE8FF"/></linearGradient></defs><path d="M43.8 5.8C28.7 8.1 17.2 21.1 17.2 36.8c0 12.4 7.5 23 18.2 27.3C16.5 65.8 1.5 51.1 1.5 32.9 1.5 14.8 16.2.1 34.4.1c3.3 0 6.5.5 9.4 1.4Z" fill="url(#naMoonGradientV2)" stroke="#FFFFFF" stroke-opacity=".78" stroke-width="1.4" transform="translate(6 0)"/></svg></div><div class="na-night-stars" aria-hidden="true">✦　·　✧　·　⋆　✦</div><div class="na-night-stars na-night-stars-two" aria-hidden="true">·　✦　·　✧</div>';
+                    if (decorLayer) decorLayer.innerHTML = nasaqDailyIslamicDecorSvg("evening");
                     break;
                 case 'friday':
                     heroCard.className += 'bg-gradient-to-bl from-emerald-950 via-brand-900 to-amber-950 border-amber-400/40';
@@ -4536,7 +4577,7 @@ html.dark .na-brand-mark-bg{filter:saturate(1.08) brightness(.94)}
                         'اللهم اجعلها جمعة فرج وخير واستجابة دعاء.',
                         'بارك الله يومك، وكتب لك فيه الخير حيث كان.'
                     ]);
-                    if (decorLayer) decorLayer.innerHTML = '<div class="lantern-swing absolute top-0 left-10 text-amber-300/80">' + nasaqLanternSvg(34,58) + '</div>';
+                    if (decorLayer) decorLayer.innerHTML = '<div class="na-friday-tasbeeh" aria-hidden="true">' + nasaqTasbeehSvg() + '</div>';
                     break;
                 case 'ramadan_friday':
                     heroCard.className += 'bg-gradient-to-bl from-slate-950 via-emerald-950 to-amber-950 border-amber-400/45';
