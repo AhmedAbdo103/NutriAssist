@@ -234,38 +234,25 @@
         .screen-enter{animation:naScreenIn .42s cubic-bezier(.2,.8,.2,1) both}
         @keyframes naScreenIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
         @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
-        /* الزمردي هو اللون الافتراضي المحدد تلقائياً؛ ويمكن تغييره من لوحة الألوان. */
-        :root, [data-accent="emerald"] {
-            --brand-50: 236 253 245; --brand-100: 209 250 229; --brand-200: 167 243 208;
-            --brand-300: 110 231 183; --brand-400: 52 168 128; --brand-500: 8 127 91;
-            --brand-600: 6 105 76; --brand-700: 5 84 61; --brand-800: 4 68 50;
-            --brand-900: 3 52 39; --brand-950: 2 34 26;
-        }
-[data-accent="blue"] {
-            --brand-50: 239 246 255; --brand-100: 219 234 254; --brand-200: 191 219 254;
-            --brand-300: 147 197 253; --brand-400: 96 145 230; --brand-500: 27 78 194;
-            --brand-600: 24 68 171; --brand-700: 20 57 145; --brand-800: 17 47 120;
-            --brand-900: 14 38 96; --brand-950: 10 27 70;
-        }
-        [data-accent="teal"] {
+        /* ألوان نَسِّق المعتمدة: ثلاثة خيارات فقط */
+        :root, [data-accent="teal"] {
             --brand-50: 240 253 250; --brand-100: 204 251 241; --brand-200: 153 246 228;
             --brand-300: 94 234 212; --brand-400: 45 178 164; --brand-500: 10 133 114;
             --brand-600: 8 112 96; --brand-700: 6 91 78; --brand-800: 5 73 63;
             --brand-900: 4 56 48; --brand-950: 3 37 32;
         }
+        [data-accent="blue"] {
+            --brand-50: 239 246 255; --brand-100: 219 234 254; --brand-200: 191 219 254;
+            --brand-300: 147 197 253; --brand-400: 96 145 230; --brand-500: 27 78 194;
+            --brand-600: 24 68 171; --brand-700: 20 57 145; --brand-800: 17 47 120;
+            --brand-900: 14 38 96; --brand-950: 10 27 70;
+        }
         [data-accent="indigo"] {
             --brand-50: 245 243 255; --brand-100: 237 233 254; --brand-200: 221 214 254;
-            --brand-300: 196 181 253; --brand-400: 139 112 224; --brand-500: 92 51 196;
-            --brand-600: 78 43 167; --brand-700: 65 36 140; --brand-800: 53 29 114;
-            --brand-900: 42 23 91; --brand-950: 29 16 63;
+            --brand-300: 196 181 253; --brand-400: 167 139 250; --brand-500: 124 58 237;
+            --brand-600: 109 40 217; --brand-700: 91 33 182; --brand-800: 76 29 149;
+            --brand-900: 59 24 118; --brand-950: 38 16 78;
         }
-        [data-accent="ghazal"] {
-            --brand-50: 255 241 245; --brand-100: 250 218 228; --brand-200: 242 184 202;
-            --brand-300: 220 139 166; --brand-400: 174 77 111; --brand-500: 122 29 60;
-            --brand-600: 105 25 52; --brand-700: 87 21 43; --brand-800: 70 17 35;
-            --brand-900: 52 13 26; --brand-950: 35 9 18;
-        }
-
 
         /* Dark-mode contrast repair: keep readable text where legacy screens lack dark: utilities. */
         .dark .app-screen .text-slate-950,.dark .app-screen .text-slate-900,.dark .app-screen .text-slate-800,
