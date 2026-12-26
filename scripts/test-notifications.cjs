@@ -20,12 +20,15 @@ async function dailyRecovery(){
  assert.strictEqual(state.scheduled.at(-1).id,missing,'Wrong missing reminder restored');
 }
 async function subscriptionPermissionSafety(){
- let cancels=0,schedules=0;
- const plugin={async checkPermissions(){return{display:'denied'}},async requestPermissions(){return{display:'denied'}},async createChannel(){},async getPending(){return{notifications:[]}},async cancel(){cancels++},async schedule(){schedules++}};
+ let cancels=0,schedules=0,permissionRequests=0;
+ const plugin={async checkPermissions(){return{display:'denied'}},async requestPermissions(){permissionRequests++;return{display:'denied'}},async createChannel(){},async getPending(){return{notifications:[]}},async cancel(){cancels++},async schedule(){schedules++}};
  const ctx={window:{Capacitor:{Plugins:{LocalNotifications:plugin}}},Date,Math,console,prepareNasaqNotificationChannel:async()=>null,showToast(){}};
  vm.runInNewContext(expirySource+'\nthis.run=scheduleNasaqExpiryNotifications',ctx);
  await ctx.run({expiresAt:Date.now()+10*86400000},{licenseId:'sub-test'});
  assert.strictEqual(cancels,0,'Existing subscription notifications cancelled before permission');
  assert.strictEqual(schedules,0,'Subscription notification scheduled without permission');
+ assert.strictEqual(permissionRequests,1,'Permission should be requested once when reminders are due');
+ await ctx.run({expiresAt:Date.now()+86400000},{licenseId:'sub-test'});
+ assert.strictEqual(permissionRequests,1,'No permission prompt should occur when no future reminder is due');
 }
 (async()=>{await dailyRecovery();await subscriptionPermissionSafety();console.log('Nasaq notification tests passed: marker recovery, duplicate prevention, missing-notification repair, subscription permission safety.')})().catch(e=>{console.error(e);process.exitCode=1});
