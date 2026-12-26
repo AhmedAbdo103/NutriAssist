@@ -4735,7 +4735,9 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             try { preferredAccent=localStorage.getItem(ACCENT_KEY)||'teal'; } catch (_) {}
             if(!['teal','blue','indigo'].includes(preferredAccent))preferredAccent='teal';
             selectAccentColor(preferredAccent);
-            try { renderSmartGreeting(); scheduleNasaqMidnightRefresh(); } catch (greetingError) { console.warn('Optional greeting rendering failed:', greetingError); }
+            try { scheduleNasaqMidnightRefresh(); } catch (scheduleError) { console.warn('Notification resume listener setup failed:', scheduleError); }
+            scheduleNasaqDailyNotifications(true).catch(error=>console.warn('Nasaq startup notification recovery failed',error));
+            try { renderSmartGreeting(); } catch (greetingError) { console.warn('Optional greeting rendering failed:', greetingError); }
             selectPopulationGroup('adult');
             selectConsultGender(userProfile?.gender === 'female' ? 'female' : userProfile?.gender === 'male' ? 'male' : (consult?.gender === 'female' ? 'female' : 'male'));
             updateEquationHint();
