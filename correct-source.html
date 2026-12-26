@@ -2147,7 +2147,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 <section class="disease-group"><div class="disease-group-title"><i data-lucide="heart-pulse" class="w-4 h-4"></i><span>القلب وضغط الدم والحمل</span></div><div class="disease-group-options">
 <label class="disease-check"><input type="checkbox" value="hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="heart-pulse" class="w-4 h-4"></i></span><span class="disease-label">ارتفاع ضغط الدم</span></label>
 <label class="disease-check disease-check--wide"><input type="checkbox" value="gestational_hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span><span class="disease-label">ارتفاع ضغط الحمل / ما قبل تسمم الحمل</span></label>
-<label class="disease-check"><input type="checkbox" value="heart_failure" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="heart" class="w-4 h-4"></i></span><span class="disease-label">قصور القلب</span></label>
+<label class="disease-check"><input type="checkbox" value="heart_failure" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="heart" class="w-4 h-4"></i></span><span class="disease-label">قصور القلب / دهون الدم</span></label>
 </div></section>
 <section class="disease-group"><div class="disease-group-title"><i data-lucide="stethoscope" class="w-4 h-4"></i><span>الكلى والكبد</span></div><div class="disease-group-options">
 <label class="disease-check"><input type="checkbox" value="ckd" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="activity" class="w-4 h-4"></i></span><span class="disease-label">قصور الكلى</span></label>
@@ -4231,7 +4231,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     try{const pendingResult=await plugin.getPending();if(Array.isArray(pendingResult?.notifications))pendingNotifications=pendingResult.notifications;}
                     catch(error){console.warn('Nasaq pending notification audit failed; rebuilding schedule safely.',error);}
                 }
-                const pendingById=new Map((pendingNotifications||[]).map(item=>[Number(item.id),item]));catch(_){}
+                const pendingById=new Map((pendingNotifications||[]).map(item=>[Number(item.id),item]));
                 const motivational=[
                     'ابدأ بما تستطيع اليوم؛ الاستمرار يصنع الفرق.',
                     'خطوة صغيرة تنفذها أفضل من خطة كبيرة تؤجلها.',
