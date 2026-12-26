@@ -64,5 +64,7 @@ jobs:
         run: node scripts/test-meal-generator-integration.cjs
       - name: Test celebration and notification UI
         run: node scripts/test-ui-feedback.cjs
+      - name: Test notification recovery and de-duplication
+        run: node scripts/test-notifications.cjs
       - name: Test eight-page patient report and reference illustration
         run: node scripts/test-patient-report-template.cjs
