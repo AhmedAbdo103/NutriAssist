@@ -680,6 +680,9 @@ jobs:
 
       - name: Test celebration and notification UI behavior
         run: node scripts/test-ui-feedback.cjs
+
+      - name: Test Nasaq notification reconciliation
+        run: node scripts/test-notifications.cjs
       - name: Test eight-page patient report and reference illustration
         run: node scripts/test-patient-report-template.cjs
 
