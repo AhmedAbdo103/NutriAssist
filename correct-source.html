@@ -2229,6 +2229,21 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         </div>
                     </div>
 
+                    <section class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-3 space-y-2">
+                        <div class="text-xs font-black text-brand-900 dark:text-brand-200">المرجع العلمي المستخدم</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <label class="text-[10px] font-bold">اختيار المرجع
+                                <select id="f-clinical-reference" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="">اختر المرجع</option><option value="معوضة">كتاب معوضة</option><option value="Krause">Krause</option><option value="KDIGO">KDIGO Guidelines</option><option value="KDOQI">KDOQI Guidelines</option><option value="ESPEN">ESPEN Guidelines</option><option value="مرجع آخر">مرجع آخر</option></select>
+                            </label>
+                            <label class="text-[10px] font-bold">الطبعة
+                                <input id="f-clinical-reference-edition" type="text" maxlength="80" placeholder="الطبعة" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
+                            </label>
+                            <label class="text-[10px] font-bold">رقم الصفحة
+                                <input id="f-clinical-reference-page" type="text" inputmode="numeric" maxlength="20" placeholder="رقم الصفحة" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
+                            </label>
+                        </div>
+                    </section>
+
                     <div class="flex gap-2"><button type="button" onclick="switchScreen('home')" class="shrink-0 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-darkbg-800 text-slate-700 dark:text-slate-200 text-xs font-bold">السابق</button><button type="button" onclick="validateNasaqPatientStep()" class="btn-shimmer flex-1 bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm"><span>التالي</span><i data-lucide="arrow-left" class="w-4 h-4"></i></button></div>
 
                 </div>
@@ -6384,7 +6399,7 @@ function updateEquationHint() {
                 subscapularSF: Number.isFinite(subscapularSF) && subscapularSF >= 0 ? subscapularSF : null,
                 neck: Number.isFinite(neck) && neck > 0 ? neck : null
             };
-            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases;
+            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases; consult.clinicalReference = document.getElementById('f-clinical-reference')?.value || ''; consult.clinicalReferenceEdition = String(document.getElementById('f-clinical-reference-edition')?.value || '').trim(); consult.clinicalReferencePage = String(document.getElementById('f-clinical-reference-page')?.value || '').trim();
 
             const hM = height / 100;
             const bmi = parseFloat((weight / (hM * hM)).toFixed(1));
@@ -6488,7 +6503,7 @@ function updateEquationHint() {
             let pPct = 20, cPct = 50, fPct = 30;
             const hasGDM = selectedDiseases.includes('gestational_diabetes');
             const hasType1 = selectedDiseases.includes('type1_diabetes');
-            const alertsHtml = [];
+            const alertsHtml = []; if (consult.clinicalReference) alertsHtml.push(`<div class="p-3 rounded-2xl bg-brand-500/10 border border-brand-500/25 text-xs font-bold">المرجع المستخدم: ${escapeReportHtml(consult.clinicalReference)}${consult.clinicalReferenceEdition ? ' — الطبعة: '+escapeReportHtml(consult.clinicalReferenceEdition) : ''}${consult.clinicalReferencePage ? ' — الصفحة: '+escapeReportHtml(consult.clinicalReferencePage) : ''}</div>`);
             if (hasGDM) alertsHtml.push('<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-bold">سكري الحمل: الحد المرجعي الأدنى للكربوهيدرات أثناء الحمل 175 جم يومياً، مع توزيعها على الوجبات وفق قراءات السكر وخطة العلاج.</div>');
             if (hasType1) alertsHtml.push('<div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold">سكري النوع الأول: تُحسب كربوهيدرات كل وجبة. جرعة الإنسولين لا تُحسب إلا باستخدام نسبة ICR موصوفة ومخصصة للمريض.</div>');
             if (maternalNote) {
@@ -7950,7 +7965,7 @@ function calculateNasaqExchangeTotals(){
             let visit;
             try {
                 visit = {
-                    date: today, popGroup: consult.popGroup || 'adult', exercisePlan: typeof getNasaqExercisePlanFromForm === 'function' ? getNasaqExercisePlanFromForm() : {enabled:false}, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
+                    date: today, popGroup: consult.popGroup || 'adult', exercisePlan: typeof getNasaqExercisePlanFromForm === 'function' ? getNasaqExercisePlanFromForm() : {enabled:false}, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured', clinicalReference: consult.clinicalReference || '', clinicalReferenceEdition: consult.clinicalReferenceEdition || '', clinicalReferencePage: consult.clinicalReferencePage || '',
                     exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null, exchangeQuota: nasaqExchangeQuota ? JSON.parse(JSON.stringify(nasaqExchangeQuota)) : {},
                     bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                     calories: consult.calories, fluidsLiters: consult.fluidsLiters,
