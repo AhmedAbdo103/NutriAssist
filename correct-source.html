@@ -1940,8 +1940,11 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     </button>
                 </div>
                 <div id="wizard-step-1" class="wizard-pane bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4 screen-enter">
-                    <h2 class="text-sm font-black text-slate-900 dark:text-white mb-2">البيانات والأمراض</h2>
-                    <p class="text-[11px] leading-5 text-slate-500 dark:text-slate-400 -mt-2">أدخل البيانات الأساسية، واترك الاختياري عند عدم توفره.</p>
+                    <div class="na-assessment-heading">
+                        <div class="flex items-center gap-3 min-w-0"><span class="na-assessment-heading-icon"><i data-lucide="clipboard-list" class="w-5 h-5"></i></span><div class="min-w-0"><h2 class="text-base font-black text-slate-900 dark:text-white">بيانات الحالة الأساسية</h2><p class="text-xs leading-5 text-slate-500 dark:text-slate-400">ابدأ بالمعلومات الضرورية، وأكمل التفاصيل عند الحاجة.</p></div></div>
+                        <span class="na-assessment-step-count">01 <small>/ 03</small></span>
+                    </div>
+                    <div class="na-assessment-progress" aria-label="الخطوة الأولى من ثلاث"><span></span></div>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         <button type="button" onclick="selectPopulationGroup('adult')" data-pop="adult" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
                             <i data-lucide="user" class="w-4 h-4 text-brand-600 shrink-0"></i>
@@ -1992,13 +1995,16 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         <div class="sm:col-span-2">
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">اسم المريض *</label>
                             <input type="text" id="f-name" placeholder="أدخل اسم المريض..." class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                            <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-400 mt-3 mb-1">رقم هاتف المريض (اختياري)</label>
-                            <div class="space-y-2">
-                              <div class="grid grid-cols-[minmax(130px,44%)_1fr] gap-2" dir="ltr">
-                                <select id="f-phone-country" aria-label="رمز الدولة" class="min-w-0 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" onchange="updatePhoneCountryCode()"></select>
-                                <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
-                              </div>
-                            </div>
+                            <details class="na-assessment-disclosure na-inline-disclosure mt-3">
+                                <summary><span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i>بيانات التواصل</span><span class="na-disclosure-meta">اختياري <i data-lucide="chevron-down" class="na-disclosure-chevron w-4 h-4"></i></span></summary>
+                                <div class="na-disclosure-content">
+                                    <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">رقم هاتف المريض</label>
+                                    <div class="grid grid-cols-[minmax(112px,42%)_1fr] gap-2" dir="ltr">
+                                        <select id="f-phone-country" aria-label="رمز الدولة" class="min-w-0 p-3 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" onchange="updatePhoneCountryCode()"></select>
+                                        <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-3 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
+                                    </div>
+                                </div>
+                            </details>
                             
                         </div>
 
@@ -2066,16 +2072,6 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                                 <p id="weight-est-result" class="text-[10px] leading-5 text-slate-600 dark:text-slate-300">معادلات تقديرية للبالغين 19–80 سنة بحسب الجنس والعمر؛ لا تستخدم للأطفال أو خارج الفئات المحددة.</p>
                             </div>
 
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الوزن السابق (اختياري)</label>
-                            <input type="number" id="f-prev-weight" step="0.1" placeholder="كجم" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                        </div>
-
-                        <div>
-                            <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">محيط الخصر (سم)</label>
-                            <input type="number" id="f-waist" step="0.5" placeholder="اختياري" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                        </div>
-
                         <div id="additional-anthropometry-card" class="col-span-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 p-3 space-y-3">
                             <div class="flex items-center justify-between gap-2">
                                 <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">القياسات الجسمية الإضافية</span></div>
@@ -2084,7 +2080,9 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                             <p class="text-[10px] leading-5 text-slate-500">تُضاف القياسات عند الحاجة؛ المحيطات بالسنتيمتر وثنيات الجلد بالملليمتر، ولا تُستخدم منفردة للتشخيص.</p>
                             <div id="additional-anthropometry-fields" class="hidden space-y-3">
                             <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
-                                <div><label class="text-[10px] font-bold">محيط الورك (سم)</label><input id="f-hip" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
+                                <div><label class="text-[11px] font-bold">محيط الخصر (سم)</label><input id="f-waist" type="number" min="1" step="0.5" placeholder="اختياري" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                <div><label class="text-[11px] font-bold">الوزن السابق (كجم)</label><input id="f-prev-weight" type="number" min="1" step="0.1" placeholder="اختياري" class="w-full mt-1 p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                <div><label class="text-[11px] font-bold">محيط الورك (سم)</label><input id="f-hip" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
                                 <div><label class="text-[10px] font-bold">MUAC للبالغين (سم)</label><input id="f-muac-adult" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
                                 <div><label class="text-[10px] font-bold">محيط الساق (سم)</label><input id="f-calf" type="number" min="1" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
                                 <div><label class="text-[10px] font-bold">ثنية ثلاثية الرؤوس (مم)</label><input id="f-triceps-sf" type="number" min="0" step="0.1" class="w-full mt-1 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"></div>
@@ -2126,79 +2124,40 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         <div id="clinical-reference-disclosure" class="hidden mt-2 rounded-xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-3 text-[10px] leading-6" aria-live="polite"></div>
                     </div>
 
-                    <section class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-4 space-y-2">
-<div class="flex items-center gap-2 text-brand-800 dark:text-brand-200"><i data-lucide="calculator" class="w-4 h-4"></i><div class="font-black text-sm">معادلة حساب الطاقة</div></div>
-<p class="text-[11px] leading-5 text-slate-600 dark:text-slate-300">اختر المعادلة المناسبة بعد إدخال بيانات المريض، وستظهر النتيجة في الخطوة التالية.</p>
-<div id="nasaq-equation-picker-card" class="space-y-2">
-                        <div class="font-black text-sm text-slate-900 dark:text-white">معادلة حساب الطاقة</div>
-                        <label for="f-equation" class="block text-xs font-bold text-slate-700 dark:text-slate-200">اختر المعادلة المناسبة للحالة</label>
-                        <select id="f-equation" onchange="updateEquationHint();invalidateCalculationResults()" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 text-xs font-bold">
-                            <option value="mifflin" selected>Mifflin–St Jeor — للبالغين</option>
-                            <option value="harris_orig">Harris–Benedict الأصلية — للبالغين</option>
-                            <option value="harris_rev">Harris–Benedict المعدلة — للبالغين</option>
-                            <option value="who_fao">WHO / FAO / UNU</option>
-                            <option value="schofield">Schofield — للأطفال والمراهقين</option>
-                            <option value="owen">Owen — للبالغين</option>
-                            <option value="kcal_25">25 سعرة/كجم — تقدير مباشر</option>
-                            <option value="kcal_30">30 سعرة/كجم — تقدير مباشر</option>
-                            <option value="kcal_35">35 سعرة/كجم — تقدير مباشر</option>
-                            <option value="curreri">Curreri — للحروق وفق شروطها</option>
-                            <option value="ireton">Ireton–Jones — للعناية الحرجة وفق شروطها</option>
-                        </select>
-                        <div class="rounded-xl bg-white/80 dark:bg-darkbg-900/80 border border-slate-200/70 dark:border-slate-700 p-3 space-y-1">
-                            <div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">المرجع</div>
-                            <div id="eq-ref-badge" class="text-xs font-black text-brand-700 dark:text-brand-300">Mifflin et al. (1990)</div>
-                            <p id="eq-usage-hint" class="text-[11px] leading-5 text-slate-600 dark:text-slate-300">تقدير REE للبالغين غير المصابين بمرض حرج.</p>
-                        </div>
-                    </div>
-</section><div class="space-y-2">
-                        <label class="block text-xs font-black text-slate-800 dark:text-white">الأمراض المزمنة (يمكن اختيار مرضين أو أكثر معاً)</label>
-                        <div class="grid grid-cols-2 sm:grid-cols-4 gap-2" id="multi-disease-grid">
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="obesity_loss" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>سمنة (إنقاص وزن)</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>السكري</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="type1_diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>سكري النوع الأول (عد الكربوهيدرات)</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="gestational_diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>سكري الحمل</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="gestational_hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>ارتفاع ضغط الحمل / ما قبل تسمم الحمل</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>ارتفاع الضغط</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="ckd" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>قصور الكلى</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="heart_failure" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>قصور القلب / دهون</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="liver" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>أمراض الكبد</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="malnutrition" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>نحافة / سوء تغذية</span>
-                            </label>
-                            <label class="disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition">
-                                <input type="checkbox" value="anemia" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded">
-                                <span>فقر الدم (أنيميا)</span>
-                            </label>
-                        </div>
+                    <section class="na-equation-card rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-3">
+                        <details class="na-assessment-disclosure na-equation-disclosure">
+                            <summary><span class="flex items-center gap-2"><i data-lucide="calculator" class="w-4 h-4"></i>خيارات معادلة حساب الطاقة</span><span class="na-disclosure-meta">تعديل عند الحاجة <i data-lucide="chevron-down" class="na-disclosure-chevron w-4 h-4"></i></span></summary>
+                            <div class="na-disclosure-content" id="nasaq-equation-picker-card">
+                                <label for="f-equation" class="block text-sm font-bold text-slate-700 dark:text-slate-200 mb-2">المعادلة المستخدمة</label>
+                                <select id="f-equation" onchange="updateEquationHint();invalidateCalculationResults()" class="w-full p-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 text-sm font-bold">
+                                    <option value="mifflin" selected>Mifflin–St Jeor — للبالغين</option><option value="harris_orig">Harris–Benedict الأصلية — للبالغين</option><option value="harris_rev">Harris–Benedict المعدلة — للبالغين</option><option value="who_fao">WHO / FAO / UNU</option><option value="schofield">Schofield — للأطفال والمراهقين</option><option value="owen">Owen — للبالغين</option><option value="kcal_25">25 سعرة/كجم — تقدير مباشر</option><option value="kcal_30">30 سعرة/كجم — تقدير مباشر</option><option value="kcal_35">35 سعرة/كجم — تقدير مباشر</option><option value="curreri">Curreri — للحروق وفق شروطها</option><option value="ireton">Ireton–Jones — للعناية الحرجة وفق شروطها</option>
+                                </select>
+                                <div id="eq-meta-card" class="hidden rounded-xl bg-white/80 dark:bg-darkbg-900/80 border border-slate-200/70 dark:border-slate-700 p-3 mt-2 space-y-1"><div class="text-[10px] font-bold text-slate-500 dark:text-slate-400">بيانات المعادلة</div><div id="eq-ref-badge" class="text-xs font-black text-brand-700 dark:text-brand-300"></div><p id="eq-usage-hint" class="text-xs leading-5 text-slate-600 dark:text-slate-300"></p></div>
+                            </div>
+                        </details>
+                    </section><details class="na-assessment-disclosure" id="nasaq-disease-disclosure">
+<summary><span class="flex items-center gap-2"><i data-lucide="heart-pulse" class="w-4 h-4"></i>الحالات الصحية والأمراض</span><span class="na-disclosure-meta"><span id="nasaq-disease-count">لا توجد حالات محددة</span><i data-lucide="chevron-down" class="na-disclosure-chevron w-4 h-4"></i></span></summary>
+<div class="na-disclosure-content"><div class="space-y-3"><p class="text-xs leading-5 text-slate-500 dark:text-slate-400">اختر الحالات الموجودة فقط؛ ستظهر التفاصيل الطبية الخاصة بكل حالة عند تحديدها.</p>
+                        <div id="multi-disease-grid" class="space-y-3" role="group" aria-label="الحالات الصحية">
+<section class="disease-group"><div class="disease-group-title"><i data-lucide="droplets" class="w-4 h-4"></i><span>السكري واضطرابات سكر الدم</span></div><div class="disease-group-options">
+<label class="disease-check"><input type="checkbox" value="diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="activity" class="w-4 h-4"></i></span><span class="disease-label">السكري</span></label>
+<label class="disease-check disease-check--wide"><input type="checkbox" value="type1_diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="syringe" class="w-4 h-4"></i></span><span class="disease-label">سكري النوع الأول — عدّ الكربوهيدرات</span></label>
+<label class="disease-check"><input type="checkbox" value="gestational_diabetes" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="baby" class="w-4 h-4"></i></span><span class="disease-label">سكري الحمل</span></label>
+</div></section>
+<section class="disease-group"><div class="disease-group-title"><i data-lucide="heart-pulse" class="w-4 h-4"></i><span>القلب وضغط الدم والحمل</span></div><div class="disease-group-options">
+<label class="disease-check"><input type="checkbox" value="hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="heart-pulse" class="w-4 h-4"></i></span><span class="disease-label">ارتفاع ضغط الدم</span></label>
+<label class="disease-check disease-check--wide"><input type="checkbox" value="gestational_hypertension" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="heart-handshake" class="w-4 h-4"></i></span><span class="disease-label">ارتفاع ضغط الحمل / ما قبل تسمم الحمل</span></label>
+<label class="disease-check"><input type="checkbox" value="heart_failure" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="heart" class="w-4 h-4"></i></span><span class="disease-label">قصور القلب</span></label>
+</div></section>
+<section class="disease-group"><div class="disease-group-title"><i data-lucide="stethoscope" class="w-4 h-4"></i><span>الكلى والكبد</span></div><div class="disease-group-options">
+<label class="disease-check"><input type="checkbox" value="ckd" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="activity" class="w-4 h-4"></i></span><span class="disease-label">قصور الكلى</span></label>
+<label class="disease-check"><input type="checkbox" value="liver" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="shield-plus" class="w-4 h-4"></i></span><span class="disease-label">أمراض الكبد</span></label>
+</div></section>
+<section class="disease-group"><div class="disease-group-title"><i data-lucide="scale" class="w-4 h-4"></i><span>الوزن والتغذية والدم</span></div><div class="disease-group-options">
+<label class="disease-check"><input type="checkbox" value="obesity_loss" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="scale" class="w-4 h-4"></i></span><span class="disease-label">السمنة — إنقاص الوزن</span></label>
+<label class="disease-check"><input type="checkbox" value="malnutrition" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="utensils" class="w-4 h-4"></i></span><span class="disease-label">نحافة / سوء تغذية</span></label>
+<label class="disease-check"><input type="checkbox" value="anemia" onchange="toggleDiseaseCard(this)" class="accent-brand-600 rounded"><span class="disease-icon"><i data-lucide="droplet" class="w-4 h-4"></i></span><span class="disease-label">فقر الدم</span></label>
+</div></section></div>
                         <div id="renal-manual-inputs" class="hidden col-span-2 rounded-2xl border border-cyan-300 dark:border-cyan-800 bg-cyan-50/70 dark:bg-cyan-950/20 p-3 space-y-3">
                             <div class="flex items-center gap-2 text-cyan-900 dark:text-cyan-200"><i data-lucide="activity" class="w-4 h-4"></i><strong class="text-xs">تفاصيل التغذية العلاجية للكلى — حسب مرحلة المرض والعلاج</strong></div>
                             <div class="grid grid-cols-2 gap-2">
@@ -2229,6 +2188,9 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         </div>
                     </div>
 
+</div></details>
+
+<details class="na-assessment-disclosure na-reference-disclosure"><summary><span class="flex items-center gap-2"><i data-lucide="book-open-check" class="w-4 h-4"></i>توثيق المرجع العلمي المستخدم</span><span class="na-disclosure-meta">اختياري <i data-lucide="chevron-down" class="na-disclosure-chevron w-4 h-4"></i></span></summary><div class="na-disclosure-content">
                     <section class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-3 space-y-2">
                         <div class="text-xs font-black text-brand-900 dark:text-brand-200">المرجع العلمي المستخدم</div>
                         <div class="grid grid-cols-2 gap-2">
@@ -2243,6 +2205,8 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                             </label>
                         </div>
                     </section>
+
+</div></details>
 
                     <div class="flex gap-2"><button type="button" onclick="switchScreen('home')" class="shrink-0 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-darkbg-800 text-slate-700 dark:text-slate-200 text-xs font-bold">السابق</button><button type="button" onclick="validateNasaqPatientStep()" class="btn-shimmer flex-1 bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm"><span>التالي</span><i data-lucide="arrow-left" class="w-4 h-4"></i></button></div>
 
@@ -3248,7 +3212,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
         ];
 
         const EQUATIONS_META = {
-            mifflin: { name: 'Mifflin-St Jeor (1990)', ref: 'Am J Clin Nutr. 1990;51:241-247', hint: 'تقدير REE للبالغين غير المصابين بمرض حرج. معامل 1.0 يعني راحة تامة فقط؛ لا تجعل Mifflin بديلاً عن القياس غير المباشر أو معادلات العناية الحرجة المناسبة.' },
+            mifflin: { name: 'Mifflin-St Jeor', ref: '', hint: '' },
             harris_orig: { name: 'Harris-Benedict Original', ref: 'Krause 16th Ed.', hint: 'المعادلة الكلاسيكية للبالغين.' },
             harris_rev: { name: 'Harris-Benedict Revised', ref: 'Roza & Shizgal (1984)', hint: 'النسخة المحدثة للبالغين.' },
             who_fao: { name: 'WHO / FAO / UNU', ref: 'WHO TRS 724', hint: 'معتمدة للأطفال والمراهقين والبالغين.' },
@@ -4249,18 +4213,25 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
         async function scheduleNasaqDailyNotifications(force=false) {
             const plugin=window.Capacitor?.Plugins?.LocalNotifications;
             if(!plugin||!userProfile)return;
-            const nasaqChannelId=await prepareNasaqNotificationChannel(plugin);
-            const todayKey=getNasaqLocalDayKey(new Date());
-            if(!force&&localStorage.getItem('nasaq_daily_notifications_scheduled_on')===todayKey)return;
-            try{
-                const permission=await plugin.checkPermissions();
-                if(permission.display!=='granted'){
-                    const asked=await plugin.requestPermissions();
-                    if(asked.display!=='granted')return;
+            if(window.__nasaqDailySchedulePromise)return window.__nasaqDailySchedulePromise;
+            const auditNow=Date.now(),minimumGap=force?12000:5*60*1000;
+            if(window.__nasaqLastDailyNotificationAuditAt&&auditNow-window.__nasaqLastDailyNotificationAuditAt<minimumGap)return;
+            const task=(async()=>{
+              try{
+                let permission=await plugin.checkPermissions();
+                if(permission?.display!=='granted'){
+                    permission=await plugin.requestPermissions();
+                    if(permission?.display!=='granted')return;
                 }
-                const daysAhead=60,baseId=180000000,oldIds=[];
-                for(let d=0;d<daysAhead;d++){const id=baseId+d*4;oldIds.push({id},{id:id+1},{id:id+2});}
-                try{await plugin.cancel({notifications:oldIds});}catch(_){}
+                const nasaqChannelId=await prepareNasaqNotificationChannel(plugin);
+                const todayKey=getNasaqLocalDayKey(new Date());
+                const daysAhead=60,baseId=180000000;
+                let pendingNotifications=null;
+                if(typeof plugin.getPending==='function'){
+                    try{const pendingResult=await plugin.getPending();if(Array.isArray(pendingResult?.notifications))pendingNotifications=pendingResult.notifications;}
+                    catch(error){console.warn('Nasaq pending notification audit failed; rebuilding schedule safely.',error);}
+                }
+                const pendingById=new Map((pendingNotifications||[]).map(item=>[Number(item.id),item]));catch(_){}
                 const motivational=[
                     'ابدأ بما تستطيع اليوم؛ الاستمرار يصنع الفرق.',
                     'خطوة صغيرة تنفذها أفضل من خطة كبيرة تؤجلها.',
@@ -4295,7 +4266,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     'خفف المشتتات لتمنح طاقتك لما يستحق.',
                     'لا تقلل من قيمة الإنجازات الصغيرة المتكررة.'
                 ];
-                const notifications=[];
+                const desiredNotifications=[];
                 const dob=userProfile?.dob?userProfile.dob.split('-').map(Number):null;
                 for(let offset=0;offset<daysAhead;offset++){
                     const day=new Date();day.setHours(12,0,0,0);day.setDate(day.getDate()+offset);
@@ -4304,11 +4275,11 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     const atEvening=new Date(day);atEvening.setHours(18,0,0,0);
                     const quoteIndex=Math.abs(Math.floor(Date.UTC(day.getFullYear(),day.getMonth(),day.getDate())/86400000))%motivational.length;
                     const quote=motivational[quoteIndex];
-                    if(atMorning.getTime()>Date.now()+5000)notifications.push({
+                    if(atMorning.getTime()>Date.now()+5000)desiredNotifications.push({
                         id,title:'صباح الخير من نَسَق',body:quote,...(nasaqChannelId?{channelId:nasaqChannelId}:{}),
                         schedule:{at:atMorning,allowWhileIdle:true},extra:{kind:'daily-morning',day:getNasaqLocalDayKey(day)}
                     });
-                    if(atEvening.getTime()>Date.now()+5000)notifications.push({
+                    if(atEvening.getTime()>Date.now()+5000)desiredNotifications.push({
                         id:id+1,title:'مساء الخير من نَسَق',body:'مساء هادئ، راجع إنجازك اليوم واستعد لغدٍ أفضل.',...(nasaqChannelId?{channelId:nasaqChannelId}:{}),
                         schedule:{at:atEvening,allowWhileIdle:true},extra:{kind:'daily-evening',day:getNasaqLocalDayKey(day)}
                     });
@@ -4331,29 +4302,56 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     else if(day.getDay()===5){occasionTitle='جمعة مباركة';occasionBody='نسأل الله أن يملأ يومكم بالسكينة والبركة.';}
                     if(occasionTitle){
                         const atMidnight=new Date(day.getFullYear(),day.getMonth(),day.getDate(),0,0,5);
-                        if(atMidnight.getTime()>Date.now()+5000)notifications.push({
+                        if(atMidnight.getTime()>Date.now()+5000)desiredNotifications.push({
                             id:id+2,title:occasionTitle,body:occasionBody,...(nasaqChannelId?{channelId:nasaqChannelId}:{}),
                             schedule:{at:atMidnight,allowWhileIdle:true},extra:{kind:'occasion',day:getNasaqLocalDayKey(day)}
                         });
                     }
                 }
-                if(notifications.length)await plugin.schedule({notifications});
+                const toSchedule=pendingNotifications===null?desiredNotifications:desiredNotifications.filter(item=>{
+                    const existing=pendingById.get(Number(item.id));if(!existing)return true;
+                    const currentAt=existing.schedule?.at?new Date(existing.schedule.at).getTime():NaN;
+                    return Number.isFinite(currentAt)&&Math.abs(currentAt-item.schedule.at.getTime())>60000;
+                });
+                if(toSchedule.length)await plugin.schedule({notifications:toSchedule});
+                if(pendingNotifications!==null){
+                    const wantedIds=new Set(desiredNotifications.map(item=>Number(item.id)));
+                    const stale=pendingNotifications.filter(item=>{const id=Number(item.id);return Number.isFinite(id)&&id>=baseId-4&&id<baseId+daysAhead*4&&!wantedIds.has(id);}).map(item=>({id:Number(item.id)}));
+                    if(stale.length)try{await plugin.cancel({notifications:stale});}catch(error){console.warn('Could not clear stale Nasaq daily notifications.',error);}
+                }
                 localStorage.setItem('nasaq_daily_notifications_scheduled_on',todayKey);
-            }catch(error){console.warn('Nasaq daily notifications could not be scheduled',error);}
+                window.__nasaqLastDailyNotificationAuditAt=Date.now();
+              }catch(error){console.warn('Nasaq daily notifications could not be scheduled',error);}
+            })();
+            window.__nasaqDailySchedulePromise=task;
+            try{await task;}finally{if(window.__nasaqDailySchedulePromise===task)window.__nasaqDailySchedulePromise=null;}
         }
 
         async function scheduleNasaqExpiryNotifications(period,payload) {
             try {
-                const plugin=window.Capacitor?.Plugins?.LocalNotifications;if(!plugin||!Number.isFinite(period?.expiresAt))return;
+                const plugin=window.Capacitor?.Plugins?.LocalNotifications;
+                if(!plugin||!Number.isFinite(period?.expiresAt))return;
+                let permission=await plugin.checkPermissions();
+                if(permission?.display!=='granted'){
+                    permission=await plugin.requestPermissions();
+                    if(permission?.display!=='granted'){showToast('فعّل إذن الإشعارات لتصلك تذكيرات التجديد.','warning');return;}
+                }
                 const nasaqChannelId=await prepareNasaqNotificationChannel(plugin);
-                let hash=0;for(const ch of String(payload.licenseId||'nasaq'))hash=(Math.imul(hash,31)+ch.charCodeAt(0))|0;
-                const base=Math.abs(hash%1000000)+1000,ids=[base,base+1];
-                try{await plugin.cancel({notifications:ids.map(id=>({id}))});}catch(_){}
-                const now=Date.now(),items=[{id:base,days:2,title:'باقي يومان على انتهاء اشتراك نَسَق'},{id:base+1,days:1,title:'باقي يوم واحد على انتهاء اشتراك نَسَق'}],notifications=[];
-                for(const item of items){const at=period.expiresAt-item.days*86400000;if(at>now+60000)notifications.push({id:item.id,title:item.title,body:'جدّد اشتراكك لتجنب توقف الوصول إلى التطبيق.',...(nasaqChannelId?{channelId:nasaqChannelId}:{}),schedule:{at:new Date(at)},extra:{licenseId:payload.licenseId}});}
-                if(!notifications.length)return;
-                const permission=await plugin.checkPermissions();if(permission.display!=='granted'){const asked=await plugin.requestPermissions();if(asked.display!=='granted'){showToast('فعّل إذن الإشعارات لتصلك تذكيرات التجديد.','warning');return;}}
-                await plugin.schedule({notifications});
+                let hash=0;for(const ch of String(payload?.licenseId||'nasaq'))hash=(Math.imul(hash,31)+ch.charCodeAt(0))|0;
+                const base=Math.abs(hash%1000000)+1000,ids=[base,base+1],now=Date.now();
+                const items=[{id:base,days:2,title:'باقي يومان على انتهاء اشتراك نَسَق'},{id:base+1,days:1,title:'باقي يوم واحد على انتهاء اشتراك نَسَق'}],notifications=[];
+                for(const item of items){const at=period.expiresAt-item.days*86400000;if(at>now+60000)notifications.push({id:item.id,title:item.title,body:'جدّد اشتراكك لتجنب توقف الوصول إلى التطبيق.',...(nasaqChannelId?{channelId:nasaqChannelId}:{}),schedule:{at:new Date(at)},extra:{licenseId:payload?.licenseId||''}});}
+                if(!notifications.length){try{await plugin.cancel({notifications:ids.map(id=>({id}))});}catch(_){}return;}
+                let pendingNotifications=null;
+                if(typeof plugin.getPending==='function'){try{const pendingResult=await plugin.getPending();if(Array.isArray(pendingResult?.notifications))pendingNotifications=pendingResult.notifications;}catch(error){console.warn('Could not inspect pending subscription reminders.',error);}}
+                const pendingById=new Map((pendingNotifications||[]).map(item=>[Number(item.id),item]));
+                const toSchedule=pendingNotifications===null?notifications:notifications.filter(item=>{
+                    const existing=pendingById.get(Number(item.id));if(!existing)return true;
+                    const currentAt=existing.schedule?.at?new Date(existing.schedule.at).getTime():NaN;
+                    return Number.isFinite(currentAt)&&Math.abs(currentAt-item.schedule.at.getTime())>60000;
+                });
+                if(toSchedule.length)await plugin.schedule({notifications:toSchedule});
+                if(pendingNotifications!==null){const wanted=new Set(notifications.map(item=>Number(item.id)));const stale=ids.filter(id=>pendingById.has(id)&&!wanted.has(id)).map(id=>({id}));if(stale.length)try{await plugin.cancel({notifications:stale});}catch(error){console.warn('Could not clear stale subscription reminders.',error);}}
             }catch(error){console.warn('Subscription reminders unavailable',error);}
         }
         function acknowledgeNasaqExpiryReminder(){const modal=document.getElementById('nasaq-expiry-reminder');if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}try{localStorage.setItem('nasaq_expiry_reminder_ack',String(window.__nasaqExpiryReminderKey||''));}catch(_){}}
@@ -5209,6 +5207,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 
         function refreshNasaqDateIfNeeded(reason){
             if(reason==='visibilitychange'&&document.visibilityState!=='visible')return;
+            scheduleNasaqDailyNotifications(true).catch(error=>console.warn('Nasaq notification resume audit failed',error));
             const currentDay=getNasaqLocalDayKey(new Date());
             if(window.__nasaqLastRenderedLocalDay!==currentDay){
                 try{renderSmartGreeting();}catch(error){console.warn('Nasaq date refresh failed ('+(reason||'resume')+'):',error);}
@@ -6016,14 +6015,18 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 : 'p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 text-slate-500 text-xs font-bold transition';
         }
 
+        function updateNasaqDiseaseCount() {
+            const count=document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked').length;
+            const el=document.getElementById('nasaq-disease-count');
+            if(el)el.textContent=count?count+' حالات محددة':'لا توجد حالات محددة';
+        }
         function toggleDiseaseCard(checkbox) {
-            const label = checkbox.closest('label');
-            label.className = checkbox.checked
-                ? 'disease-check cursor-pointer p-2.5 rounded-xl border-2 border-brand-500 bg-brand-500/10 text-brand-800 dark:text-brand-200 flex items-center gap-2 text-xs font-extrabold transition'
-                : 'disease-check cursor-pointer p-2.5 rounded-xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-darkbg-900 flex items-center gap-2 text-xs font-bold transition';
-            const selected = [...document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')].map(x=>x.value);
+            const label=checkbox.closest('label');
+            if(label)label.classList.toggle('is-selected',!!checkbox.checked);
+            const selected=[...document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')].map(x=>x.value);
             document.getElementById('renal-manual-inputs')?.classList.toggle('hidden',!selected.includes('ckd'));
             document.getElementById('type1-insulin-inputs')?.classList.toggle('hidden',!selected.includes('type1_diabetes'));
+            updateNasaqDiseaseCount();
         }
 
         function updateClinicalReferenceResults(){
@@ -6123,8 +6126,10 @@ function updateEquationHint() {
             if (meta) {
                 const refBadge = document.getElementById('eq-ref-badge');
                 const usageHint = document.getElementById('eq-usage-hint');
-                if (refBadge) refBadge.textContent = meta.ref || 'غير محدد';
+                const metaCard = document.getElementById('eq-meta-card');
+                if (refBadge) refBadge.textContent = meta.ref || '';
                 if (usageHint) usageHint.textContent = meta.hint || '';
+                if (metaCard) metaCard.classList.toggle('hidden', !(meta.ref || meta.hint));
                 renderClinicalReferenceDisclosure();
             }
             toggleEquationInputs();
@@ -11119,3 +11124,54 @@ body{position:relative!important}
  window.nasaqRefreshLiveCalculation=schedule;
 })();
 </script>
+<style id="nasaq-assessment-ux-v2">
+#screen-wizard #wizard-step-1{padding:clamp(13px,3.5vw,22px)!important;gap:14px!important}
+.na-assessment-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.na-assessment-heading-icon{width:44px;height:44px;display:grid;place-items:center;flex:none;border-radius:15px;background:rgba(var(--brand-500),.12);color:rgb(var(--brand-700))}
+.na-assessment-step-count{font-size:18px;font-weight:900;color:rgb(var(--brand-700));white-space:nowrap}
+.na-assessment-step-count small{font-size:11px;color:#94a3b8;font-weight:700}
+.na-assessment-progress{height:5px;border-radius:99px;background:#e2e8f0;overflow:hidden}
+.dark .na-assessment-progress{background:#263244}
+.na-assessment-progress span{display:block;width:33.333%;height:100%;border-radius:99px;background:rgb(var(--brand-600))}
+#screen-wizard #wizard-step-1 label{line-height:1.65}
+#screen-wizard #wizard-step-1 input:not([type=checkbox]):not([type=radio]),#screen-wizard #wizard-step-1 select{min-height:45px;font-size:14px!important;border-radius:13px}
+#screen-wizard #wizard-step-1 input::placeholder{font-size:12px;color:#94a3b8;opacity:1}
+#screen-wizard #wizard-step-1 .na-assessment-disclosure{border:1px solid #dbe3ed;border-radius:17px;background:#fff;overflow:hidden}
+.dark #screen-wizard #wizard-step-1 .na-assessment-disclosure{background:#111c2b;border-color:#334155}
+#screen-wizard #wizard-step-1 .na-assessment-disclosure>summary{min-height:52px;padding:11px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px;list-style:none;cursor:pointer;font-size:13px;font-weight:900;color:#263548}
+.dark #screen-wizard #wizard-step-1 .na-assessment-disclosure>summary{color:#e2e8f0}
+#screen-wizard #wizard-step-1 .na-assessment-disclosure>summary::-webkit-details-marker{display:none}
+#screen-wizard #wizard-step-1 .na-assessment-disclosure>summary>span:first-child{display:flex;align-items:center;gap:8px;min-width:0}
+#screen-wizard #wizard-step-1 .na-disclosure-meta{display:flex;align-items:center;gap:7px;flex:none;font-size:10px;font-weight:700;color:#64748b}
+.dark #screen-wizard #wizard-step-1 .na-disclosure-meta{color:#aab7c8}
+#screen-wizard #wizard-step-1 .na-disclosure-chevron{transition:transform .22s ease}
+#screen-wizard #wizard-step-1 details[open]>summary .na-disclosure-chevron{transform:rotate(180deg)}
+#screen-wizard #wizard-step-1 .na-disclosure-content{padding:0 13px 14px;border-top:1px solid #e8edf3}
+.dark #screen-wizard #wizard-step-1 .na-disclosure-content{border-color:#2b394d}
+#screen-wizard #wizard-step-1 details[open]>.na-disclosure-content{animation:naAssessmentReveal .24s ease both}
+#screen-wizard #wizard-step-1 .na-inline-disclosure{border:0;background:transparent;border-radius:12px}
+#screen-wizard #wizard-step-1 .na-inline-disclosure>summary{min-height:40px;padding:8px 0;color:#526174;font-size:12px}
+#screen-wizard #wizard-step-1 .na-inline-disclosure .na-disclosure-content{padding:8px 0 0;border-top:1px solid #e8edf3}
+#screen-wizard #wizard-step-1 .na-equation-card{background:rgba(var(--brand-500),.055)!important}
+#screen-wizard #wizard-step-1 .disease-group{display:grid;gap:8px}
+#screen-wizard #wizard-step-1 .disease-group-title{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:900;color:#526174;padding:3px 1px}
+.dark #screen-wizard #wizard-step-1 .disease-group-title{color:#b7c5d7}
+#screen-wizard #wizard-step-1 .disease-group-title i{color:rgb(var(--brand-600))}
+#screen-wizard #wizard-step-1 .disease-group-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#screen-wizard #wizard-step-1 .disease-check{min-width:0;min-height:62px;display:flex;align-items:center;gap:8px;padding:9px;border:1.5px solid #dce4ed;border-radius:14px;background:#fff;color:#334155;font-size:12px;font-weight:800;line-height:1.5;cursor:pointer;transition:border-color .18s,background .18s,transform .18s}
+.dark #screen-wizard #wizard-step-1 .disease-check{background:#172335;border-color:#344256;color:#e2e8f0}
+#screen-wizard #wizard-step-1 .disease-check:active{transform:scale(.985)}
+#screen-wizard #wizard-step-1 .disease-check input{width:18px;height:18px;flex:none;margin:0;accent-color:rgb(var(--brand-600))}
+#screen-wizard #wizard-step-1 .disease-icon{width:30px;height:30px;display:grid;place-items:center;flex:none;border-radius:10px;background:#f1f5f9;color:#64748b}
+.dark #screen-wizard #wizard-step-1 .disease-icon{background:#26364a;color:#c1d1e4}
+#screen-wizard #wizard-step-1 .disease-icon svg{width:17px;height:17px}
+#screen-wizard #wizard-step-1 .disease-label{min-width:0;overflow-wrap:anywhere}
+#screen-wizard #wizard-step-1 .disease-check.is-selected{border-color:rgb(var(--brand-600));background:rgba(var(--brand-500),.11);color:rgb(var(--brand-800))}
+.dark #screen-wizard #wizard-step-1 .disease-check.is-selected{background:rgba(var(--brand-500),.18);color:#d8fff5}
+#screen-wizard #wizard-step-1 .disease-check.is-selected .disease-icon{background:rgba(var(--brand-500),.16);color:rgb(var(--brand-700))}
+#screen-wizard #wizard-step-1 .disease-check--wide{grid-column:span 2}
+@media(min-width:640px){#screen-wizard #wizard-step-1 .disease-group-options{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:360px){#screen-wizard #wizard-step-1 .disease-check{gap:6px;padding:8px;font-size:11px}#screen-wizard #wizard-step-1 .disease-icon{width:27px;height:27px}}
+@keyframes naAssessmentReveal{from{opacity:.45;transform:translateY(-4px)}to{opacity:1;transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#screen-wizard #wizard-step-1 .na-disclosure-chevron,#screen-wizard #wizard-step-1 .disease-check{transition:none!important}#screen-wizard #wizard-step-1 details[open]>.na-disclosure-content{animation:none!important}}
+</style>
