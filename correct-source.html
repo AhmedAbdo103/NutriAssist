@@ -4331,19 +4331,26 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             try {
                 const plugin=window.Capacitor?.Plugins?.LocalNotifications;
                 if(!plugin||!Number.isFinite(period?.expiresAt))return;
+                let hash=0;for(const ch of String(payload?.licenseId||'nasaq'))hash=(Math.imul(hash,31)+ch.charCodeAt(0))|0;
+                const base=Math.abs(hash%1000000)+1000,ids=[base,base+1],now=Date.now();
+                const items=[{id:base,days:2,title:'باقي يومان على انتهاء اشتراك نَسَق'},{id:base+1,days:1,title:'باقي يوم واحد على انتهاء اشتراك نَسَق'}],notifications=[];
+                for(const item of items){
+                    const at=period.expiresAt-item.days*86400000;
+                    if(at>now+60000)notifications.push({id:item.id,title:item.title,body:'جدّد اشتراكك لتجنب توقف الوصول إلى التطبيق.',schedule:{at:new Date(at)},extra:{licenseId:payload?.licenseId||''}});
+                }
+                if(!notifications.length){try{await plugin.cancel({notifications:ids.map(id=>({id}))});}catch(_){}return;}
                 let permission=await plugin.checkPermissions();
                 if(permission?.display!=='granted'){
                     permission=await plugin.requestPermissions();
                     if(permission?.display!=='granted'){showToast('فعّل إذن الإشعارات لتصلك تذكيرات التجديد.','warning');return;}
                 }
                 const nasaqChannelId=await prepareNasaqNotificationChannel(plugin);
-                let hash=0;for(const ch of String(payload?.licenseId||'nasaq'))hash=(Math.imul(hash,31)+ch.charCodeAt(0))|0;
-                const base=Math.abs(hash%1000000)+1000,ids=[base,base+1],now=Date.now();
-                const items=[{id:base,days:2,title:'باقي يومان على انتهاء اشتراك نَسَق'},{id:base+1,days:1,title:'باقي يوم واحد على انتهاء اشتراك نَسَق'}],notifications=[];
-                for(const item of items){const at=period.expiresAt-item.days*86400000;if(at>now+60000)notifications.push({id:item.id,title:item.title,body:'جدّد اشتراكك لتجنب توقف الوصول إلى التطبيق.',...(nasaqChannelId?{channelId:nasaqChannelId}:{}),schedule:{at:new Date(at)},extra:{licenseId:payload?.licenseId||''}});}
-                if(!notifications.length){try{await plugin.cancel({notifications:ids.map(id=>({id}))});}catch(_){}return;}
+                if(nasaqChannelId)notifications.forEach(item=>item.channelId=nasaqChannelId);
                 let pendingNotifications=null;
-                if(typeof plugin.getPending==='function'){try{const pendingResult=await plugin.getPending();if(Array.isArray(pendingResult?.notifications))pendingNotifications=pendingResult.notifications;}catch(error){console.warn('Could not inspect pending subscription reminders.',error);}}
+                if(typeof plugin.getPending==='function'){
+                    try{const pendingResult=await plugin.getPending();if(Array.isArray(pendingResult?.notifications))pendingNotifications=pendingResult.notifications;}
+                    catch(error){console.warn('Could not inspect pending subscription reminders.',error);}
+                }
                 const pendingById=new Map((pendingNotifications||[]).map(item=>[Number(item.id),item]));
                 const toSchedule=pendingNotifications===null?notifications:notifications.filter(item=>{
                     const existing=pendingById.get(Number(item.id));if(!existing)return true;
@@ -4351,7 +4358,11 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     return Number.isFinite(currentAt)&&Math.abs(currentAt-item.schedule.at.getTime())>60000;
                 });
                 if(toSchedule.length)await plugin.schedule({notifications:toSchedule});
-                if(pendingNotifications!==null){const wanted=new Set(notifications.map(item=>Number(item.id)));const stale=ids.filter(id=>pendingById.has(id)&&!wanted.has(id)).map(id=>({id}));if(stale.length)try{await plugin.cancel({notifications:stale});}catch(error){console.warn('Could not clear stale subscription reminders.',error);}}
+                if(pendingNotifications!==null){
+                    const wanted=new Set(notifications.map(item=>Number(item.id)));
+                    const stale=ids.filter(id=>pendingById.has(id)&&!wanted.has(id)).map(id=>({id}));
+                    if(stale.length)try{await plugin.cancel({notifications:stale});}catch(error){console.warn('Could not clear stale subscription reminders.',error);}
+                }
             }catch(error){console.warn('Subscription reminders unavailable',error);}
         }
         function acknowledgeNasaqExpiryReminder(){const modal=document.getElementById('nasaq-expiry-reminder');if(modal){modal.classList.add('hidden');modal.classList.remove('flex');}try{localStorage.setItem('nasaq_expiry_reminder_ack',String(window.__nasaqExpiryReminderKey||''));}catch(_){}}
