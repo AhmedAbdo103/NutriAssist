@@ -1941,7 +1941,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 </div>
                 <div id="wizard-step-1" class="wizard-pane bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-slate-200/80 dark:border-slate-800 space-y-4 screen-enter">
                     <h2 class="text-sm font-black text-slate-900 dark:text-white mb-2">البيانات والأمراض</h2>
-                    <p class="text-[11px] leading-5 text-slate-500 dark:text-slate-400 -mt-2">أدخل البيانات الأساسية، والحقول الاختيارية حسب توفرها.</p>
+                    <p class="text-[11px] leading-5 text-slate-500 dark:text-slate-400 -mt-2">أدخل البيانات الأساسية، واترك الاختياري عند عدم توفره.</p>
                     <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
                         <button type="button" onclick="selectPopulationGroup('adult')" data-pop="adult" class="pop-btn p-2.5 rounded-xl border-2 text-right transition flex items-center gap-2">
                             <i data-lucide="user" class="w-4 h-4 text-brand-600 shrink-0"></i>
@@ -2225,25 +2225,9 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                             <label for="f-custom-disease" class="text-xs font-bold">مرض آخر غير موجود بالقائمة</label>
                             <div class="flex gap-2"><input id="f-custom-disease" type="text" maxlength="100" placeholder="اكتب اسم المرض أو الحالة" class="min-w-0 flex-1 p-2.5 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><button type="button" onclick="addCustomDisease()" class="px-4 rounded-xl bg-brand-600 text-white text-xs font-black">إضافة</button></div>
                             <div id="custom-disease-list" class="flex flex-wrap gap-2"></div>
-                            <p class="text-[10px] text-amber-700 dark:text-amber-300">الأمراض المضافة يدوياً تُحفظ في ملف المريض وتظهر في التقرير، لكنها لا تغيّر المعادلات تلقائياً؛ يجب على الأخصائي إدخال التعديلات العلاجية المناسبة.</p>
+                            <p class="text-[10px] text-amber-700 dark:text-amber-300">المرض المضاف يدوياً لا يغيّر الحسابات تلقائياً؛ راجع أثره وعدّل الخطة سريرياً.</p>
                         </div>
                     </div>
-
-                    <section class="rounded-2xl border border-indigo-200 dark:border-indigo-900 bg-indigo-50/60 dark:bg-indigo-950/20 p-3 space-y-2">
-                        <div class="text-xs font-black text-indigo-900 dark:text-indigo-200">توثيق المرجع العلمي المستخدم فعليًا (اختياري)</div><p class="text-[10px] leading-5 text-indigo-800 dark:text-indigo-200">لا تختر Krause أو معوضة لمجرد ظهور الحالة؛ اختر فقط المرجع الذي راجعته فعلًا. أدخل الطبعة ورقم الصفحة بعد التحقق من النسخة المستخدمة. إذا لم تتوفر البيانات، اترك الحقل فارغًا.</p>
-                        <div class="grid grid-cols-2 gap-2">
-                            <label class="text-[10px] font-bold">المرجع
-                                <select id="f-clinical-reference" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs"><option value="">اختر المرجع المستخدم</option><option value="معوضة">كتاب معوضة</option><option value="Krause">Krause</option><option value="KDIGO">KDIGO Guidelines</option><option value="KDOQI">KDOQI Guidelines</option><option value="ESPEN">ESPEN Guidelines</option><option value="مرجع آخر">مرجع آخر</option></select>
-                            </label>
-                            <label class="text-[10px] font-bold">الطبعة
-                                <input id="f-clinical-reference-edition" type="text" maxlength="80" placeholder="أدخل الطبعة كما في المصدر" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
-                            </label>
-                            <label class="text-[10px] font-bold">رقم الصفحة
-                                <input id="f-clinical-reference-page" type="text" inputmode="numeric" maxlength="20" placeholder="لا تكتبها إلا بعد التحقق" class="w-full mt-1 p-2 rounded-xl bg-white dark:bg-darkbg-900 border text-xs">
-                            </label>
-                        </div>
-                        <p class="text-[10px] leading-5 text-indigo-800 dark:text-indigo-200">أدخل المرجع والصفحة بعد الرجوع للمصدر الفعلي. لا يملأ التطبيق رقم صفحة تلقائيًا ولا يفترض مرجعًا لم يُستخدم.</p>
-                    </section>
 
                     <div class="flex gap-2"><button type="button" onclick="switchScreen('home')" class="shrink-0 px-4 py-3 rounded-2xl bg-slate-100 dark:bg-darkbg-800 text-slate-700 dark:text-slate-200 text-xs font-bold">السابق</button><button type="button" onclick="validateNasaqPatientStep()" class="btn-shimmer flex-1 bg-brand-600 hover:bg-brand-500 text-white font-extrabold py-3.5 px-6 rounded-2xl shadow-lg transition flex items-center justify-center gap-2 text-sm"><span>التالي</span><i data-lucide="arrow-left" class="w-4 h-4"></i></button></div>
 
@@ -2650,12 +2634,12 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         <input type="text" id="food-exchange-search" oninput="renderFoodExchangeDatabase()" placeholder="ابحث عن مجموعة أو بديل..." class="w-full sm:w-64 px-3 py-2 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                     </div>
                     <div id="food-exchange-groups" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
-                    <p class="text-[10px] text-slate-500 bg-slate-50 dark:bg-darkbg-800 rounded-xl p-3">قيم البدائل تقديرية للحصة القياسية؛ قد تختلف الأصناف والوصفات المحلية، ويجب وزن الحصة ومراجعة بياناتها عند التخطيط السريري.</p>
+                    <p class="text-[10px] text-slate-500 bg-slate-50 dark:bg-darkbg-800 rounded-xl p-3">قيم البدائل تقديرية؛ راجع وزن الحصة وطريقة التحضير قبل اعتمادها سريرياً.</p>
                 </div>
                 </div>
                 <div id="food-panel-interactions" data-food-panel="interactions" class="space-y-4 hidden">
                 <div class="bg-white dark:bg-darkbg-900 rounded-3xl p-5 border border-amber-500/30 space-y-3">
-                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص إرشادي أولي للتداخلات الشائعة. النتيجة تعتمد على المادة الفعالة والجرعة ووظائف الأعضاء؛ عدم ظهور نتيجة لا يعني عدم وجود تداخل.</p></div>
+                    <div><h3 class="text-sm font-black text-slate-900 dark:text-white">فاحص تداخلات الغذاء والأدوية</h3><p class="text-[10px] text-slate-500">فحص أولي فقط؛ تحقّق من المادة الفعالة والجرعة ووظائف الأعضاء. عدم ظهور نتيجة لا ينفي التداخل.</p></div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
                         <div><label class="block text-xs font-bold mb-1">الدواء أو الفئة الدوائية</label><select id="interaction-drug" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="warfarin">وارفارين</option><option value="levothyroxine">ليفوثيروكسين</option><option value="tetracycline">تتراسيكلين / بعض المضادات الحيوية</option><option value="statin">بعض أدوية الستاتين</option><option value="maoi">مثبطات MAO</option><option value="acei">ACEI / ARB أو مدرات حافظة للبوتاسيوم</option><option value="iron">مكملات الحديد</option></select></div>
                         <div><label class="block text-xs font-bold mb-1">الغذاء أو المشروب</label><select id="interaction-food" class="w-full p-3 rounded-xl bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 text-xs"><option value="vitk">الخضروات الورقية الغنية بفيتامين K</option><option value="calcium">الحليب ومكملات الكالسيوم</option><option value="grapefruit">الجريب فروت</option><option value="tyramine">الأطعمة المعتقة/عالية التيرامين</option><option value="potassium">بدائل الملح المحتوية على البوتاسيوم</option><option value="tea">الشاي والقهوة</option><option value="fiber">الألياف/النخالة بكميات كبيرة</option></select></div>
@@ -2714,17 +2698,17 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             <section id="screen-learning" class="app-screen hidden screen-enter space-y-4">
                 <div class="rounded-2xl border border-brand-500/30 bg-gradient-to-l from-brand-50 to-white dark:from-brand-950/30 dark:to-darkbg-900 p-4 space-y-1">
                     <h2 class="text-base font-black text-slate-900 dark:text-white">مركز الاختبارات والتدريب ومحاكي الحالات</h2>
-                    <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">اختبارات تعليمية، تدريب ذاتي، ومحاكاة حالات سريرية افتراضية؛ النتائج للتعلم ولا تستبدل التقييم السريري والإشراف المهني.</p>
+                    <p class="text-[11px] leading-6 text-slate-600 dark:text-slate-300">تدريب ومحاكاة تعليمية؛ لا تستبدل التقييم السريري أو الإشراف المهني.</p>
                 </div>
                 <section id="nasaq-learning-center" class="rounded-2xl border border-sky-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
-  <div><h3 class="font-black text-sm">مركز التعلم والتدريب</h3><p class="text-[10px] text-slate-500">تدريب ذاتي للطلاب على المبادئ الأساسية؛ لا يُستخدم بديلاً عن التدريب السريري.</p></div>
+  <div><h3 class="font-black text-sm">مركز التعلم والتدريب</h3><p class="text-[10px] text-slate-500">تدريب ذاتي، وليس بديلاً عن التدريب السريري.</p></div>
     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">اختبار التغذية العلاجية</b><p class="text-[10px] text-slate-500 mt-1">أسئلة قصيرة مع تفسير الإجابة.</p><div class="flex flex-wrap gap-2 mt-2"><span class="text-[10px] rounded-lg bg-brand-50 dark:bg-brand-950/30 px-2 py-1">32 سؤالاً في كل جولة</span><span class="text-[10px] rounded-lg bg-brand-50 dark:bg-brand-950/30 px-2 py-1">حالات حسابية متجددة</span><span class="text-[10px] rounded-lg bg-brand-50 dark:bg-brand-950/30 px-2 py-1">يعمل دون إنترنت</span></div><div id="nasaq-quiz-box" class="mt-2"></div></div>
     <div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3"><b class="text-xs">مراجعة المعادلات</b><p class="text-[10px] text-slate-500 mt-1">تذكير بالمدخلات وحدود الاستخدام، مع الرجوع للتفاصيل داخل قسم التقييم.</p><ul class="text-[10px] leading-6 mt-2 list-disc pr-4"><li>Mifflin–St Jeor: تقدير معدل الأيض للبالغين ضمن حدود المعادلة.</li><li>Schofield وWHO: معادلات تقدير تختلف حسب العمر والجنس.</li><li>Curreri وIreton–Jones: حالات استخدام متخصصة ولا تُعمم على الجميع.</li></ul></div>
   </div>
 </section>
                 <section id="nasaq-advanced-learning-suite" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-4">
-  <div><h3 class="font-black text-base">مختبر نسق السريري والتعليمي</h3><p class="text-[11px] text-slate-500 mt-1">أدوات تدريب محلية تعمل دون اتصال. الحالات افتراضية، والنتائج التعليمية لا تعتمد خطة علاج لمريض حقيقي.</p></div>
+  <div><h3 class="font-black text-base">مختبر نسق السريري والتعليمي</h3><p class="text-[11px] text-slate-500 mt-1">حالات افتراضية للتدريب فقط؛ لا تعتمد نتائجها علاجاً لمريض حقيقي.</p></div>
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
     <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">١. محاكي الحالات السريرية</b><p class="text-[10px] text-slate-500">حالات بالغين تدريبية متغيرة ببيانات وأرقام مختلفة.</p><button type="button" onclick="generateNasaqClinicalCase()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">حالة جديدة</button><div id="nasaq-clinical-case" class="text-xs leading-6" aria-live="polite">اضغط لتوليد حالة تدريبية.</div><label class="text-xs font-bold block">إجابتك (BMI)<input id="nasaq-case-answer" type="number" step="0.1" class="w-full mt-1 rounded-lg border bg-transparent p-2" placeholder="أدخل قيمة مؤشر الكتلة"></label><button type="button" onclick="checkNasaqClinicalCase()" class="rounded-lg border px-3 py-2 text-xs font-bold">تحقق من الإجابة</button><div id="nasaq-case-feedback" class="text-xs" aria-live="polite"></div></article>
     <article class="rounded-xl border p-3 space-y-2"><b class="text-xs">٢. مدقق الخطة الغذائية</b><p class="text-[10px] text-slate-500">يفحص المجاميع والفروقات ونقص بيانات الوجبات، ولا يحكم على الملاءمة العلاجية.</p><button type="button" onclick="runNasaqAdvancedPlanAudit()" class="rounded-lg bg-brand-600 text-white px-3 py-2 text-xs font-bold">فحص الخطة الحالية</button><div id="nasaq-advanced-plan-audit" class="text-xs leading-6" aria-live="polite">يعتمد على الوجبات المفتوحة في ملف العمل الحالي.</div></article>
@@ -2814,7 +2798,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
   <div id="nasaq-audit-log" class="rounded-xl border border-slate-200 dark:border-slate-700 p-3"></div>
 </section>
                     <section class="bg-white dark:bg-darkbg-900 rounded-2xl p-4 border border-sky-500/30 space-y-3">
-                        <div><h3 class="text-sm font-black">الملف المخبري والتحاليل</h3><p class="text-[10px] text-slate-500">سجّل النتيجة والوحدة والمجال المرجعي وتاريخ الفحص؛ تتم مقارنة آخر نتيجة بالسابقة المسجلة.</p></div>
+                        <div><h3 class="text-sm font-black">الملف المخبري والتحاليل</h3><p class="text-[10px] text-slate-500">أدخل النتيجة والوحدة والمجال المرجعي والتاريخ لمقارنتها بالنتيجة السابقة.</p></div>
                         <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
                             <select id="lab-name" class="col-span-2 p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border text-xs"><option>HbA1c</option><option>سكر صائم FBG</option><option>الكوليسترول الكلي</option><option>LDL</option><option>HDL</option><option>Triglycerides</option><option>Creatinine</option><option>eGFR</option><option>ALT</option><option>AST</option><option>Urea</option><option>Hemoglobin</option></select>
                             <input id="lab-value" type="number" step="0.01" placeholder="النتيجة" class="p-2 rounded-xl bg-slate-50 dark:bg-darkbg-800 border text-xs">
@@ -2833,9 +2817,9 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 <div class="rounded-xl border border-slate-200 dark:border-slate-700 p-3 space-y-2"><b class="text-xs">قالب التقرير الطبي</b><p class="text-[10px] text-slate-500">اختر النمط الذي سيُستخدم عند إنشاء التقارير القادمة.</p><div class="flex flex-wrap gap-2"><select id="nasaq-report-template" onchange="renderNasaqReportPreview()" class="flex-1 min-w-0 rounded-lg border bg-transparent p-2 text-xs"><option value="modern">طبي حديث</option><option value="classic">كلاسيكي رسمي</option><option value="minimal">بسيط وأنيق</option></select><button type="button" onclick="saveNasaqReportTemplate()" class="rounded-lg bg-brand-600 px-3 py-2 text-xs font-black text-white">حفظ القالب</button></div><div id="nasaq-report-template-preview" class="mt-3"></div></div>
                 <div class="hero-animated-bg bg-gradient-to-l from-slate-950 via-brand-950 to-slate-900 rounded-3xl p-5 text-white border border-brand-500/30 shadow-xl space-y-3">
                     <div class="flex items-center gap-3"><div class="w-12 h-12 rounded-2xl bg-brand-500/20 text-brand-300 flex items-center justify-center"><i data-lucide="activity-square" class="w-6 h-6"></i></div><div><p class="text-[10px] text-brand-300 font-bold">عن المنصة</p><h2 class="text-xl font-black">نَسَق</h2><p class="text-xs text-slate-300">مساعدك الطبي التغذوي</p></div></div>
-                    <p class="text-xs leading-7 text-slate-200">منصة مساعدة لتنظيم التقييم التغذوي، الحسابات، تخطيط الوجبات، متابعة الحالات، ومراجعة المؤشرات المخبرية. صُممت كأداة عملية للطلاب والأخصائيين والممارسين الصحيين في البيئة العربية، مع مراعاة الأغذية الشائعة في اليمن.</p>
+                    <p class="text-xs leading-7 text-slate-200">أداة لتنظيم التقييم التغذوي والحسابات والخطط ومتابعة المرضى والتحاليل، للطلاب والأخصائيين.</p>
                     <div class="grid grid-cols-2 gap-2 text-[11px]"><div class="rounded-xl bg-white/10 p-3"><i data-lucide="calculator" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الحسابات</b><span class="text-slate-300">تقديرات الطاقة والقياسات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="utensils" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">الأغذية والوجبات</b><span class="text-slate-300">قاعدة أغذية وخطط وجبات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="clipboard-list" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">ADIME والمرضى</b><span class="text-slate-300">توثيق ومتابعة الحالات</span></div><div class="rounded-xl bg-white/10 p-3"><i data-lucide="flask-conical" class="w-4 h-4 mb-1 text-brand-300"></i><b class="block">المؤشرات المخبرية</b><span class="text-slate-300">مقارنة القيم بالنطاقات المخبرية</span></div></div>
-                    <p class="text-[10px] text-amber-200 leading-6">الأداة مساعدة تعليمية ومهنية، ولا تستبدل التقييم السريري أو الحكم المهني. يجب مراجعة كل نتيجة وفق حالة المريض والمصدر العلمي المستخدم.</p>
+                    <p class="text-[10px] text-amber-200 leading-6">راجع النتائج وفق حالة المريض؛ التطبيق أداة مساعدة ولا يستبدل الحكم السريري.</p>
                 </div>
 
                 <section id="nasaq-contact-us" class="rounded-2xl border border-brand-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
@@ -6400,7 +6384,7 @@ function updateEquationHint() {
                 subscapularSF: Number.isFinite(subscapularSF) && subscapularSF >= 0 ? subscapularSF : null,
                 neck: Number.isFinite(neck) && neck > 0 ? neck : null
             };
-            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases; consult.clinicalReference = document.getElementById('f-clinical-reference')?.value || ''; consult.clinicalReferenceEdition = String(document.getElementById('f-clinical-reference-edition')?.value || '').trim(); consult.clinicalReferencePage = String(document.getElementById('f-clinical-reference-page')?.value || '').trim();
+            consult.activity = activity; consult.equation = eqKey; consult.diseases = selectedDiseases;
 
             const hM = height / 100;
             const bmi = parseFloat((weight / (hM * hM)).toFixed(1));
@@ -6505,7 +6489,6 @@ function updateEquationHint() {
             const hasGDM = selectedDiseases.includes('gestational_diabetes');
             const hasType1 = selectedDiseases.includes('type1_diabetes');
             const alertsHtml = [];
-            if (consult.clinicalReference) alertsHtml.push(`<div class="p-3 rounded-2xl bg-indigo-500/10 border border-indigo-500/25 text-xs font-bold">المرجع الذي وثّقه المختص: ${escapeReportHtml(consult.clinicalReference)}${consult.clinicalReferenceEdition ? ' — الطبعة: '+escapeReportHtml(consult.clinicalReferenceEdition) : ' — الطبعة غير مسجلة'}${consult.clinicalReferencePage ? ' — الصفحة: '+escapeReportHtml(consult.clinicalReferencePage) : ' — الصفحة غير مسجلة'}. هذه بيانات أدخلها المختص ويجب مطابقتها مع المصدر الأصلي.</div>`);
             if (hasGDM) alertsHtml.push('<div class="p-3 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-xs font-bold">سكري الحمل: الحد المرجعي الأدنى للكربوهيدرات أثناء الحمل 175 جم يومياً، مع توزيعها على الوجبات وفق قراءات السكر وخطة العلاج.</div>');
             if (hasType1) alertsHtml.push('<div class="p-3 rounded-2xl bg-sky-500/10 border border-sky-500/25 text-xs font-bold">سكري النوع الأول: تُحسب كربوهيدرات كل وجبة. جرعة الإنسولين لا تُحسب إلا باستخدام نسبة ICR موصوفة ومخصصة للمريض.</div>');
             if (maternalNote) {
@@ -7967,7 +7950,7 @@ function calculateNasaqExchangeTotals(){
             let visit;
             try {
                 visit = {
-                    date: today, popGroup: consult.popGroup || 'adult', exercisePlan: typeof getNasaqExercisePlanFromForm === 'function' ? getNasaqExercisePlanFromForm() : {enabled:false}, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured', clinicalReference: consult.clinicalReference || '', clinicalReferenceEdition: consult.clinicalReferenceEdition || '', clinicalReferencePage: consult.clinicalReferencePage || '',
+                    date: today, popGroup: consult.popGroup || 'adult', exercisePlan: typeof getNasaqExercisePlanFromForm === 'function' ? getNasaqExercisePlanFromForm() : {enabled:false}, weight: consult.weight, height: consult.height, heightSource: consult.heightSource || 'measured',
                     exchangePlan: nasaqExchangePlan ? JSON.parse(JSON.stringify(nasaqExchangePlan)) : null, exchangeQuota: nasaqExchangeQuota ? JSON.parse(JSON.stringify(nasaqExchangeQuota)) : {},
                     bmi: consult.bmi, waist: consult.waist, measurements: { ...(consult.measurements || {}) },
                     calories: consult.calories, fluidsLiters: consult.fluidsLiters,
