@@ -4941,8 +4941,14 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 
 
         function nasaqDailyIslamicDecorSvg(period) {
-            const size = period === 'morning' ? 68 : period === 'afternoon' ? 60 : 64;
-            return '<div class="na-islamic-day-decor" aria-hidden="true"><div class="na-islamic-geometry">✧</div><div class="na-islamic-lantern">' + nasaqLanternSvg(Math.round(size*.55),size) + '</div><div class="na-islamic-geometry na-islamic-geometry-small">۞</div></div>';
+            // الزينة اليومية العادية: الشمس نهاراً فقط. الفانوس محصور في فرع رمضان.
+            const size = period === 'morning' ? 68 : 60;
+            return '<div class="na-day-sun" aria-hidden="true" style="position:absolute;left:10px;top:8px;width:'+size+'px;height:'+size+'px;display:grid;place-items:center;color:#FFD36B;filter:drop-shadow(0 0 12px rgba(255,205,92,.48))">'
+                + '<svg viewBox="0 0 72 72" width="100%" height="100%" fill="none" xmlns="http://www.w3.org/2000/svg">'
+                + '<circle cx="36" cy="36" r="13" fill="#FFD36B" stroke="#FFF0B5" stroke-width="2"/>'
+                + '<g stroke="#FFD36B" stroke-width="3.2" stroke-linecap="round">'
+                + '<path d="M36 5v9M36 58v9M5 36h9M58 36h9M14.1 14.1l6.4 6.4M51.5 51.5l6.4 6.4M57.9 14.1l-6.4 6.4M20.5 51.5l-6.4 6.4"/>'
+                + '</g><circle cx="36" cy="36" r="5" fill="#FFF3C4" opacity=".8"/></svg></div>';
         }
         function nasaqTasbeehSvg() {
             const beads = Array.from({length:33},(_,i)=>{
