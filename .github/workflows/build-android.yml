@@ -520,7 +520,7 @@ jobs:
           "$APKSIGNER" verify --verbose "$APK"
           "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/nasaq-apk-cert.txt
 
-          ACTUAL_CERT_SHA256="$(awk '/Signer #1 certificate SHA-256 digest:/{print $NF; exit}' /tmp/nasaq-apk-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          ACTUAL_CERT_SHA256="$(awk '/certificate SHA-256 digest:/{print $NF; exit}' /tmp/nasaq-apk-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
 
           if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
             echo "APK signing certificate mismatch"
