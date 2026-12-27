@@ -30,7 +30,7 @@ jobs:
       - name: Add Android platform
         run: npx cap add android
 
-      - name: Configure the verified Nasaq signing certificate for debug and release
+      - name: Restore and verify the permanent Nasaq signing key
         env:
           NASAQ_KEYSTORE_BASE64: ${{ secrets.NASAQ_KEYSTORE_BASE64 }}
           NASAQ_STORE_PASSWORD: ${{ secrets.NASAQ_STORE_PASSWORD }}
@@ -45,8 +45,20 @@ jobs:
           KEYSTORE_PATH="$RUNNER_TEMP/nasaq-stable-release.jks"
           printf '%s' "$NASAQ_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
           test -s "$KEYSTORE_PATH"
-          keytool -list -keystore "$KEYSTORE_PATH" -storepass "$NASAQ_STORE_PASSWORD" -alias "$NASAQ_KEY_ALIAS" >/dev/null
-          echo "NASAQ_KEYSTORE_PATH=$KEYSTORE_PATH" >> "$GITHUB_ENV"
+          keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$NASAQ_STORE_PASSWORD" -alias "$NASAQ_KEY_ALIAS" > /tmp/nasaq-signing-cert.txt
+          ACTUAL_CERT_SHA256="$(awk '/SHA256:/{print $2; exit}' /tmp/nasaq-signing-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          EXPECTED_CERT_SHA256="CEC549375BF7D7542D7B36024E442E0600BDD0A69685DF24280728749A3669FC"
+          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then echo "Signing certificate mismatch. Refusing to build."; exit 1; fi
+          {
+            echo "NASAQ_KEYSTORE_PATH=$KEYSTORE_PATH"
+            echo "NASAQ_STORE_PASSWORD=$NASAQ_STORE_PASSWORD"
+            echo "NASAQ_KEY_PASSWORD=$NASAQ_KEY_PASSWORD"
+            echo "NASAQ_KEY_ALIAS=$NASAQ_KEY_ALIAS"
+          } >> "$GITHUB_ENV"
+          echo "Permanent Nasaq signing certificate verified."
+
+      - name: Configure Gradle to use the permanent Nasaq signing key
+        run: |
           cat > android/app/nasaq-signing.gradle <<'GRADLE'
           android {
               signingConfigs {
@@ -58,18 +70,12 @@ jobs:
                   }
               }
               buildTypes {
-                  debug {
-                      signingConfig signingConfigs.debug
-                  }
-                  release {
-                      signingConfig signingConfigs.debug
-                  }
+                  debug { signingConfig signingConfigs.debug }
               }
           }
           GRADLE
           printf "\\napply from: 'nasaq-signing.gradle'\\n" >> android/app/build.gradle
           grep -Fq "nasaq-signing.gradle" android/app/build.gradle
-
       - name: Set Android app version
         env:
           BUILD_NUMBER: ${{ github.run_number }}
@@ -409,24 +415,25 @@ jobs:
       - name: Sync web app
         run: npx cap sync android
 
-      - name: Build signed release APK
+      - name: Build APK signed with the permanent Nasaq certificate
         working-directory: android
-        env:
-          NASAQ_STORE_PASSWORD: ${{ secrets.NASAQ_STORE_PASSWORD }}
-          NASAQ_KEY_PASSWORD: ${{ secrets.NASAQ_KEY_PASSWORD }}
-          NASAQ_KEY_ALIAS: ${{ secrets.NASAQ_KEY_ALIAS }}
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleDebug
 
       - name: Verify APK signature
+        env:
+          EXPECTED_CERT_SHA256: CEC549375BF7D7542D7B36024E442E0600BDD0A69685DF24280728749A3669FC
         run: |
-          APK="android/app/build/outputs/apk/release/app-release.apk"
+          APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
           apksigner verify --verbose "$APK"
-          apksigner verify --print-certs "$APK"
+          apksigner verify --print-certs "$APK" | tee /tmp/nasaq-apk-cert.txt
+          ACTUAL_CERT_SHA256="$(awk '/Signer #1 certificate SHA-256 digest:/{print $NF; exit}' /tmp/nasaq-apk-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
+          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then echo "APK signing certificate mismatch"; exit 1; fi
+          echo "APK signature matches the permanent Nasaq certificate."
 
       - name: Upload signed APK
         uses: actions/upload-artifact@v4
         with:
-          name: Nasaq-signed-release-apk
-          path: android/app/build/outputs/apk/release/app-release.apk
+          name: Nasaq-compatible-update-apk
+          path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
