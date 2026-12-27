@@ -5,7 +5,7 @@ name: Build NutriAssist Android APK
 on:
   workflow_dispatch:
   push:
-    branches: [feature/nutriassist-clinical-v2]
+    branches: [feature/nutriassist-clinical-v2, fix/nasaq-notifications-assessment-ux-2026-12-26]
 
 concurrency:
   group: nutriassist-android-build
