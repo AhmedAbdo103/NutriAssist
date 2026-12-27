@@ -1,6 +1,6 @@
 {
   "appId": "com.nutriassist.app",
-  "appName": "نسِّق",
+  "appName": "نسِّق",
   "webDir": "www",
   "server": {
     "androidScheme": "https"
