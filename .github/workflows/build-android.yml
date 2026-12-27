@@ -1,4 +1,3 @@
-
 name: Build NutriAssist Android APK
 
 on:
@@ -42,19 +41,28 @@ jobs:
           test -n "$NASAQ_STORE_PASSWORD" || { echo "Missing NASAQ_STORE_PASSWORD secret"; exit 1; }
           test -n "$NASAQ_KEY_PASSWORD" || { echo "Missing NASAQ_KEY_PASSWORD secret"; exit 1; }
           test -n "$NASAQ_KEY_ALIAS" || { echo "Missing NASAQ_KEY_ALIAS secret"; exit 1; }
+
           KEYSTORE_PATH="$RUNNER_TEMP/nasaq-stable-release.jks"
           printf '%s' "$NASAQ_KEYSTORE_BASE64" | base64 --decode > "$KEYSTORE_PATH"
           test -s "$KEYSTORE_PATH"
+
           keytool -list -v -keystore "$KEYSTORE_PATH" -storepass "$NASAQ_STORE_PASSWORD" -alias "$NASAQ_KEY_ALIAS" > /tmp/nasaq-signing-cert.txt
+
           ACTUAL_CERT_SHA256="$(awk '/SHA256:/{print $2; exit}' /tmp/nasaq-signing-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
           EXPECTED_CERT_SHA256="CEC549375BF7D7542D7B36024E442E0600BDD0A69685DF24280728749A3669FC"
-          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then echo "Signing certificate mismatch. Refusing to build."; exit 1; fi
+
+          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "Signing certificate mismatch. Refusing to build."
+            exit 1
+          fi
+
           {
             echo "NASAQ_KEYSTORE_PATH=$KEYSTORE_PATH"
             echo "NASAQ_STORE_PASSWORD=$NASAQ_STORE_PASSWORD"
             echo "NASAQ_KEY_PASSWORD=$NASAQ_KEY_PASSWORD"
             echo "NASAQ_KEY_ALIAS=$NASAQ_KEY_ALIAS"
           } >> "$GITHUB_ENV"
+
           echo "Permanent Nasaq signing certificate verified."
 
       - name: Configure Gradle to use the permanent Nasaq signing key
@@ -74,8 +82,10 @@ jobs:
               }
           }
           GRADLE
+
           printf "\\napply from: 'nasaq-signing.gradle'\\n" >> android/app/build.gradle
           grep -Fq "nasaq-signing.gradle" android/app/build.gradle
+
       - name: Set Android app version
         env:
           BUILD_NUMBER: ${{ github.run_number }}
@@ -83,17 +93,23 @@ jobs:
           python3 - <<'PY'
           from pathlib import Path
           import os
+          import re
+
           p = Path("android/app/build.gradle")
           s = p.read_text()
+
           build_number = int(os.environ["BUILD_NUMBER"])
           version_code = build_number + 2
           version_name = f"1.1.{build_number}"
-          import re
+
           s, count_code = re.subn(r"versionCode\s+\d+", f"versionCode {version_code}", s, count=1)
           s, count_name = re.subn(r'versionName\s+"[^"]+"', f'versionName "{version_name}"', s, count=1)
+
           p.write_text(s)
+
           if count_code != 1 or count_name != 1:
               raise SystemExit("Could not set Android versionCode/versionName")
+
           print(f"Building versionCode={version_code}, versionName={version_name}")
           PY
 
@@ -106,6 +122,7 @@ jobs:
 
           png = cairosvg.svg2png(url="assets/nasaq-logo.svg", output_width=512, output_height=512)
           src = Image.open(io.BytesIO(png)).convert("RGBA")
+
           sizes = {
               "mdpi": 48,
               "hdpi": 72,
@@ -124,20 +141,22 @@ jobs:
 
           folder = "android/app/src/main/res/mipmap-anydpi-v26"
           os.makedirs(folder, exist_ok=True)
+
           adaptive = '''<?xml version="1.0" encoding="utf-8"?>
           <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
               <background android:drawable="@android:color/white"/>
               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
           </adaptive-icon>'''
+
           for name in ["ic_launcher.xml", "ic_launcher_round.xml"]:
               with open(f"{folder}/{name}", "w") as f:
                   f.write(adaptive)
           PY
 
-
       - name: Add offline device identity plugin
         run: |
           mkdir -p android/app/src/main/java/com/nutriassist/app
+
           cat > android/app/src/main/java/com/nutriassist/app/DeviceIdentityPlugin.java <<'JAVA'
           package com.nutriassist.app;
 
@@ -154,6 +173,7 @@ jobs:
           @CapacitorPlugin(name = "DeviceIdentity")
           public class DeviceIdentityPlugin extends Plugin {
               private static final String ALIAS = "NutriAssist.DeviceIdentity.P256";
+
               private KeyStore keyStore() throws Exception {
                   KeyStore ks = KeyStore.getInstance("AndroidKeyStore");
                   ks.load(null);
@@ -169,6 +189,7 @@ jobs:
                   }
                   return ks;
               }
+
               @PluginMethod public void getIdentity(PluginCall call) {
                   try {
                       KeyStore ks = keyStore();
@@ -181,91 +202,145 @@ jobs:
                       out.put("deviceId", shortId.toString());
                       out.put("publicKey", Base64.encodeToString(encoded, Base64.NO_WRAP));
                       call.resolve(out);
-                  } catch (Exception e) { call.reject("تعذر إنشاء هوية الجهاز", e); }
+                  } catch (Exception e) {
+                      call.reject("تعذر إنشاء هوية الجهاز", e);
+                  }
               }
+
               @PluginMethod public void getLicensePeriod(PluginCall call) {
                   try {
                       String licenseId = call.getString("licenseId");
                       Integer durationDaysValue = call.getInt("durationDays");
+
                       if (licenseId == null || !licenseId.matches("[A-Za-z0-9_-]{3,80}") || durationDaysValue == null || durationDaysValue < 1 || durationDaysValue > 36500) {
-                          call.reject("بيانات مدة الترخيص غير صالحة"); return;
+                          call.reject("بيانات مدة الترخيص غير صالحة");
+                          return;
                       }
+
                       int durationDays = durationDaysValue;
                       SharedPreferences prefs = getContext().getSharedPreferences("nutriassist_license_periods", android.content.Context.MODE_PRIVATE);
                       String prefix = "license_" + licenseId + "_";
                       long now = System.currentTimeMillis();
                       long startedAt = prefs.getLong(prefix + "startedAt", 0L);
                       int storedDays = prefs.getInt(prefix + "durationDays", -1);
+
                       if (startedAt == 0L) {
                           startedAt = now;
                           boolean saved = prefs.edit().putLong(prefix + "startedAt", startedAt)
                               .putLong(prefix + "lastSeenAt", now).putInt(prefix + "durationDays", durationDays).commit();
-                          if (!saved) { call.reject("تعذر حفظ تاريخ بداية الاشتراك على الجهاز"); return; }
+                          if (!saved) {
+                              call.reject("تعذر حفظ تاريخ بداية الاشتراك على الجهاز");
+                              return;
+                          }
                       } else if (storedDays != durationDays) {
-                          call.reject("بيانات مدة الترخيص لا تطابق سجل التفعيل المحفوظ"); return;
+                          call.reject("بيانات مدة الترخيص لا تطابق سجل التفعيل المحفوظ");
+                          return;
                       }
+
                       long lastSeenAt = prefs.getLong(prefix + "lastSeenAt", startedAt);
                       boolean clockRollback = now + 300000L < lastSeenAt;
-                      if (!clockRollback && now > lastSeenAt) prefs.edit().putLong(prefix + "lastSeenAt", now).commit();
+
+                      if (!clockRollback && now > lastSeenAt) {
+                          prefs.edit().putLong(prefix + "lastSeenAt", now).commit();
+                      }
+
                       int extensionDays = prefs.getInt(prefix + "extensionDays", 0);
                       long expiresAt = startedAt + (durationDays + extensionDays) * 86400000L;
+
                       JSObject out = new JSObject();
                       out.put("startedAt", startedAt);
                       out.put("expiresAt", expiresAt);
                       out.put("clockRollback", clockRollback);
                       out.put("active", !clockRollback && now < expiresAt);
                       call.resolve(out);
-                  } catch (Exception e) { call.reject("تعذر قراءة مدة الاشتراك", e); }
+                  } catch (Exception e) {
+                      call.reject("تعذر قراءة مدة الاشتراك", e);
+                  }
               }
+
               @PluginMethod public void applyLicenseExtension(PluginCall call) {
                   try {
                       String licenseId = call.getString("licenseId");
                       String renewalId = call.getString("renewalId");
                       Integer durationDaysValue = call.getInt("durationDays");
                       Integer extensionDaysValue = call.getInt("extensionDays");
+
                       if (licenseId == null || !licenseId.matches("[A-Za-z0-9_-]{3,80}") ||
                           renewalId == null || !renewalId.matches("[A-Za-z0-9_-]{8,80}") ||
                           durationDaysValue == null || durationDaysValue < 1 || durationDaysValue > 36500 ||
                           extensionDaysValue == null || extensionDaysValue < 1 || extensionDaysValue > 36500) {
-                          call.reject("بيانات التمديد غير صالحة"); return;
+                          call.reject("بيانات التمديد غير صالحة");
+                          return;
                       }
+
                       String prefix = "license_" + licenseId + "_";
                       SharedPreferences prefs = getContext().getSharedPreferences("nutriassist_license_periods", android.content.Context.MODE_PRIVATE);
                       long startedAt = prefs.getLong(prefix + "startedAt", 0L);
                       int storedDays = prefs.getInt(prefix + "durationDays", -1);
+
                       if (startedAt == 0L || storedDays != durationDaysValue) {
-                          call.reject("لا يوجد سجل تفعيل مطابق لهذا الاشتراك على الجهاز"); return;
+                          call.reject("لا يوجد سجل تفعيل مطابق لهذا الاشتراك على الجهاز");
+                          return;
                       }
+
                       String renewalKey = prefix + "renewal_" + renewalId;
+
                       if (prefs.getBoolean(renewalKey, false)) {
-                          JSObject out = new JSObject(); out.put("applied", true); out.put("duplicate", true); call.resolve(out); return;
+                          JSObject out = new JSObject();
+                          out.put("applied", true);
+                          out.put("duplicate", true);
+                          call.resolve(out);
+                          return;
                       }
+
                       int totalExtension = prefs.getInt(prefix + "extensionDays", 0);
+
                       if (totalExtension + extensionDaysValue > 36500) {
-                          call.reject("تجاوز مجموع أيام التمديد الحد المسموح"); return;
+                          call.reject("تجاوز مجموع أيام التمديد الحد المسموح");
+                          return;
                       }
+
                       boolean saved = prefs.edit().putInt(prefix + "extensionDays", totalExtension + extensionDaysValue)
                           .putBoolean(renewalKey, true).commit();
-                      if (!saved) { call.reject("تعذر حفظ التمديد على الجهاز"); return; }
-                      JSObject out = new JSObject(); out.put("applied", true); out.put("duplicate", false); call.resolve(out);
-                  } catch (Exception e) { call.reject("تعذر تطبيق تمديد الاشتراك", e); }
+
+                      if (!saved) {
+                          call.reject("تعذر حفظ التمديد على الجهاز");
+                          return;
+                      }
+
+                      JSObject out = new JSObject();
+                      out.put("applied", true);
+                      out.put("duplicate", false);
+                      call.resolve(out);
+                  } catch (Exception e) {
+                      call.reject("تعذر تطبيق تمديد الاشتراك", e);
+                  }
               }
+
               @PluginMethod public void signChallenge(PluginCall call) {
                   try {
                       String challenge = call.getString("challenge");
-                      if (challenge == null || challenge.length() < 16) { call.reject("تحدي التحقق غير صالح"); return; }
+                      if (challenge == null || challenge.length() < 16) {
+                          call.reject("تحدي التحقق غير صالح");
+                          return;
+                      }
+
                       KeyStore ks = keyStore();
                       PrivateKey privateKey = (PrivateKey) ks.getKey(ALIAS, null);
                       Signature signer = Signature.getInstance("SHA256withECDSA");
                       signer.initSign(privateKey);
                       signer.update(challenge.getBytes(StandardCharsets.UTF_8));
+
                       JSObject out = new JSObject();
                       out.put("signature", Base64.encodeToString(signer.sign(), Base64.NO_WRAP));
                       call.resolve(out);
-                  } catch (Exception e) { call.reject("تعذر إثبات هوية الجهاز", e); }
+                  } catch (Exception e) {
+                      call.reject("تعذر إثبات هوية الجهاز", e);
+                  }
               }
           }
           JAVA
+
           cat > android/app/src/main/java/com/nutriassist/app/MainActivity.java <<'JAVA'
           package com.nutriassist.app;
           import android.os.Bundle;
@@ -305,6 +380,7 @@ jobs:
           @CapacitorPlugin(name = "NutriAssistFiles")
           public class NutriAssistFilesPlugin extends Plugin {
               private static final String AUTO_BACKUP = "nutriassist-auto-backup-v1.json";
+
               @PluginMethod public void saveAutoBackup(PluginCall call) {
                   try {
                       String encoded=call.getString("contentBase64");
@@ -317,6 +393,7 @@ jobs:
                       JSObject r=new JSObject();r.put("saved",true);call.resolve(r);
                   }catch(Exception e){call.reject("تعذر حفظ النسخة التلقائية",e);}
               }
+
               @PluginMethod public void readAutoBackup(PluginCall call) {
                   try {
                       File f=new File(getContext().getFilesDir(),AUTO_BACKUP);
@@ -327,12 +404,14 @@ jobs:
                       JSObject r=new JSObject();r.put("found",true);r.put("contentBase64",Base64.encodeToString(data,Base64.NO_WRAP));call.resolve(r);
                   }catch(Exception e){call.reject("تعذرت قراءة النسخة الداخلية",e);}
               }
+
               @PluginMethod public void saveBackupFile(PluginCall call) {
                   String encoded=call.getString("contentBase64");if(encoded==null||encoded.length()>40000000){call.reject("محتوى النسخة غير صالح");return;}
                   Intent i=new Intent(Intent.ACTION_CREATE_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("application/json");
                   String name=call.getString("fileName");i.putExtra(Intent.EXTRA_TITLE,name==null?"NutriAssist-Backup.json":name);
                   startActivityForResult(call,i,"handleSaveBackupFile");
               }
+
               @ActivityCallback private void handleSaveBackupFile(PluginCall call,ActivityResult result) {
                   if(call==null)return;
                   try {
@@ -342,10 +421,12 @@ jobs:
                       JSObject r=new JSObject();r.put("saved",true);r.put("uri",uri.toString());call.resolve(r);
                   }catch(Exception e){call.reject("تعذر حفظ ملف النسخة",e);}
               }
+
               @PluginMethod public void openBackupFile(PluginCall call) {
                   Intent i=new Intent(Intent.ACTION_OPEN_DOCUMENT);i.addCategory(Intent.CATEGORY_OPENABLE);i.setType("application/json");
                   startActivityForResult(call,i,"handleOpenBackupFile");
               }
+
               @ActivityCallback private void handleOpenBackupFile(PluginCall call,ActivityResult result) {
                   if(call==null)return;
                   try {
@@ -358,6 +439,7 @@ jobs:
                       JSObject r=new JSObject();r.put("contentBase64",Base64.encodeToString(buf.toByteArray(),Base64.NO_WRAP));call.resolve(r);
                   }catch(Exception e){call.reject("تعذرت قراءة ملف النسخة",e);}
               }
+
               @PluginMethod public void printReport(PluginCall call) {
                   final String name=call.getString("jobName")==null?"NutriAssist":call.getString("jobName");
                   final String report=call.getString("html");
@@ -404,6 +486,7 @@ jobs:
               }
           }
           JAVA
+
       - name: Sync latest source and bundled Arabic font
         run: |
           mkdir -p www/fonts
@@ -423,12 +506,27 @@ jobs:
         env:
           EXPECTED_CERT_SHA256: CEC549375BF7D7542D7B36024E442E0600BDD0A69685DF24280728749A3669FC
         run: |
+          set -euo pipefail
+
           APK="android/app/build/outputs/apk/debug/app-debug.apk"
           test -s "$APK"
-          apksigner verify --verbose "$APK"
-          apksigner verify --print-certs "$APK" | tee /tmp/nasaq-apk-cert.txt
+
+          SDK="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-}}"
+          test -n "$SDK"
+
+          APKSIGNER="$(find "$SDK/build-tools" -type f -name apksigner | sort -V | tail -n 1)"
+          test -x "$APKSIGNER"
+
+          "$APKSIGNER" verify --verbose "$APK"
+          "$APKSIGNER" verify --print-certs "$APK" | tee /tmp/nasaq-apk-cert.txt
+
           ACTUAL_CERT_SHA256="$(awk '/Signer #1 certificate SHA-256 digest:/{print $NF; exit}' /tmp/nasaq-apk-cert.txt | tr -d ':' | tr '[:lower:]' '[:upper:]')"
-          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then echo "APK signing certificate mismatch"; exit 1; fi
+
+          if [ "$ACTUAL_CERT_SHA256" != "$EXPECTED_CERT_SHA256" ]; then
+            echo "APK signing certificate mismatch"
+            exit 1
+          fi
+
           echo "APK signature matches the permanent Nasaq certificate."
 
       - name: Upload signed APK
