@@ -555,7 +555,7 @@ jobs:
 
           @CapacitorPlugin(name = "NutriAssistFiles")
           public class NutriAssistFilesPlugin extends Plugin {
-              private static final String AUTO_BACKUP = "nutriassist-auto-backup-v1.enc";
+              private static final String AUTO_BACKUP = "nutriassist-auto-backup-v1.json";
               private static final String BACKUP_KEY_ALIAS = "NutriAssist.AutoBackup.AES256.v1";
               private static final byte[] BACKUP_MAGIC = "NASQ1".getBytes(StandardCharsets.US_ASCII);
               private SecretKey getBackupKey() throws Exception {
@@ -786,6 +786,10 @@ jobs:
 
       - name: Test celebration and notification UI behavior
         run: node scripts/test-ui-feedback.cjs
+      - name: Test scheduled notification recovery and permissions
+        run: node scripts/test-notifications.cjs
+      - name: Test Android patient-data protection and encrypted backup
+        run: node scripts/test-security-hardening.cjs
       - name: Test eight-page patient report and reference illustration
         run: node scripts/test-patient-report-template.cjs
 
