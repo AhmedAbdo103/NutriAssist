@@ -280,6 +280,8 @@ jobs:
               <background android:drawable="@color/nasaq_icon_background"/>
               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
           </adaptive-icon>''')
+          PY
+
           # Android status-bar notification icons must be transparent, monochrome silhouettes.
           # Reuse the Nasaq mark, but keep it separate from the full-colour launcher icon.
           python3 - <<'PY'
