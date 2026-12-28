@@ -4313,7 +4313,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     const currentAt=existing.schedule?.at?new Date(existing.schedule.at).getTime():NaN;
                     return Number.isFinite(currentAt)&&Math.abs(currentAt-item.schedule.at.getTime())>60000;
                 });
-                if(toSchedule.length)await plugin.schedule({notifications:toSchedule});
+                if(toSchedule.length)await plugin.schedule({notifications:toSchedule.map(item=>({...item,smallIcon:'ic_stat_nasaq'}))});
                 if(pendingNotifications!==null){
                     const wantedIds=new Set(desiredNotifications.map(item=>Number(item.id)));
                     const stale=pendingNotifications.filter(item=>{const id=Number(item.id);return Number.isFinite(id)&&id>=baseId-4&&id<baseId+daysAhead*4&&!wantedIds.has(id);}).map(item=>({id:Number(item.id)}));
@@ -4357,7 +4357,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     const currentAt=existing.schedule?.at?new Date(existing.schedule.at).getTime():NaN;
                     return Number.isFinite(currentAt)&&Math.abs(currentAt-item.schedule.at.getTime())>60000;
                 });
-                if(toSchedule.length)await plugin.schedule({notifications:toSchedule});
+                if(toSchedule.length)await plugin.schedule({notifications:toSchedule.map(item=>({...item,smallIcon:'ic_stat_nasaq'}))});
                 if(pendingNotifications!==null){
                     const wanted=new Set(notifications.map(item=>Number(item.id)));
                     const stale=ids.filter(id=>pendingById.has(id)&&!wanted.has(id)).map(id=>({id}));
@@ -6248,8 +6248,12 @@ function updateEquationHint() {
                     num.className = 'w-5 h-5 rounded-full text-[11px] flex items-center justify-center font-black step-num bg-slate-200 dark:bg-darkbg-800 text-slate-600';
                 }
             }
-            if (stepNum === 2) { if(typeof showNasaqExchangePage==='function') showNasaqExchangePage('quota'); }
-            if (stepNum === 3) { renderMealsList(); }
+            if (stepNum === 3) {
+                renderMealsList();
+                // Enter the exchange planner on the quota-entry page every time.
+                if (typeof showNasaqExchangePage === 'function') showNasaqExchangePage('quota');
+                else if (typeof renderNasaqExchangePlanner === 'function') renderNasaqExchangePlanner();
+            }
             if (window.lucide) lucide.createIcons();
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
@@ -7683,7 +7687,7 @@ function renderNasaqExchangePlanner(){
  const totalEl=document.getElementById('nasaq-exchange-quota-summary'),x=calculateNasaqExchangeQuotaTotals(),targetSummary=getNasaqExchangeTargets();
  if(totalEl){const fmt=(v)=>v===null?'غير مكتمل':Math.round(v*10)/10;totalEl.innerHTML='<b>الإجمالي المحسوب من الحصص المعتمدة:</b><div>السعرات: '+fmt(x.cal)+' / '+(targetSummary.cal===null?'—':Math.round(targetSummary.cal))+' kcal</div><div>الكربوهيدرات: '+fmt(x.c)+' / '+(targetSummary.c===null?'—':targetSummary.c)+' جم</div><div>البروتين: '+fmt(x.p)+' / '+(targetSummary.p===null?'—':targetSummary.p)+' جم</div><div>الدهون: '+fmt(x.f)+' / '+(targetSummary.f===null?'—':targetSummary.f)+' جم</div>'+(x.missing.length?'<span class="text-amber-700">بيانات ناقصة: '+x.missing.join('، ')+'</span>':'')+'<p class="text-slate-500">هذه مقارنة حسابية للحصص المعتمدة، وليست اعتمادًا سريريًا تلقائيًا.</p>';}
 }
-function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);quota.style.display=isDistribution?'none':'block';distribution.style.display=isDistribution?'block':'none';quota.setAttribute('aria-hidden',String(isDistribution));distribution.setAttribute('aria-hidden',String(!isDistribution));if(isDistribution)renderNasaqExchangePlanner();}
+function showNasaqExchangePage(page){const quota=document.getElementById('nasaq-exchange-quota-page'),distribution=document.getElementById('nasaq-exchange-distribution-page');if(!quota||!distribution)return;const isDistribution=page==='distribution';quota.classList.toggle('hidden',isDistribution);distribution.classList.toggle('hidden',!isDistribution);quota.style.display=isDistribution?'none':'block';distribution.style.display=isDistribution?'block':'none';quota.setAttribute('aria-hidden',String(isDistribution));distribution.setAttribute('aria-hidden',String(!isDistribution));renderNasaqExchangePlanner();}
 function updateNasaqExchangeQuota(id,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id))return;const raw=String(value??'').trim(),q=raw===''?null:Number(raw);if(q!==null&&(!Number.isFinite(q)||q<0||q>10000)){showToast('أدخل عدد حصص صالحًا أكبر من أو يساوي صفرًا.','warning');renderNasaqExchangePlanner();return;}const used=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);if(q!==null&&used>q){showToast('الإجمالي أقل من الحصص الموزعة بالفعل؛ عدّل التوزيع أولًا.','warning');renderNasaqExchangePlanner();return;}nasaqExchangeQuota[id]=q===null?null:Number(q.toFixed(3));renderNasaqExchangePlanner();}
 function stepNasaqExchangePortion(id,meal,delta){initializeNasaqExchangePlan();const current=Number(nasaqExchangePlan[id]?.[meal])||0;updateNasaqExchangePortion(id,meal,current+delta);}
 function updateNasaqExchangePortion(id,meal,value){initializeNasaqExchangePlan();if(!NASAQ_EXCHANGE_PLAN_GROUPS.includes(id)||!NASAQ_EXCHANGE_MEALS.some(m=>m.id===meal)||consult.mealSlotEnabled?.[meal]===false){showToast('مجموعة أو وجبة غير صالحة في مخطط البدائل.','warning');renderNasaqExchangePlanner();return;}const raw=String(value??'').trim(),n=raw===''?0:Number(raw);if(!Number.isFinite(n)||n<0||n>10000){showToast('أدخل عدد حصص صالحًا أكبر من أو يساوي صفرًا.','warning');renderNasaqExchangePlanner();return;}const other=NASAQ_EXCHANGE_MEALS.filter(m=>m.id!==meal&&consult.mealSlotEnabled?.[m.id]!==false).reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0),quota=nasaqExchangeQuota[id];if(n>0&&(quota===null||quota===undefined)){showToast('أدخل إجمالي حصص المجموعة في الصفحة الأولى قبل توزيعها.','warning');renderNasaqExchangePlanner();return;}if(quota!==null&&quota!==undefined&&other+n>quota+0.000001){showToast('تجاوزت إجمالي حصص هذه المجموعة. زِد الإجمالي أو خفّض التوزيع.','warning');renderNasaqExchangePlanner();return;}nasaqExchangePlan[id][meal]=n===0?null:Number(n.toFixed(3));renderNasaqExchangePlanner();}
