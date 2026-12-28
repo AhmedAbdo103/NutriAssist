@@ -306,7 +306,11 @@ jobs:
               os.makedirs(folder, exist_ok=True)
               canvas.save(f"{folder}/ic_stat_nasaq.png")
           print("Generated monochrome transparent Android notification status icons.")
-          # Vector fallback for Android notification status-bar icon resolution.
+
+          PY
+      
+      - name: Add Android notification vector icon fallback
+        run: |
           mkdir -p android/app/src/main/res/drawable
           cat > android/app/src/main/res/drawable/ic_stat_nasaq.xml <<'XML'
           <vector xmlns:android="http://schemas.android.com/apk/res/android"
@@ -314,11 +318,12 @@ jobs:
               android:height="24dp"
               android:viewportWidth="24"
               android:viewportHeight="24">
-              <path android:fillColor="#FFFFFFFF"
+              <path
+                  android:fillColor="#FFFFFFFF"
                   android:pathData="M12,2.5C8.4,5.2 6,8.5 6,12.2c0,4.1 2.6,7.3 6,9.3 3.4,-2 6,-5.2 6,-9.3 0,-3.7 -2.4,-7 -6,-9.7z"/>
           </vector>
           XML
-          PY
+
 
 
       - name: Add offline device identity plugin
