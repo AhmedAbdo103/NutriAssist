@@ -467,6 +467,7 @@ jobs:
           cat > android/app/src/main/java/com/nutriassist/app/MainActivity.java <<'JAVA'
           package com.nutriassist.app;
           import android.os.Bundle;
+          import android.view.WindowManager;
           import androidx.activity.OnBackPressedCallback;
           import com.getcapacitor.BridgeActivity;
           public class MainActivity extends BridgeActivity {
@@ -474,6 +475,8 @@ jobs:
                   registerPlugin(DeviceIdentityPlugin.class);
                   registerPlugin(NutriAssistFilesPlugin.class);
                   super.onCreate(savedInstanceState);
+                  // Clinical records must not appear in screenshots or Android's recent-app preview.
+                  getWindow().setFlags(WindowManager.LayoutParams.FLAG_SECURE, WindowManager.LayoutParams.FLAG_SECURE);
                   // Avoid a black first frame on Android WebView devices while the local page is loading.
                   getWindow().setBackgroundDrawableResource(android.R.color.white);
                   if (getBridge() != null && getBridge().getWebView() != null) {
@@ -537,20 +540,79 @@ jobs:
           import android.webkit.WebView;
           import android.view.ViewGroup;
           import android.util.Base64;
+          import android.security.keystore.KeyGenParameterSpec;
+          import android.security.keystore.KeyProperties;
+          import javax.crypto.Cipher;
+          import javax.crypto.KeyGenerator;
+          import javax.crypto.SecretKey;
+          import javax.crypto.spec.GCMParameterSpec;
+          import java.security.KeyStore;
           import com.getcapacitor.*;
           import com.getcapacitor.annotation.*;
           import java.io.*;
+          import java.nio.charset.StandardCharsets;
+          import java.security.SecureRandom;
 
           @CapacitorPlugin(name = "NutriAssistFiles")
           public class NutriAssistFilesPlugin extends Plugin {
-              private static final String AUTO_BACKUP = "nutriassist-auto-backup-v1.json";
+              private static final String AUTO_BACKUP = "nutriassist-auto-backup-v1.enc";
+              private static final String BACKUP_KEY_ALIAS = "NutriAssist.AutoBackup.AES256.v1";
+              private static final byte[] BACKUP_MAGIC = "NASQ1".getBytes(StandardCharsets.US_ASCII);
+              private SecretKey getBackupKey() throws Exception {
+                  KeyStore store = KeyStore.getInstance("AndroidKeyStore");
+                  store.load(null);
+                  if (!store.containsAlias(BACKUP_KEY_ALIAS)) {
+                      KeyGenerator generator = KeyGenerator.getInstance(KeyProperties.KEY_ALGORITHM_AES, "AndroidKeyStore");
+                      generator.init(new KeyGenParameterSpec.Builder(BACKUP_KEY_ALIAS,
+                          KeyProperties.PURPOSE_ENCRYPT | KeyProperties.PURPOSE_DECRYPT)
+                          .setBlockModes(KeyProperties.BLOCK_MODE_GCM)
+                          .setEncryptionPaddings(KeyProperties.ENCRYPTION_PADDING_NONE)
+                          .setKeySize(256)
+                          .setRandomizedEncryptionRequired(true)
+                          .build());
+                      generator.generateKey();
+                      store.load(null);
+                  }
+                  return (SecretKey) store.getKey(BACKUP_KEY_ALIAS, null);
+              }
+              private byte[] encryptAutoBackup(byte[] plain) throws Exception {
+                  Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                  cipher.init(Cipher.ENCRYPT_MODE, getBackupKey());
+                  byte[] iv = cipher.getIV();
+                  if (iv == null || iv.length != 12) throw new IOException("Invalid AES-GCM IV");
+                  byte[] encrypted = cipher.doFinal(plain);
+                  ByteArrayOutputStream out = new ByteArrayOutputStream(BACKUP_MAGIC.length + iv.length + encrypted.length);
+                  out.write(BACKUP_MAGIC);
+                  out.write(iv);
+                  out.write(encrypted);
+                  return out.toByteArray();
+              }
+              private byte[] decryptAutoBackup(byte[] stored) throws Exception {
+                  if (stored.length < BACKUP_MAGIC.length + 12 + 16) {
+                      // One-time compatibility path for automatic backups created by older app versions.
+                      if (stored.length > 0 && stored[0] == '{') return stored;
+                      throw new IOException("Automatic backup is incomplete");
+                  }
+                  for (int i = 0; i < BACKUP_MAGIC.length; i++) {
+                      if (stored[i] != BACKUP_MAGIC[i]) {
+                          if (stored[0] == '{') return stored;
+                          throw new IOException("Unknown automatic backup format");
+                      }
+                  }
+                  byte[] iv = java.util.Arrays.copyOfRange(stored, BACKUP_MAGIC.length, BACKUP_MAGIC.length + 12);
+                  byte[] ciphertext = java.util.Arrays.copyOfRange(stored, BACKUP_MAGIC.length + 12, stored.length);
+                  Cipher cipher = Cipher.getInstance("AES/GCM/NoPadding");
+                  cipher.init(Cipher.DECRYPT_MODE, getBackupKey(), new GCMParameterSpec(128, iv));
+                  return cipher.doFinal(ciphertext);
+              }
               @PluginMethod public void saveAutoBackup(PluginCall call) {
                   try {
                       String encoded=call.getString("contentBase64");
                       if(encoded==null||encoded.length()>40000000){call.reject("حجم النسخة غير صالح");return;}
                       byte[] data=Base64.decode(encoded,Base64.DEFAULT);
+                      byte[] protectedData=encryptAutoBackup(data);
                       File target=new File(getContext().getFilesDir(),AUTO_BACKUP),temp=new File(getContext().getFilesDir(),AUTO_BACKUP+".tmp");
-                      try(FileOutputStream out=new FileOutputStream(temp)){out.write(data);out.getFD().sync();}
+                      try(FileOutputStream out=new FileOutputStream(temp)){out.write(protectedData);out.getFD().sync();}
                       if(target.exists()&&!target.delete())throw new IOException("تعذر استبدال النسخة السابقة");
                       if(!temp.renameTo(target))throw new IOException("تعذر تثبيت النسخة الجديدة");
                       JSObject r=new JSObject();r.put("saved",true);call.resolve(r);
@@ -561,8 +623,9 @@ jobs:
                       File f=new File(getContext().getFilesDir(),AUTO_BACKUP);
                       if(!f.exists()){JSObject r=new JSObject();r.put("found",false);call.resolve(r);return;}
                       if(f.length()>25000000){call.reject("النسخة الداخلية أكبر من الحد المسموح");return;}
-                      byte[] data=new byte[(int)f.length()];
-                      try(FileInputStream in=new FileInputStream(f)){int off=0,n;while(off<data.length&&(n=in.read(data,off,data.length-off))>0)off+=n;}
+                      byte[] stored=new byte[(int)f.length()];
+                      try(FileInputStream in=new FileInputStream(f)){int off=0,n;while(off<stored.length&&(n=in.read(stored,off,stored.length-off))>0)off+=n;if(off!=stored.length)throw new IOException("Incomplete automatic backup read");}
+                      byte[] data=decryptAutoBackup(stored);
                       JSObject r=new JSObject();r.put("found",true);r.put("contentBase64",Base64.encodeToString(data,Base64.NO_WRAP));call.resolve(r);
                   }catch(Exception e){call.reject("تعذرت قراءة النسخة الداخلية",e);}
               }
