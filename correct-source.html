@@ -1999,9 +1999,9 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                                 <summary><span class="flex items-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i>بيانات التواصل</span><span class="na-disclosure-meta">اختياري <i data-lucide="chevron-down" class="na-disclosure-chevron w-4 h-4"></i></span></summary>
                                 <div class="na-disclosure-content">
                                     <label for="f-phone" class="block text-xs font-bold text-slate-600 dark:text-slate-300 mb-2">رقم هاتف المريض</label>
-                                    <div class="grid grid-cols-[minmax(112px,42%)_1fr] gap-2" dir="ltr">
-                                        <select id="f-phone-country" aria-label="رمز الدولة" class="min-w-0 p-3 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" onchange="updatePhoneCountryCode()"></select>
-                                        <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="رقم الهاتف" class="min-w-0 w-full p-3 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" dir="auto">
+                                    <div class="grid grid-cols-[minmax(0,104px)_minmax(0,1fr)] gap-2 w-full min-w-0" dir="ltr" style="width:100%;max-width:100%;box-sizing:border-box">
+                                        <select id="f-phone-country" aria-label="رمز الدولة" class="block w-full min-w-0 max-w-full box-border p-2.5 text-sm font-bold text-center bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box" onchange="updatePhoneCountryCode()"></select>
+                                        <input type="tel" id="f-phone" inputmode="tel" autocomplete="tel-national" placeholder="7XXXXXXXX" class="block w-full min-w-0 max-w-full box-border p-3 text-sm font-bold text-left bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl" style="width:100%;min-width:0;max-width:100%;box-sizing:border-box;direction:ltr;text-align:left;unicode-bidi:plaintext" dir="ltr">
                                     </div>
                                 </div>
                             </details>
