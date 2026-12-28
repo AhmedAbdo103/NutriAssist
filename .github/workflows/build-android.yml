@@ -280,6 +280,30 @@ jobs:
               <background android:drawable="@color/nasaq_icon_background"/>
               <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
           </adaptive-icon>''')
+          # Android status-bar notification icons must be transparent, monochrome silhouettes.
+          # Reuse the Nasaq mark, but keep it separate from the full-colour launcher icon.
+          python3 - <<'PY'
+          from PIL import Image
+          import os
+          mark = Image.open("assets/nutriassist-mark-white.png").convert("RGBA")
+          alpha = mark.getchannel("A")
+          bbox = alpha.getbbox()
+          if not bbox:
+              raise SystemExit("Nasaq notification mark is empty")
+          mark = mark.crop(bbox)
+          sizes = {"mdpi": 24, "hdpi": 36, "xhdpi": 48, "xxhdpi": 72, "xxxhdpi": 96}
+          for density, size in sizes.items():
+              canvas = Image.new("RGBA", (size, size), (0, 0, 0, 0))
+              fit = max(1, round(size * 0.72))
+              ratio = min(fit / mark.width, fit / mark.height)
+              icon = mark.resize((max(1, round(mark.width * ratio)), max(1, round(mark.height * ratio))), Image.Resampling.LANCZOS)
+              white = Image.new("RGBA", icon.size, (255, 255, 255, 0))
+              white.putalpha(icon.getchannel("A"))
+              canvas.alpha_composite(white, ((size-icon.width)//2, (size-icon.height)//2))
+              folder = f"android/app/src/main/res/drawable-{density}"
+              os.makedirs(folder, exist_ok=True)
+              canvas.save(f"{folder}/ic_stat_nasaq.png")
+          print("Generated monochrome transparent Android notification status icons.")
           PY
 
 
