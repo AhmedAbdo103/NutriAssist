@@ -23,7 +23,7 @@ assert(Math.abs(bmi100-5.03)<0.03,'WHO 2007 male BMI-for-age example must match 
 assert(Math.abs(height100-(-5.04))<0.03,'WHO 2007 male height-for-age example must match restricted LMS result near -5.04');
 const row=data.who2006.find(r=>Math.abs(r[0]-9)<0.001);
 assert(row,'WHO 2006 reference must include a 9-month row');
-assert.equal(calc(row[13],9,'male','bmi'),0,'A measurement equal to the WHO median must return Z=0');
+assert.equal(calc(row[14],9,'male','bmi'),0,'A measurement equal to the WHO median must return Z=0');
 assert.equal(calc(20,121,'male','weight'),null,'WHO weight-for-age must not be extrapolated beyond 10 years');
 assert.equal(calc(20,229,'male','bmi'),null,'WHO BMI-for-age must not be extrapolated beyond 19 years');
 assert.equal(calc(20,100,'unknown','bmi'),null,'Unknown sex must not produce a growth score');
