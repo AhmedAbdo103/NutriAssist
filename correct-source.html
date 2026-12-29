@@ -2020,8 +2020,8 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         <div>
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">العمر *</label>
                             <div class="flex gap-1.5">
-                                <input type="number" id="f-age" step="0.5" placeholder="45" class="flex-1 p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
-                                <select id="f-age-unit" class="w-20 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                <input type="number" id="f-age" step="0.5" placeholder="مثال: 45" class="flex-1 p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                                <select id="f-age-unit" onchange="updateNasaqAssessmentPlaceholders()" class="w-20 p-2.5 text-xs font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                                     <option value="years" selected>سنة</option>
                                     <option value="months">شهر</option>
                                 </select>
@@ -2051,7 +2051,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         </div>
                         <div id="weight-direct-field">
                             <label class="block text-xs font-bold text-slate-600 dark:text-slate-400 mb-1">الوزن الحالي المقاس (كجم) *</label>
-                            <input type="number" id="f-weight" step="0.1" placeholder="82.0" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
+                            <input type="number" id="f-weight" step="0.1" placeholder="مثال: 82" class="w-full p-2.5 text-sm font-bold bg-slate-50 dark:bg-darkbg-800 border border-slate-200 dark:border-slate-700 rounded-xl">
                         </div>
                         <div id="height-estimation-panel" class="col-span-2 hidden rounded-2xl border border-brand-200 dark:border-brand-900 bg-brand-50/60 dark:bg-brand-950/20 p-3 space-y-3">
                             <div class="flex items-center gap-2"><i data-lucide="ruler" class="w-4 h-4 text-brand-600"></i><span class="text-xs font-black">تقدير الطول — اختر قياساً واحداً فقط</span></div>
@@ -2242,6 +2242,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                             <div>
                                 <span class="text-[11px] font-bold text-slate-400">مؤشر الكتلة BMI</span>
                                 <div id="out-bmi-tag" class="text-xs font-black text-brand-600 dark:text-brand-400 mt-0.5">-</div>
+                                <span id="out-bmi-zscore" class="hidden text-[11px] font-black text-sky-700 dark:text-sky-300 block mt-1" aria-live="polite"></span>
                                 <span id="out-waist-note" class="text-[10px] text-slate-500 block">كجم/م²</span>
                             </div>
                         </div>
@@ -6010,8 +6011,20 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             goToWizardStep(1);
         }
 
+        function updateNasaqAssessmentPlaceholders() {
+            const ageInput=document.getElementById('f-age');
+            const heightInput=document.getElementById('f-height');
+            const weightInput=document.getElementById('f-weight');
+            const ageUnit=document.getElementById('f-age-unit')?.value||'years';
+            const pediatric=consult.popGroup==='pediatric';
+            if(ageInput) ageInput.placeholder=pediatric?(ageUnit==='months'?'مثال: 96':'مثال: 8'):'مثال: 45';
+            if(heightInput) heightInput.placeholder=pediatric?'مثال: 125':'مثال: 168';
+            if(weightInput) weightInput.placeholder=pediatric?'مثال: 25':'مثال: 82';
+        }
+
         function selectPopulationGroup(pop) {
             consult.popGroup = pop;
+            updateNasaqAssessmentPlaceholders();
             invalidateCalculationResults();
             document.querySelectorAll('.pop-btn').forEach(btn => {
                 btn.className = btn.dataset.pop === pop
@@ -11311,8 +11324,10 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
   const card=document.getElementById('nasaq-pediatric-growth-card');if(!card)return;
   const age=Number(input.age),ageMonths=input.ageUnit==='months'?age:age*12;
   const isChild=input.popGroup==='pediatric'||(Number.isFinite(ageMonths)&&ageMonths<216);
-  if(!isChild){card.classList.add('hidden');try{consult.growthAssessment=null;}catch(_){}return;}
+  if(!isChild){card.classList.add('hidden');const mainBmiZ=document.getElementById('out-bmi-zscore');if(mainBmiZ)mainBmiZ.classList.add('hidden');try{consult.growthAssessment=null;}catch(_){}return;}
   card.classList.remove('hidden');
+  const mainBmiZ=document.getElementById('out-bmi-zscore');
+  if(mainBmiZ){mainBmiZ.classList.remove('hidden');mainBmiZ.textContent='BMI-for-age Z-score: جارٍ التقييم…';}
   const sex=input.gender;
   if(!Number.isFinite(ageMonths)||ageMonths<0||ageMonths>228||!['male','female'].includes(sex)){
    try{consult.growthAssessment=null;}catch(_){}
@@ -11330,6 +11345,11 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
   const status=classifyNasaqWhoBmi(bmiz,ageMonths);
   const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number.isFinite(value)?(value>0?'+':'')+value.toFixed(2):'غير متاح';};
   put('nasaq-ped-bmiz',bmiz);put('nasaq-ped-haz',haz);put('nasaq-ped-waz',waz);
+  const mainBmiZ=document.getElementById('out-bmi-zscore');
+  if(mainBmiZ){
+   mainBmiZ.classList.remove('hidden');
+   mainBmiZ.textContent=Number.isFinite(bmiz)?'BMI-for-age Z-score: '+(bmiz>0?'+':'')+bmiz.toFixed(2)+' SD':'BMI-for-age Z-score: غير متاح — تحقق من العمر والطول والوزن والجنس';
+  }
   const badge=document.getElementById('nasaq-pediatric-growth-status');
   badge.textContent=status.label;
   badge.className='rounded-full px-3 py-1 text-[11px] font-black '+({danger:'bg-rose-100 text-rose-800 dark:bg-rose-950/50 dark:text-rose-300',warning:'bg-amber-100 text-amber-800 dark:bg-amber-950/50 dark:text-amber-300',info:'bg-sky-100 text-sky-800 dark:bg-sky-950/50 dark:text-sky-300',success:'bg-emerald-100 text-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300',neutral:'bg-slate-200 text-slate-700'}[status.tone]||'bg-slate-200 text-slate-700');
@@ -11342,6 +11362,20 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
  window.updateNasaqPediatricGrowthAssessment=updateNasaqPediatricGrowthAssessment;
 })();
 </script>
+
+<style id="nasaq-calorie-visibility-and-numeric-hierarchy-v1">
+/* The calorie target sits on a dark brand surface in both themes: keep the number white and prominent. */
+#out-calories-input{
+ color:#fff!important;
+ -webkit-text-fill-color:#fff!important;
+ font-size:1.3rem!important;
+ line-height:1.6!important;
+ font-weight:900!important;
+ font-variant-numeric:tabular-nums;
+ letter-spacing:.02em;
+}
+html:not(.dark) #out-calories-input{color:#fff!important;-webkit-text-fill-color:#fff!important;}
+</style>
 
 <style id="nasaq-design-skills-2026">
 :root{
