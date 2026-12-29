@@ -11514,5 +11514,24 @@ main.flex-1 .app-screen .card-3d{
 @media(prefers-reduced-motion:reduce){
   #nasaq-mobile-nav,#na-side-drawer .na-drawer-panel{scroll-behavior:auto!important}
 }
+
+/* Runtime-created overlays use the same live device insets as static dialogs. */
+#nasaq-renewal-modal,#na-startup-error{
+  padding-top:max(12px,env(safe-area-inset-top,0px))!important;
+  padding-right:max(12px,env(safe-area-inset-right,0px))!important;
+  padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important;
+  padding-left:max(12px,env(safe-area-inset-left,0px))!important;
+}
+#nasaq-renewal-modal>section,#na-startup-error>div{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)!important;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+#nasaq-tutorial-modal{padding-top:env(safe-area-inset-top,0px)!important;padding-bottom:env(safe-area-inset-bottom,0px)!important}
+#nasaq-tour-card{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)!important;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
 </style>
 
