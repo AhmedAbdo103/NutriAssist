@@ -23,12 +23,12 @@ assert(workflow.includes('decryptAutoBackup(stored)'), 'Automatic backup reads m
 assert(workflow.includes('One-time compatibility path for automatic backups created by older app versions'), 'Existing plaintext automatic backups must remain readable for migration');
 assert(workflow.includes('AUTO_BACKUP = "nutriassist-auto-backup-v1.json"'), 'Existing automatic-backup filename must be preserved for upgrade compatibility');
 
-// Reduce common Android disclosure paths and prevent system cloud/device backup.
-assert(workflow.includes('FLAG_SECURE'), 'Android app window must hide patient records from screenshots and recent-app previews');
+// Keep screenshots available while preventing system cloud/device backup.
+assert(!workflow.includes('FLAG_SECURE'), 'Android app must allow screenshots');
 assert(workflow.includes('app.set(android + "allowBackup", "false")'), 'Android cloud/device backup must remain disabled');
 assert(workflow.includes('app.set(android + "fullBackupContent", "false")'), 'Android full backup rules must remain disabled');
 
 // Ensure the notification test is actually part of CI, not merely present in the repository.
 assert(workflow.includes('node scripts/test-notifications.cjs'), 'Notification recovery and permission tests must run in CI');
 
-console.log('Security regression checks passed: duplicate handlers, Android Keystore AES-GCM automatic backups, legacy backup compatibility, FLAG_SECURE, Android backup opt-out, and notification test coverage.');
+console.log('Security regression checks passed: duplicate handlers, Android Keystore AES-GCM automatic backups, legacy backup compatibility, screenshot availability, Android backup opt-out, and notification test coverage.');
