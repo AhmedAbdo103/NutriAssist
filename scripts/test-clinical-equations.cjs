@@ -68,12 +68,18 @@ for(const [direction,amount] of [[0,300],[1,300],[1,725],[-1,425]]){
  assert.equal(adjusted.consult.fiber,Math.round((expected/1000)*14),"Fiber must be recalculated from final calories");
  assert.equal(adjusted.calls.macros,1,"Macro targets must be recalculated after the energy adjustment");
 }
-for(const restricted of [{popGroup:"pediatric",diseases:[]},{popGroup:"maternal",diseases:[]},{popGroup:"adult",diseases:[],age:16,ageUnit:"years"}]){
- const blocked=runEnergyAdjustment({...restricted,direction:1,amount:500});
- assert.equal(blocked.consult.calories,2000,"Pediatric and maternal cases must retain the base estimate");
- assert.equal(blocked.elements["nasaq-energy-adjustment"].value,"0","Pediatric and maternal cases must reset the optional addition to zero");
- assert.match(blocked.elements["nasaq-energy-adjustment-reason"].textContent,/لم يُطبق/,"Restricted cases must explain why the addition was blocked");
+for(const pediatric of [{popGroup:"pediatric",diseases:[]},{popGroup:"adult",diseases:[],age:16,ageUnit:"years"}]){
+ for(const [direction,amount] of [[1,300],[1,500],[-1,300],[-1,500],[0,500]]){
+  const adjusted=runEnergyAdjustment({...pediatric,direction,amount});
+  assert.equal(adjusted.consult.calories,2000+direction*amount,"Children must use the same manual calorie increase/decrease controls as adults");
+  assert.equal(adjusted.consult.calorieAdjustment,direction*amount,"The pediatric adjustment must be stored exactly once");
+  assert.equal(adjusted.calls.macros,1,"Pediatric macro targets must recalculate after adjustment");
+ }
 }
+const maternalBlocked=runEnergyAdjustment({popGroup:"maternal",diseases:[],direction:1,amount:500});
+assert.equal(maternalBlocked.consult.calories,2000,"Maternal cases must retain the base estimate until individually assessed");
+assert.equal(maternalBlocked.elements["nasaq-energy-adjustment"].value,"0","Maternal adjustment must reset to zero");
+assert.match(maternalBlocked.elements["nasaq-energy-adjustment-reason"].textContent,/لم يُطبق/,"Maternal restriction must explain why the adjustment was blocked");
 for(const [direction,amount] of [[1,300],[1,500],[-1,425]]){
  const allowed=runEnergyAdjustment({diseases:["kidney"],direction,amount,clinicalReason:""});
  assert.equal(allowed.consult.calories,2000+direction*amount,"Disease cases must apply the selected increase or decrease without requiring a written rationale");
