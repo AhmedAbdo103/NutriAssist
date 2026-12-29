@@ -11440,6 +11440,20 @@ main.flex-1 .app-screen .card-3d{
 
 <style id="nasaq-safe-area-complete-v2">
 :root{--na-safe-area-top:env(safe-area-inset-top,0px);--na-safe-area-bottom:env(safe-area-inset-bottom,0px);--na-safe-area-left:env(safe-area-inset-left,0px);--na-safe-area-right:env(safe-area-inset-right,0px)}
+/* Login, activation and startup states use full-bleed backgrounds with inset content. */
+#nasaq-startup-splash,#activation-screen,#onboarding-screen{
+  padding-top:calc(16px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))!important;
+  min-height:100dvh;
+  box-sizing:border-box;
+}
+#activation-screen>.na-activation-card,
+#onboarding-screen>div.relative.z-10{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
 /* Device safe areas: backgrounds remain full-bleed; only controls/content are inset. */
 #main-app-shell>header{
   padding-block-start:calc(14px + env(safe-area-inset-top,0px))!important;
