@@ -797,6 +797,9 @@ jobs:
       - name: Test signed license notes and welcome rendering
         run: node scripts/test-license-notes.cjs
 
+      - name: Test subscription renewal and expiry handling
+        run: node scripts/test-subscription-renewal.cjs
+
       - name: Audit food database integrity and provenance gates
         run: node scripts/test-food-database-audit.cjs
 
