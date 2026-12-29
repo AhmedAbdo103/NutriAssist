@@ -397,8 +397,12 @@ jobs:
                       }
                       long lastSeenAt = prefs.getLong(prefix + "lastSeenAt", startedAt);
                       boolean clockRollback = now + 300000L < lastSeenAt;
+                      long expiresAt = prefs.getLong(prefix + "expiresAt", 0L);
+                      if (expiresAt <= 0L) {
+                          expiresAt = startedAt + storedDays * 86400000L;
+                          prefs.edit().putLong(prefix + "expiresAt", expiresAt).commit();
+                      }
                       if (!clockRollback && now > lastSeenAt) prefs.edit().putLong(prefix + "lastSeenAt", now).commit();
-                      long expiresAt = startedAt + storedDays * 86400000L;
                       JSObject out = new JSObject();
                       out.put("startedAt", startedAt);
                       out.put("expiresAt", expiresAt);
@@ -427,21 +431,28 @@ jobs:
                       long startedAt = prefs.getLong(prefix + "startedAt", 0L);
                       int storedDays = prefs.getInt(prefix + "durationDays", -1);
                       if (startedAt == 0L || storedDays < baseDays) { call.reject("لم يتم العثور على سجل الاشتراك الأصلي المطابق على هذا الجهاز"); return; }
-                      long expiresAt = startedAt + storedDays * 86400000L;
+                      long expiresAt = prefs.getLong(prefix + "expiresAt", 0L);
+                      if (expiresAt <= 0L) expiresAt = startedAt + storedDays * 86400000L;
+                      int extensionDaysTotal = prefs.getInt(prefix + "extensionDaysTotal", 0);
+                      if ((long) storedDays + extensionDaysTotal + addedDays > 36500L) {
+                          call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return;
+                      }
                       if (now >= expiresAt) {
                           startedAt = now;
-                          storedDays = addedDays;
+                          expiresAt = now + addedDays * 86400000L;
+                          extensionDaysTotal = 0;
                       } else {
-                          if ((long) storedDays + addedDays > 36500L) { call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return; }
-                          storedDays += addedDays;
+                          expiresAt += addedDays * 86400000L;
+                          extensionDaysTotal += addedDays;
                       }
                       boolean saved = prefs.edit().putLong(prefix + "startedAt", startedAt)
-                          .putLong(prefix + "lastSeenAt", now).putInt(prefix + "durationDays", storedDays)
+                          .putLong(prefix + "lastSeenAt", now).putLong(prefix + "expiresAt", expiresAt)
+                          .putInt(prefix + "durationDays", storedDays).putInt(prefix + "extensionDaysTotal", extensionDaysTotal)
                           .putBoolean(usedKey, true).commit();
                       if (!saved) { call.reject("تعذر حفظ أيام التجديد"); return; }
                       JSObject out = new JSObject();
                       out.put("startedAt", startedAt);
-                      out.put("expiresAt", startedAt + storedDays * 86400000L);
+                      out.put("expiresAt", expiresAt);
                       out.put("durationDays", storedDays);
                       out.put("addedDays", addedDays);
                       out.put("active", true);
