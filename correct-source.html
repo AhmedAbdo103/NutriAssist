@@ -11322,9 +11322,10 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
  }
  function updateNasaqPediatricGrowthAssessment(input){
   const card=document.getElementById('nasaq-pediatric-growth-card');if(!card)return;
+  const mainBmiZ=document.getElementById('out-bmi-zscore');
   const age=Number(input.age),ageMonths=input.ageUnit==='months'?age:age*12;
   const isChild=input.popGroup==='pediatric'||(Number.isFinite(ageMonths)&&ageMonths<216);
-  if(!isChild){card.classList.add('hidden');const mainBmiZ=document.getElementById('out-bmi-zscore');if(mainBmiZ)mainBmiZ.classList.add('hidden');try{consult.growthAssessment=null;}catch(_){}return;}
+  if(!isChild){card.classList.add('hidden');if(mainBmiZ)mainBmiZ.classList.add('hidden');try{consult.growthAssessment=null;}catch(_){}return;}
   card.classList.remove('hidden');
   // Reuse the variable declared at function entry.
   if(mainBmiZ){mainBmiZ.classList.remove('hidden');mainBmiZ.textContent='BMI-for-age Z-score: جارٍ التقييم…';}
@@ -11346,7 +11347,6 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
   const status=classifyNasaqWhoBmi(bmiz,ageMonths);
   const put=(id,value)=>{const el=document.getElementById(id);if(el)el.textContent=Number.isFinite(value)?(value>0?'+':'')+value.toFixed(2):'غير متاح';};
   put('nasaq-ped-bmiz',bmiz);put('nasaq-ped-haz',haz);put('nasaq-ped-waz',waz);
-  const mainBmiZ=document.getElementById('out-bmi-zscore');
   if(mainBmiZ){
    mainBmiZ.classList.remove('hidden');
    mainBmiZ.textContent=Number.isFinite(bmiz)?'BMI-for-age Z-score: '+(bmiz>0?'+':'')+bmiz.toFixed(2)+' SD':'BMI-for-age Z-score: غير متاح — تحقق من العمر والطول والوزن والجنس';
