@@ -3,16 +3,18 @@ const assert = require('node:assert/strict');
 
 const source = fs.readFileSync('correct-source.html', 'utf8');
 const workflow = fs.readFileSync('.github/workflows/build-android.yml', 'utf8');
+const slash = String.fromCharCode(92);
 
-assert.match(source, /window\.__nasaqRenewalBusy/, 'renewal flow must prevent duplicate submissions');
-assert.match(source, /codeField\\.value\\.replace\\(\\/\\\\s\\+\\/g, ''\\)/, 'renewal code input must ignore pasted whitespace');
-assert.match(source, /dataset\.lastAttempt='';/, 'failed renewal must allow retrying the same code');
-assert.match(source, /renewal\.renewalForLicenseId!==current\.licenseId/, 'renewal must match the active license');
-assert.match(source, /native\.extendLicensePeriod\(/, 'renewal must persist through the native device plugin');
-assert.match(workflow, /putLong\(prefix \+ "expiresAt", expiresAt\)/, 'native plugin must persist the effective expiry timestamp');
-assert.match(workflow, /if \(now >= expiresAt\)/, 'expired subscriptions must start a new renewal period');
-assert.match(workflow, /expiresAt \+= addedDays \* 86400000L/, 'active subscriptions must extend from their current expiry');
-assert.match(workflow, /putBoolean\(usedKey, true\)/, 'renewal tokens must remain single-use');
+assert.ok(source.includes('window.__nasaqRenewalBusy'), 'renewal flow must prevent duplicate submissions');
+assert.ok(source.includes("codeField.value.replace(/" + slash + "s+/g,'' )") || source.includes("codeField.value.replace(/" + slash + "s+/g,'')"),
+  'renewal code input must ignore pasted whitespace');
+assert.ok(source.includes("dataset.lastAttempt=''"), 'failed renewal must allow retrying the same code');
+assert.ok(source.includes('renewal.renewalForLicenseId!==current.licenseId'), 'renewal must match the active license');
+assert.ok(source.includes('native.extendLicensePeriod('), 'renewal must persist through the native device plugin');
+assert.ok(workflow.includes('putLong(prefix + "expiresAt", expiresAt)'), 'native plugin must persist the effective expiry timestamp');
+assert.ok(workflow.includes('if (now >= expiresAt)'), 'expired subscriptions must start a new renewal period');
+assert.ok(workflow.includes('expiresAt += addedDays * 86400000L'), 'active subscriptions must extend from their current expiry');
+assert.ok(workflow.includes('putBoolean(usedKey, true)'), 'renewal tokens must remain single-use');
 
 function applyRenewal({ now, expiresAt, addedDays }) {
   return now >= expiresAt ? now + addedDays * 86400000 : expiresAt + addedDays * 86400000;
