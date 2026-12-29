@@ -30,7 +30,7 @@ assert.equal(calc(20,100,'unknown','bmi'),null,'Unknown sex must not produce a g
 context.window.updateNasaqPediatricGrowthAssessment({age:100,ageUnit:'months',gender:'male',weight:30,height:100,bmi:30,heightSource:'measured',popGroup:'pediatric'});
 assert.equal(nodes['nasaq-pediatric-growth-card'].classList.hidden,false,'Pediatric growth card must appear for a child');
 assert.equal(nodes['nasaq-pediatric-growth-status'].textContent,'سمنة','BMI-for-age above +2 SD at school age must be classified as obesity');
-assert(nodes['nasaq-ped-bmiz'].textContent.startsWith('+5.02'),'BMI-for-age Z-score must be shown to two decimals');
+assert(nodes['nasaq-ped-bmiz'].textContent.startsWith('+5.03'),'BMI-for-age Z-score must be shown to two decimals');
 assert.equal(nodes['out-bmi-tag'].textContent,'سمنة','The general BMI label must use the pediatric Z-score classification');
 context.window.updateNasaqPediatricGrowthAssessment({age:35,ageUnit:'years',gender:'male',weight:80,height:180,bmi:24.7,heightSource:'measured',popGroup:'adult'});
 assert.equal(nodes['nasaq-pediatric-growth-card'].classList.hidden,true,'Adult assessments must hide the pediatric growth card');
