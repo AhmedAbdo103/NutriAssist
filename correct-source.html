@@ -1314,63 +1314,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 @keyframes naNumberPop{0%{transform:translateY(3px);opacity:.55}100%{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#main-app-shell *,#nasaq-mobile-nav *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#main-app-shell .na-ripple{display:none!important}}
 </style>
-<style id="nasaq-safe-area-complete-v2">
-/* Device safe areas: keep surfaces full-bleed; inset only interactive content. */
-html,body{min-height:100%;background-color:var(--na-app-bg,transparent)}
-#main-app-shell>header{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
-#main-app-shell>main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;scroll-padding-top:env(safe-area-inset-top,0px);scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
-#nasaq-mobile-nav{
-  bottom:0!important;
-  padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;
-}
-#na-side-drawer .na-drawer-panel{
-  padding-top:calc(22px + env(safe-area-inset-top,0px))!important;
-  padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
-  max-height:100dvh;
-  overscroll-behavior:contain;
-}
-#food-picker-modal{
-  padding-top:env(safe-area-inset-top,0px)!important;
-  padding-bottom:env(safe-area-inset-bottom,0px)!important;
-}
-#food-picker-modal>.modal-animate{
-  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px)!important;
-  padding-bottom:max(1.25rem,env(safe-area-inset-bottom,0px))!important;
-  overflow-y:auto;
-  overscroll-behavior:contain;
-}
-#profile-settings-modal,#na-admin-message-modal,#nasaq-expiry-reminder,#confirm-dialog,#nasaq-tutorial-modal,.nasaq-for-you-overlay,.na-celebration,.na-picker-overlay{
-  padding-top:max(16px,env(safe-area-inset-top,0px))!important;
-  padding-right:max(16px,env(safe-area-inset-right,0px))!important;
-  padding-bottom:max(16px,env(safe-area-inset-bottom,0px))!important;
-  padding-left:max(16px,env(safe-area-inset-left,0px))!important;
-  box-sizing:border-box;
-}
-#profile-settings-modal>.modal-animate,
-#na-admin-message-modal>div,
-#nasaq-expiry-reminder>div,
-#confirm-dialog>div,
-#nasaq-tutorial-modal>div,
-.nasaq-for-you-overlay>.nasaq-for-you-card,
-.na-celebration>.na-celebration-card{
-  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);
-  overflow-y:auto;
-  overscroll-behavior:contain;
-}
-.na-picker-overlay{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important}
-.na-picker-sheet{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)!important}
-.na-picker-head{padding-top:max(16px,env(safe-area-inset-top,0px))}
-.na-picker-options{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))!important}
-.na-celebration-close,.nasaq-for-you-close{top:max(12px,env(safe-area-inset-top,0px))}
-.na-toast,#toast{top:calc(env(safe-area-inset-top,0px) + 14px)!important}
-@media(min-width:768px){
-  #main-app-shell>main{padding-bottom:24px!important;scroll-padding-bottom:24px}
-  #nasaq-mobile-nav{display:none!important}
-}
-@media(prefers-reduced-motion:reduce){
-  #nasaq-mobile-nav,#na-side-drawer .na-drawer-panel{scroll-behavior:auto!important}
-}
-</style>
+
 
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
@@ -11488,3 +11432,87 @@ main.flex-1 .app-screen .card-3d{
   padding-block-end:calc(22px + env(safe-area-inset-bottom, 0px))!important;
 }
 </style>
+
+<style id="nasaq-safe-area-complete-v2">
+/* Device safe areas: backgrounds remain full-bleed; only controls/content are inset. */
+#main-app-shell>header{
+  padding-block-start:calc(14px + env(safe-area-inset-top,0px))!important;
+}
+#main-app-shell>main{
+  padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;
+  scroll-padding-top:env(safe-area-inset-top,0px);
+  scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px));
+}
+#nasaq-mobile-nav{
+  bottom:0!important;
+  padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;
+}
+#na-side-drawer .na-drawer-panel{
+  padding-top:calc(22px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
+  max-height:100dvh;
+  overscroll-behavior:contain;
+}
+/* Bottom sheet: retain its full-width background while keeping controls above the gesture area. */
+#food-picker-modal{
+  padding-top:env(safe-area-inset-top,0px)!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+}
+#food-picker-modal>.modal-animate{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px)!important;
+  padding-bottom:max(1.25rem,env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+/* Full-screen overlays cover the whole display; dialogs and their controls stay in the safe region. */
+#profile-settings-modal,#na-admin-message-modal,#nasaq-expiry-reminder,
+#confirm-dialog,#nasaq-tutorial-modal,#developer-welcome,
+.nasaq-for-you-overlay,.na-celebration,.na-picker-overlay{
+  padding-top:max(16px,env(safe-area-inset-top,0px))!important;
+  padding-right:max(16px,env(safe-area-inset-right,0px))!important;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px))!important;
+  padding-left:max(16px,env(safe-area-inset-left,0px))!important;
+  box-sizing:border-box;
+}
+#profile-settings-modal>.modal-animate,
+#na-admin-message-modal>div,
+#nasaq-expiry-reminder>div,
+#confirm-dialog>div,
+#nasaq-tutorial-modal>div,
+#developer-welcome>div,
+.nasaq-for-you-overlay>.nasaq-for-you-card,
+.na-celebration>.na-celebration-card{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;
+}
+.na-picker-overlay{
+  padding-top:max(12px,env(safe-area-inset-top,0px))!important;
+  padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important;
+}
+.na-picker-sheet{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)!important;
+}
+.na-picker-head{padding-top:max(16px,env(safe-area-inset-top,0px))}
+.na-picker-options{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))!important}
+.na-celebration-close,.nasaq-for-you-close{top:max(12px,env(safe-area-inset-top,0px))}
+#nasaq-offline-assistant-panel{
+  padding-top:max(12px,env(safe-area-inset-top,0px))!important;
+  padding-right:max(12px,env(safe-area-inset-right,0px))!important;
+  padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important;
+  padding-left:max(12px,env(safe-area-inset-left,0px))!important;
+}
+#nasaq-offline-assistant-launch,#nasaq-assistant-restore{
+  bottom:calc(82px + env(safe-area-inset-bottom,0px))!important;
+}
+.na-toast,#toast{top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+@media(min-width:768px){
+  #main-app-shell>main{padding-bottom:24px!important;scroll-padding-bottom:24px}
+  #nasaq-mobile-nav{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #nasaq-mobile-nav,#na-side-drawer .na-drawer-panel{scroll-behavior:auto!important}
+}
+</style>
+
