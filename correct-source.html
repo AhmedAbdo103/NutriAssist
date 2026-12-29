@@ -4405,7 +4405,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 const identity=await getNativeDeviceIdentity(),current=await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY)||'',identity);
                 if(!current||current.licenseType!=='subscription'||current.activationMode==='multi-device')throw Error('هذا الترخيص لا يدعم التجديد بهذه الطريقة.');
                 const codeField=document.getElementById('renewal-code');
-                const renewalToken=String(codeField?.value||'').replace(/\\s+/g,'');
+                const renewalToken=String(codeField?.value||'').replace(/\s+/g,'');
                 const renewal=await getVerifiedNutriAssistLicensePayload(renewalToken,identity);
                 if(!renewal||renewal.licenseType!=='renewal')throw Error('كود التجديد غير صحيح أو غير مخصص لهذا الجهاز.');
                 if(renewal.renewalForLicenseId!==current.licenseId||renewal.deviceId!==identity.deviceId)throw Error('كود التجديد لا يخص هذا الاشتراك أو الجهاز.');
@@ -5824,7 +5824,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             });
             const codeField=overlay.querySelector('#renewal-code');
             codeField.addEventListener('input',()=>{
-              const value=codeField.value.replace(/\\s+/g,'');
+              const value=codeField.value.replace(/\s+/g,'');
               if(/^NA1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value)&&codeField.dataset.lastAttempt!==value&&!window.__nasaqRenewalBusy){
                 codeField.value=value;
                 codeField.dataset.lastAttempt=value;
