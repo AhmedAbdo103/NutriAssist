@@ -11310,10 +11310,11 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
   const card=document.getElementById('nasaq-pediatric-growth-card');if(!card)return;
   const age=Number(input.age),ageMonths=input.ageUnit==='months'?age:age*12;
   const isChild=input.popGroup==='pediatric'||(Number.isFinite(ageMonths)&&ageMonths<216);
-  if(!isChild){card.classList.add('hidden');return;}
+  if(!isChild){card.classList.add('hidden');try{consult.growthAssessment=null;}catch(_){}return;}
   card.classList.remove('hidden');
   const sex=input.gender;
   if(!Number.isFinite(ageMonths)||ageMonths<0||ageMonths>228||!['male','female'].includes(sex)){
+   try{consult.growthAssessment=null;}catch(_){}
    document.getElementById('nasaq-pediatric-growth-status').textContent='بيانات غير مكتملة';
    document.getElementById('nasaq-pediatric-growth-note').textContent='أدخل عمر الطفل وجنسه بصورة صحيحة لإظهار Z-Score.';
    return;
