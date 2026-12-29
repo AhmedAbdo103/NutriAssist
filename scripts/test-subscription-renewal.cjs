@@ -5,7 +5,7 @@ const source = fs.readFileSync('correct-source.html', 'utf8');
 const workflow = fs.readFileSync('.github/workflows/build-android.yml', 'utf8');
 
 assert.match(source, /window\.__nasaqRenewalBusy/, 'renewal flow must prevent duplicate submissions');
-assert.match(source, /codeField\.value\.replace\(\/\\\\s\+\/g, ''\)/, 'renewal code input must ignore pasted whitespace');
+assert.match(source, /codeField\\.value\\.replace\\(\\/\\\\s\\+\\/g, ''\\)/, 'renewal code input must ignore pasted whitespace');
 assert.match(source, /dataset\.lastAttempt='';/, 'failed renewal must allow retrying the same code');
 assert.match(source, /renewal\.renewalForLicenseId!==current\.licenseId/, 'renewal must match the active license');
 assert.match(source, /native\.extendLicensePeriod\(/, 'renewal must persist through the native device plugin');
