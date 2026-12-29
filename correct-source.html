@@ -11326,7 +11326,7 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
   const isChild=input.popGroup==='pediatric'||(Number.isFinite(ageMonths)&&ageMonths<216);
   if(!isChild){card.classList.add('hidden');const mainBmiZ=document.getElementById('out-bmi-zscore');if(mainBmiZ)mainBmiZ.classList.add('hidden');try{consult.growthAssessment=null;}catch(_){}return;}
   card.classList.remove('hidden');
-  const mainBmiZ=document.getElementById('out-bmi-zscore');
+  // Reuse the variable declared at function entry.
   if(mainBmiZ){mainBmiZ.classList.remove('hidden');mainBmiZ.textContent='BMI-for-age Z-score: جارٍ التقييم…';}
   const sex=input.gender;
   if(!Number.isFinite(ageMonths)||ageMonths<0||ageMonths>228||!['male','female'].includes(sex)){
