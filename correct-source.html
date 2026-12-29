@@ -11333,9 +11333,56 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
   const note=document.getElementById('nasaq-pediatric-growth-note');
   note.textContent='تصنيف BMI-for-age: '+status.label+'. قيمة Z = '+(Number.isFinite(bmiz)?bmiz.toFixed(2):'غير متاحة')+'. '+(Math.abs(bmiz||0)>3?'القيمة خارج ±3 SD؛ راجع القياسات والتاريخ المرضي قبل اعتماد التصنيف.':'');
   const bmiTag=document.getElementById('out-bmi-tag');if(bmiTag)bmiTag.textContent=status.label;
-  if(window.consult){consult.bmiLabel=status.label;consult.growthAssessment={bmiz:Number.isFinite(bmiz)?Number(bmiz.toFixed(3)):null,haz:Number.isFinite(haz)?Number(haz.toFixed(3)):null,waz:Number.isFinite(waz)?Number(waz.toFixed(3)):null,status:status.label,reference:ageMonths<=60?'WHO 2006':'WHO 2007'};}
+  try{consult.bmiLabel=status.label;consult.growthAssessment={bmiz:Number.isFinite(bmiz)?Number(bmiz.toFixed(3)):null,haz:Number.isFinite(haz)?Number(haz.toFixed(3)):null,waz:Number.isFinite(waz)?Number(waz.toFixed(3)):null,status:status.label,reference:ageMonths<=60?'WHO 2006':'WHO 2007'};}catch(_){}
  }
  window.calculateNasaqWhoZScore=calculateNasaqWhoZScore;
  window.updateNasaqPediatricGrowthAssessment=updateNasaqPediatricGrowthAssessment;
 })();
 </script>
+
+<style id="nasaq-design-skills-2026">
+:root{
+ --na-grid-unit:8px;--na-space-1:8px;--na-space-2:16px;--na-space-3:24px;--na-space-4:32px;
+ --na-type-xs:11px;--na-type-sm:13px;--na-type-base:15px;--na-type-lg:18px;--na-type-xl:24px;--na-type-display:clamp(26px,4.8vw,38px);
+}
+html{font-synthesis:none}
+main.flex-1 .app-screen{--na-section-gap:16px}
+main.flex-1 .app-screen> * + *{margin-top:var(--na-section-gap)}
+main.flex-1 .app-screen h1{font-size:var(--na-type-display);line-height:1.2;letter-spacing:-.025em;font-weight:900}
+main.flex-1 .app-screen h2{font-size:var(--na-type-xl);line-height:1.3;font-weight:900}
+main.flex-1 .app-screen h3{font-size:var(--na-type-lg);line-height:1.4;font-weight:850}
+main.flex-1 .app-screen label{font-size:var(--na-type-sm)}
+main.flex-1 .app-screen p{line-height:1.65}
+#screen-home #hero-greeting-card{
+ margin-inline:-12px;width:calc(100% + 24px);border-radius:0 0 28px 28px!important;
+ padding:24px 20px!important;min-height:188px;
+ box-shadow:0 18px 40px rgba(2,18,28,.18),inset 0 1px 0 rgba(255,255,255,.12);
+}
+#screen-home #hero-greeting-card:after{
+ content:"";position:absolute;inset:8px;border:1px solid rgba(255,255,255,.11);
+ border-radius:22px;pointer-events:none;
+}
+#main-app-shell>nav>div{
+ background:rgba(255,255,255,.76)!important;border:1px solid rgba(148,163,184,.24)!important;
+ box-shadow:0 10px 30px rgba(15,23,42,.08),inset 0 1px 0 rgba(255,255,255,.72)!important;
+ backdrop-filter:blur(18px) saturate(1.35);-webkit-backdrop-filter:blur(18px) saturate(1.35);
+}
+.dark #main-app-shell>nav>div{
+ background:rgba(15,23,42,.72)!important;border-color:rgba(148,163,184,.16)!important;
+ box-shadow:0 12px 34px rgba(0,0,0,.24),inset 0 1px 0 rgba(255,255,255,.06)!important;
+}
+#main-app-shell nav .nav-pill{min-height:40px;transition:background .2s ease,transform .2s ease,box-shadow .2s ease}
+#main-app-shell nav .nav-pill:active{transform:scale(.97)}
+main.flex-1 .app-screen .card-3d{
+ border-radius:20px;border-color:rgba(148,163,184,.25)!important;
+ box-shadow:0 6px 18px rgba(15,23,42,.045),inset 0 1px 0 rgba(255,255,255,.55);
+}
+.dark main.flex-1 .app-screen .card-3d{
+ border-color:rgba(100,116,139,.22)!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.15),inset 0 1px 0 rgba(255,255,255,.035);
+}
+#nasaq-pediatric-growth-card{border-radius:24px!important;box-shadow:0 8px 24px rgba(14,116,144,.08),inset 0 1px 0 rgba(255,255,255,.55)}
+.dark #nasaq-pediatric-growth-card{box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.04)}
+@media(min-width:640px){#screen-home #hero-greeting-card{margin-inline:-24px;width:calc(100% + 48px);padding:32px!important;border-radius:0 0 32px 32px!important}}
+@media(prefers-reduced-motion:reduce){#main-app-shell nav .nav-pill{transition:none!important}}
+</style>
