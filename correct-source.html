@@ -1313,7 +1313,66 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 #main-app-shell .na-number-updating{animation:naNumberPop 220ms var(--na-spring)}
 @keyframes naNumberPop{0%{transform:translateY(3px);opacity:.55}100%{transform:translateY(0);opacity:1}}
 @media(prefers-reduced-motion:reduce){#main-app-shell *,#nasaq-mobile-nav *{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}#main-app-shell .na-ripple{display:none!important}}
-</style></head>
+</style>
+<style id="nasaq-safe-area-complete-v2">
+/* Device safe areas: keep surfaces full-bleed; inset only interactive content. */
+html,body{min-height:100%;background-color:var(--na-app-bg,transparent)}
+#main-app-shell>header{padding-top:calc(14px + env(safe-area-inset-top,0px))!important}
+#main-app-shell>main{padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))!important;scroll-padding-top:env(safe-area-inset-top,0px);scroll-padding-bottom:calc(100px + env(safe-area-inset-bottom,0px))}
+#nasaq-mobile-nav{
+  bottom:0!important;
+  padding-bottom:calc(7px + env(safe-area-inset-bottom,0px))!important;
+}
+#na-side-drawer .na-drawer-panel{
+  padding-top:calc(22px + env(safe-area-inset-top,0px))!important;
+  padding-bottom:calc(22px + env(safe-area-inset-bottom,0px))!important;
+  max-height:100dvh;
+  overscroll-behavior:contain;
+}
+#food-picker-modal{
+  padding-top:env(safe-area-inset-top,0px)!important;
+  padding-bottom:env(safe-area-inset-bottom,0px)!important;
+}
+#food-picker-modal>.modal-animate{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 8px)!important;
+  padding-bottom:max(1.25rem,env(safe-area-inset-bottom,0px))!important;
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+#profile-settings-modal,#na-admin-message-modal,#nasaq-expiry-reminder,#confirm-dialog,#nasaq-tutorial-modal,.nasaq-for-you-overlay,.na-celebration,.na-picker-overlay{
+  padding-top:max(16px,env(safe-area-inset-top,0px))!important;
+  padding-right:max(16px,env(safe-area-inset-right,0px))!important;
+  padding-bottom:max(16px,env(safe-area-inset-bottom,0px))!important;
+  padding-left:max(16px,env(safe-area-inset-left,0px))!important;
+  box-sizing:border-box;
+}
+#profile-settings-modal>.modal-animate,
+#na-admin-message-modal>div,
+#nasaq-expiry-reminder>div,
+#confirm-dialog>div,
+#nasaq-tutorial-modal>div,
+.nasaq-for-you-overlay>.nasaq-for-you-card,
+.na-celebration>.na-celebration-card{
+  max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 32px);
+  overflow-y:auto;
+  overscroll-behavior:contain;
+}
+.na-picker-overlay{padding-bottom:max(12px,env(safe-area-inset-bottom,0px))!important}
+.na-picker-sheet{max-height:calc(100dvh - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px) - 24px)!important}
+.na-picker-head{padding-top:max(16px,env(safe-area-inset-top,0px))}
+.na-picker-options{padding-bottom:max(14px,env(safe-area-inset-bottom,0px))!important}
+.na-celebration-close,.nasaq-for-you-close{top:max(12px,env(safe-area-inset-top,0px))}
+.na-toast,#toast{top:calc(env(safe-area-inset-top,0px) + 14px)!important}
+@media(min-width:768px){
+  #main-app-shell>main{padding-bottom:24px!important;scroll-padding-bottom:24px}
+  #nasaq-mobile-nav{display:none!important}
+}
+@media(prefers-reduced-motion:reduce){
+  #nasaq-mobile-nav,#na-side-drawer .na-drawer-panel{scroll-behavior:auto!important}
+}
+</style>
+
+</head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
 <p id="developer-welcome-note" class="hidden mt-3 text-sm font-semibold leading-7 text-emerald-100 whitespace-pre-wrap break-words"></p><button type="button" onclick="enterDeveloperApp()" class="mt-7 w-full rounded-2xl py-3.5 bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-black shadow-lg">الدخول إلى التطبيق <span aria-hidden="true">←</span></button></div></div>
