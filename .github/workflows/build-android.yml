@@ -434,14 +434,15 @@ jobs:
                       long expiresAt = prefs.getLong(prefix + "expiresAt", 0L);
                       if (expiresAt <= 0L) expiresAt = startedAt + storedDays * 86400000L;
                       int extensionDaysTotal = prefs.getInt(prefix + "extensionDaysTotal", 0);
-                      if ((long) storedDays + extensionDaysTotal + addedDays > 36500L) {
-                          call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return;
-                      }
                       if (now >= expiresAt) {
+                          if (addedDays > 36500) { call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return; }
                           startedAt = now;
                           expiresAt = now + addedDays * 86400000L;
-                          extensionDaysTotal = 0;
+                          extensionDaysTotal = addedDays - storedDays;
                       } else {
+                          if ((long) storedDays + extensionDaysTotal + addedDays > 36500L) {
+                              call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return;
+                          }
                           expiresAt += addedDays * 86400000L;
                           extensionDaysTotal += addedDays;
                       }
