@@ -25,4 +25,4 @@ assert.equal(applyRenewal({ now: 100 * day, expiresAt: 90 * day, addedDays: 30 }
 assert.equal(applyRenewal({ now: 50 * day, expiresAt: 90 * day, addedDays: 30 }), 120 * day,
   'active subscription extends from its existing expiry');
 
-console.log('Subscription renewal safeguards and expiry scenarios passed.');
+console.log('Subscription renewal safeguards, pasted-code normalization, and expiry scenarios passed.');
