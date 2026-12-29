@@ -719,6 +719,8 @@ jobs:
         run: |
           mkdir -p www/fonts www/assets
           cp correct-source.html www/index.html
+          cp motion-config.js www/motion-config.js
+          test -s www/motion-config.js
           cp assets/wafaa-hand-portion.webp www/assets/wafaa-hand-portion.webp
           test -s www/assets/wafaa-hand-portion.webp
           for weight in 400 500 600 700 800 900; do
@@ -771,6 +773,7 @@ jobs:
           for script in /tmp/nasaq-inline-scripts/*.js; do
             node --check "$script"
           done
+          node --check www/motion-config.js
       - name: Run clinical calculation and offline integrity tests
         run: node scripts/test-clinical-equations.cjs
 
