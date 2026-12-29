@@ -2,7 +2,7 @@
 <html lang="ar" dir="rtl" class="light" data-accent="teal">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>نسِّق | لتغذيةٍ تتناسق</title>
 
     <!-- الخطوط العربية والإنجليزية الطبية -->
@@ -11411,4 +11411,24 @@ main.flex-1 .app-screen .card-3d{
 #nasaq-pediatric-growth-card{border-radius:24px!important;box-shadow:0 8px 24px rgba(14,116,144,.08),inset 0 1px 0 rgba(255,255,255,.55)}
 .dark #nasaq-pediatric-growth-card{box-shadow:0 10px 28px rgba(0,0,0,.18),inset 0 1px 0 rgba(255,255,255,.04)}
 @media(prefers-reduced-motion:reduce){#main-app-shell nav .nav-pill{transition:none!important}}
+</style>
+
+
+<style id="nasaq-safe-area-v1">
+/* Respect device cutouts and system gesture areas when the native WebView uses edge-to-edge layout. */
+#main-app-shell>header{
+  padding-block-start:calc(7px + env(safe-area-inset-top, 0px))!important;
+}
+@media(max-width:520px){
+  #main-app-shell>header{
+    padding-block-start:calc(9px + env(safe-area-inset-top, 0px))!important;
+  }
+}
+#na-side-drawer .na-drawer-panel{
+  padding-block-start:calc(22px + env(safe-area-inset-top, 0px))!important;
+  padding-block-end:calc(22px + env(safe-area-inset-bottom, 0px))!important;
+}
+@media(prefers-reduced-motion:reduce){
+  #nasaq-safe-area-v1{scroll-behavior:auto}
+}
 </style>
