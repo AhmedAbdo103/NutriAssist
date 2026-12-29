@@ -45,7 +45,7 @@ const energyStart = source.indexOf('function applyNasaqEnergyAdjustment(){');
 const energyEnd = source.indexOf('function onCaloriesManualEdit()', energyStart);
 assert(energyStart >= 0 && energyEnd > energyStart, 'Clinical energy adjustment handler must exist');
 const energyFn = source.slice(energyStart, energyEnd);
-assert(energyFn.includes('populationRestricted') && energyFn.includes("consult.popGroup==='maternal'"), 'General energy adjustments must remain restricted for pediatric and maternal groups');
+assert(energyFn.includes('populationRestricted') && energyFn.includes("consult.popGroup==='maternal'"), 'General energy adjustments must remain restricted for maternal cases only');
 assert(energyFn.includes('hasDiagnosis=diseases.length>0||customDiseases.length>0'), 'Diagnosed and custom disease cases must be recognized for clinical guidance');
 assert(energyFn.includes('consult.calorieAdjustment=value'), 'A selected adjustment must be applied even when a diagnosis is present');
 assert(energyFn.includes('تنبيه سريري: توجد حالة مرضية'), 'Disease cases must receive a warning without a rationale field');
@@ -86,9 +86,14 @@ assert(customDisease.elements['nasaq-energy-adjustment-reason'].textContent.incl
 const healthyAdult = runEnergyAdjustment({ value: 300 });
 assert.equal(healthyAdult.consult.calories, 2300, 'Adult without a diagnosis must retain the selected adjustment');
 assert(!healthyAdult.elements['nasaq-energy-adjustment-reason'].textContent.includes('تنبيه سريري'), 'Healthy adult must not receive a disease warning');
-for (const restricted of [{ popGroup: 'maternal' }, { popGroup: 'pediatric' }, { popGroup: 'adult', age: 16 }]) {
-  const blocked = runEnergyAdjustment({ value: 300, ...restricted });
-  assert.equal(blocked.consult.calories, 2000, 'Pediatric and maternal profiles must retain their separate restriction');
-  assert.equal(blocked.elements['nasaq-energy-adjustment'].value, '0', 'Restricted profile must reset the general adjustment');
+for (const pediatric of [{ popGroup: 'pediatric' }, { popGroup: 'adult', age: 16 }]) {
+  for (const value of [300, 500, -300, -500, 0]) {
+    const adjusted = runEnergyAdjustment({ value, ...pediatric });
+    assert.equal(adjusted.consult.calories, 2000 + value, 'Children must use the same manual calorie adjustment as adults');
+    assert.equal(adjusted.consult.calorieAdjustment, value, 'Pediatric adjustment must be stored exactly');
+  }
 }
+const maternal = runEnergyAdjustment({ value: 300, popGroup: 'maternal' });
+assert.equal(maternal.consult.calories, 2000, 'Maternal profiles must retain the separate restriction');
+assert.equal(maternal.elements['nasaq-energy-adjustment'].value, '0', 'Maternal profile must reset the general adjustment');
 console.log('PASS: warning-only disease energy adjustment, no rationale field, and retained pediatric/maternal restrictions');
