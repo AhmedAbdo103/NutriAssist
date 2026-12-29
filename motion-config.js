@@ -78,23 +78,21 @@
 
   function bindPressMotion() {
     const selector = '#main-app-shell nav .nav-pill, #main-app-shell nav .mobile-nav-btn, .app-screen button, .card-3d';
+    const pressed = new Map();
     document.addEventListener('pointerdown', event => {
       const el = event.target.closest(selector);
       if (!el || el.disabled || el.closest('#nasaq-offline-assistant-launch')) return;
+      pressed.set(event.pointerId, el);
       pressScale(el, 0.982, 'quick');
     }, true);
     const release = event => {
-      const el = event.target && event.target.closest ? event.target.closest(selector) : null;
-      if (el) pressScale(el, 1, 'quick');
+      const el = pressed.get(event.pointerId);
+      if (!el) return;
+      pressed.delete(event.pointerId);
+      if (el.isConnected) pressScale(el, 1, 'quick');
     };
     document.addEventListener('pointerup', release, true);
     document.addEventListener('pointercancel', release, true);
-    document.addEventListener('click', event => {
-      const el = event.target.closest('#main-app-shell nav .nav-pill, #main-app-shell nav .mobile-nav-btn');
-      if (!el) return;
-      pressScale(el, 1.035, 'quick');
-      window.setTimeout(() => { if (el.isConnected) pressScale(el, 1, 'quick'); }, 90);
-    }, true);
   }
 
   function bindAssistantInertia() {
