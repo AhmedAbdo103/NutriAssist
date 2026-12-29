@@ -11333,6 +11333,7 @@ main.flex-1 .app-screen button:not([data-nav]):not(.pop-btn) {-webkit-tap-highli
    try{consult.growthAssessment=null;}catch(_){}
    document.getElementById('nasaq-pediatric-growth-status').textContent='بيانات غير مكتملة';
    document.getElementById('nasaq-pediatric-growth-note').textContent='أدخل عمر الطفل وجنسه بصورة صحيحة لإظهار Z-Score.';
+   if(mainBmiZ)mainBmiZ.textContent='BMI-for-age Z-score: غير متاح — أدخل العمر والجنس بصورة صحيحة';
    return;
   }
   let adjustedHeight=Number(input.height);
