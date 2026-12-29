@@ -772,6 +772,9 @@ jobs:
           done
       - name: Run clinical calculation and offline integrity tests
         run: node scripts/test-clinical-equations.cjs
+
+      - name: Test WHO pediatric growth Z-score calculations
+        run: node scripts/test-pediatric-growth.cjs
       - name: Test Nasaq finance ledger, receipts and statements
         run: node scripts/test-finance-ledger.cjs
 
