@@ -6648,7 +6648,7 @@ function updateEquationHint() {
             if(direction!==0&&(!Number.isFinite(amount)||amount<=0||amount>10000)){showToast('أدخل مقدار سعرات صحيحًا بين 1 و10000.','warning');return;}
             const enteredAge=Number(consult.age);
             const ageYears=Number.isFinite(enteredAge)&&enteredAge>0?(consult.ageUnit==='months'?enteredAge/12:enteredAge):null;
-            const populationRestricted=consult.popGroup==='pediatric'||consult.popGroup==='maternal'||(ageYears!==null&&ageYears<18);
+            const populationRestricted=consult.popGroup==='maternal';
             const diseases=Array.isArray(consult.diseases)?consult.diseases:[];
             const customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
             const checkedDiseases=typeof document.querySelectorAll==='function'?Array.from(document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')):[];
@@ -6662,7 +6662,7 @@ function updateEquationHint() {
               if(reason)reason.textContent=message;
             };
             if(value!==0&&populationRestricted){
-              resetAdjustment('لم يُطبق التعديل العام؛ الأطفال والحمل والرضاعة يحتاجون تقديرًا خاصًا مناسبًا للفئة.');
+              resetAdjustment('لم يُطبق التعديل العام على الحمل أو الرضاعة؛ يلزم تقدير فردي مناسب للحالة.');
             }else{
               consult.calorieAdjustment=value;
               consult.calories=Math.max(1,Math.round(consult.baseTee+value));
