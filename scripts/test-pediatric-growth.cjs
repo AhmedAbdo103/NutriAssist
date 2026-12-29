@@ -11,7 +11,8 @@ const nodes={
  'nasaq-pediatric-growth-status':{textContent:'',className:''},
  'nasaq-pediatric-growth-note':{textContent:''},
  'nasaq-ped-bmiz':{textContent:''},'nasaq-ped-haz':{textContent:''},'nasaq-ped-waz':{textContent:''},
- 'out-bmi-tag':{textContent:''}
+ 'out-bmi-tag':{textContent:''},
+ 'out-bmi-zscore':{textContent:'',classList:{hidden:true,add(){this.hidden=true},remove(){this.hidden=false}}}
 };
 const context={window:{},document:{getElementById:id=>nodes[id]||null},console};
 vm.createContext(context);vm.runInContext(engineMatch[1],context);
@@ -31,7 +32,9 @@ context.window.updateNasaqPediatricGrowthAssessment({age:100,ageUnit:'months',ge
 assert.equal(nodes['nasaq-pediatric-growth-card'].classList.hidden,false,'Pediatric growth card must appear for a child');
 assert.equal(nodes['nasaq-pediatric-growth-status'].textContent,'سمنة','BMI-for-age above +2 SD at school age must be classified as obesity');
 assert(nodes['nasaq-ped-bmiz'].textContent.startsWith('+5.03'),'BMI-for-age Z-score must be shown to two decimals');
+assert(nodes['out-bmi-zscore'].textContent.includes('+5.03 SD'),'The main assessment must show the pediatric BMI-for-age Z-score');
 assert.equal(nodes['out-bmi-tag'].textContent,'سمنة','The general BMI label must use the pediatric Z-score classification');
 context.window.updateNasaqPediatricGrowthAssessment({age:35,ageUnit:'years',gender:'male',weight:80,height:180,bmi:24.7,heightSource:'measured',popGroup:'adult'});
 assert.equal(nodes['nasaq-pediatric-growth-card'].classList.hidden,true,'Adult assessments must hide the pediatric growth card');
+assert.equal(nodes['out-bmi-zscore'].classList.hidden,true,'Adult assessments must hide the pediatric BMI-for-age Z-score');
 console.log('PASS: WHO 2006/2007 offline LMS tables, LMS restricted Z-scores, age limits, pediatric classification and adult hiding.');
