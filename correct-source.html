@@ -5755,19 +5755,24 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 if(target&&!target.closest('#nasaq-tutorial-modal')&&target.getClientRects().length){
                     target.scrollIntoView({behavior:'auto',block:'center',inline:'nearest'});
                     const r=target.getBoundingClientRect(),pad=7;
+                    const safeTop=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--na-safe-area-top'))||0;
+                    const safeBottom=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--na-safe-area-bottom'))||0;
+                    const safeLeft=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--na-safe-area-left'))||0;
+                    const safeRight=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--na-safe-area-right'))||0;
+                    const safeHeight=Math.max(120,window.innerHeight-safeTop-safeBottom);
                     spotlight.style.display='block';
-                    spotlight.style.left=Math.max(6,r.left-pad)+'px';
-                    spotlight.style.top=Math.max(6,r.top-pad)+'px';
-                    spotlight.style.width=Math.min(window.innerWidth-12,r.width+pad*2)+'px';
-                    spotlight.style.height=Math.min(window.innerHeight-12,r.height+pad*2)+'px';
+                    spotlight.style.left=Math.max(safeLeft+6,r.left-pad)+'px';
+                    spotlight.style.top=Math.max(safeTop+6,r.top-pad)+'px';
+                    spotlight.style.width=Math.min(window.innerWidth-safeLeft-safeRight-12,r.width+pad*2)+'px';
+                    spotlight.style.height=Math.min(safeHeight-12,r.height+pad*2)+'px';
                     tag.style.display='block';
-                    tag.style.left=Math.max(10,Math.min(window.innerWidth-110,r.left))+'px';
-                    tag.style.top=Math.max(8,r.top-34)+'px';
+                    tag.style.left=Math.max(safeLeft+10,Math.min(window.innerWidth-safeRight-110,r.left))+'px';
+                    tag.style.top=Math.max(safeTop+8,r.top-34)+'px';
                     if(step.drawer)card.style.maxHeight='34vh';else card.style.maxHeight='42vh';
-                    const cardH=Math.min(card.offsetHeight||210,window.innerHeight*.42),cardW=Math.min(390,window.innerWidth-24);
-                    const below=window.innerHeight-r.bottom-18;
-                    const top=below>=cardH+12?Math.min(window.innerHeight-cardH-12,r.bottom+16):Math.max(12,Math.min(window.innerHeight-cardH-12,r.top-cardH-16));
-                    card.style.left=Math.max(12,(window.innerWidth-cardW)/2)+'px';
+                    const cardH=Math.min(card.offsetHeight||210,Math.max(120,safeHeight-24)),cardW=Math.min(390,window.innerWidth-safeLeft-safeRight-24);
+                    const below=window.innerHeight-safeBottom-r.bottom-18;
+                    const top=below>=cardH+12?Math.min(window.innerHeight-safeBottom-cardH-12,r.bottom+16):Math.max(safeTop+12,Math.min(window.innerHeight-safeBottom-cardH-12,r.top-cardH-16));
+                    card.style.left=Math.max(safeLeft+12,(window.innerWidth-cardW)/2)+'px';
                     card.style.top=top+'px';
                 }else{
                     spotlight.style.display='none';tag.style.display='none';
@@ -11434,6 +11439,7 @@ main.flex-1 .app-screen .card-3d{
 </style>
 
 <style id="nasaq-safe-area-complete-v2">
+:root{--na-safe-area-top:env(safe-area-inset-top,0px);--na-safe-area-bottom:env(safe-area-inset-bottom,0px);--na-safe-area-left:env(safe-area-inset-left,0px);--na-safe-area-right:env(safe-area-inset-right,0px)}
 /* Device safe areas: backgrounds remain full-bleed; only controls/content are inset. */
 #main-app-shell>header{
   padding-block-start:calc(14px + env(safe-area-inset-top,0px))!important;
