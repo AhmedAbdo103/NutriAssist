@@ -4396,24 +4396,31 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             }catch(error){console.warn('Could not refresh subscription notifications',error);}
         }
         async function applyNutriAssistRenewal() {
-            const errorEl=document.getElementById('renewal-error'),button=document.getElementById('renewal-submit');if(!errorEl)return;
+            const errorEl=document.getElementById('renewal-error'),button=document.getElementById('renewal-submit');
+            if(!errorEl||window.__nasaqRenewalBusy)return false;
+            window.__nasaqRenewalBusy=true;
             errorEl.classList.add('hidden');if(button){button.disabled=true;button.textContent='جارٍ التحقق...';}
             try{
                 if(localStorage.getItem(LICENSE_STATE_KEY)!=='activated')throw Error('لا يوجد اشتراك سابق محفوظ على هذا الجهاز.');
                 const identity=await getNativeDeviceIdentity(),current=await getVerifiedNutriAssistLicensePayload(localStorage.getItem(LICENSE_CODE_KEY)||'',identity);
                 if(!current||current.licenseType!=='subscription'||current.activationMode==='multi-device')throw Error('هذا الترخيص لا يدعم التجديد بهذه الطريقة.');
-                const renewal=await getVerifiedNutriAssistLicensePayload(document.getElementById('renewal-code').value.trim(),identity);
+                const codeField=document.getElementById('renewal-code');
+                const renewalToken=String(codeField?.value||'').replace(/\\s+/g,'');
+                const renewal=await getVerifiedNutriAssistLicensePayload(renewalToken,identity);
                 if(!renewal||renewal.licenseType!=='renewal')throw Error('كود التجديد غير صحيح أو غير مخصص لهذا الجهاز.');
                 if(renewal.renewalForLicenseId!==current.licenseId||renewal.deviceId!==identity.deviceId)throw Error('كود التجديد لا يخص هذا الاشتراك أو الجهاز.');
                 const native=DEVICE_IDENTITY_PLUGIN();if(!native||typeof native.extendLicensePeriod!=='function')throw Error('نسخة التطبيق لا تدعم التجديد؛ ثبّت التحديث الجديد.');
                 const period=await native.extendLicensePeriod({licenseId:current.licenseId,renewalId:renewal.renewalId,baseDurationDays:current.durationDays,extensionDays:renewal.extensionDays});
-                document.getElementById('renewal-code').value='';const renewalStatus=document.getElementById('renewal-status');if(renewalStatus)renewalStatus.textContent='تم التجديد بنجاح وإضافة الأيام إلى اشتراكك.';
+                if(!Number.isFinite(Number(period?.expiresAt))||Number(period.expiresAt)<=Date.now())throw Error('لم يؤكد الجهاز حفظ مدة التجديد. أعد فتح التطبيق وتواصل مع الدعم إذا استمرت المشكلة.');
+                if(codeField)codeField.value='';
+                const renewalStatus=document.getElementById('renewal-status');if(renewalStatus)renewalStatus.textContent='تم التجديد بنجاح وإضافة الأيام إلى اشتراكك.';
                 await scheduleNasaqExpiryNotifications(period,current);
-                const remaining=Math.max(0,Math.ceil((period.expiresAt-Date.now())/86400000));
+                const remaining=Math.max(0,Math.ceil((Number(period.expiresAt)-Date.now())/86400000));
                 showToast('تمت إضافة '+renewal.extensionDays+' يوماً. إجمالي المتبقي '+remaining+' يوماً.','success');
                 await updateLicenseStatus();
-            }catch(error){errorEl.textContent=error?.message||'تعذر تطبيق كود التجديد.';errorEl.classList.remove('hidden');}
-            finally{if(button){button.disabled=false;button.innerHTML='<i data-lucide="calendar-plus" class="w-5 h-5"></i> إضافة أيام الاشتراك';}if(window.lucide)lucide.createIcons();}
+                return true;
+            }catch(error){errorEl.textContent=error?.message||'تعذر تطبيق كود التجديد.';errorEl.classList.remove('hidden');return false;}
+            finally{window.__nasaqRenewalBusy=false;if(button){button.disabled=false;button.innerHTML='<i data-lucide="calendar-plus" class="w-5 h-5"></i> إضافة أيام الاشتراك';}if(window.lucide)lucide.createIcons();}
         }
         async function showActivationScreen() {
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
@@ -5817,11 +5824,14 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             });
             const codeField=overlay.querySelector('#renewal-code');
             codeField.addEventListener('input',()=>{
-              const value=codeField.value.trim();
-              if(/^NA1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value)&&codeField.dataset.lastAttempt!==value){
+              const value=codeField.value.replace(/\\s+/g,'');
+              if(/^NA1\.[A-Za-z0-9_-]+\.[A-Za-z0-9_-]+$/.test(value)&&codeField.dataset.lastAttempt!==value&&!window.__nasaqRenewalBusy){
+                codeField.value=value;
                 codeField.dataset.lastAttempt=value;
                 const status=overlay.querySelector('#renewal-status');if(status)status.textContent='تم إدخال الرمز كاملًا؛ جارٍ التحقق وإضافة الأيام...';
-                applyNutriAssistRenewal();
+                applyNutriAssistRenewal().then(success=>{
+                  if(!success&&codeField.isConnected&&codeField.dataset.lastAttempt===value)codeField.dataset.lastAttempt='';
+                });
               }
             });
           }catch(error){showToast(error?.message||'تعذر فتح شاشة التجديد.','error');}
