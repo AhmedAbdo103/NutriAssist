@@ -34,8 +34,9 @@ const checks = [
 for (const [label, needle] of checks) assert(html.includes(needle), 'Missing: ' + label);
 
 // Compile the inline application script shipped to Android.
-const scripts = [...html.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)]
-  .map(match => match[1]).filter(source => source.trim());
+const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)]
+  .filter(match => !/\btype\s*=\s*["']application\/json["']/i.test(match[1]))
+  .map(match => match[2]).filter(source => source.trim());
 assert(scripts.length > 0, 'No inline application script found');
 scripts.forEach((source, index) => {
   try { new Function(source); }
