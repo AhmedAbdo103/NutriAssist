@@ -6730,8 +6730,8 @@ function updateEquationHint() {
             const checkedDiseases=typeof document.querySelectorAll==='function'?Array.from(document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')):[];
             const customDiseaseText=String(document.getElementById('custom-disease-list')?.textContent||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
-            const policy=getNasaqEnergyAdjustmentPolicy(consult.popGroup,ageYears,diseases);
-            const hasDiagnosis=diseases.length>0||customDiseases.length>0||checkedDiseases.length>0||customDiseaseText.length>0;
+            const policyDiseases=[...new Set([...diseases,...checkedDiseases.map(item=>String(item.value||''))].filter(Boolean))];
+            const policy=getNasaqEnergyAdjustmentPolicy(consult.popGroup,ageYears,policyDiseases);
             const resetAdjustment=message=>{
               const select=document.getElementById('nasaq-energy-adjustment');if(select)select.value='0';
               consult.calorieAdjustment=0;consult.calorieAdjustmentAmount=0;
