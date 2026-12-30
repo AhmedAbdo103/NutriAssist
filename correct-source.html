@@ -2295,15 +2295,16 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         <div class="font-black text-sm">تعديل السعرات</div>
                         <div class="grid grid-cols-[minmax(0,1fr)_minmax(0,1.4fr)] gap-2 items-end">
                           <label class="block text-xs font-bold">نوع التعديل
-                            <select id="nasaq-energy-adjustment" onchange="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
+                            <select id="nasaq-energy-adjustment" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold">
                               <option value="0" selected>بدون تعديل</option><option value="1">زيادة (+)</option><option value="-1">إنقاص (−)</option>
                             </select>
                           </label>
                           <label class="block text-xs font-bold">مقدار السعرات
-                            <input id="nasaq-energy-adjustment-amount" type="number" min="1" max="10000" step="1" value="300" oninput="applyNasaqEnergyAdjustment()" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold" placeholder="اكتب المقدار">
+                            <input id="nasaq-energy-adjustment-amount" type="number" min="1" max="10000" step="1" value="" class="mt-1 w-full rounded-xl border bg-white dark:bg-darkbg-900 p-3 text-xs font-bold" placeholder="أدخل المقدار بنفسك">
                           </label>
                         </div>
-                        <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">الاحتياج الأساسي دون تعديل.</p>
+                        <button type="button" onclick="applyNasaqEnergyAdjustment()" class="w-full rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-black text-xs py-3">تطبيق التعديل الذي أدخلته</button>
+                        <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">لن تتغير السعرات إلا بعد اختيار زيادة أو إنقاص وإدخال المقدار ثم الضغط على تطبيق التعديل.</p>
                     </div>
 
                     <section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3">
@@ -6570,10 +6571,9 @@ function updateEquationHint() {
 
             let maternalNote = '';
             if (consult.popGroup === 'maternal') {
-                const mStage = document.getElementById('f-maternal-stage').value;
-                const mMods = { preg1: 0, preg2: 340, preg3: 452, lact1: 330, lact2: 400 };
-                tee += (mMods[mStage] || 0);
-                maternalNote = `تمت إضافة +${mMods[mStage]} سعرة لمرحلة الحمل/الرضاعة.`;
+                const mStage = document.getElementById('f-maternal-stage')?.value || '';
+                const stageLabels = { preg1:'الثلث الأول', preg2:'الثلث الثاني', preg3:'الثلث الثالث', lact1:'الرضاعة أول 6 أشهر', lact2:'الرضاعة بعد 6 أشهر' };
+                maternalNote = `مرحلة ${stageLabels[mStage] || 'الحمل/الرضاعة'}: لم تُضف أي سعرات تلقائيًا. أدخل الزيادة أو الإنقاص الذي تقرره يدويًا من قسم تعديل السعرات.`;
             }
             // Store the complete baseline after population-specific energy additions; restricted users must return to this value.
             consult.baseTee = tee;
@@ -6709,7 +6709,7 @@ function updateEquationHint() {
             const group=String(popGroup||'adult');
             const age=ageYears===null||ageYears===undefined||ageYears===''?NaN:Number(ageYears);
             const selected=Array.isArray(diseases)?diseases:[];
-            if(group==='maternal')return {allowed:false,message:'الحمل والرضاعة: لم يُطبق تعديل عام ثابت (+/−300)؛ احتياج المرحلة محسوب في الأساس، وأي تغيير إضافي يحتاج تقديراً فردياً.'};
+            if(group==='maternal')return {allowed:true,message:'الحمل والرضاعة: لم تُضف سعرات تلقائيًا حسب المرحلة؛ الزيادة أو الإنقاص لا يحدث إلا بالمقدار الذي يدخله المختص ويضغط تطبيق التعديل.'};
             if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:true,message:'الأطفال والرضع: التعديل اليدوي متاح للمختص بعد تقييم احتياج النمو والوزن والطول والمرض؛ لا توجد زيادة أو عجز ثابت بمقدار 300 سعرة لكل طفل.'};
             if(group==='elderly'||(Number.isFinite(age)&&age>=65))return {allowed:true,message:'كبار السن: التعديل اليدوي متاح للمختص فقط بعد تقييم فقد العضلات والشهية والأمراض؛ لا تعتبر 300 سعرة هدفاً تلقائياً.'};
             if(selected.includes('obesity_loss'))return {allowed:true,message:'السمنة: يمكن إدخال عجز أو فائض يدوي بعد تقييم الاحتياج والوزن المستهدف والكتلة العضلية؛ لم يُفرض عجز تلقائي.'};
