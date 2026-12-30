@@ -16,6 +16,9 @@ assert.ok(source.includes('payload.renewalForLicenseId !== current.licenseId'), 
 assert.ok(source.includes("localStorage.setItem(LICENSE_STATE_KEY, 'activated')"), 'successful activation-screen renewal must restore activated state');
 assert.ok(workflow.includes('extensionDaysTotal = addedDays;'), 'renewal after expiry must track the full new extension duration');
 assert.ok(workflow.includes('putLong(prefix + "expiresAt", expiresAt)'), 'native plugin must persist the effective expiry timestamp');
+assert.ok(workflow.includes('storedDays = durationDays;'), 'first activation must initialize the in-memory duration before expiry calculation');
+assert.ok(workflow.includes('long initialExpiresAt = startedAt + (long) durationDays * 86400000L;'), 'first activation must calculate expiry from the newly issued duration, not the initial -1 sentinel');
+assert.ok(workflow.includes('.putLong(prefix + "expiresAt", initialExpiresAt)'), 'first activation must persist the correct initial expiry timestamp');
 assert.ok(workflow.includes('if (now >= expiresAt)'), 'expired subscriptions must start a new renewal period');
 assert.ok(workflow.includes('expiresAt += addedDays * 86400000L'), 'active subscriptions must extend from their current expiry');
 assert.ok(workflow.includes('putBoolean(usedKey, true)'), 'renewal tokens must remain single-use');
