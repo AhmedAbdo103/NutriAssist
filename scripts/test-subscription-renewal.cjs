@@ -11,6 +11,10 @@ assert.ok(source.includes("codeField.value.replace(/" + slash + "s+/g,'' )") || 
 assert.ok(source.includes("dataset.lastAttempt=''"), 'failed renewal must allow retrying the same code');
 assert.ok(source.includes('renewal.renewalForLicenseId!==current.licenseId'), 'renewal must match the active license');
 assert.ok(source.includes('native.extendLicensePeriod('), 'renewal must persist through the native device plugin');
+assert.ok(source.includes('Expired users are routed to the activation screen'), 'expired users must be able to submit renewal codes from activation screen');
+assert.ok(source.includes('payload.renewalForLicenseId !== current.licenseId'), 'activation-screen renewal must match the saved original license');
+assert.ok(source.includes("localStorage.setItem(LICENSE_STATE_KEY, 'activated')"), 'successful activation-screen renewal must restore activated state');
+assert.ok(workflow.includes('extensionDaysTotal = addedDays;'), 'renewal after expiry must track the full new extension duration');
 assert.ok(workflow.includes('putLong(prefix + "expiresAt", expiresAt)'), 'native plugin must persist the effective expiry timestamp');
 assert.ok(workflow.includes('if (now >= expiresAt)'), 'expired subscriptions must start a new renewal period');
 assert.ok(workflow.includes('expiresAt += addedDays * 86400000L'), 'active subscriptions must extend from their current expiry');
