@@ -17,7 +17,7 @@ function extractFunction(name, nextName) {
 const policySource = extractFunction('getNasaqEnergyAdjustmentPolicy', 'applyNasaqEnergyAdjustment');
 const policy = vm.runInNewContext('(' + policySource + ')');
 
-assert.equal(policy('maternal', 29, []).allowed, false, 'Pregnancy/lactation must not receive a generic fixed calorie adjustment');
+assert.equal(policy('maternal', 29, []).allowed, true, 'Pregnancy/lactation must allow an explicitly entered manual adjustment');
 assert.equal(policy('pediatric', 0.8, []).allowed, true, 'Infants and children may receive an explicit clinician-entered adjustment');
 assert.match(policy('pediatric', 0.8, []).message, /احتياج النمو/, 'Pediatric adjustments must display a growth-specific clinical caution');
 assert.equal(policy('adult', 34, ['obesity_loss']).allowed, true, 'Adult obesity plans must permit an explicit clinician-entered adjustment');
@@ -52,8 +52,8 @@ assert.equal(result.consult.calorieAdjustment, -300, 'Signed deficit must be rec
 assert.equal(result.consult.calorieAdjustmentAmount, 300, 'Adjustment amount must be stored separately');
 
 result = runAdjustment({ popGroup: 'maternal', age: 29, direction: 1, amount: 300, baseTee: 2300 });
-assert.equal(result.consult.calories, 2300, 'Maternal population must retain its stage-specific baseline');
-assert.equal(result.consult.calorieAdjustment, 0, 'Maternal generic adjustment must be rejected');
+assert.equal(result.consult.calories, 2600, 'Pregnancy/lactation must apply only the explicitly entered manual adjustment');
+assert.equal(result.consult.calorieAdjustment, 300, 'Maternal manual adjustment must be recorded exactly');
 assert.match(result.elements['nasaq-energy-adjustment-reason'].textContent, /الحمل والرضاعة/);
 
 result = runAdjustment({ popGroup: 'pediatric', age: 0.8, direction: -1, amount: 300, baseTee: 900 });
