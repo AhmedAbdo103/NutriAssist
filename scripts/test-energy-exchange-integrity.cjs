@@ -18,7 +18,8 @@ const policySource = extractFunction('getNasaqEnergyAdjustmentPolicy', 'applyNas
 const policy = vm.runInNewContext('(' + policySource + ')');
 
 assert.equal(policy('maternal', 29, []).allowed, false, 'Pregnancy/lactation must not receive a generic fixed calorie adjustment');
-assert.equal(policy('pediatric', 0.8, []).allowed, false, 'Infants and children must not receive a generic fixed calorie adjustment');
+assert.equal(policy('pediatric', 0.8, []).allowed, true, 'Infants and children may receive an explicit clinician-entered adjustment');
+assert.match(policy('pediatric', 0.8, []).message, /احتياج النمو/, 'Pediatric adjustments must display a growth-specific clinical caution');
 assert.equal(policy('adult', 34, ['obesity_loss']).allowed, true, 'Adult obesity plans must permit an explicit clinician-entered adjustment');
 assert.match(policy('adult', 34, ['obesity_loss']).message, /لم يُفرض عجز تلقائي/, 'Obesity must not silently force a deficit');
 assert.equal(policy('elderly', 72, []).allowed, true, 'Older adults may use an individually reviewed manual adjustment');
@@ -56,8 +57,9 @@ assert.equal(result.consult.calorieAdjustment, 0, 'Maternal generic adjustment m
 assert.match(result.elements['nasaq-energy-adjustment-reason'].textContent, /الحمل والرضاعة/);
 
 result = runAdjustment({ popGroup: 'pediatric', age: 0.8, direction: -1, amount: 300, baseTee: 900 });
-assert.equal(result.consult.calories, 900, 'Infant/child baseline must not be reduced by a generic 300 kcal adjustment');
-assert.equal(result.consult.calorieAdjustment, 0, 'Infant/child generic adjustment must be rejected');
+assert.equal(result.consult.calories, 600, 'An explicit pediatric adjustment must update the actual energy target');
+assert.equal(result.consult.calorieAdjustment, -300, 'The pediatric adjustment must be recorded exactly');
+assert.match(result.elements['nasaq-energy-adjustment-reason'].textContent, /احتياج النمو/);
 
 result = runAdjustment({ popGroup: 'elderly', age: 72, direction: 1, amount: 300, baseTee: 1800 });
 assert.equal(result.consult.calories, 2100, 'Older adult manual adjustment must update the actual energy target');
