@@ -6707,7 +6707,7 @@ function updateEquationHint() {
 
         function getNasaqEnergyAdjustmentPolicy(popGroup, ageYears, diseases){
             const group=String(popGroup||'adult');
-            const age=Number(ageYears);
+            const age=ageYears===null||ageYears===undefined||ageYears===''?NaN:Number(ageYears);
             const selected=Array.isArray(diseases)?diseases:[];
             if(group==='maternal')return {allowed:false,message:'الحمل والرضاعة: لا يُطبق تعديل عام ثابت (+/−300)؛ احتياج المرحلة محسوب في الأساس، وأي تغيير إضافي يحتاج تقديراً فردياً.'};
             if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:false,message:'الأطفال والرضع: لا تُطبق زيادة أو عجز ثابت بمقدار 300 سعرة؛ تُحدد طاقة النمو والعلاج حسب العمر والوزن والطول ومسار النمو.'};
