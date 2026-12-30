@@ -785,6 +785,8 @@ jobs:
           node --check www/motion-config.js
       - name: Run clinical calculation and offline integrity tests
         run: node scripts/test-clinical-equations.cjs
+      - name: Test calorie adjustments and exchange quota integrity
+        run: node scripts/test-energy-exchange-integrity.cjs
 
       - name: Test WHO pediatric growth Z-score calculations
         run: node scripts/test-pediatric-growth.cjs
