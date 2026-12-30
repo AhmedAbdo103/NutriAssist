@@ -6709,8 +6709,8 @@ function updateEquationHint() {
             const group=String(popGroup||'adult');
             const age=ageYears===null||ageYears===undefined||ageYears===''?NaN:Number(ageYears);
             const selected=Array.isArray(diseases)?diseases:[];
-            if(group==='maternal')return {allowed:false,message:'الحمل والرضاعة: لا يُطبق تعديل عام ثابت (+/−300)؛ احتياج المرحلة محسوب في الأساس، وأي تغيير إضافي يحتاج تقديراً فردياً.'};
-            if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:false,message:'الأطفال والرضع: لا تُطبق زيادة أو عجز ثابت بمقدار 300 سعرة؛ تُحدد طاقة النمو والعلاج حسب العمر والوزن والطول ومسار النمو.'};
+            if(group==='maternal')return {allowed:false,message:'الحمل والرضاعة: لم يُطبق تعديل عام ثابت (+/−300)؛ احتياج المرحلة محسوب في الأساس، وأي تغيير إضافي يحتاج تقديراً فردياً.'};
+            if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:true,message:'الأطفال والرضع: التعديل اليدوي متاح للمختص بعد تقييم احتياج النمو والوزن والطول والمرض؛ لا توجد زيادة أو عجز ثابت بمقدار 300 سعرة لكل طفل.'};
             if(group==='elderly'||(Number.isFinite(age)&&age>=65))return {allowed:true,message:'كبار السن: التعديل اليدوي متاح للمختص فقط بعد تقييم فقد العضلات والشهية والأمراض؛ لا تعتبر 300 سعرة هدفاً تلقائياً.'};
             if(selected.includes('obesity_loss'))return {allowed:true,message:'السمنة: يمكن إدخال عجز أو فائض يدوي بعد تقييم الاحتياج والوزن المستهدف والكتلة العضلية؛ لم يُفرض عجز تلقائي.'};
             if(selected.length)return {allowed:true,message:'توجد حالة مرضية: التعديل اليدوي لا يُطبق تلقائياً؛ راجع التشخيص والمرحلة والتحاليل والعلاج قبل اعتماده.'};
@@ -6748,7 +6748,9 @@ function updateEquationHint() {
               consult.calorieAdjustmentAmount=direction===0?0:amount;
               consult.calories=Math.round(consult.baseTee+value);
               const label=value>0?'زيادة طاقة يدوية':value<0?'عجز طاقة يدوي':'الاحتياج الأساسي دون تعديل';
-              if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم. '+(value!==0?policy.message:'تابع الاستجابة وأعد التقييم.');
+              const hasDiagnosis=policyDiseases.length>0||customDiseases.length>0||customDiseaseText.length>0;
+              const policyNote=hasDiagnosis?'تنبيه سريري: توجد حالة مرضية؛ '+policy.message:policy.message;
+              if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم. '+(value!==0?policyNote:'تابع الاستجابة وأعد التقييم.');
             }
             const input=document.getElementById('out-calories-input');if(input)input.value=consult.calories;
             consult.fiber=Math.round((consult.calories/1000)*14);
