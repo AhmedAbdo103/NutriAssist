@@ -41,13 +41,16 @@ assert(source.includes('planPdfBtn.onclick = () => exportPatientPlanPDF(p.id)'),
 assert(source.includes("planPdfBtn.textContent = 'طباعة الخطة الغذائية PDF'"), 'Patient profile PDF action must be clearly labeled');
 assert(source.includes('ملف الخطة الغذائية PDF') && source.includes('طباعة سجل المريض'), 'Patient profile must distinguish the food plan PDF from the visit-history printout');
 
+const policyStart = source.indexOf('function getNasaqEnergyAdjustmentPolicy(');
+const policyEnd = source.indexOf('function applyNasaqEnergyAdjustment()', policyStart);
+assert(policyStart >= 0 && policyEnd > policyStart, 'Clinical energy adjustment policy must exist');
+const policyFn = source.slice(policyStart, policyEnd);
 const energyStart = source.indexOf('function applyNasaqEnergyAdjustment(){');
 const energyEnd = source.indexOf('function onCaloriesManualEdit()', energyStart);
 assert(energyStart >= 0 && energyEnd > energyStart, 'Clinical energy adjustment handler must exist');
 const energyFn = source.slice(energyStart, energyEnd);
-assert(energyFn.includes('populationRestricted') && energyFn.includes("consult.popGroup==='maternal'"), 'General energy adjustments must remain restricted for maternal cases only');
-assert(energyFn.includes('hasDiagnosis=diseases.length>0||customDiseases.length>0'), 'Diagnosed and custom disease cases must be recognized for clinical guidance');
-assert(energyFn.includes('consult.calorieAdjustment=value'), 'A selected adjustment must be applied even when a diagnosis is present');
+assert(policyFn.includes("if(group==='maternal')return {allowed:false") && policyFn.includes("if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:true"), 'Maternal cases remain restricted while pediatric manual adjustments remain available with caution');
+assert(energyFn.includes('policyDiseases') && energyFn.includes('consult.calorieAdjustment=value'), 'Diagnosed and custom disease cases must preserve an explicitly selected adjustment');
 assert(energyFn.includes('تنبيه سريري: توجد حالة مرضية'), 'Disease cases must receive a warning without a rationale field');
 assert(!source.includes('nasaq-energy-adjustment-clinical-reason'), 'The obsolete clinical rationale input must be removed');
 assert(!source.includes('calorieAdjustmentReason'), 'The obsolete clinical rationale must not be saved, hydrated, or printed');
@@ -70,6 +73,7 @@ function runEnergyAdjustment({value, diseases=[], customDiseases=[], popGroup='a
     recomputeMacrosUI: () => {},
     showToast: () => {}
   };
+  vm.runInNewContext(policyFn + ';this.getNasaqEnergyAdjustmentPolicy=getNasaqEnergyAdjustmentPolicy;', context);
   vm.runInNewContext(energyFn + ';this.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;', context);
   context.applyNasaqEnergyAdjustment();
   return { consult: context.consult, elements };
@@ -96,4 +100,4 @@ for (const pediatric of [{ popGroup: 'pediatric' }, { popGroup: 'adult', age: 16
 const maternal = runEnergyAdjustment({ value: 300, popGroup: 'maternal' });
 assert.equal(maternal.consult.calories, 2000, 'Maternal profiles must retain the separate restriction');
 assert.equal(maternal.elements['nasaq-energy-adjustment'].value, '0', 'Maternal profile must reset the general adjustment');
-console.log('PASS: warning-only disease energy adjustment, no rationale field, and retained pediatric/maternal restrictions');
+console.log('PASS: population-aware energy adjustment, disease warnings, no rationale field, and maternal restriction');
