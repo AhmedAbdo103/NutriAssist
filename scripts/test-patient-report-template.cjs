@@ -49,7 +49,7 @@ const energyStart = source.indexOf('function applyNasaqEnergyAdjustment(){');
 const energyEnd = source.indexOf('function onCaloriesManualEdit()', energyStart);
 assert(energyStart >= 0 && energyEnd > energyStart, 'Clinical energy adjustment handler must exist');
 const energyFn = source.slice(energyStart, energyEnd);
-assert(policyFn.includes("if(group==='maternal')return {allowed:false") && policyFn.includes("if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:true"), 'Maternal cases remain restricted while pediatric manual adjustments remain available with caution');
+assert(policyFn.includes("if(group==='maternal')return {allowed:true") && policyFn.includes("if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:true"), 'Maternal and pediatric cases must allow explicit manual adjustments with clinical caution');
 assert(energyFn.includes('policyDiseases') && energyFn.includes('consult.calorieAdjustment=value'), 'Diagnosed and custom disease cases must preserve an explicitly selected adjustment');
 assert(energyFn.includes('تنبيه سريري: توجد حالة مرضية'), 'Disease cases must receive a warning without a rationale field');
 assert(!source.includes('nasaq-energy-adjustment-clinical-reason'), 'The obsolete clinical rationale input must be removed');
@@ -98,6 +98,8 @@ for (const pediatric of [{ popGroup: 'pediatric' }, { popGroup: 'adult', age: 16
   }
 }
 const maternal = runEnergyAdjustment({ value: 300, popGroup: 'maternal' });
-assert.equal(maternal.consult.calories, 2000, 'Maternal profiles must retain the separate restriction');
-assert.equal(maternal.elements['nasaq-energy-adjustment'].value, '0', 'Maternal profile must reset the general adjustment');
-console.log('PASS: population-aware energy adjustment, disease warnings, no rationale field, and maternal restriction');
+assert.equal(maternal.consult.calories, 2300, 'Pregnancy/lactation must apply the amount explicitly entered by the specialist');
+assert.equal(maternal.consult.calorieAdjustment, 300, 'Pregnancy/lactation manual adjustment must be saved exactly');
+assert.match(maternal.elements['nasaq-energy-adjustment-reason'].textContent, /الحمل والرضاعة/, 'Pregnancy/lactation must display a clinical caution');
+assert(source.includes('لم تُضف أي سعرات تلقائيًا') && !source.includes('const mMods = { preg1: 0, preg2: 340, preg3: 452, lact1: 330, lact2: 400 }'), 'Pregnancy/lactation stage must not add calories automatically');
+console.log('PASS: explicit manual adjustment for all groups, disease warnings, no rationale field, and no automatic maternal calories');
