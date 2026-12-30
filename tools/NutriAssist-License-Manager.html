@@ -98,7 +98,7 @@ async function generateLicense(){
    if(!devicePublicKey)throw Error('أدخل المفتاح العام للجهاز.');
    const selected=$('duration').value,durationDays=selected==='custom'?Number($('customDays').value):Number(selected);
    if(selected==='custom'&&(!Number.isInteger(durationDays)||durationDays<1||durationDays>36500))throw Error('أدخل مدة مخصصة بين يوم و36500 يوم.');
-   payload={product:'NutriAssist',version:1,licenseId:'NA-'+Date.now().toString(36).toUpperCase(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',accountType,accountName,note,message,maxDevices:1,customer:accountName,issuedAt:now.toISOString()};
+   payload={product:'NutriAssist',version:1,licenseId:'NA-'+crypto.randomUUID(),deviceId,devicePublicKey,licenseType:durationDays===0?'lifetime':'subscription',durationDays,durationLabel:durationDays===0?'مدى الحياة':durationDays+' يوم',accountType,accountName,note,message,maxDevices:1,customer:accountName,issuedAt:now.toISOString()};
   }
   const payloadText=JSON.stringify(payload),signature=new Uint8Array(await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},imported,enc.encode(payloadText)));
   $('licenseCode').value='NA1.'+b64url(enc.encode(payloadText))+'.'+b64url(signature);$('result').style.display='block';status.textContent='تم إصدار الكود بنجاح.';
