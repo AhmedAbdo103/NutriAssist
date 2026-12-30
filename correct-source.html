@@ -6409,6 +6409,11 @@ function updateEquationHint() {
             if(!Number.isFinite(height)||height<=0)missing.push({id:document.getElementById('height-source')?.value==='estimated'?'height-est-value':'f-height',label:document.getElementById('height-source')?.value==='estimated'?'بيانات تقدير الطول':'الطول'});
             if(missing.length){const first=missing[0],field=document.getElementById(first.id);showToast('أكمل حقل «'+first.label+'» أولاً.','warning');field?.scrollIntoView({behavior:'smooth',block:'center'});field?.focus({preventScroll:true});field?.classList.add('na-field-invalid');return;}
             const ageYears = ageUnit === 'months' ? ageRaw / 12 : ageRaw;
+            const adjustmentIdentity = [name, ageRaw, ageUnit, consult.gender || '', consult.popGroup || 'adult'].join('|');
+            const preserveAdjustment = Number.isFinite(Number(consult.baseTee)) && Number(consult.baseTee) > 0 && consult.calculationIdentity === adjustmentIdentity;
+            const previousAdjustment = preserveAdjustment && Number.isFinite(Number(consult.calorieAdjustment)) ? Number(consult.calorieAdjustment) : 0;
+            const previousAdjustmentAmount = preserveAdjustment && Number.isFinite(Number(consult.calorieAdjustmentAmount)) && Number(consult.calorieAdjustmentAmount) > 0
+                ? Number(consult.calorieAdjustmentAmount) : Math.abs(previousAdjustment);
             if (ageYears > 120 || weight > 500 || height < 30 || height > 250) {
                 showToast('راجع العمر أو الوزن أو الطول؛ توجد قيمة خارج النطاق المتوقع.');
                 return;
@@ -6552,11 +6557,16 @@ function updateEquationHint() {
             animateNumberValue(bmrOutput, consult.bmr, 0, 650);
             if (bmrOutput) bmrOutput.dataset.calculatedValue = String(consult.bmr);
             let tee = isDirectKcal ? consult.bmr : Math.round(consult.bmr * activity);
-            consult.calorieAdjustment = 0;
             const energyAdjustmentSelect=document.getElementById('nasaq-energy-adjustment');
-            if(energyAdjustmentSelect)energyAdjustmentSelect.value='0';
+            const energyAdjustmentAmount=document.getElementById('nasaq-energy-adjustment-amount');
+            if(energyAdjustmentSelect)energyAdjustmentSelect.value=previousAdjustment>0?'1':previousAdjustment<0?'-1':'0';
+            if(energyAdjustmentAmount&&previousAdjustmentAmount>0)energyAdjustmentAmount.value=String(previousAdjustmentAmount);
+            consult.calorieAdjustment=0;
+            consult.calorieAdjustmentAmount=0;
             const energyAdjustmentReason=document.getElementById('nasaq-energy-adjustment-reason');
-            if(energyAdjustmentReason)energyAdjustmentReason.textContent='لم يتم اختيار تعديل إضافي.';
+            if(energyAdjustmentReason)energyAdjustmentReason.textContent=previousAdjustment
+                ? 'سيُعاد تطبيق التعديل المختار على الاحتياج الجديد بعد اكتمال الحساب.'
+                : 'لم يتم اختيار تعديل إضافي.';
 
             let maternalNote = '';
             if (consult.popGroup === 'maternal') {
@@ -6655,6 +6665,15 @@ function updateEquationHint() {
             document.getElementById('range-c').value = cPct;
             document.getElementById('range-f').value = fPct;
             recomputeMacrosUI();
+            consult.calculationIdentity = adjustmentIdentity;
+            if(previousAdjustment!==0){
+                if(energyAdjustmentSelect)energyAdjustmentSelect.value=previousAdjustment>0?'1':'-1';
+                if(energyAdjustmentAmount)energyAdjustmentAmount.value=String(previousAdjustmentAmount||Math.abs(previousAdjustment));
+                applyNasaqEnergyAdjustment();
+            } else {
+                consult.calorieAdjustment=0;
+                consult.calorieAdjustmentAmount=0;
+            }
 
             const meta = EQUATIONS_META[eqKey];
             document.getElementById('exp-ref-source').textContent = `${meta.name} (${meta.ref})`;
@@ -6686,6 +6705,18 @@ function updateEquationHint() {
             if (!autoRun) goToWizardStep(2);
         }
 
+        function getNasaqEnergyAdjustmentPolicy(popGroup, ageYears, diseases){
+            const group=String(popGroup||'adult');
+            const age=Number(ageYears);
+            const selected=Array.isArray(diseases)?diseases:[];
+            if(group==='maternal')return {allowed:false,message:'الحمل والرضاعة: لا يُطبق تعديل عام ثابت (+/−300)؛ احتياج المرحلة محسوب في الأساس، وأي تغيير إضافي يحتاج تقديراً فردياً.'};
+            if(group==='pediatric'||(Number.isFinite(age)&&age<18))return {allowed:false,message:'الأطفال والرضع: لا تُطبق زيادة أو عجز ثابت بمقدار 300 سعرة؛ تُحدد طاقة النمو والعلاج حسب العمر والوزن والطول ومسار النمو.'};
+            if(group==='elderly'||(Number.isFinite(age)&&age>=65))return {allowed:true,message:'كبار السن: التعديل اليدوي متاح للمختص فقط بعد تقييم فقد العضلات والشهية والأمراض؛ لا تعتبر 300 سعرة هدفاً تلقائياً.'};
+            if(selected.includes('obesity_loss'))return {allowed:true,message:'السمنة: يمكن إدخال عجز أو فائض يدوي بعد تقييم الاحتياج والوزن المستهدف والكتلة العضلية؛ لم يُفرض عجز تلقائي.'};
+            if(selected.length)return {allowed:true,message:'توجد حالة مرضية: التعديل اليدوي لا يُطبق تلقائياً؛ راجع التشخيص والمرحلة والتحاليل والعلاج قبل اعتماده.'};
+            return {allowed:true,message:'التعديل اليدوي اختياري، ويجب متابعة الاستجابة وإعادة التقييم.'};
+        }
+
         function applyNasaqEnergyAdjustment(){
             const direction=Number(document.getElementById('nasaq-energy-adjustment')?.value||0);
             const amount=Number(document.getElementById('nasaq-energy-adjustment-amount')?.value||0);
@@ -6694,29 +6725,30 @@ function updateEquationHint() {
             if(direction!==0&&(!Number.isFinite(amount)||amount<=0||amount>10000)){showToast('أدخل مقدار سعرات صحيحًا بين 1 و10000.','warning');return;}
             const enteredAge=Number(consult.age);
             const ageYears=Number.isFinite(enteredAge)&&enteredAge>0?(consult.ageUnit==='months'?enteredAge/12:enteredAge):null;
-            const populationRestricted=consult.popGroup==='maternal';
             const diseases=Array.isArray(consult.diseases)?consult.diseases:[];
             const customDiseases=Array.isArray(consult.customDiseases)?consult.customDiseases:[];
             const checkedDiseases=typeof document.querySelectorAll==='function'?Array.from(document.querySelectorAll('#multi-disease-grid input[type="checkbox"]:checked')):[];
             const customDiseaseText=String(document.getElementById('custom-disease-list')?.textContent||'').trim();
             const reason=document.getElementById('nasaq-energy-adjustment-reason');
+            const policy=getNasaqEnergyAdjustmentPolicy(consult.popGroup,ageYears,diseases);
             const hasDiagnosis=diseases.length>0||customDiseases.length>0||checkedDiseases.length>0||customDiseaseText.length>0;
             const resetAdjustment=message=>{
               const select=document.getElementById('nasaq-energy-adjustment');if(select)select.value='0';
-              consult.calorieAdjustment=0;
+              consult.calorieAdjustment=0;consult.calorieAdjustmentAmount=0;
               consult.calories=Math.round(consult.baseTee);
               if(reason)reason.textContent=message;
             };
-            if(value!==0&&populationRestricted){
-              resetAdjustment('لم يُطبق التعديل العام على الحمل أو الرضاعة؛ يلزم تقدير فردي مناسب للحالة.');
+            if(value!==0&&!policy.allowed){
+              resetAdjustment(policy.message);
+            }else if(value!==0&&consult.baseTee+value<=0){
+              resetAdjustment('قيمة التعديل أكبر من الاحتياج الأساسي؛ خفّض مقدار التعديل قبل المتابعة.');
+              showToast('لا يمكن أن يصبح هدف الطاقة صفراً أو أقل.','warning');
             }else{
               consult.calorieAdjustment=value;
-              consult.calories=Math.max(1,Math.round(consult.baseTee+value));
-              const label=value>0?'فائض طاقة مختار':value<0?'عجز طاقة مختار':'الاحتياج الأساسي دون تعديل';
-              const clinicalNote=hasDiagnosis
-                ? ' تنبيه سريري: توجد حالة مرضية؛ تأكد من ملاءمة الزيادة أو النقصان للحالة وأهدافها العلاجية قبل اعتماد الخطة.'
-                : '';
-              if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم.'+clinicalNote+' تابع الاستجابة وأعد التقييم.';
+              consult.calorieAdjustmentAmount=direction===0?0:amount;
+              consult.calories=Math.round(consult.baseTee+value);
+              const label=value>0?'زيادة طاقة يدوية':value<0?'عجز طاقة يدوي':'الاحتياج الأساسي دون تعديل';
+              if(reason)reason.textContent=label+': '+Math.round(consult.baseTee)+' سعرة '+(value===0?'':' '+(value>0?'+':'')+value+' سعرة')+' = '+consult.calories+' سعرة/يوم. '+(value!==0?policy.message:'تابع الاستجابة وأعد التقييم.');
             }
             const input=document.getElementById('out-calories-input');if(input)input.value=consult.calories;
             consult.fiber=Math.round((consult.calories/1000)*14);
@@ -7773,20 +7805,37 @@ function calculateNasaqExchangeTotals(){
  ['cal','c','p','f'].forEach(key=>{if(out.missingByMetric[key].length)out[key]=null;});
  return out;
 }
+        function getNasaqExchangeDistributionAudit(){
+            initializeNasaqExchangePlan();
+            const complete=nasaqExchangeQuotasComplete();
+            const active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
+            const issues=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{
+                const group=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id];
+                const distributed=active.reduce((sum,m)=>sum+(Number(nasaqExchangePlan[id]?.[m.id])||0),0);
+                const difference=Number((distributed-Number(quota||0)).toFixed(3));
+                return {id,name:group?.name||id,quota:Number(quota||0),distributed,difference};
+            }).filter(item=>complete&&Math.abs(item.difference)>0.01);
+            return {complete,valid:!complete||issues.length===0,issues};
+        }
+
         function updateNasaqExchangeSummary(){
- const el=document.getElementById('nasaq-exchange-summary');if(!el)return;
- initializeNasaqExchangePlan();
- const active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
- const usage=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{
-  const group=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id];
-  const rows=active.map(m=>({meal:m.label,count:Number(nasaqExchangePlan[id]?.[m.id])||0})).filter(x=>x.count>0);
-  const used=rows.reduce((sum,x)=>sum+x.count,0),remaining=quota===null||quota===undefined?null:quota-used;
-  const detail=rows.length?rows.map(x=>x.meal+': '+x.count).join(' • '):'لم تُستهلك حصص بعد';
-  return '<div class="flex flex-wrap items-center justify-between gap-1 py-1 border-b border-slate-200 dark:border-slate-700"><b>'+group.name+'</b><span>المستهلك: '+used+' / '+(quota===null||quota===undefined?'لم يُحدد الإجمالي':quota)+' • المتبقي: '+(remaining===null?'—':remaining)+'</span><small class="w-full text-slate-500">'+detail+'</small></div>';
- }).join('');
- const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':v===null?'غير محدد':t===null?' '+Math.round(v)+' / هدف غير محدد':t>0?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / 0';
- el.innerHTML='<b>متابعة استهلاك الحصص — كل (+) يخصم من الإجمالي المعتمد</b><div class="mt-1">'+usage+'</div><b class="block mt-3">الناتج الغذائي مقابل الهدف:</b><br>السعرات: '+fmt(x.cal,g.cal,x.missingByMetric.cal)+' سعرة<br>الكربوهيدرات: '+fmt(x.c,g.c,x.missingByMetric.c)+' جم<br>البروتين: '+fmt(x.p,g.p,x.missingByMetric.p)+' جم<br>الدهون: '+fmt(x.f,g.f,x.missingByMetric.f)+' جم'+(x.missing.length?'<br><span class="text-amber-700">لا يمكن إكمال الحساب لوجود قيم ناقصة في: '+x.missing.join('، ')+'</span>':'')+(x.ranges?'<br><span class="text-amber-700">تم استخدام متوسط بعض نطاقات القيم.</span>':'')+'<br><span class="text-slate-500">مقارنة حسابية فقط؛ لا تعني اعتماد الخطة سريرياً.</span>';
-}
+            const el=document.getElementById('nasaq-exchange-summary');if(!el)return;
+            initializeNasaqExchangePlan();
+            const active=NASAQ_EXCHANGE_MEALS.filter(m=>consult.mealSlotEnabled?.[m.id]!==false);
+            const usage=NASAQ_EXCHANGE_PLAN_GROUPS.map(id=>{
+                const group=getNasaqExchangeGroup(id),quota=nasaqExchangeQuota[id];
+                const rows=active.map(m=>({meal:m.label,count:Number(nasaqExchangePlan[id]?.[m.id])||0})).filter(x=>x.count>0);
+                const used=rows.reduce((sum,x)=>sum+x.count,0),remaining=quota===null||quota===undefined?null:quota-used;
+                const detail=rows.length?rows.map(x=>x.meal+': '+x.count).join(' • '):'لم تُستهلك حصص بعد';
+                return '<div class="na-exchange-usage-row"><b>'+group.name+'</b><span>الموزع: '+used+' / '+(quota===null||quota===undefined?'لم يُحدد الإجمالي':quota)+' • المتبقي: '+(remaining===null?'—':remaining)+'</span><small>'+detail+'</small></div>';
+            }).join('');
+            const x=calculateNasaqExchangeTotals(),g=getNasaqExchangeTargets(),fmt=(v,t,missing)=>missing.length?'غير مكتمل':v===null?'غير محدد':t===null?Math.round(v)+' / هدف غير محدد':t>0?Math.round(v)+' / '+Math.round(t)+' ('+((v-t)>0?'+':'')+((v-t)/t*100).toFixed(1)+'%)':Math.round(v)+' / 0';
+            const audit=getNasaqExchangeDistributionAudit();
+            const auditHtml=!audit.complete?'':audit.valid
+                ?'<div class="na-exchange-audit na-exchange-audit-ok">تطابق إجمالي الحصص المعتمدة مع مجموع الحصص الموزعة.</div>'
+                :'<div class="na-exchange-audit na-exchange-audit-error"><b>يوجد اختلاف في توزيع الحصص — صححه قبل حفظ الزيارة أو إصدار الخطة:</b>'+audit.issues.map(item=>'<div>'+escapePatientText(item.name)+': المعتمد '+item.quota+'، الموزع '+Number(item.distributed.toFixed(2))+' ('+(item.difference>0?'زيادة ':'نقص ')+Math.abs(item.difference).toFixed(2)+')</div>').join('')+'</div>';
+            el.innerHTML='<b>متابعة الحصص حسب المجموعة والوجبة</b><div class="na-exchange-usage-list mt-2">'+usage+'</div>'+auditHtml+'<b class="block mt-3">الناتج الغذائي مقابل الهدف:</b><br>السعرات: '+fmt(x.cal,g.cal,x.missingByMetric.cal)+' سعرة<br>الكربوهيدرات: '+fmt(x.c,g.c,x.missingByMetric.c)+' جم<br>البروتين: '+fmt(x.p,g.p,x.missingByMetric.p)+' جم<br>الدهون: '+fmt(x.f,g.f,x.missingByMetric.f)+' جم'+(x.missing.length?'<br><span class="text-amber-700">لا يمكن إكمال الحساب لوجود قيم ناقصة في: '+x.missing.join('، ')+'</span>':'')+(x.ranges?'<br><span class="text-amber-700">تم استخدام متوسط بعض نطاقات القيم.</span>':'')+'<br><span class="text-slate-500">مقارنة حسابية فقط؛ لا تعني اعتماد الخطة سريرياً.</span>';
+        }
 
         function renderMealsList() {
             initializeNasaqExchangePlan();
@@ -8034,6 +8083,13 @@ function calculateNasaqExchangeTotals(){
 
         function saveConsultRecord() {
             if (!consult.name) { showToast('أدخل بيانات الحالة أولاً'); return false; }
+            const exchangeAudit=getNasaqExchangeDistributionAudit();
+            if(exchangeAudit.complete&&!exchangeAudit.valid){
+                updateNasaqExchangeSummary();
+                showNasaqExchangePage('distribution');
+                showToast('لا يمكن حفظ الزيارة: صحح اختلاف الحصص المعتمدة والموزعة أولاً.','warning');
+                return false;
+            }
             const today = getNasaqLocalDateISO();
             let visit;
             try {
@@ -8539,6 +8595,12 @@ function calculateNasaqExchangeTotals(){
         function exportPlanToPDF() {
             const area = document.getElementById('print-area');
             if (!area) { showToast('تعذر تجهيز ملف المريض للطباعة.','error'); return false; }
+            const exchangeAudit=getNasaqExchangeDistributionAudit();
+            if(exchangeAudit.complete&&!exchangeAudit.valid){
+                showNasaqExchangePage('distribution');
+                showToast('لا يمكن إصدار الخطة: إجمالي الحصص لا يطابق الموزع. راجع التنبيه في مخطط البدائل.','warning');
+                return false;
+            }
             const patientId = String(consult.patientId || '');
             const patientRecord = (clinicDB.patients || []).find(p => String(p.id) === patientId) || {};
             const readPatientJson = (key) => {
