@@ -4424,6 +4424,10 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             finally{window.__nasaqRenewalBusy=false;if(button){button.disabled=false;button.innerHTML='<i data-lucide="calendar-plus" class="w-5 h-5"></i> إضافة أيام الاشتراك';}if(window.lucide)lucide.createIcons();}
         }
         async function showActivationScreen() {
+            // Clear any error left by a previous attempt; an expired old license must not
+            // remain displayed while the user is preparing to enter a newly issued code.
+            const activationError = document.getElementById('activation-error');
+            if (activationError) { activationError.textContent = ''; activationError.classList.add('hidden'); }
             document.getElementById('nasaq-startup-splash')?.classList.add('hidden');
             const activationScreen=document.getElementById('activation-screen'), onboardingScreen=document.getElementById('onboarding-screen'), mainShell=document.getElementById('main-app-shell');
             activationScreen.classList.remove('hidden');activationScreen.style.removeProperty('display');activationScreen.style.setProperty('display','flex','important');activationScreen.style.setProperty('visibility','visible','important');activationScreen.removeAttribute('aria-hidden');activationScreen.inert=false;
