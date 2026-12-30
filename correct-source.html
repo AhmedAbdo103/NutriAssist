@@ -6756,6 +6756,7 @@ function updateEquationHint() {
             consult.fiber=Math.round((consult.calories/1000)*14);
             const fiber=document.getElementById('out-fiber');if(fiber)fiber.textContent=consult.fiber;
             recomputeMacrosUI();
+            if(typeof renderNasaqExchangePlanner==='function')renderNasaqExchangePlanner();
         }
         function onCaloriesManualEdit() {
             const v = parseInt(document.getElementById('out-calories-input').value) || 0;
