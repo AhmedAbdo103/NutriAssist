@@ -388,9 +388,14 @@ jobs:
                       long startedAt = prefs.getLong(prefix + "startedAt", 0L);
                       int storedDays = prefs.getInt(prefix + "durationDays", -1);
                       if (startedAt == 0L) {
+                          // Initialize both the in-memory duration and persisted expiry on first activation.
+                          // Otherwise storedDays remains -1 and the first license check falsely reports expiry.
                           startedAt = now;
+                          storedDays = durationDays;
+                          long initialExpiresAt = startedAt + (long) durationDays * 86400000L;
                           boolean saved = prefs.edit().putLong(prefix + "startedAt", startedAt)
-                              .putLong(prefix + "lastSeenAt", now).putInt(prefix + "durationDays", durationDays).commit();
+                              .putLong(prefix + "lastSeenAt", now).putInt(prefix + "durationDays", durationDays)
+                              .putLong(prefix + "expiresAt", initialExpiresAt).commit();
                           if (!saved) { call.reject("تعذر حفظ تاريخ بداية الاشتراك على الجهاز"); return; }
                       } else if (storedDays < durationDays) {
                           call.reject("بيانات مدة الترخيص لا تطابق سجل التفعيل المحفوظ"); return;
