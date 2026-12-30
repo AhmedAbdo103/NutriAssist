@@ -438,7 +438,7 @@ jobs:
                           if (addedDays > 36500) { call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return; }
                           startedAt = now;
                           expiresAt = now + addedDays * 86400000L;
-                          extensionDaysTotal = addedDays - storedDays;
+                          extensionDaysTotal = addedDays;
                       } else {
                           if ((long) storedDays + extensionDaysTotal + addedDays > 36500L) {
                               call.reject("تجاوزت مدة الاشتراك الحد المسموح"); return;
