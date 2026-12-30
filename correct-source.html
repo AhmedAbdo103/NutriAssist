@@ -4528,7 +4528,38 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 const token = document.getElementById('activation-code').value.trim();
                 const payload = await getVerifiedNutriAssistLicensePayload(token, identity);
                 if (!payload) throw new Error('كود التفعيل غير صحيح أو غير مخصص لهذا الجهاز.');
-                if (payload.licenseType === 'renewal') throw new Error('هذا كود تجديد؛ أدخله في خانة إضافة أيام الاشتراك.');
+                if (payload.licenseType === 'renewal') {
+                    // Expired users are routed to the activation screen, so renewal codes
+                    // must also be accepted here using the previously saved base license.
+                    const savedToken = localStorage.getItem(LICENSE_CODE_KEY) || '';
+                    const current = await getVerifiedNutriAssistLicensePayload(savedToken, identity);
+                    if (!current || current.licenseType !== 'subscription' || current.activationMode === 'multi-device') {
+                        throw new Error('تعذر العثور على الاشتراك الأصلي لهذا التجديد. أرسل رقم الاشتراك الأصلي ومعرّف الجهاز للدعم.');
+                    }
+                    if (payload.renewalForLicenseId !== current.licenseId || payload.deviceId !== identity.deviceId) {
+                        throw new Error('كود التجديد لا يخص الاشتراك الأصلي المحفوظ على هذا الجهاز.');
+                    }
+                    const native = DEVICE_IDENTITY_PLUGIN();
+                    if (!native || typeof native.extendLicensePeriod !== 'function') {
+                        throw new Error('نسخة التطبيق لا تدعم التجديد؛ ثبّت آخر تحديث.');
+                    }
+                    const renewed = await native.extendLicensePeriod({
+                        licenseId: current.licenseId,
+                        renewalId: payload.renewalId,
+                        baseDurationDays: current.durationDays,
+                        extensionDays: payload.extensionDays
+                    });
+                    if (!Number.isFinite(Number(renewed?.expiresAt)) || Number(renewed.expiresAt) <= Date.now()) {
+                        throw new Error('لم يؤكد الجهاز حفظ مدة التجديد. لم يتم تغيير كود الاشتراك المحفوظ.');
+                    }
+                    localStorage.setItem(LICENSE_STATE_KEY, 'activated');
+                    verifiedLicenseNote = String(current.note || '').trim().slice(0,1000);
+                    document.getElementById('activation-screen').classList.add('hidden');
+                    showOnboardingScreen();
+                    const remaining = Math.max(0, Math.ceil((Number(renewed.expiresAt) - Date.now()) / 86400000));
+                    showToast('تم تجديد الاشتراك بنجاح. المتبقي ' + remaining + ' يوماً.', 'success');
+                    return;
+                }
                 const period = await getNutriAssistLicensePeriod(payload);
                 if (!period.active) throw new Error(period.clockRollback ? 'تم رصد تغيير في ساعة الجهاز. أعد ضبط التاريخ والوقت تلقائياً.' : 'انتهت مدة هذا الاشتراك. اطلب تجديد الترخيص.');
                 localStorage.setItem(LICENSE_CODE_KEY, token);
