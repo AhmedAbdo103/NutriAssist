@@ -41,6 +41,10 @@ assert(source.includes("initApp().catch(showStartupError)"), "The previously wor
 assert.equal(source.split("initApp().catch(showStartupError)").length - 1, 1, "Application initialization must run exactly once");
 assert(!source.includes("reportNasaqStartupFailure"), "The unused replacement startup handler must be removed");
 assert(source.includes('id="nasaq-energy-adjustment-amount"') && source.includes('<option value="1">زيادة (+)</option>') && source.includes('<option value="-1">إنقاص (−)</option>'), "Calorie adjustment must allow a user-entered amount with explicit increase/decrease direction");
+const policyStart=source.indexOf("function getNasaqEnergyAdjustmentPolicy(");
+const policyEnd=source.indexOf("function applyNasaqEnergyAdjustment()",policyStart);
+assert(policyStart>=0&&policyEnd>policyStart,"Calorie adjustment policy boundaries missing");
+const policyFunction=source.slice(policyStart,policyEnd);
 const adjustmentStart=source.indexOf("function applyNasaqEnergyAdjustment(){");
 const adjustmentEnd=source.indexOf("function onCaloriesManualEdit()",adjustmentStart);
 assert(adjustmentStart>=0&&adjustmentEnd>adjustmentStart,"Calorie adjustment function boundaries missing");
@@ -57,6 +61,7 @@ function runEnergyAdjustment({popGroup="adult",diseases=[],age=undefined,ageUnit
  const calls={macros:0};
  const sandbox={consult:{popGroup,diseases,age,ageUnit,baseTee:2000,calories:2000,fiber:28,macros:{}},document:{getElementById:id=>elements[id]||null},recomputeMacrosUI:()=>{calls.macros++;},showToast:()=>{},Math,Number};
  vm.createContext(sandbox);
+ vm.runInContext(policyFunction+"\nthis.getNasaqEnergyAdjustmentPolicy=getNasaqEnergyAdjustmentPolicy;",sandbox);
  vm.runInContext(adjustmentFunction+"\nthis.applyNasaqEnergyAdjustment=applyNasaqEnergyAdjustment;",sandbox);
  sandbox.applyNasaqEnergyAdjustment();
  return {consult:sandbox.consult,elements,calls};
