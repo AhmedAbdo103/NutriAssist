@@ -40,7 +40,7 @@ assert(!source.includes("consult.name = name; consult.phone = phone;"), "Raw pho
 assert(source.includes("initApp().catch(showStartupError)"), "The previously working application startup path must be preserved");
 assert.equal(source.split("initApp().catch(showStartupError)").length - 1, 1, "Application initialization must run exactly once");
 assert(!source.includes("reportNasaqStartupFailure"), "The unused replacement startup handler must be removed");
-assert(source.includes('id="nasaq-energy-adjustment-amount"') && source.includes('<option value="1">زيادة (+)</option>') && source.includes('<option value="-1">إنقاص (−)</option>'), "Calorie adjustment must allow a user-entered amount with explicit increase/decrease direction");
+assert(source.includes('id="nasaq-energy-adjustment-amount"') && source.includes('<option value="1">زيادة (+)</option>') && source.includes('<option value="-1">إنقاص (−)</option>') && source.includes('onclick="applyNasaqEnergyAdjustment()"') && source.includes('placeholder="أدخل المقدار بنفسك"'), "Calorie adjustment must require a manually entered amount and an explicit Apply click; it must not default to 300 or apply while typing");
 const policyStart=source.indexOf("function getNasaqEnergyAdjustmentPolicy(");
 const policyEnd=source.indexOf("function applyNasaqEnergyAdjustment()",policyStart);
 assert(policyStart>=0&&policyEnd>policyStart,"Calorie adjustment policy boundaries missing");
@@ -81,10 +81,10 @@ for(const pediatric of [{popGroup:"pediatric",diseases:[]},{popGroup:"adult",dis
   assert.equal(adjusted.calls.macros,1,"Pediatric macro targets must recalculate after adjustment");
  }
 }
-const maternalBlocked=runEnergyAdjustment({popGroup:"maternal",diseases:[],direction:1,amount:500});
-assert.equal(maternalBlocked.consult.calories,2000,"Maternal cases must retain the base estimate until individually assessed");
-assert.equal(maternalBlocked.elements["nasaq-energy-adjustment"].value,"0","Maternal adjustment must reset to zero");
-assert.match(maternalBlocked.elements["nasaq-energy-adjustment-reason"].textContent,/لم يُطبق/,"Maternal restriction must explain why the adjustment was blocked");
+const maternalManual=runEnergyAdjustment({popGroup:"maternal",diseases:[],direction:1,amount:500});
+assert.equal(maternalManual.consult.calories,2500,"Pregnancy/lactation must apply the manually selected amount only");
+assert.equal(maternalManual.consult.calorieAdjustment,500,"Maternal manual adjustment must be recorded exactly");
+assert.match(maternalManual.elements["nasaq-energy-adjustment-reason"].textContent,/الحمل والرضاعة/,"Maternal manual adjustment must show a stage-specific clinical caution");
 for(const [direction,amount] of [[1,300],[1,500],[-1,425]]){
  const allowed=runEnergyAdjustment({diseases:["kidney"],direction,amount,clinicalReason:""});
  assert.equal(allowed.consult.calories,2000+direction*amount,"Disease cases must apply the selected increase or decrease without requiring a written rationale");
