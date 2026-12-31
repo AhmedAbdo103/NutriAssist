@@ -1339,6 +1339,59 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 </style>
 
 
+
+<style id="nasaq-exchange-tasmeem">
+/* Tasmeem · exchange planner: clear hierarchy, 8pt rhythm, solid surfaces */
+#nasaq-exchange-planner.nasaq-exchange-shell{display:flex;flex-direction:column;gap:16px;padding:16px;border:1px solid rgb(var(--brand-500)/.20);border-radius:20px;background:var(--na-field-bg,#fff);color:var(--na-field-text,#172033)}
+.dark #nasaq-exchange-planner.nasaq-exchange-shell{--na-field-bg:#101a2a;--na-field-text:#f1f5f9}
+.nasaq-exchange-title,.nasaq-exchange-page-head{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.nasaq-exchange-title h3{font-size:18px;line-height:1.4;font-weight:900}
+.nasaq-exchange-title p,.nasaq-exchange-page-head small{display:block;margin-top:4px;font-size:12px;line-height:1.6;color:#8794a7}
+.nasaq-exchange-step{font-size:12px;font-weight:800;color:rgb(var(--brand-700));background:rgb(var(--brand-500)/.10);padding:8px 12px;border-radius:999px;white-space:nowrap}
+.nasaq-exchange-targets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.nasaq-exchange-targets>div{min-width:0;display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:2px 4px;padding:10px;border-radius:12px;background:rgba(148,163,184,.09)}
+.nasaq-exchange-targets small{grid-column:1/-1;font-size:11px;color:#8794a7}
+.nasaq-exchange-targets b{font-size:16px;font-weight:900;direction:ltr;text-align:right}
+.nasaq-exchange-targets em{font-size:10px;font-style:normal;color:#8794a7}
+.nasaq-exchange-start{display:flex;flex-direction:column;gap:16px;padding:16px;border-radius:16px;background:rgba(148,163,184,.08)}
+.nasaq-exchange-start b,.nasaq-exchange-page-head b{font-size:15px;font-weight:900}
+.nasaq-exchange-start p{font-size:13px;line-height:1.7;color:#8794a7;margin-top:5px}
+.nasaq-exchange-start button,.nasaq-exchange-page-head button{min-height:44px;padding:10px 14px;border:1px solid rgb(var(--brand-500)/.28);border-radius:12px;font-size:13px;font-weight:800;color:rgb(var(--brand-700));background:rgb(var(--brand-500)/.09)}
+.dark .nasaq-exchange-start button,.dark .nasaq-exchange-page-head button{color:rgb(var(--brand-200))}
+.nasaq-exchange-page-head{padding-bottom:12px;border-bottom:1px solid rgba(148,163,184,.18)}
+.nasaq-exchange-page-head button{font-size:12px;white-space:nowrap}
+.na-exchange-quota-card,.na-exchange-entry-card{gap:16px;padding:16px;border-radius:16px;border:1px solid rgba(148,163,184,.20);background:rgba(148,163,184,.055)}
+.na-exchange-quota-top input{width:88px;min-height:48px;border-radius:12px;font-size:18px;padding:8px}
+.na-exchange-quota-top label{font-size:12px;gap:8px}
+.na-exchange-nutrient-grid{gap:8px}
+.na-exchange-nutrient-grid>div{gap:4px;padding:10px;border-radius:10px}
+.na-exchange-nutrient-grid small{font-size:11px}
+.na-exchange-nutrient-grid b{font-size:14px}
+.na-exchange-nutrient-grid em{font-size:11px}
+.na-exchange-entry-head b{font-size:14px}
+.na-exchange-entry-head small{font-size:12px}
+.na-exchange-remain{font-size:12px;padding:7px 10px}
+.na-exchange-meal-list{gap:8px}
+.na-exchange-meal-entry{min-height:56px;padding:8px 10px;border-radius:12px}
+.na-exchange-meal-entry>span:first-child{font-size:13px}
+.na-exchange-stepper{gap:8px}
+.na-exchange-stepper button{width:44px;height:44px;border-radius:12px;font-size:20px}
+.na-exchange-stepper input{width:64px;height:44px;border-radius:10px;font-size:16px}
+.na-exchange-entry-foot{font-size:12px;padding-top:12px}
+#nasaq-exchange-quota-summary,#nasaq-exchange-summary{padding:12px 14px!important;font-size:12px!important;line-height:1.8!important;border-radius:12px}
+#nasaq-exchange-go-distribution{min-height:48px;border-radius:12px;font-size:14px}
+@media(max-width:520px){
+ #nasaq-exchange-planner.nasaq-exchange-shell{padding:12px;gap:16px}
+ .nasaq-exchange-targets{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .nasaq-exchange-start button{width:100%}
+ .na-exchange-quota-top{align-items:center}
+ .na-exchange-nutrient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .na-exchange-meal-entry{gap:8px}
+ .na-exchange-stepper{gap:6px}
+}
+@media(prefers-reduced-motion:reduce){#nasaq-exchange-planner *{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style>
+
 </head>
 <body class="bg-slate-50 dark:bg-darkbg-950 text-slate-800 dark:text-slate-100 font-sans antialiased transition-colors duration-300 selection:bg-brand-500 selection:text-white overflow-x-hidden">
 <div id="developer-welcome" class="hidden fixed inset-0 z-[9999] flex items-center justify-center p-6" style="background:rgba(2,8,23,.88);backdrop-filter:blur(12px)"><div class="w-full max-w-sm rounded-3xl p-8 text-center border border-emerald-300/30 shadow-2xl" style="background:linear-gradient(145deg,#102d35,#071923)"><div class="mx-auto mb-5 w-16 h-16 rounded-2xl grid place-items-center text-3xl text-emerald-200" style="background:linear-gradient(135deg,#0b987d,#075c58)">✦</div><div class="text-2xl font-black text-white mb-3">يا حيااا بكم <span id="developer-welcome-name" class="text-emerald-300"></span></div><p class="text-base font-bold leading-8 text-slate-200">سعداء لكونك شريكنا في هذا الإنجاز</p>
@@ -2330,11 +2383,11 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                         <p id="nasaq-energy-adjustment-reason" class="text-[11px] leading-6 text-slate-600 dark:text-slate-300" aria-live="polite">لن تتغير السعرات إلا بعد اختيار زيادة أو إنقاص وإدخال المقدار ثم الضغط على تطبيق التعديل.</p>
                     </div>
 
-                    <section id="nasaq-exchange-planner" class="rounded-2xl border border-brand-500/30 bg-white dark:bg-darkbg-900 p-4 space-y-3">
-<div class="flex items-center justify-between gap-2"><div><h3 class="text-sm font-black">مخطط البدائل الغذائية</h3></div></div>
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-2 text-[10px]"><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">الهدف: <b id="nasaq-ex-target-kcal">—</b> kcal</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">كارب: <b id="nasaq-ex-target-c"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">بروتين: <b id="nasaq-ex-target-p"></b> g</div><div class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-2">دهون: <b id="nasaq-ex-target-f"></b> g</div></div>
-<div id="nasaq-exchange-intro-page" class="space-y-3"><div class="rounded-2xl border border-brand-200 dark:border-brand-800 bg-brand-50/60 dark:bg-brand-950/20 p-4 space-y-3"><div class="text-sm font-black">ابدأ بتحديد إجمالي الحصص</div><p class="text-xs leading-6 text-slate-600 dark:text-slate-300">اختر عدد الحصص المعتمدة لكل مجموعة غذائية أولًا، ثم انتقل لتوزيعها على الوجبات.</p><button type="button" onclick="showNasaqExchangePage('quota')" class="w-full rounded-xl bg-brand-600 text-white py-3 text-xs font-black">اختيار الحصص ←</button></div></div><div id="nasaq-exchange-quota-page" class="hidden space-y-3"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">1. إجمالي الحصص المعتمدة</div><button type="button" onclick="goToWizardStep(2)" class="px-3 py-2 rounded-lg border border-slate-300 dark:border-slate-700 text-[10px] font-bold">السابق للنتائج</button></div><div class="hidden overflow-x-auto" style="display:none"><table class="w-full text-[10px] min-w-[560px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO / الإجمالي</th><th>PRO / الإجمالي</th><th>FAT / الإجمالي</th><th>Kcal / الإجمالي</th><th>الحصص المعتمدة</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><div id="nasaq-exchange-totals-mobile" class="space-y-2" style="display:block;visibility:visible;min-height:1px"></div><div id="nasaq-exchange-quota-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div><button id="nasaq-exchange-go-distribution" type="button" onclick="goToNasaqExchangeDistribution()" disabled class="w-full rounded-xl bg-brand-600 text-white py-3 text-xs font-black disabled:opacity-40 disabled:cursor-not-allowed">أدخل الحصص أولًا للمتابعة ←</button></div>
-<div id="nasaq-exchange-distribution-page" class="hidden space-y-3"><div class="flex items-center justify-between gap-2"><div class="text-xs font-black">كم يحتاج؟ توزيع الحصص على الوجبات</div><button type="button" onclick="showNasaqExchangePage('quota')" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-2 text-[10px] font-bold">→ رجوع للإجمالي</button></div><p class="text-[10px] text-slate-500">وزّع الحصص المعتمدة على الوجبات. لا يمكن تجاوز الإجمالي المحدد لكل مجموعة.</p><div class="hidden sm:block overflow-x-auto"><table class="w-full text-[10px] min-w-[620px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div><div id="nasaq-exchange-meal-mobile" class="sm:hidden space-y-2"></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div></div><p class="text-[10px] text-amber-700 dark:text-amber-300">توزيع يدوي من الأخصائي؛ راجع ملاءمته سريريًا قبل الاعتماد.</p>
+                    <section id="nasaq-exchange-planner" class="nasaq-exchange-shell">
+<div class="nasaq-exchange-title"><div><h3>مخطط البدائل الغذائية</h3><p>حدد الحصص أولًا، ثم وزّعها على الوجبات.</p></div><span class="nasaq-exchange-step">خطوتان</span></div>
+<div class="nasaq-exchange-targets" aria-label="الاحتياج الغذائي المستهدف"><div><small>السعرات</small><b id="nasaq-ex-target-kcal">—</b><em>kcal</em></div><div><small>كربوهيدرات</small><b id="nasaq-ex-target-c">—</b><em>جم</em></div><div><small>بروتين</small><b id="nasaq-ex-target-p">—</b><em>جم</em></div><div><small>دهون</small><b id="nasaq-ex-target-f">—</b><em>جم</em></div></div>
+<div id="nasaq-exchange-intro-page" class="space-y-3"><div class="nasaq-exchange-start"><div><b>الخطوة 1 · تحديد الحصص</b><p>أدخل العدد المعتمد لكل مجموعة غذائية. اكتب صفرًا للمجموعة غير المستخدمة.</p></div><button type="button" onclick="showNasaqExchangePage('quota')">ابدأ إدخال الحصص <span aria-hidden="true">←</span></button></div></div><div id="nasaq-exchange-quota-page" class="hidden space-y-3"><div class="nasaq-exchange-page-head"><div><b>1. إجمالي الحصص</b><small>أدخل عدد الحصص لكل مجموعة</small></div><button type="button" onclick="goToWizardStep(2)">رجوع للنتائج</button></div><div class="hidden overflow-x-auto" style="display:none"><table class="w-full text-[10px] min-w-[560px]"><thead><tr><th class="text-right p-2">المجموعة</th><th>CHO / الإجمالي</th><th>PRO / الإجمالي</th><th>FAT / الإجمالي</th><th>Kcal / الإجمالي</th><th>الحصص المعتمدة</th></tr></thead><tbody id="nasaq-exchange-totals-body"></tbody></table></div><div id="nasaq-exchange-totals-mobile" class="space-y-2" style="display:block;visibility:visible;min-height:1px"></div><div id="nasaq-exchange-quota-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div><button id="nasaq-exchange-go-distribution" type="button" onclick="goToNasaqExchangeDistribution()" disabled class="w-full rounded-xl bg-brand-600 text-white py-3 text-xs font-black disabled:opacity-40 disabled:cursor-not-allowed">أدخل الحصص أولًا للمتابعة ←</button></div>
+<div id="nasaq-exchange-distribution-page" class="hidden space-y-3"><div class="nasaq-exchange-page-head"><div><b>2. توزيع الحصص</b><small>وزّع حصص كل مجموعة على الوجبات</small></div><button type="button" onclick="showNasaqExchangePage('quota')">تعديل الإجمالي</button></div><div class="hidden sm:block overflow-x-auto"><table class="w-full text-[10px] min-w-[620px]"><thead id="nasaq-exchange-meal-head"></thead><tbody id="nasaq-exchange-meal-body"></tbody></table></div><div id="nasaq-exchange-meal-mobile" class="sm:hidden space-y-2"></div><div id="nasaq-exchange-summary" class="rounded-xl bg-slate-50 dark:bg-darkbg-800 p-3 text-[10px] leading-6" aria-live="polite"></div></div><p class="text-[10px] text-amber-700 dark:text-amber-300">توزيع يدوي من الأخصائي؛ راجع ملاءمته سريريًا قبل الاعتماد.</p>
 </section>
 
                     <!-- توزيع الماكروز -->
