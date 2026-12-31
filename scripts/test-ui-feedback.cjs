@@ -86,8 +86,8 @@ for (const [label, needle] of [
   ['profile phone included in unified report header', 'const profilePhoneRaw=String(userProfile?.phone||((userProfile?.phoneCountryCode||\'\')+(userProfile?.phoneNumber||\'\'))).trim();'],
   ['report phone safely escaped and rendered', 'هاتف التواصل:</b> \'+escapeReportHtml(profilePhoneRaw)'],
   ['contact us section', 'id="nasaq-contact-us"'],
-  ['WhatsApp contact action', 'https://wa.me/967777076608'],
-  ['direct call contact action', 'href="tel:+967777076608"']
+  ['WhatsApp contact action', 'https://wa.me/967780098985'],
+  ['direct call contact action', 'href="tel:+967780098985"']
 ]) assert(html.includes(needle), 'Missing: ' + label);
 
 // Run the actual country-aware normalization and validation functions.
