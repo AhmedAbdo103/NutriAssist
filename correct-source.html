@@ -1419,8 +1419,8 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
           <p class="text-xs leading-6 text-slate-600 dark:text-slate-300">أرسل بيانات الجهاز للحصول على كود التفعيل، ثم أدخل الكود هنا. التحقق يتم على جهازك دون الحاجة إلى الإنترنت.</p>
         </header>
         <div class="grid grid-cols-2 gap-2">
-          <a href="https://wa.me/967777076608?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%B3%D9%82." target="_blank" rel="noopener" class="na-activation-action bg-[#20bd69] text-white shadow-md shadow-green-600/15"><i data-lucide="message-circle" class="w-5 h-5"></i> واتساب الدعم</a>
-          <a href="tel:+967777076608" class="na-activation-action na-activation-soft"><i data-lucide="phone" class="w-5 h-5"></i> اتصال مباشر</a>
+          <a href="https://wa.me/967780098985?text=%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%D9%8B%D8%8C%20%D8%A3%D8%B1%D9%8A%D8%AF%20%D8%AA%D9%81%D8%B9%D9%8A%D9%84%20%D8%AA%D8%B7%D8%A8%D9%8A%D9%82%20%D9%86%D8%B3%D9%82." target="_blank" rel="noopener" class="na-activation-action bg-[#20bd69] text-white shadow-md shadow-green-600/15"><i data-lucide="message-circle" class="w-5 h-5"></i> واتساب الدعم</a>
+          <a href="tel:+967780098985" class="na-activation-action na-activation-soft"><i data-lucide="phone" class="w-5 h-5"></i> اتصال مباشر</a>
         </div>
         <button type="button" onclick="shareActivationRequest()" class="na-activation-action na-activation-soft w-full"><i data-lucide="share-2" class="w-5 h-5"></i> مشاركة بيانات التفعيل تلقائياً</button>
         <button type="button" onclick="requestSubscriptionRenewal()" class="na-activation-action na-activation-soft w-full"><i data-lucide="refresh-cw" class="w-5 h-5"></i> طلب تجديد الاشتراك</button>
@@ -2899,8 +2899,8 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 <section id="nasaq-contact-us" class="rounded-2xl border border-brand-500/25 bg-white dark:bg-darkbg-900 p-4 space-y-3">
                     <div class="flex items-center gap-3"><div class="w-11 h-11 rounded-2xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center"><i data-lucide="headset" class="w-5 h-5"></i></div><div><h3 class="text-sm font-black text-slate-900 dark:text-white">تواصل معنا</h3><p class="text-[11px] text-slate-500">للاستفسارات والدعم الفني وملاحظاتك حول التطبيق.</p></div></div>
                     <div class="grid grid-cols-2 gap-2">
-                        <a href="https://wa.me/967777076608" target="_blank" rel="noopener" class="rounded-xl bg-[#20bd69] text-white p-3 text-xs font-black flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> واتساب</a>
-                        <a href="tel:+967777076608" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 p-3 text-xs font-black flex items-center justify-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> اتصال مباشر</a>
+                        <a href="https://wa.me/967780098985" target="_blank" rel="noopener" class="rounded-xl bg-[#20bd69] text-white p-3 text-xs font-black flex items-center justify-center gap-2"><i data-lucide="message-circle" class="w-4 h-4"></i> واتساب</a>
+                        <a href="tel:+967780098985" class="rounded-xl bg-slate-100 dark:bg-darkbg-800 text-slate-800 dark:text-slate-100 p-3 text-xs font-black flex items-center justify-center gap-2"><i data-lucide="phone" class="w-4 h-4"></i> اتصال مباشر</a>
                     </div>
                     <p class="text-[10px] text-slate-500 text-center" dir="ltr">+967 777 076 608</p>
                 </section>
@@ -4243,7 +4243,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             try {
                 const identity=await getNativeDeviceIdentity();
                 const message='مرحباً، أريد تفعيل تطبيق نَسَق.\nمعرّف الجهاز: '+identity.deviceId+'\nالمفتاح العام للجهاز: '+identity.publicKey+'\nيرجى إصدار كود تفعيل لهذا الجهاز.';
-                window.location.href='https://wa.me/967777076608?text='+encodeURIComponent(message);
+                window.location.href='https://wa.me/967780098985?text='+encodeURIComponent(message);
             } catch(error) { showToast(error?.message||'تعذر تجهيز بيانات التفعيل.','error'); }
         }
         async function copyActivationValue(id) {
@@ -5932,7 +5932,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
             overlay.querySelector('#renewal-paste').addEventListener('click',pasteRenewalCode);
             overlay.querySelector('#renewal-send-whatsapp').addEventListener('click',()=>{
               const message='مرحباً، أريد تجديد اشتراك تطبيق نَسَق.\\nمعرّف الجهاز (Device ID): '+identity.deviceId+'\\nالمفتاح العام للجهاز (Public Key): '+identity.publicKey;
-              window.location.href='https://wa.me/967777076608?text='+encodeURIComponent(message);
+              window.location.href='https://wa.me/967780098985?text='+encodeURIComponent(message);
             });
             const codeField=overlay.querySelector('#renewal-code');
             codeField.addEventListener('input',()=>{
