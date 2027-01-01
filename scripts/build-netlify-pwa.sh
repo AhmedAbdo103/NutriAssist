@@ -31,7 +31,7 @@ style = """
 </style>
 """
 import re
-match = re.search(r"</body\\s*>", html, flags=re.IGNORECASE)
+match = re.search(r"</body\s*>", html, flags=re.IGNORECASE)
 if match:
     html = html[:match.start()] + style + chr(10) + html[match.start():]
 else:
