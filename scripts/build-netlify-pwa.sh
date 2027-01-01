@@ -6,6 +6,36 @@ mkdir -p dist/assets dist/fonts www
 npm run build:css
 cp www/tailwind.css dist/tailwind.css
 cp correct-source.html dist/index.html
+
+# iPhone/PWA-only clearance: lift the bottom navigation above Netlify's badge.
+# This is injected into dist only; the shared Android source remains unchanged.
+python3 - <<'PY'
+from pathlib import Path
+
+target = Path("dist/index.html")
+html = target.read_text(encoding="utf-8")
+style = """
+<style id="nasaq-iphone-netlify-nav-clearance">
+@media (max-width: 767px) {
+  #nasaq-mobile-nav {
+    bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #main-app-shell > main {
+    padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
+    scroll-padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  #main-app-shell {
+    padding-bottom: calc(132px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+}
+</style>
+"""
+if "</body>" not in html:
+    raise SystemExit("Cannot inject iPhone navigation clearance: closing body tag not found.")
+html = html.replace("</body>", style + "\\n</body>", 1)
+target.write_text(html, encoding="utf-8")
+print("iPhone/PWA navigation clearance injected into dist/index.html only.")
+PY
 cp motion-config.js dist/motion-config.js
 cp service-worker.js dist/service-worker.js
 cp manifest.webmanifest dist/manifest.webmanifest
