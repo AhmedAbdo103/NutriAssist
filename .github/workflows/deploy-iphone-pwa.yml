@@ -182,3 +182,5 @@ jobs:
             npx --yes wrangler@4 pages project create nasaq-iphone-pwa --production-branch fix/nasaq-notifications-assessment-ux-2026-12-26
           fi
           npx --yes wrangler@4 pages deploy dist --project-name=nasaq-iphone-pwa --branch=fix/nasaq-notifications-assessment-ux-2026-12-26 --commit-dirty=true
+
+# Trigger iPhone PWA deployment
