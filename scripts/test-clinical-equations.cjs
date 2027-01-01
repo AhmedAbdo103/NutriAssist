@@ -699,3 +699,31 @@ vm.runInContext(dayKeyFn+"\nthis.getNasaqLocalDayKey=getNasaqLocalDayKey;",dateS
 assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2026,11,21,23,59,59)),"2026-12-21","Local day key must remain on the current day before midnight");
 assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2026,11,22,0,0,2)),"2026-12-22","Local day key must advance immediately after midnight");
 assert.equal(dateSandbox.getNasaqLocalDayKey(new Date(2027,0,1,0,0,2)),"2027-01-01","Local day key must handle month/year rollover");
+
+
+// Pediatric and adult fluid requirements must use separate equations.
+const fluidStart=source.indexOf("function calculateNasaqFluidRequirement(");
+const fluidEnd=source.indexOf("function calculateAndNext(",fluidStart);
+assert(fluidStart>=0&&fluidEnd>fluidStart,"Separate fluid requirement helper must exist before the calculation flow");
+const fluidFn=source.slice(fluidStart,fluidEnd).trim();
+const fluidSandbox={};vm.createContext(fluidSandbox);
+vm.runInContext(fluidFn+"\nthis.calculateNasaqFluidRequirement=calculateNasaqFluidRequirement;",fluidSandbox);
+const fluid=fluidSandbox.calculateNasaqFluidRequirement;
+assert.equal(fluid(5,1,"pediatric").totalMl,500,"A 5 kg child must use 100 mL/kg/day");
+assert.equal(fluid(15,5,"pediatric").totalMl,1250,"A 15 kg child must use 1000 + 50 mL/kg above 10 kg");
+assert.equal(fluid(30,10,"pediatric").totalMl,1700,"A 30 kg child must use 1500 + 20 mL/kg above 20 kg");
+assert.equal(fluid(70,30,"adult").totalMl,2310,"An adult must use the separate 33 mL/kg estimate");
+assert.equal(fluid(70,30,"adult").method,"adult_33_ml_kg","Adult calculation must be identified as adult method");
+assert.equal(fluid(30,10,"pediatric").method,"pediatric_holliday_segar","Pediatric calculation must be identified as Holliday-Segar");
+assert.equal(fluid(-1,5,"pediatric").totalMl,null,"Invalid weight must not produce a fluid estimate");
+assert(source.includes("fluidCalculation.methodLabel") && source.includes("consult.fluidsMethod"),"Fluid method must be displayed and retained with the consultation");
+assert(!source.includes("let totalMl = weight <= 10 ? weight * 100"),"The old mixed pediatric/adult fluid formula must be removed");
+
+// Friday tasbeeh must have one static starting marker, not a second highlighted first bead.
+assert(source.includes("na-misbaha-imam"),"Friday tasbeeh must retain its Imam/start marker");
+assert(!source.includes("i===0?'#F4D58B'") && !source.includes("i===0?' na-misbaha-first'"),"The first loop bead must not create a second highlighted start");
+
+// WHO BMI-for-age Z-score is already implemented and must stay connected to the BMI result.
+assert(source.includes('id="nasaq-who-growth-data"') && source.includes("data.who2006") && source.includes("data.who2007"),"WHO 2006 and 2007 growth reference datasets must remain available");
+assert(source.includes("calculateNasaqWhoZScore(whoBmi,ageMonths,sex,'bmi')"),"Pediatric BMI must be converted to WHO BMI-for-age Z-score");
+assert(source.includes("classifyNasaqWhoBmi(bmiz,ageMonths)") && source.includes("bmiTag.textContent=status.label"),"Pediatric BMI result must be classified from Z-score and shown in the BMI result");
