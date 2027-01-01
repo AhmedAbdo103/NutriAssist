@@ -1,0 +1,116 @@
+name: Deploy Nasaq iPhone PWA
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - fix/nasaq-notifications-assessment-ux-2026-12-26
+    paths:
+      - "correct-source.html"
+      - "motion-config.js"
+      - "assets/**"
+      - ".github/workflows/deploy-iphone-pwa.yml"
+      - "package.json"
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: nasaq-iphone-pwa
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install app dependencies
+        run: npm install
+
+      - name: Prepare PWA files
+        run: |
+          set -euo pipefail
+          mkdir -p dist/assets dist/fonts
+          cp correct-source.html dist/index.html
+          cp motion-config.js dist/motion-config.js
+          cp service-worker.js dist/service-worker.js
+          cp manifest.webmanifest dist/manifest.webmanifest
+          cp assets/nasaq-logo-new.svg dist/assets/nasaq-logo.svg
+          cp assets/wafaa-hand-portion.webp dist/assets/wafaa-hand-portion.webp
+          for weight in 400 500 600 700 800 900; do
+            cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "dist/fonts/cairo-arabic-${weight}-normal.woff2"
+          done
+          # The app references these local assets at runtime.
+          cp node_modules/lucide/dist/umd/lucide.min.js dist/lucide.js 2>/dev/null || true
+          test -s dist/index.html
+          test -s dist/service-worker.js
+          test -s dist/manifest.webmanifest
+
+      - name: Generate iOS and PWA icons
+        run: |
+          python3 -m pip install --quiet pillow cairosvg
+          python3 - <<'PY'
+          from pathlib import Path
+          from PIL import Image
+          import cairosvg
+          source = Path("dist/assets/nasaq-logo.svg")
+          rendered = Path("dist/assets/logo-rendered.png")
+          cairosvg.svg2png(url=str(source), write_to=str(rendered), output_width=512, output_height=512)
+          mark = Image.open(rendered).convert("RGBA")
+          bbox = mark.getbbox()
+          if not bbox:
+              raise SystemExit("Nasaq logo SVG rendered empty")
+          mark = mark.crop(bbox)
+          for name, size, pad in [("icon-192.png",192,28),("icon-512.png",512,76),("apple-touch-icon.png",180,24)]:
+              canvas = Image.new("RGBA",(size,size),(16,49,60,255))
+              available=size-2*pad
+              ratio=min(available/mark.width,available/mark.height)
+              logo=mark.resize((max(1,round(mark.width*ratio)),max(1,round(mark.height*ratio))),Image.Resampling.LANCZOS)
+              canvas.alpha_composite(logo,((size-logo.width)//2,(size-logo.height)//2))
+              canvas.convert("RGB").save(Path("dist/assets")/name,optimize=True)
+          rendered.unlink(missing_ok=True)
+          PY
+
+      - name: Validate PWA package
+        run: |
+          python3 - <<'PY'
+          import json
+          from pathlib import Path
+          from html.parser import HTMLParser
+          root=Path("dist")
+          html=(root/"index.html").read_text(encoding="utf-8")
+          manifest=json.loads((root/"manifest.webmanifest").read_text(encoding="utf-8"))
+          required=["manifest.webmanifest","service-worker.js","assets/apple-touch-icon.png","assets/icon-192.png","assets/icon-512.png","motion-config.js","tailwind.css","lucide.js"]
+          missing=[p for p in required if not (root/p).is_file()]
+          if missing: raise SystemExit("Missing PWA files: "+", ".join(missing))
+          for token in ['rel="manifest"','apple-mobile-web-app-capable','serviceWorker.register']:
+              if token not in html: raise SystemExit("Missing PWA HTML integration: "+token)
+          if manifest.get("display")!="standalone" or manifest.get("lang")!="ar":
+              raise SystemExit("Manifest configuration invalid")
+          print("PWA package structure and metadata validated.")
+          PY
+
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    runs-on: ubuntu-latest
+    needs: build
+    steps:
+      - name: Deploy to GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
