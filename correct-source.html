@@ -4,6 +4,13 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
     <title>نسِّق | لتغذيةٍ تتناسق</title>
+    <meta name="theme-color" content="#10313c">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="نسِّق">
+    <link rel="manifest" href="./manifest.webmanifest">
+    <link rel="apple-touch-icon" href="./assets/apple-touch-icon.png">
+
 
     <!-- الخطوط العربية والإنجليزية الطبية -->
     <style>
@@ -11786,3 +11793,16 @@ main.flex-1 .app-screen .card-3d{
 #nasaq-exchange-summary .na-exchange-audit-error{border:1px solid rgba(220,38,38,.28);background:rgba(220,38,38,.07);color:#991b1b;font-weight:800}
 .dark #nasaq-exchange-summary .na-exchange-audit-error{color:#fecaca}
 </style>
+
+
+<script>
+/* PWA support: installable shell and offline app entry on iPhone/iPad and Android browsers. */
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => {
+    navigator.serviceWorker.register('./service-worker.js').catch(error => {
+      console.warn('Nasaq offline support could not be registered:', error);
+    });
+  }, { once: true });
+}
+</script>
+
