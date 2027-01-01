@@ -39,7 +39,9 @@ jobs:
       - name: Prepare PWA files
         run: |
           set -euo pipefail
-          mkdir -p dist/assets dist/fonts
+          mkdir -p dist/assets dist/fonts www
+          npm run build:css
+          cp www/tailwind.css dist/tailwind.css
           cp correct-source.html dist/index.html
           cp motion-config.js dist/motion-config.js
           cp service-worker.js dist/service-worker.js
