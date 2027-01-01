@@ -86,6 +86,9 @@ jobs:
           rendered.unlink(missing_ok=True)
           PY
 
+      - name: Test iPhone device identity and license compatibility
+        run: node scripts/test-pwa-device-identity.cjs
+
       - name: Validate PWA package
         run: |
           python3 - <<'PY'
