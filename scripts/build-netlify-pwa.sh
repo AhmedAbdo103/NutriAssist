@@ -18,7 +18,7 @@ style = """
 <style id="nasaq-iphone-netlify-nav-clearance">
 @media (max-width: 767px) {
   #nasaq-mobile-nav {
-    bottom: calc(40px + env(safe-area-inset-bottom, 0px)) !important;
+    bottom: 40px !important;
   }
   #main-app-shell > main {
     padding-bottom: calc(140px + env(safe-area-inset-bottom, 0px)) !important;
