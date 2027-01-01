@@ -5103,10 +5103,10 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 const a=(Math.PI*2*(i+.65)/33)-Math.PI/2;
                 const x=60+36*Math.cos(a), y=65+48*Math.sin(a);
                 const delay=(i*.22).toFixed(2);
-                const radius=i===0?4.9:4.15;
-                const beadFill=i===0?'#F4D58B':i===32?'#9B5D2D':'url(#naMisbahaPearl)';
-                const beadClass=i===0?' na-misbaha-first':i===32?' na-misbaha-last':'';
-                return '<g class="na-misbaha-bead'+beadClass+'" style="--bead-delay:'+delay+'s;animation-delay:-'+delay+'s"><circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+radius+'" fill="'+beadFill+'" stroke="'+(i===0?'#FFF0B8':'#70401F')+'" stroke-width="'+(i===0?'1.35':'.8')+'"/><ellipse cx="'+(x-1.15).toFixed(2)+'" cy="'+(y-1.55).toFixed(2)+'" rx="1.35" ry=".8" fill="#FFF8D9" opacity=".9"/><circle cx="'+(x+1.5).toFixed(2)+'" cy="'+(y+1.7).toFixed(2)+'" r=".65" fill="#70401F" opacity=".48"/></g>';
+                const radius=4.15;
+                const beadFill=i===32?'#9B5D2D':'url(#naMisbahaPearl)';
+                const beadClass=i===32?' na-misbaha-last':'';
+                return '<g class="na-misbaha-bead'+beadClass+'" style="--bead-delay:'+delay+'s;animation-delay:-'+delay+'s"><circle cx="'+x.toFixed(2)+'" cy="'+y.toFixed(2)+'" r="'+radius+'" fill="'+beadFill+'" stroke="#70401F" stroke-width=".8"/><ellipse cx="'+(x-1.15).toFixed(2)+'" cy="'+(y-1.55).toFixed(2)+'" rx="1.35" ry=".8" fill="#FFF8D9" opacity=".9"/><circle cx="'+(x+1.5).toFixed(2)+'" cy="'+(y+1.7).toFixed(2)+'" r=".65" fill="#70401F" opacity=".48"/></g>';
             }).join('');
             return '<svg class="na-misbaha-svg" viewBox="0 0 120 145" width="82" height="96" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="مسبحة من 33 خرزة؛ تبدأ من خرزة الإمام وتتحرك حبة حبة">'
                 +'<defs><radialGradient id="naMisbahaPearl" cx="30%" cy="25%" r="75%"><stop offset="0" stop-color="#FFF8D8"/><stop offset=".28" stop-color="#E8C477"/><stop offset=".72" stop-color="#B77936"/><stop offset="1" stop-color="#70401F"/></radialGradient></defs>'
@@ -6482,6 +6482,26 @@ function updateEquationHint() {
             showToast('تم إدخال الوزن التقديري: '+w+' كجم');
         }
 
+        function calculateNasaqFluidRequirement(weightKg, ageYears, populationGroup) {
+            const weight = Number(weightKg);
+            const age = Number(ageYears);
+            if (!Number.isFinite(weight) || weight <= 0 || !Number.isFinite(age) || age < 0) {
+                return { totalMl: null, method: 'invalid', methodLabel: 'بيانات غير صالحة', note: 'تحقق من العمر والوزن قبل تقدير السوائل.' };
+            }
+            const isPediatric = populationGroup === 'pediatric' || age < 18;
+            if (isPediatric) {
+                // Holliday–Segar maintenance estimate: 100/50/20 mL/kg/day.
+                const totalMl = weight <= 10
+                    ? weight * 100
+                    : weight <= 20
+                        ? 1000 + (weight - 10) * 50
+                        : 1500 + (weight - 20) * 20;
+                return { totalMl, method: 'pediatric_holliday_segar', methodLabel: 'معادلة الأطفال 100/50/20', note: '' };
+            }
+            // Adult estimate kept separate from pediatric maintenance calculations.
+            return { totalMl: weight * 33, method: 'adult_33_ml_kg', methodLabel: 'تقدير البالغين 33 مل/كجم', note: '' };
+        }
+
         function calculateAndNext(autoRun = false) {
             renderClinicalReferenceDisclosure();
             const name = document.getElementById('f-name').value.trim();
@@ -6757,17 +6777,23 @@ function updateEquationHint() {
             document.getElementById('out-fiber').textContent = consult.fiber;
 
             const fluidNeedsIndividualization = selectedDiseases.includes('heart_failure') || selectedDiseases.includes('ckd');
-            let totalMl = weight <= 10 ? weight * 100 : (weight <= 20 ? 1000 + (weight - 10) * 50 : (ageYears < 18 ? 1500 + (weight - 20) * 20 : weight * 33));
-            if (fluidNeedsIndividualization) {
+            const fluidCalculation = calculateNasaqFluidRequirement(weight, ageYears, consult.popGroup);
+            const totalMl = fluidCalculation.totalMl;
+            if (fluidNeedsIndividualization || !Number.isFinite(totalMl)) {
                 consult.fluidsLiters = null;
+                consult.fluidsMethod = fluidNeedsIndividualization ? 'individualized' : fluidCalculation.method;
                 document.getElementById('out-fluids').textContent = 'تحديد فردي';
                 document.getElementById('out-fluids-ml').textContent = 'لا يُحسب تلقائياً';
-                alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">لم نعرض رقماً عاماً للسوائل بسبب قصور القلب/الكلى؛ يجب تحديد الوارد اليومي فردياً وفق الإدرار، الوذمة، الصوديوم، وظائف القلب والكلى وخطة الفريق المعالج.</div>`);
+                const fluidReason = fluidNeedsIndividualization
+                    ? 'لم نعرض رقماً عاماً للسوائل بسبب قصور القلب/الكلى؛ يجب تحديد الوارد اليومي فردياً وفق الإدرار، الوذمة، الصوديوم، وظائف القلب والكلى وخطة الفريق المعالج.'
+                    : fluidCalculation.note;
+                alertsHtml.push(`<div class="p-3 rounded-2xl bg-amber-500/10 border border-amber-500/25 text-xs font-bold text-amber-900 dark:text-amber-200">${fluidReason}</div>`);
                 document.getElementById('combined-alerts-box').innerHTML = alertsHtml.join('');
             } else {
                 consult.fluidsLiters = parseFloat((totalMl / 1000).toFixed(1));
+                consult.fluidsMethod = fluidCalculation.method;
                 document.getElementById('out-fluids').textContent = `${consult.fluidsLiters} لتر`;
-                document.getElementById('out-fluids-ml').textContent = `${Math.round(totalMl)} مل / يوم (تقديري)`;
+                document.getElementById('out-fluids-ml').textContent = `${Math.round(totalMl)} مل / يوم — ${fluidCalculation.methodLabel}`;
             }
 
             document.getElementById('out-calories-input').value = consult.calories;
