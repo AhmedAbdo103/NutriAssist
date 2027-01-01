@@ -44,13 +44,13 @@ jobs:
           cp motion-config.js dist/motion-config.js
           cp service-worker.js dist/service-worker.js
           cp manifest.webmanifest dist/manifest.webmanifest
-          cp assets/nasaq-logo-new.svg dist/assets/nasaq-logo.svg
+          cp assets/nasaq-logo-new.svg dist/assets/nutriassist-logo.svg
           cp assets/wafaa-hand-portion.webp dist/assets/wafaa-hand-portion.webp
           for weight in 400 500 600 700 800 900; do
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "dist/fonts/cairo-arabic-${weight}-normal.woff2"
           done
           # The app references these local assets at runtime.
-          cp node_modules/lucide/dist/umd/lucide.min.js dist/lucide.js 2>/dev/null || true
+          cp node_modules/lucide/dist/umd/lucide.js dist/lucide.js
           test -s dist/index.html
           test -s dist/service-worker.js
           test -s dist/manifest.webmanifest
@@ -62,7 +62,7 @@ jobs:
           from pathlib import Path
           from PIL import Image
           import cairosvg
-          source = Path("dist/assets/nasaq-logo.svg")
+          source = Path("dist/assets/nasaq-pwa-source.svg")
           rendered = Path("dist/assets/logo-rendered.png")
           cairosvg.svg2png(url=str(source), write_to=str(rendered), output_width=512, output_height=512)
           mark = Image.open(rendered).convert("RGBA")
@@ -70,6 +70,9 @@ jobs:
           if not bbox:
               raise SystemExit("Nasaq logo SVG rendered empty")
           mark = mark.crop(bbox)
+          white = Image.new("RGBA", mark.size, (255,255,255,0))
+          white.putalpha(mark.getchannel("A"))
+          white.save(Path("dist/assets/nutriassist-mark-white.png"), optimize=True)
           for name, size, pad in [("icon-192.png",192,28),("icon-512.png",512,76),("apple-touch-icon.png",180,24)]:
               canvas = Image.new("RGBA",(size,size),(16,49,60,255))
               available=size-2*pad
