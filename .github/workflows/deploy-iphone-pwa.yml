@@ -45,6 +45,7 @@ jobs:
           cp service-worker.js dist/service-worker.js
           cp manifest.webmanifest dist/manifest.webmanifest
           cp assets/nasaq-logo-new.svg dist/assets/nutriassist-logo.svg
+          cp assets/nasaq-logo-new.svg dist/assets/nasaq-pwa-source.svg
           cp assets/wafaa-hand-portion.webp dist/assets/wafaa-hand-portion.webp
           for weight in 400 500 600 700 800 900; do
             cp "node_modules/@fontsource/cairo/files/cairo-arabic-${weight}-normal.woff2" "dist/fonts/cairo-arabic-${weight}-normal.woff2"
