@@ -4140,7 +4140,109 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
 
 
         // Offline signed-license verification. The vendor private key is never shipped in this app.
-        const DEVICE_IDENTITY_PLUGIN = () => window.Capacitor?.Plugins?.DeviceIdentity;
+        // Android uses the native Keystore plugin. Safari/PWA uses a non-exportable
+        // WebCrypto key persisted in IndexedDB, with the same identity/signing contract.
+        const WEB_IDENTITY_DB = 'NasaqPwaIdentityV1';
+        let webIdentityKeyPairPromise = null;
+        function openWebIdentityDb() {
+            return new Promise((resolve,reject) => {
+                if (!('indexedDB' in window)) { reject(new Error('هذا المتصفح لا يدعم التخزين الآمن لهوية الجهاز.')); return; }
+                const request = indexedDB.open(WEB_IDENTITY_DB, 1);
+                request.onupgradeneeded = () => {
+                    const db = request.result;
+                    if (!db.objectStoreNames.contains('identity')) db.createObjectStore('identity');
+                    if (!db.objectStoreNames.contains('licenses')) db.createObjectStore('licenses');
+                    if (!db.objectStoreNames.contains('renewals')) db.createObjectStore('renewals');
+                };
+                request.onsuccess = () => resolve(request.result);
+                request.onerror = () => reject(request.error || new Error('تعذر فتح مخزن هوية الجهاز.'));
+            });
+        }
+        async function webDbGet(storeName,key) {
+            const db=await openWebIdentityDb();
+            return new Promise((resolve,reject)=>{
+                const tx=db.transaction(storeName,'readonly'),req=tx.objectStore(storeName).get(key);
+                req.onsuccess=()=>resolve(req.result);
+                req.onerror=()=>reject(req.error);
+                tx.oncomplete=()=>db.close();
+                tx.onerror=()=>{db.close();reject(tx.error);};
+            });
+        }
+        async function webDbPut(storeName,key,value) {
+            const db=await openWebIdentityDb();
+            return new Promise((resolve,reject)=>{
+                const tx=db.transaction(storeName,'readwrite');
+                tx.objectStore(storeName).put(value,key);
+                tx.oncomplete=()=>{db.close();resolve(true);};
+                tx.onerror=()=>{db.close();reject(tx.error || new Error('تعذر حفظ بيانات الجهاز.'));};
+                tx.onabort=()=>{db.close();reject(tx.error || new Error('تم إلغاء حفظ بيانات الجهاز.'));};
+            });
+        }
+        async function getWebIdentityKeyPair() {
+            if (!webIdentityKeyPairPromise) webIdentityKeyPairPromise=(async()=>{
+                let pair=await webDbGet('identity','device-keypair');
+                if (!pair || !pair.privateKey || !pair.publicKey) {
+                    pair=await crypto.subtle.generateKey({name:'ECDSA',namedCurve:'P-256'},false,['sign','verify']);
+                    await webDbPut('identity','device-keypair',pair);
+                    const saved=await webDbGet('identity','device-keypair');
+                    if (!saved?.privateKey || !saved?.publicKey) throw new Error('لم يتمكن Safari من حفظ مفتاح هوية الجهاز. جرّب فتح التطبيق من Safari ثم إضافته للشاشة الرئيسية.');
+                    pair=saved;
+                }
+                return pair;
+            })().catch(error=>{webIdentityKeyPairPromise=null;throw error;});
+            return webIdentityKeyPairPromise;
+        }
+        async function getWebDeviceIdentity() {
+            const pair=await getWebIdentityKeyPair();
+            const publicBytes=new Uint8Array(await crypto.subtle.exportKey('spki',pair.publicKey));
+            const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',publicBytes));
+            const deviceId='DEV-'+Array.from(digest.slice(0,3)).map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+            return {deviceId,publicKey:btoa(String.fromCharCode(...publicBytes)),platform:'web'};
+        }
+        const WEB_DEVICE_IDENTITY_ADAPTER = {
+            async getIdentity(){ return getWebDeviceIdentity(); },
+            async signChallenge({challenge}) {
+                const pair=await getWebIdentityKeyPair();
+                const signature=await crypto.subtle.sign({name:'ECDSA',hash:'SHA-256'},pair.privateKey,new TextEncoder().encode(String(challenge||'')));
+                return {signature:btoa(String.fromCharCode(...new Uint8Array(signature))),signatureFormat:'raw'};
+            },
+            async getLicensePeriod({licenseId,durationDays}) {
+                if (!/^[A-Za-z0-9_-]{3,80}$/.test(String(licenseId||'')) || !Number.isInteger(Number(durationDays)) || Number(durationDays)<1) throw new Error('بيانات مدة الاشتراك غير صالحة.');
+                const now=Date.now();
+                let record=await webDbGet('licenses',String(licenseId));
+                if (!record) {
+                    record={startedAt:now,lastSeenAt:now,durationDays:Number(durationDays),expiresAt:now+Number(durationDays)*86400000,extensionDaysTotal:0};
+                    await webDbPut('licenses',String(licenseId),record);
+                } else if (Number(record.durationDays)<Number(durationDays)) {
+                    throw new Error('بيانات مدة الترخيص لا تطابق سجل هذا الجهاز.');
+                }
+                const clockRollback=now+300000<Number(record.lastSeenAt||record.startedAt);
+                if (!clockRollback && now>Number(record.lastSeenAt||0)) { record.lastSeenAt=now; await webDbPut('licenses',String(licenseId),record); }
+                return {startedAt:record.startedAt,expiresAt:record.expiresAt,clockRollback,active:!clockRollback&&now<record.expiresAt,remainingDays:Math.max(0,Math.ceil((record.expiresAt-now)/86400000))};
+            },
+            async extendLicensePeriod({licenseId,renewalId,baseDurationDays,extensionDays}) {
+                const id=String(licenseId||''),renewal=String(renewalId||''),added=Number(extensionDays),base=Number(baseDurationDays);
+                if (!/^[A-Za-z0-9_-]{3,80}$/.test(id) || !/^[A-Za-z0-9_-]{8,100}$/.test(renewal) || !Number.isInteger(added) || added<1 || added>36500 || !Number.isInteger(base) || base<1) throw new Error('بيانات كود التجديد غير صالحة.');
+                if (await webDbGet('renewals',renewal)) throw new Error('تم استخدام كود التجديد هذا من قبل.');
+                const record=await webDbGet('licenses',id);
+                if (!record || Number(record.durationDays)<base) throw new Error('لم يتم العثور على سجل الاشتراك الأصلي على هذا الجهاز.');
+                const now=Date.now();
+                if (now>=Number(record.expiresAt)) {
+                    record.startedAt=now;
+                    record.expiresAt=now+added*86400000;
+                    record.extensionDaysTotal=added;
+                } else {
+                    if (Number(record.durationDays)+Number(record.extensionDaysTotal||0)+added>36500) throw new Error('تجاوزت مدة الاشتراك الحد المسموح.');
+                    record.expiresAt+=added*86400000;
+                    record.extensionDaysTotal=Number(record.extensionDaysTotal||0)+added;
+                }
+                record.lastSeenAt=now;
+                await webDbPut('licenses',id,record);
+                await webDbPut('renewals',renewal,{licenseId:id,usedAt:now});
+                return {startedAt:record.startedAt,expiresAt:record.expiresAt,durationDays:record.durationDays,addedDays:added,active:true};
+            }
+        };
+        const DEVICE_IDENTITY_PLUGIN = () => window.Capacitor?.Plugins?.DeviceIdentity || WEB_DEVICE_IDENTITY_ADAPTER;
         function bytesFromB64(value) {
             const binary = atob(value);
             return Uint8Array.from(binary, ch => ch.charCodeAt(0));
@@ -4168,7 +4270,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
         }
         async function getNativeDeviceIdentity() {
             const plugin = DEVICE_IDENTITY_PLUGIN();
-            if (!plugin || typeof plugin.getIdentity !== 'function') throw new Error('تعذر الوصول إلى حماية الجهاز. تأكد من تثبيت نسخة Android المحدثة.');
+            if (!plugin || typeof plugin.getIdentity !== 'function') throw new Error('تعذر إنشاء هوية هذا الجهاز. افتح التطبيق من متصفح حديث يدعم Web Crypto والتخزين المحلي.');
             return await plugin.getIdentity();
         }
         async function getVerifiedNutriAssistLicensePayload(token, identity) {
@@ -4192,7 +4294,8 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     const deviceKey = await crypto.subtle.importKey('spki', bytesFromB64(payload.devicePublicKey), {name:'ECDSA',namedCurve:'P-256'}, false, ['verify']);
                     const challenge = bytesToBase64Url(crypto.getRandomValues(new Uint8Array(32)));
                     const proof = await DEVICE_IDENTITY_PLUGIN().signChallenge({challenge});
-                    const proofValid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, deviceKey, derEcdsaToRaw(bytesFromB64(proof.signature)), new TextEncoder().encode(challenge));
+                    const proofSignature = proof.signatureFormat === 'raw' ? bytesFromB64(proof.signature) : derEcdsaToRaw(bytesFromB64(proof.signature));
+                    const proofValid = await crypto.subtle.verify({name:'ECDSA',hash:'SHA-256'}, deviceKey, proofSignature, new TextEncoder().encode(challenge));
                     if (!proofValid) return null;
                 }
                 return payload;
@@ -4493,7 +4596,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                 const renewal=await getVerifiedNutriAssistLicensePayload(renewalToken,identity);
                 if(!renewal||renewal.licenseType!=='renewal')throw Error('كود التجديد غير صحيح أو غير مخصص لهذا الجهاز.');
                 if(renewal.renewalForLicenseId!==current.licenseId||renewal.deviceId!==identity.deviceId)throw Error('كود التجديد لا يخص هذا الاشتراك أو الجهاز.');
-                const native=DEVICE_IDENTITY_PLUGIN();if(!native||typeof native.extendLicensePeriod!=='function')throw Error('نسخة التطبيق لا تدعم التجديد؛ ثبّت التحديث الجديد.');
+                const native=DEVICE_IDENTITY_PLUGIN();if(!native||typeof native.extendLicensePeriod!=='function')throw Error('هذا الإصدار لا يدعم تجديد الاشتراك على هذا الجهاز.');
                 const period=await native.extendLicensePeriod({licenseId:current.licenseId,renewalId:renewal.renewalId,baseDurationDays:current.durationDays,extensionDays:renewal.extensionDays});
                 if(!Number.isFinite(Number(period?.expiresAt))||Number(period.expiresAt)<=Date.now())throw Error('لم يؤكد الجهاز حفظ مدة التجديد. أعد فتح التطبيق وتواصل مع الدعم إذا استمرت المشكلة.');
                 if(codeField)codeField.value='';
@@ -4624,7 +4727,7 @@ button[data-accent-btn]:not([data-accent-btn="teal"]):not([data-accent-btn="blue
                     }
                     const native = DEVICE_IDENTITY_PLUGIN();
                     if (!native || typeof native.extendLicensePeriod !== 'function') {
-                        throw new Error('نسخة التطبيق لا تدعم التجديد؛ ثبّت آخر تحديث.');
+                        throw new Error('هذا الإصدار لا يدعم تجديد الاشتراك على هذا الجهاز.');
                     }
                     const renewed = await native.extendLicensePeriod({
                         licenseId: current.licenseId,
