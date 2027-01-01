@@ -19,5 +19,9 @@ assert(app.includes("webDbPut('renewals',renewal"), 'PWA renewal IDs must be rec
 assert(issuer.includes("/^DEV-[A-F0-9]{6}$/"), 'Existing license manager must accept the PWA device ID format');
 assert(issuer.includes("devicePublicKey=cleanKey($('deviceKey').value)"), 'Existing license manager must bind signed licenses to the PWA public key');
 assert(pwaWorkflow.includes('node scripts/test-pwa-device-identity.cjs'), 'PWA deployment must run the device identity regression test');
+assert(pwaWorkflow.includes('deploy-cloudflare:'), 'A Cloudflare Pages deployment job must be available as the VPN-free host');
+assert(pwaWorkflow.includes('CLOUDFLARE_API_TOKEN') && pwaWorkflow.includes('CLOUDFLARE_ACCOUNT_ID'), 'Cloudflare deployment must use repository secrets rather than hard-coded credentials');
+assert(pwaWorkflow.includes('--project-name=nasaq-iphone-pwa'), 'Cloudflare deployment must target the Nasaq iPhone PWA project');
+assert(pwaWorkflow.includes('--branch=fix/nasaq-notifications-assessment-ux-2026-12-26'), 'Cloudflare production must deploy the tested Nasaq source branch');
 
 console.log('PWA device identity, signed-license compatibility, and renewal checks passed.');
