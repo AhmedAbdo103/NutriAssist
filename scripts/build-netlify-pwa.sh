@@ -30,9 +30,13 @@ style = """
 }
 </style>
 """
-if "</body>" not in html:
-    raise SystemExit("Cannot inject iPhone navigation clearance: closing body tag not found.")
-html = html.replace("</body>", style + chr(10) + "</body>", 1)
+import re
+match = re.search(r"</body\\s*>", html, flags=re.IGNORECASE)
+if match:
+    html = html[:match.start()] + style + chr(10) + html[match.start():]
+else:
+    # Some source builds intentionally omit closing body/html tags; append CSS safely.
+    html = html.rstrip() + chr(10) + style + chr(10)
 target.write_text(html, encoding="utf-8")
 print("iPhone/PWA navigation clearance injected into dist/index.html only.")
 PY
